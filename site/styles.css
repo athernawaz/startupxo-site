@@ -239,3 +239,7 @@ footer .base{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;d
 .photo-credit a{color:var(--muted)}
 .cards > .post-card{min-width:0;overflow:hidden}
 .post-card .post-thumb{max-width:none;min-width:0;height:auto}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+.post-card{grid-template-columns:minmax(0,1fr)}

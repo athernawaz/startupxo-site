@@ -22,6 +22,8 @@ def phx(s):
 GA = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-8323PX4S91"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8323PX4S91');</script>"""
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">'
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blog.css")).read()
+import hashlib
+CSSV = hashlib.md5(CSS.encode()).hexdigest()[:8]
 
 def nav(link, cur):
     svc_sub = "".join(f'<li><a href="{link(k)}">{E(v)}</a></li>' for k, v in SERVICES)
@@ -235,7 +237,7 @@ for k in ORDER:
     doc = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">{GA}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{E(PAGES[k]["title"])}</title><meta name="description" content="{E(PAGES[k].get("desc") or DESC)}">{blog.head_extra(k, PAGES, path_of(k))}
-{FONTS}<link rel="stylesheet" href="{"../" * len([x for x in path_of(k).split("/") if x])}styles.css"></head>
+{FONTS}<link rel="stylesheet" href="{"../" * len([x for x in path_of(k).split("/") if x])}styles.css?v={CSSV}"></head>
 <body>{body(k, rel_link(k))}{FORM_JS if k == "contact" else ""}</body></html>
 '''
     open(os.path.join(out, "index.html"), "w").write(doc)
