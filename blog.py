@@ -11,7 +11,7 @@ status: draft | published
 image: https://images.unsplash.com/photo-...?w=1600&q=80   (direct image URL, hotlinked)
 image_alt: What the photo shows, e.g. "Founders talking at a startup event in Copenhagen"
 image_credit: Photographer name
-image_license: unsplash | pexels | cc0 | cc-by | cc-by-sa | press
+image_license: own | unsplash | pexels | cc0 | cc-by | cc-by-sa | press
 image_source: URL of the photo's page (Unsplash/Pexels/Wikimedia Commons/press kit)
 ---
 Markdown body: ## headings, paragraphs, - lists, 1. lists, **bold**, *italic*, [links](url), > quotes.
@@ -198,7 +198,7 @@ POSTS = []
 # Photo rules: every published post needs a photo with people. Only these licences are allowed.
 # unsplash/pexels/cc0: free for commercial use, no credit required (credit kept as data attribute).
 # cc-by/cc-by-sa (e.g. Wikimedia Commons) and press (official press kit that allows editorial use): visible credit required.
-LICENSES = {"unsplash": ("Unsplash License", False), "pexels": ("Pexels License", False), "cc0": ("CC0", False),
+LICENSES = {"own": ("Startupxo photo", False), "unsplash": ("Unsplash License", False), "pexels": ("Pexels License", False), "cc0": ("CC0", False),
             "cc-by": ("CC BY", True), "cc-by-sa": ("CC BY-SA", True), "press": ("Press photo", True)}
 
 
