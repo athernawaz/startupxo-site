@@ -18,3 +18,5 @@
 .post-hero img{width:100%;max-height:520px;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block;background:var(--accent-soft)}
 .photo-credit{font-size:.82rem;color:var(--muted);margin-top:28px}
 .photo-credit a{color:var(--muted)}
+.cards > .post-card{min-width:0;overflow:hidden}
+.post-card .post-thumb{max-width:none;min-width:0;height:auto}
