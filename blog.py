@@ -8,6 +8,11 @@ pillar: Nordic startup pulse | AI | Product management | Perspective
 summary: Two-sentence summary shown on cards and as meta description.
 keywords: comma, separated, keywords
 status: draft | published
+image: https://images.unsplash.com/photo-...?w=1600&q=80   (direct image URL, hotlinked)
+image_alt: What the photo shows, e.g. "Founders talking at a startup event in Copenhagen"
+image_credit: Photographer name
+image_license: unsplash | pexels | cc0 | cc-by | cc-by-sa | press
+image_source: URL of the photo's page (Unsplash/Pexels/Wikimedia Commons/press kit)
 ---
 Markdown body: ## headings, paragraphs, - lists, 1. lists, **bold**, *italic*, [links](url), > quotes.
 """
@@ -43,6 +48,8 @@ def load(include_drafts=False):
         base = os.path.basename(fn)[:-3]
         meta["slug"] = meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", base)
         meta["body"] = m.group(2)
+        if meta["status"] == "published":
+            check_photo(meta)
         posts.append(meta)
     posts.sort(key=lambda p: p["date"], reverse=True)
     return posts
@@ -123,7 +130,9 @@ def render_list(posts, link, limit=None, heading=None):
     if not ps:
         return '<p class="muted">The first posts are on their way.</p>'
     cards = "".join(
-        f'<a class="card post-card" href="{link("blog/" + p["slug"])}"><span class="n">{E(p.get("pillar", ""))} · {nice_date(p["date"])}</span>'
+        f'<a class="card post-card" href="{link("blog/" + p["slug"])}">'
+        + (f'<img class="post-thumb" src="{E(p["image"])}" alt="{E(p.get("image_alt", ""))}" data-credit="{E(p.get("image_credit", ""))}" loading="lazy">' if p.get("image") else "")
+        + f'<span class="n">{E(p.get("pillar", ""))} · {nice_date(p["date"])}</span>'
         f'<h3>{E(p["title"])}</h3><p>{E(p.get("summary", ""))}</p><span class="more">Read post</span></a>' for p in ps)
     return f'<div class="cards">{cards}</div>'
 
@@ -133,7 +142,8 @@ def render_post(p, link):
     draft = '<p class="draft-flag">Draft for review, not published yet</p>' if p["status"] != "published" else ""
     return (f'<section class="dark head"><span class="tri"></span><div class="wrap">{draft}<span class="eyebrow">{E(p.get("pillar", "Blog"))} · {nice_date(p["date"])}</span>'
             f'<h1>{E(p["title"])}</h1><p class="lead">{E(p.get("summary", ""))}</p></div></section>'
-            f'<section><div class="wrap"><article class="prose">{md(p["body"])}'
+            + (f'<div class="wrap post-hero"><img src="{E(p["image"])}" alt="{E(p.get("image_alt", ""))}" data-credit="{E(p.get("image_credit", ""))}"></div>' if p.get("image") else "")
+            + f'<section><div class="wrap"><article class="prose">{md(p["body"])}{photo_credit(p) if p.get("image_license") in LICENSES else ""}'
             f'<div class="post-cta"><a class="btn" href="{link(svc)}">{E(cta)}</a> <a class="btn ghost" href="{link("blog")}">More posts</a></div>'
             f'</article></div></section>')
 
@@ -155,6 +165,9 @@ def head_extra(k, PAGES, path):
               "publisher": {"@type": "Organization", "name": "Startupxo", "url": SITE_URL},
               "keywords": p.get("keywords", "")}
         tags += '<meta property="og:type" content="article">'
+        if p.get("image"):
+            tags += f'<meta property="og:image" content="{E(p["image"])}"><meta name="twitter:image" content="{E(p["image"])}">'
+            ld["image"] = p["image"]
         if p["status"] != "published":
             tags += '<meta name="robots" content="noindex">'
         tags += '<script type="application/ld+json">' + json.dumps(ld).replace("</", "<\\/") + "</script>"
@@ -181,3 +194,27 @@ def write_feeds(site, paths):
 
 
 POSTS = []
+
+# Photo rules: every published post needs a photo with people. Only these licences are allowed.
+# unsplash/pexels/cc0: free for commercial use, no credit required (credit kept as data attribute).
+# cc-by/cc-by-sa (e.g. Wikimedia Commons) and press (official press kit that allows editorial use): visible credit required.
+LICENSES = {"unsplash": ("Unsplash License", False), "pexels": ("Pexels License", False), "cc0": ("CC0", False),
+            "cc-by": ("CC BY", True), "cc-by-sa": ("CC BY-SA", True), "press": ("Press photo", True)}
+
+
+def check_photo(p):
+    miss = [k for k in ("image", "image_alt", "image_credit", "image_license", "image_source") if not p.get(k)]
+    if miss:
+        raise ValueError(f'Post "{p["slug"]}" is missing photo fields: {", ".join(miss)}')
+    if p["image_license"] not in LICENSES:
+        raise ValueError(f'Post "{p["slug"]}": image_license must be one of {", ".join(LICENSES)}')
+    if not p["image"].startswith("https://"):
+        raise ValueError(f'Post "{p["slug"]}": image must be an https URL')
+
+
+def photo_credit(p):
+    name, visible = LICENSES[p["image_license"]]
+    if not visible:
+        return ""
+    return (f'<p class="photo-credit">Photo: {E(p["image_credit"])}, {E(name)}, '
+            f'<a href="{E(p["image_source"])}" target="_blank" rel="noopener">source</a></p>')

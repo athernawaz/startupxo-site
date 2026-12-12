@@ -13,3 +13,8 @@
 .post-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
 .draft-flag{display:inline-block;background:var(--ph);color:var(--ph-ink);font:500 .8rem/1 var(--mono);padding:8px 10px;border-radius:6px;margin-bottom:16px}
 .muted{color:var(--muted)}
+.post-thumb{width:calc(100% + 48px);margin:-24px -24px 4px;aspect-ratio:16/9;object-fit:cover;border-radius:14px 14px 0 0;background:var(--accent-soft);display:block}
+.post-hero{margin-top:-40px;position:relative}
+.post-hero img{width:100%;max-height:520px;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block;background:var(--accent-soft)}
+.photo-credit{font-size:.82rem;color:var(--muted);margin-top:28px}
+.photo-credit a{color:var(--muted)}
