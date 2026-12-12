@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""Startupxo site . Usage: build2.py SITE_DIR PREVIEW_HTML"""
+import os, re, sys, html
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from content import PAGES, SERVICES, TESTI, NAME
+
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+DRAFTS = "--drafts" in sys.argv  # include draft posts (for review builds only, never for the live site)
+SITE, PREVIEW = ARGS[0], ARGS[1]
+import blog
+blog.POSTS[:] = blog.load(include_drafts=DRAFTS)
+BLOG_KEYS = blog.register(PAGES)
+if blog.POSTS:
+    PAGES["home"]["sections"].append({"t": "latest"})
+SVC_KEYS = {k for k, _ in SERVICES}
+E = html.escape
+
+def phx(s):
+    """[text] -> highlighted placeholder"""
+    return re.sub(r"\[([^\]]+)\]", r'<span class="ph">\1</span>', s)
+
+GA = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-8323PX4S91"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8323PX4S91');</script>"""
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">'
+CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blog.css")).read()
+
+def nav(link, cur):
+    svc_sub = "".join(f'<li><a href="{link(k)}">{E(v)}</a></li>' for k, v in SERVICES)
+    def ac(k): return ' aria-current="page"' if cur == k or (k == "services" and cur in SVC_KEYS) else ""
+    return f'''<header class="top"><div class="wrap">
+<a class="brand" href="{link("home")}" aria-label="{NAME} home"><span class="mark" aria-hidden="true"></span><span>Startup<b>xo</b></span></a>
+<button class="burger" type="button" aria-label="Open menu" onclick="this.closest('.top').classList.toggle('open')">Menu</button>
+<nav class="nav" aria-label="Main"><ul class="menu">
+<li class="has-sub"><a href="{link("services")}"{ac("services")}>Services</a><ul class="sub">{svc_sub}</ul></li>
+<li><a href="{link("industries")}"{ac("industries")}>Industries</a></li>
+<li class="has-sub"><a href="{link("software-and-systems")}"{ac("software-and-systems")}>Products &amp; Platform</a><ul class="sub"><li><a href="{link("software-and-systems")}">Software &amp; Systems</a></li></ul></li>
+<li><a href="{link("about-us")}"{ac("about-us")}>About Us</a></li>
+{f'<li><a href="{link("blog")}"' + (' aria-current="page"' if cur.startswith("blog") else "") + '>Blog</a></li>' if blog.POSTS else ""}
+<li><a class="btn" href="{link("contact")}">Get in touch</a></li>
+</ul></nav></div></header>'''
+
+def footer(link):
+    return f'''<section class="dark fcta"><span class="tri"></span><div class="wrap"><h2>Empowering Digital Transformation</h2><a class="btn" href="{link("contact")}">Contact us to transform your business</a></div></section>
+<footer><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="{link("home")}"><span class="mark" aria-hidden="true"></span><span>Startup<b>xo</b></span></a><p style="margin-top:14px;max-width:32ch">AI-native digital transformation, consulting and outsourcing.</p></div>
+<div><h4>Company</h4><ul><li><a href="{link("about-us")}">About Us</a></li><li><a href="{link("about-us")}">Our Approach</a></li><li><a href="{link("about-us")}">Careers</a></li></ul></div>
+<div><h4>Explore</h4><ul><li><a href="{link("industries")}">Industries</a></li><li><a href="{link("services")}">Services</a></li><li><a href="{link("software-and-systems")}">Technologies</a></li>{f'<li><a href="{link("blog")}">Blog</a></li>' if blog.POSTS else ""}</ul></div>
+<div><h4>General</h4><ul><li><a href="#"><span class="ph">Privacy Policy</span></a></li><li><a href="{link("contact")}">Contact Us</a></li></ul></div>
+</div>
+<div class="base"><span>© 2026 {NAME}</span><span class="social"><a href="https://x.com/StartupXo" target="_blank" rel="noopener">X</a> <a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></span></div>
+</div></footer>'''
+
+FIG = [0]
+CUR = ["home"]
+U = "https://images.unsplash.com/"
+PHOTOS = {
+ 1: ("photo-1522071820081-009f0129c71c", "Annie Spratt", "Team collaborating around a laptop"),
+ 2: ("photo-1758873269108-7c03a92f7586", "Vitaly Gariev", "Woman presenting to colleagues at a whiteboard"),
+ 3: ("photo-1763128516808-785e80c1dd68", "Esten Erbol", "Developer working across several monitors"),
+ 4: ("photo-1763038311036-6d18805537e5", "Apex Virtual Education", "Analyst working with charts and graphs"),
+ 5: ("photo-1785682117028-6fcf2c0b515b", "Valentin Lacoste", "Technician working on server equipment"),
+ 6: ("photo-1600880292089-90a7e086ee0c", "krakenimages", "Team members joining hands"),
+ 7: ("photo-1556745753-b2904692b3cd", "Patrick Tomasso", "Retail worker at a checkout counter"),
+ 8: ("photo-1581094480465-4e6c25fb4a52", "ThisisEngineering", "Engineer wearing a hard hat"),
+ 9: ("photo-1758762641372-e3b52bf061d4", "tommao wang", "People working at computers in a modern office"),
+ 11: ("photo-1758521541324-d304c5303fe5", "Vitaly Gariev", "Woman on a video call"),
+ 12: ("photo-1787647561979-da6797612e4d", "Vitaly Gariev", "Team collaborating in a design workspace"),
+}
+PAGE_IMGS = {
+ "home": [8, 1, 3, 4, 5, 9],
+ "digital-transformation": [2, 7], "data-and-ai": [4, 12], "cloud-computing": [5, 11],
+ "business-application-services": [9, 1], "it-outsourcing-consulting": [11, 9, 6],
+ "custom-development": [3, 12], "industries": [8], "software-and-systems": [4, 2], "about-us": [1, 6],
+}
+def visual(kind):
+    FIG[0] += 1
+    lst = PAGE_IMGS.get(CUR[0], [])
+    i = sum(1 for _ in range(0)) 
+    idx = VIS_I[0]; VIS_I[0] += 1
+    pid = lst[idx] if idx < len(lst) else 1
+    ph, who, alt = PHOTOS[pid]
+    src = f"{U}{ph}?w=1200&q=70&fm=jpg&fit=crop"
+    return (f'<figure><div class="visual"><img src="{src}" alt="{E(alt)}" data-credit="Photo: {E(who)} / Unsplash" loading="lazy" decoding="async" onerror="this.remove()"></div>'
+            f'</figure>')
+VIS_I = [0]
+
+RECORD = '''<figure><div class="record" role="img" aria-label="Example: AI drafts, the team reviews, a named owner decides">
+<div class="record-head"><span>Transformation board · TX-014</span><span class="tag">In progress</span></div>
+<div class="row"><span class="who">AI</span><span>Analyse last quarter's order data and draft three automation options</span><span class="tag done">Drafted</span></div>
+<div class="row"><span class="who">Team</span><span>Validate with operations and pilot the strongest option</span><span class="tag">Testing</span></div>
+<div class="row"><span class="who">Owner</span><span>Approve rollout and own the outcome</span><span class="tag person">Decides</span></div>
+</div></figure>'''
+
+def ticks(items):
+    out = []
+    for it in items:
+        if isinstance(it, tuple):
+            t, d = it
+            out.append(f"<li><b>{E(t)}</b>{(': ' + E(d)) if d else ''}</li>")
+        else:
+            out.append(f"<li>{E(it)}</li>")
+    return f'<ul class="ticks">{"".join(out)}</ul>'
+
+def render(s, link, idx):
+    t = s["t"]; alt = ' class="alt"' if idx % 2 == 1 else ""
+    if t == "hero":
+        btns = "".join(f'<a class="btn{"" if pri else " ghost"}" href="{link(k)}">{E(l)}</a>' for l, k, pri in s["buttons"])
+        return f'<section class="dark hero"><div class="wrap herogrid"><div class="herocopy"><span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p><div class="actions">{btns}</div></div>{RECORD}</div></section>'
+    if t == "head":
+        extra = ""
+        if s.get("p2"): extra += f'<p class="lead">{E(s["p2"])}</p>'
+        if s.get("button"): extra += f'<div class="actions"><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div>'
+        if s.get("social"): extra += '<div class="social"><span>Follow Us</span><a href="https://x.com/StartupXo" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></div>'
+        p = f'<p class="lead">{E(s["p"])}</p>' if s.get("p") else ""
+        return f'<section class="dark head"><span class="tri"></span><div class="wrap"><span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1>{p}{extra}</div></section>'
+    if t == "split":
+        eb = f'<span class="eyebrow">{E(s["eyebrow"])}</span>' if s.get("eyebrow") and s.get("eyebrow") != s.get("h") else ""
+        ps = "".join(f"<p>{E(x)}</p>" for x in s["p"])
+        bl = ticks(s["bullets"]) if s.get("bullets") else ""
+        bt = f'<div class="actions"><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div>' if s.get("button") else ""
+        return f'<section{alt}><div class="wrap split{" flip" if s.get("flip") else ""}"><div class="txt">{eb}<h2>{E(s["h"])}</h2>{ps}{bl}{bt}</div>{visual(s.get("visual"))}</div></section>'
+    if t == "bullets_split":
+        intro = f'<p>{E(s["intro"])}</p>' if s.get("intro") else ""
+        bl = ticks(s["bullets"]) if s["bullets"] else ""
+        bt = f'<div class="actions"><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div>' if s.get("button") else ""
+        return f'<section{alt}><div class="wrap split"><div class="txt"><h2>{E(s["h"])}</h2>{intro}{bl}{bt}</div>{visual("shape")}</div></section>'
+    if t == "phases":
+        items = "".join(f'<div class="phase"><h3>{E(h)}</h3>{ticks(l)}</div>' for h, l in s["items"])
+        return f'<section{alt}><div class="wrap"><p class="phases-intro">{E(s["intro"])}</p><div class="phases">{items}</div></div></section>'
+    if t == "svcblocks":
+        out = ""
+        for n, eb, h, d, bl, k in s["items"]:
+            out += f'<div class="svcblock"><div class="txt"><span class="num">{n}</span><span class="eyebrow">{E(eb)}</span><h2>{E(h)}</h2><p>{E(d)}</p>{ticks(bl)}<div class="actions"><a class="btn" href="{link(k)}">Get started</a></div></div>{visual("shape")}</div>'
+        return f'<section{alt}><div class="wrap">{out}</div></section>'
+    if t == "statement":
+        return f'<section class="dark statement"><span class="tri"></span><div class="wrap"><p class="big">{E(s["text"])}</p><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div></section>'
+    if t == "highlight":
+        return f'<section{alt} class="highlight"><div class="wrap"><div class="sec-intro" style="margin:0"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["label"])}</p></div><div class="big">{E(s["num"])}</div></div></section>'.replace(f'<section{alt} class="highlight">', f'<section class="highlight{" alt" if alt else ""}">')
+    if t == "partners":
+        ps = "".join(f'<div class="partner"><div class="plogo"><a href="{u}" target="_blank" rel="noopener">{E(n)}</a><small>{E(cap)}</small></div><p>{E(d)}</p></div>' for n, cap, d, u in s["partners"])
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><div class="partners">{ps}</div></div></section>'
+    if t == "cards":
+        head = ""
+        if s.get("h"):
+            head = f'<div class="sec-intro"><h2>{E(s["h"])}</h2>{("<p>" + E(s["intro"]) + "</p>") if s.get("intro") else ""}</div>'
+        cards = ""
+        for n, h, d, bl, k in s["items"]:
+            more = f'<a class="more" href="{link(k)}">Read more</a>' if k else ""
+            dd = f"<p>{E(d)}</p>" if d else ""
+            cards += f'<div class="card"><span class="n">{n}</span><h3>{E(h)}</h3>{dd}{ticks(bl) if bl else ""}{more}</div>'
+        return f'<section{alt}><div class="wrap">{head}<div class="cards">{cards}</div></div></section>'
+    if t == "stat":
+        return f'<section class="dark stat-band"><span class="tri"></span><div class="wrap"><span class="big">{E(s["num"])}</span><span class="lbl">{E(s["label"])}</span></div></section>'
+    if t == "logos":
+        lg = "".join(f"<span>{E(x)}</span>" for x in s["logos"])
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><div class="logos">{lg}</div></div></section>'
+    if t == "workwithus":
+        return f'<section class="band{" alt" if alt else ""}"><div class="wrap"><div><span class="eyebrow">work with us</span><h2>We would love to hear more about your project</h2></div><a class="btn" href="{link("contact")}">Let’s Talk</a></div></section>'
+    if t == "journey":
+        st = "".join(f'<div class="jstep"><span class="n">STEP {i+1:02d}</span><h3>{E(h)}</h3><p>{E(d)}</p></div>' for i, (h, d) in enumerate(s["items"]))
+        cl = f'<p class="jclose">{E(s["close"])}</p>' if s.get("close") else ""
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="journey">{st}</div>{cl}</div></section>'
+    if t == "glance":
+        g = "".join(f'<div><strong>{phx(E(n))}</strong><h3>{E(h)}</h3><p>{E(d)}</p></div>' for n, h, d in s["items"])
+        return f'<section class="dark"><span class="tri"></span><div class="wrap"><div class="sec-intro"><span class="eyebrow">At a Glance</span><h2>{NAME} at a glance</h2></div><div class="glance">{g}</div></div></section>'
+    if t == "missionvision":
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="mv"><div><span class="eyebrow">Our Mission</span><p>{E(s["mission"])}</p></div><div><span class="eyebrow">Our Vision</span><p>{E(s["vision"])}</p></div></div></div></section>'
+    if t == "pillars":
+        c = "".join(f'<div class="card"><span class="n">0{i+1}</span><h3>{E(h)}</h3><p>{E(d)}</p></div>' for i, (h, d) in enumerate(s["items"]))
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="cards">{c}</div></div></section>'
+    if t == "testimonials":
+        q = ""
+        for k in s["items"]:
+            txt, nm, role = TESTI[k]
+            q += f'<blockquote><p>{E(txt)}</p><cite>{E(nm)}{("<small>" + E(role) + "</small>") if role else ""}</cite></blockquote>'
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">Testimonials</span><h2>What our clients say</h2></div><div class="tgrid">{q}</div></div></section>'
+    if t == "products":
+        c = "".join(f'<div class="prod"><span class="ic" aria-hidden="true">{E(n[:2])}</span><div><h3>{E(n)}</h3><p><b>{E(h)}.</b> {E(d)}</p></div></div>' for n, h, d in s["items"])
+        return f'<section{alt}><div class="wrap"><div class="pgrid">{c}</div></div></section>'
+    if t == "contact":
+        return f'''<section class="dark head"><span class="tri"></span><div class="wrap"><span class="eyebrow">contact us</span><h1>Would you like more information? We are happy to help you!</h1></div></section>
+<section><div class="wrap contact-grid">
+<div class="info"><h2>Contact info:</h2><dl>
+<div><dt>Email</dt><dd><span class="ph">sales@startupxo.com</span></dd></div>
+<div><dt>Location</dt><dd>Copenhagen, Denmark</dd></div>
+<div><dt>CVR</dt><dd>39585227</dd></div></dl>
+<h3>Let’s contact for better result</h3><p>Send us a message and our team will get back to you.</p></div>
+<form id="contact-form" novalidate>
+<label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+<label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+<label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+<label for="f-company">Company<input id="f-company" name="company" autocomplete="organization"></label>
+<label for="f-site">Website<input id="f-site" name="website" type="url"></label>
+<label for="f-int">Interested in<select id="f-int" name="interest"><option>General Enquiry</option><option>Product Development</option></select></label>
+<label class="full" for="f-msg">Message<textarea id="f-msg" name="message"></textarea></label>
+<div class="full actions"><button class="btn" type="submit">Send message</button></div>
+<p class="full form-note" id="form-status" role="status">This form is not connected yet. It will be wired up at launch.</p>
+</form></div></section>'''
+    if t == "bloglist":
+        return f'<section><div class="wrap">{blog.render_list(s["posts"], link)}</div></section>'
+    if t == "post":
+        return blog.render_post(s["post"], link)
+    if t == "latest":
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">From the blog</span><h2>Latest insights</h2><p>Nordic startups, AI and product management, every week.</p></div>{blog.render_list(blog.POSTS, link, limit=3)}<div class="actions" style="margin-top:28px"><a class="btn ghost" href="{link("blog")}">All posts</a></div></div></section>'
+    raise ValueError(t)
+
+FORM_JS = '''<script>
+(function(){var f=document.getElementById("contact-form");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var s=document.getElementById("form-status");if(!f.elements.name.value||!f.elements.email.value){s.textContent="Add your name and email so we can reply.";return;}s.textContent="Thanks. The form is not connected yet, so please email us for now.";});})();
+</script>'''
+
+ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["industries", "software-and-systems", "about-us", "contact"] + BLOG_KEYS
+
+def path_of(k):
+    if k == "home": return "/"
+    if k in SVC_KEYS: return f"/services/{k}/"
+    return f"/{k}/"
+
+def body(k, link):
+    FIG[0] = 1 if k == "home" else 0
+    CUR[0] = k; VIS_I[0] = 0
+    pg = PAGES[k]
+    return nav(link, k) + "<main>" + "".join(render(s, link, i) for i, s in enumerate(pg["sections"])) + "</main>" + footer(link)
+
+DESC = f"{NAME} is a technology, consulting and outsourcing firm specialising in AI-native digital transformation."
+def rel_link(frm):
+    depth = len([x for x in path_of(frm).split("/") if x])
+    pre = "../" * depth
+    def f(k):
+        t = path_of(k).strip("/")
+        return pre + (t + "/" if t else "") + "index.html"
+    return f
+for k in ORDER:
+    out = os.path.join(SITE, path_of(k).strip("/"))
+    os.makedirs(out, exist_ok=True)
+    doc = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8">{GA}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{E(PAGES[k]["title"])}</title><meta name="description" content="{E(PAGES[k].get("desc") or DESC)}">{blog.head_extra(k, PAGES, path_of(k))}
+{FONTS}<link rel="stylesheet" href="{"../" * len([x for x in path_of(k).split("/") if x])}styles.css"></head>
+<body>{body(k, rel_link(k))}{FORM_JS if k == "contact" else ""}</body></html>
+'''
+    open(os.path.join(out, "index.html"), "w").write(doc)
+open(os.path.join(SITE, "styles.css"), "w").write(CSS)
+blog.write_feeds(SITE, [path_of(k) for k in ORDER if not (PAGES[k].get("post") and PAGES[k]["post"]["status"] != "published")])
+
+# preview: one file, a view per page, routed by hash
+HK = lambda k: k.replace("/", "--")
+plink = lambda k: f"#{HK(k)}"
+views = "".join(f'<div class="view" data-view="{HK(k)}"{"" if k == "home" else " hidden"}>{body(k, plink)}</div>' for k in ORDER)
+router = '''<script>
+(function(){var names=%s;function show(){var h=(location.hash||"#home").slice(1);if(names.indexOf(h)<0)h="home";
+document.querySelectorAll(".view").forEach(function(el){el.hidden=el.dataset.view!==h;});
+document.querySelectorAll(".top.open").forEach(function(el){el.classList.remove("open")});window.scrollTo(0,0);}
+window.addEventListener("hashchange",show);show();})();
+</script>''' % (str([HK(k) for k in ORDER]).replace("'", '"'))
+prev = f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startupxo Site Preview</title>
+<meta name="claude:search" content="A clickable preview of the Startupxo company website: home, services, industries, products, about, contact and blog pages. Switch pages with the top menu. Clean corporate layout with a dark hero, blue accent and card grids.">
+<meta name="claude:viewport-fit-sides" content="cover">
+{FONTS}
+<style>{CSS}</style>
+{views}
+{FORM_JS}
+{router}
+'''
+open(PREVIEW, "w").write(prev)
+print("ok", len(ORDER), "pages")

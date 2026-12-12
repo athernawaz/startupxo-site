@@ -1,0 +1,291 @@
+# Startupxo site content: one file per page.
+# Section types: hero, head, split, phases, svcblocks, statement, industries_teaser, highlight,
+# partners, cards, stat, logos, workwithus, glance, missionvision, pillars, testimonials, contact,
+# products, bullets_split, journey
+
+NAME = "Startupxo"
+
+SERVICES = [
+    ("digital-transformation", "Digital Transformation"),
+    ("data-and-ai", "Data and AI"),
+    ("cloud-computing", "Cloud Computing"),
+    ("business-application-services", "Business Application Services"),
+    ("it-outsourcing-consulting", "IT Outsourcing & Consulting"),
+    ("custom-development", "Custom Development"),
+]
+
+TESTI = {
+    "michael": ("Working with the Startupxo team was a great experience. They understood our users, kept the work moving and delivered a product our people actually enjoy using. Professional from the first workshop to go-live.", "Michael Reynolds", ""),
+    "james": ("Reliable, efficient and highly skilled. We will keep working with them on our next phase.", "James Carter", "Director of IT"),
+    "sarah": ("Exceptional service and quality. They delivered on time, on budget and exactly to spec.", "Sarah Thompson", "CTO, FinTech Startup"),
+}
+
+PAGES = {}
+
+PAGES["home"] = dict(title=f"{NAME} · AI-Native Digital Transformation", sections=[
+    dict(t="hero", eyebrow="Empowering Digital Transformation", h="Accelerating Innovation with Focus",
+         p="We help businesses become AI-native, with sustainability built into every step of their digital transformation.",
+         buttons=[("Get in touch", "contact", True), ("Our services", "services", False)]),
+    dict(t="split", eyebrow="Environmental & Social Governance", h="Aligning Business Growth with ESG",
+         p=["We align your digital strategy with your ESG goals: a smaller carbon footprint, stronger social responsibility and transparent governance. Growth and responsibility move forward together."],
+         visual="video"),
+    dict(t="phases", intro="We support you through every phase of your business transformation, with an approach tailored to where you are today.",
+         items=[("Startup & Early Growth", ["Digital Transformation", "Cloud Management", "Industry-Specific Solutions"]),
+                ("Expansion", ["Implementation", "Upgrades", "Database Management", "Advanced Analytics"]),
+                ("Scaling Operations", ["System Rollouts", "Development & Migration", "Automation", "Outsourcing & Managed Services"]),
+                ("Maturity & Optimization", ["Staffing Solutions", "Maintenance & Support", "Infrastructure Optimization"])]),
+    dict(t="split", eyebrow="We are Client Centric", h="Empowering Your Journey at Every Step of Growth",
+         p=["From industry software to process digitisation and AI, we deliver end-to-end IT services with precision, professionalism and on-time delivery."], visual="shape"),
+    dict(t="svcblocks", items=[
+        ("01", "Custom Development", "Transform Your Business with Tailored Software Solutions",
+         "From CRM and ERP integrations to mobile apps and eCommerce, we build scalable, secure software that fits the way you work.",
+         ["Applications and APIs: .Net, PHP, Java, Python", "UI/UX Development", "Workflows and Custom deployments", "Integration Services: Salesforce, SAP, Oracle Fusion, SharePoint, Power BI, ServiceNow, and more"], "custom-development"),
+        ("02", "Data & AI", "Empower Your Business with Data and AI Transformation",
+         "Turn data into decisions with AI, analytics, business intelligence and automation that your teams can trust.",
+         ["Reporting & Analytics: Power BI, Alteryx, Tableau, Hyperion", "Data Science: Altair RapidMiner, Altair SLC, Altair Monarch, Altair Panopticon", "Kubernetes & Data Engineering: Azure Kubernetes, Azure Data Lake/Factory, Salesforce Data Cloud"], "data-and-ai"),
+        ("03", "Cloud Computing", "Build Strong IT Foundations with Scalable Cloud Solutions for Success",
+         "Scalable, secure and energy-efficient cloud architecture that grows with your business and is ready for AI workloads.",
+         ["O365/M365, Modern Workspace, Azure", "SAP/Oracle/Kafka on Azure", "Managed Services: NOC, SOC, OT, RPA and BOTs for automation"], "cloud-computing"),
+    ]),
+    dict(t="statement", text=f"We are an innovative, forward-thinking Technology, Consulting, and Outsourcing firm specialising in AI-native digital transformation.", button=("Know more about us", "about-us")),
+    dict(t="split", eyebrow="specialization", h="Diverse Industry Expertise for Tailored Solutions",
+         p=["Our team has delivered transformation programmes across many industries, so we understand the rules, risks and opportunities in yours.",
+            "That track record lets us move fast and build solutions that fit from day one."],
+         bullets=["Banking, Financial Services & Insurance (BFSI)", "Retail & E-Commerce", "Construction & Engineering"], visual="shape", flip=True),
+    dict(t="highlight", eyebrow="Company highlights", h="Unlock your potential", num="88 %", label="Of our clients recognise the invaluable expertise we bring to their transformation."),
+    dict(t="partners", eyebrow="Partners", h="We take a customer centric approach to partnerships",
+         p="Our partners extend what we can offer clients, from digital marketing to community and regional collaboration.",
+         partners=[
+             ("DigitalNordic", "web and digital marketing", "DigitalNordic designs and builds modern websites and runs results-driven digital marketing.", "https://www.digitalnordic.dk/"),
+             ("NordPak Foundation", "Nordic and Pakistani collaboration", "NordPak connects people and institutions in the Nordics and Pakistan across tech, business and culture.", "https://nordpak.org/"),
+         ]),
+])
+
+PAGES["services"] = dict(title=f"Services · {NAME}", sections=[
+    dict(t="head", eyebrow="Services", h="Services that Drive Impact", p="Six practices, one team. We take you from strategy to running systems.", button=("Get the expert", "contact")),
+    dict(t="cards", cols=3, items=[
+        ("01", "Digital Transformation", "Modernise how you work, sell and serve customers.", ["Web & Mobile App Development", "E-commerce", "Robotic Process Automation (RPA) and BOT solutions"], "digital-transformation"),
+        ("02", "Data & Artificial Intelligence", "Turn data into decisions with analytics, machine learning and AI built into everyday work.", [], "data-and-ai"),
+        ("03", "Cloud Computing", "Scalable, secure cloud foundations on AWS, Azure and Google Cloud.", [], "cloud-computing"),
+        ("04", "Business Application Services", "Implement, integrate and optimise CRM, ERP and collaboration platforms.", [], "business-application-services"),
+        ("05", "IT Outsourcing & Consulting", "Flexible teams and expert advice to run and grow your IT.", [], "it-outsourcing-consulting"),
+        ("06", "Custom Development", "Software built for your exact needs.", ["Applications and APIs", "UI/UX Development", "Custom deployments", "Integration Services"], "custom-development"),
+    ]),
+    dict(t="stat", num="17 +", label="Years of experience"),
+    dict(t="logos", eyebrow="Tech Alliances", h="Advanced solutions to tackle unique business challenges",
+         p="We partner with leading technology providers so every solution is built on proven, customer-centric platforms.",
+         logos=["Salesforce", "Oracle", "Microsoft", "Alfresco", "SAP", "VMware"]),
+    dict(t="workwithus"),
+])
+
+def svc_page(key, title, intro, s1h, s1p, why_h, why_intro, why, offer_h, offer_intro, offers, stat, j_h, journey, j_close=None, extra=None):
+    secs = [
+        dict(t="head", eyebrow="services details", h=title, p=intro[0], p2=intro[1]),
+        dict(t="split", h=s1h, p=s1p, visual="shape"),
+        dict(t="bullets_split", h=why_h, intro=why_intro, bullets=why, button=("Work with Us", "contact")),
+    ]
+    if extra: secs.append(extra)
+    secs += [
+        dict(t="cards", h=offer_h, intro=offer_intro, cols=3, items=[(f"{i+1:02d}", t, d, b, None) for i, (t, d, b) in enumerate(offers)]),
+        dict(t="stat", num=stat, label="Talented consultants"),
+        dict(t="journey", h=j_h, items=journey, close=j_close),
+    ]
+    PAGES[key] = dict(title=f"{title} · {NAME}", sections=secs)
+
+svc_page("digital-transformation", "Digital Transformation",
+    ["We help organisations modernise their technology, processes and customer experience, with AI built in from the start.",
+     "Our digital solutions raise operational efficiency and drive growth by connecting platforms and automating routine work."],
+    "Transforming Legacy Systems into Future-Ready Platforms",
+    ["We replace or modernise ageing systems step by step, keeping your business running while moving it onto flexible, AI-ready platforms."],
+    "Why Digital Transformation Matters?", "Done well, transformation pays back across the whole business:",
+    [("Enhanced Customer Satisfaction", "faster, more personal experiences across every channel."),
+     ("Data-Driven Insights", "decisions based on real-time data rather than gut feel."),
+     ("Increased Agility", "respond to market changes in weeks, not years."),
+     ("Higher Operational Efficiency", "automation removes manual, repetitive work."),
+     ("Software Monetization", "turn internal tools and data into new revenue."),
+     ("Improved Communication & Collaboration", "connected teams, shared tools, fewer silos.")],
+    "Our Digital Transformation Services", "Let's build a smarter, more connected future together!",
+    [("Web & Mobile App Development", "Fast, secure web and mobile apps designed around your users.", []),
+     ("E-commerce Platforms", "Commerce built on Magento, Shopify, Salesforce Marketing Cloud and Salesforce Sales Cloud.", []),
+     ("Robotic Process Automation (RPA) & BOT Solutions", "Bots and AI agents that take over repetitive tasks and free your people for higher-value work.", [])],
+    "30 +", "Unlocking Digital Excellence",
+    [("Accelerate Value Delivery", "Ship improvements in short cycles and see results sooner."),
+     ("Customer and Employee Delight", "Design experiences people want to use."),
+     ("Stakeholder Alignment", "Keep leadership, IT and the business moving in one direction."),
+     ("Design for the Future", "Build platforms that are ready for AI and the next wave of change.")])
+
+svc_page("data-and-ai", "Data & Artificial Intelligence",
+    ["We help you collect, organise and use your data, and put AI to work where it creates real value.",
+     "From analytics and business intelligence to machine learning and generative AI, we turn data into a competitive advantage."],
+    "Transforming Data into Actionable Intelligence",
+    ["We connect your data sources, build trusted pipelines and deliver insight to the people who make decisions, when they need it."],
+    "Why Data & AI Matter?", "Data and AI change how fast and how well you can act:",
+    [("Accelerate Value Delivery", "move from question to answer in minutes."),
+     ("Enhance Customer & Employee Experience", "personalised, intelligent services."),
+     ("Ensure Stakeholder Alignment", "one version of the truth for everyone."),
+     ("Design for the Future", "an AI-ready data foundation that scales.")],
+    "Our Data & AI Services", "End-to-end data and AI capabilities, from strategy to production.",
+    [("Data Strategy & Consulting", "Define where data and AI create value and build the roadmap to get there.", []),
+     ("Big Data Analytics", "Analyse large, complex data sets to uncover patterns and opportunities.", []),
+     ("Machine Learning & AI Solutions", "Predictive models, generative AI and AI agents built into your processes.", []),
+     ("Data Engineering & Pipeline Development", "Reliable pipelines on Azure Data Lake, Data Factory and Kubernetes.", []),
+     ("Data Governance & Compliance", "Policies, quality and security that keep data trusted and compliant.", []),
+     ("Computer Vision & Natural Language Processing", "AI that reads documents, understands language and sees images.", [])],
+    "30 +", "Your Journey to Intelligent Transformation",
+    [("Accelerate Growth", "Find new revenue and markets in your data."),
+     ("Boost Operational Efficiency", "Automate decisions and reduce manual effort."),
+     ("Empower Decision-Making", "Give leaders clear, timely insight."),
+     ("Stay Future-Ready", "Build capability that keeps pace with AI.")],
+    j_close="Whether you are starting out or scaling AI across the business, we help you turn data into lasting advantage.")
+
+svc_page("cloud-computing", "Cloud Computing",
+    ["We design, build and run cloud solutions on AWS, Azure and Google Cloud.",
+     "Our cloud services make your business more agile, secure and cost-efficient, and ready for AI workloads."],
+    "Driving Digital Transformation with Cloud",
+    ["The cloud is the foundation of modern business. We help you move, modernise and manage workloads with confidence."],
+    "Why Cloud Computing Matters?", "The right cloud strategy delivers:",
+    [("Enhance Agility", "launch and scale services on demand."),
+     ("Optimize Cost & Efficiency", "pay for what you use and cut waste."),
+     ("Improve Security & Compliance", "enterprise-grade protection and governance."),
+     ("Enable Seamless Integration", "connect applications, data and partners.")],
+    "Our Cloud Computing Services", "Full-lifecycle cloud services, from first assessment to 24/7 operations.",
+    [("Cloud Consulting Services", "Assess readiness and design the right cloud strategy.", []),
+     ("Cloud Infrastructure Services", "Build and manage secure, scalable infrastructure.", []),
+     ("Microservices Architecture", "Break monoliths into flexible, independent services.", []),
+     ("Cloud Application Development", "Cloud-native applications built to scale.", []),
+     ("DevOps & Automation", "CI/CD pipelines and automation for faster releases.", []),
+     ("Cloud Migration & Modernization", "Move and modernise workloads with minimal disruption.", [])],
+    "30 +", "Your Cloud Transformation Journey",
+    [("Accelerate Innovation", "Experiment and launch new services faster."),
+     ("Optimize Business Performance", "Scale resources to match demand."),
+     ("Strengthen Security & Compliance", "Protect data and meet regulatory requirements."),
+     ("Achieve Cost Efficiency", "Lower total cost of ownership over time.")])
+
+svc_page("business-application-services", "Business Applications Services",
+    ["We implement and optimise Salesforce CRM, Microsoft Dynamics 365, SharePoint, Power BI, Azure, Power Platform and Oracle (EBS, Fusion, NetSuite).",
+     "For Retail & F&B we deliver order management (OMS), point of sale (POS) and loyalty solutions."],
+    "Your Business, Your Applications, Your Advantage",
+    ["The right applications, configured the right way, give your teams a real edge.",
+     "We tailor each platform to your processes and add AI where it saves time and improves decisions."],
+    "Seamless Integration for Business Growth", "We connect your applications so data flows freely and processes run end to end, without manual hand-offs.", [],
+    "Our Core Business Application Services", "",
+    [("CRM Solutions", "Salesforce and Dynamics 365 to win and keep customers.", []),
+     ("ERP Implementation & Migration", "Oracle and Microsoft ERP, implemented or migrated with care.", []),
+     ("Data Analytics & Business Intelligence", "Power BI dashboards and insight across your applications.", []),
+     ("Enterprise Collaboration", "SharePoint and Microsoft 365 for connected teams.", []),
+     ("Retail & F&B Solutions", "OMS, POS and loyalty platforms for modern retail.", []),
+     ("Cloud-Based Business Applications", "SaaS applications that scale with you.", []),
+     ("Automation & Process Optimization", "Power Platform, RPA and AI to streamline workflows.", [])],
+    "45 +", "Your Business Application Transformation Journey",
+    [("Innovate & Optimize", "Get more value from the platforms you own."),
+     ("Seamless Migration", "Move to modern platforms without disruption."),
+     ("Process Automation & Intelligence", "Automate routine work and add AI insight."),
+     ("Security & Compliance", "Keep data protected and audit-ready.")],
+    j_close="Let's Build the Future of Business Applications Together.")
+
+svc_page("it-outsourcing-consulting", "IT Outsourcing & Consulting",
+    ["We provide skilled people and expert advice across Oracle, SAP, Microsoft, Salesforce and Power BI.",
+     "Scale your IT capability up or down as your business needs change."],
+    "Transforming Your IT Landscape",
+    ["We take care of the IT you rely on, so your team can focus on what makes your business different."],
+    "Why Choose IT Outsourcing?", "We cover the full range of IT needs:",
+    [("Application Support", ""), ("Infrastructure Support", ""), ("Product Management", ""),
+     ("Project & Information Management", ""), ("Custom Software Development", "")],
+    "Our IT Outsourcing & Consulting Services", "",
+    [("Flexible Staffing Solutions", "Skilled professionals who join your team when you need them.", []),
+     ("On-Demand Resources & Ad-Hoc Project Teams", "Complete project teams, assembled quickly.", []),
+     ("Offshore & MSA-based Deployment", "Cost-effective delivery under a master services agreement.", [])],
+    "30 +", "Your Path to Growth & Expansion",
+    [("Future-Proof Your Workforce", "Access the skills you need today and tomorrow, including AI and data."),
+     ("Consulting Services for Strategic Growth", "Expert guidance on technology strategy, architecture and transformation.")],
+    j_close="Partner with us to build an IT organisation that grows with your business.",
+    extra=dict(t="bullets_split", h="The Benefits of Outsourcing", intro="", bullets=[
+        ("Scalability", "grow or shrink capacity quickly."), ("Access to Expertise", "specialists without long hiring cycles."),
+        ("Cost Efficiency", "lower operating costs."), ("Focus on Core Business", "free your people for strategic work."),
+        ("Robust Disaster Recovery", "resilient operations and backup.")], button=None))
+
+svc_page("custom-development", "Custom Development Services",
+    ["We design and build software tailored to your business in .NET, PHP, Java and Python.",
+     "From APIs to complete applications, we deliver solutions that fit your processes and scale with you."],
+    "Innovate with Tailored Software Solutions",
+    ["Off-the-shelf software rarely fits perfectly. We build exactly what you need, with AI capabilities where they add value."],
+    f"Why {NAME}", "What sets us apart:",
+    [("Expertise Across Technologies", "from .NET and Java to modern AI frameworks."),
+     ("Client Centric Approach", "we build around your goals and users."),
+     ("On Time Delivery & Faster Time to Market", "proven agile delivery."),
+     ("Access to Top 10% Talent", "experienced, carefully selected engineers."),
+     ("95% Net Promoter Score", "clients recommend us.")],
+    "Our Custom Development Offerings", "Everything you need to turn an idea into working software.",
+    [("Bespoke Application & API Development", "", ["Custom web and desktop applications", "Secure, scalable APIs", "Modernisation of existing applications"]),
+     ("UI/UX Development", "", ["User research and design", "Responsive interfaces", "Usability testing"]),
+     ("Workflow Development & Custom Deployments", "", ["Workflow automation", "Custom deployment pipelines", "Configuration and tailoring"]),
+     ("Seamless Integration Services", "", ["Salesforce", "SAP & Oracle Fusion", "SharePoint & Power BI", "ServiceNow and other third-party platforms"])],
+    "30 +", "Your Custom Development Journey",
+    [("Understanding Your Vision", "Workshops, requirements and a clear plan."),
+     ("End-to-End Development & Deployment", "Design, build, test and release."),
+     ("Continuous Support & Optimization", "Monitoring, improvements and support after launch.")])
+
+PAGES["industries"] = dict(title=f"Industries · {NAME}", sections=[
+    dict(t="head", eyebrow="Industries", h="Industries", p="We bring deep, industry-specific knowledge to every engagement, across a wide range of sectors."),
+    dict(t="cards", cols=3, items=[
+        ("01", "Banking & Financial Services", "Secure, scalable financial solutions that meet compliance and streamline operations.", [], None),
+        ("02", "Engineering & Technology", "Technology that improves workflows, collaboration and product innovation.", [], None),
+        ("03", "Logistics & Transportation", "Real-time tracking, predictive analytics and supply-chain automation.", [], None),
+        ("04", "Retail, Marketplace, & Consumer Package Goods", "AI-driven insights and omnichannel commerce.", [], None),
+        ("05", "Healthcare", "Secure, compliant digital health solutions.", [], None),
+        ("06", "Public & Private Sectors", "Digital transformation for efficiency and data-driven decisions.", [], None),
+    ]),
+    dict(t="split", eyebrow="Transforming Businesses", h="Specialized Expertise, Transformative Impact",
+         p=["With over 17 years of experience, our team has helped organisations of every size modernise and grow.",
+            "We combine strategy, innovation and technology, now including AI, to deliver measurable results."], visual="shape"),
+    dict(t="workwithus"),
+])
+
+PAGES["software-and-systems"] = dict(title=f"Software & Systems · {NAME}", sections=[
+    dict(t="head", eyebrow="Products & Platform", h="Software & Systems", p="Empowering Businesses with Cutting Edge Technology"),
+    dict(t="split", h="Empowering Businesses with Cutting Edge Technology",
+         p=["We work with industry-leading software to give our clients a competitive edge.",
+            "From CRM and cloud to analytics, AI and IoT, we integrate the platforms that power your business."], visual="shape"),
+    dict(t="products", items=[
+        ("Salesforce", "Integration for Enhanced Customer Connectivity", "Connect sales, service and marketing on one customer platform."),
+        ("Oracle Cloud", "A Competitive Edge for Digital Transformation", "Oracle EBS, Fusion and NetSuite implemented and optimised."),
+        ("Microsoft Power Platform", "Automation and Business Intelligence", "Power Automate, Power Apps and Power BI for low-code innovation."),
+        ("Microsoft Dynamics 365", "Unlocking Business Potential", "Unified CRM and ERP for connected operations."),
+        ("SAP", "Intelligent Enterprise Solutions for Growth", "SAP ERP integration and optimisation."),
+        ("ServiceNow", "IT Service Management and Automation", "Streamlined IT service management and workflow automation."),
+        ("Microsoft Azure", "Scalable Cloud Solutions", "Secure, scalable cloud infrastructure and AI services."),
+        ("Power BI", "Advanced Data Visualization & Insights", "Interactive dashboards that turn data into decisions."),
+        ("Altair", "AI-Driven Data Transformation & Machine Learning", "Data preparation, analytics and machine learning at scale."),
+        ("IoT", "Smart Ecosystems Connecting the Future", "Connected devices and real-time data for smarter operations."),
+    ]),
+    dict(t="split", eyebrow="Transforming Businesses", h="Specialized Expertise, Transformative Impact",
+         p=["With over 17 years of experience, our team has helped organisations of every size modernise and grow."],
+         bullets=["Digital Transformation", "Data & AI", "Custom Software Development"], visual="shape", flip=True),
+    dict(t="testimonials", items=["sarah", "james"]),
+])
+
+PAGES["about-us"] = dict(title=f"About · {NAME}", sections=[
+    dict(t="head", eyebrow="About us", h="We're an innovative, forward-thinking Technology, Consulting, and Outsourcing firm", social=True),
+    dict(t="split", h="Specialized in digital transformation with sustainable, innovative solutions",
+         p=["By collaborating with global delivery specialists, we provide full-cycle support, from strategy and design to build, run and continuous improvement."], visual="shape"),
+    dict(t="split", eyebrow="Our Commitment", h="Our Commitment",
+         p=["We believe in building lasting relationships that go beyond individual projects. Our clients see us as a trusted partner.",
+            "We work proactively and collaboratively, focused on mutual growth and long-term success."],
+         button=("Work with Us", "contact"), visual="shape", flip=True),
+    dict(t="glance", items=[("[17] +", "Years of Excellence", "Delivering innovation, expertise, and measurable results."),
+                            ("[50] +", "Successful Partnerships", "Bound by trust, driven by measurable outcomes."),
+                            ("[30] +", "Professionals", "Global expertise, local impact, a world-class team of technology experts."),
+                            ("[3] +", "Locations", "Worldwide presence, local excellence, delivering innovation wherever you are.")]),
+    dict(t="missionvision", h="Shaping the Future with Vision and Purpose",
+         mission="To deliver intelligent, AI-native digital solutions that transform businesses, drive sustainable growth and create reliable processes.",
+         vision="Bringing the future closer through agility, sustainability, responsible use of data and AI, and open innovation."),
+    dict(t="pillars", h="Our Pillars of Excellence", items=[
+        ("Exceptional User Experience", "Intuitive, engaging interactions that people enjoy."),
+        ("Technical Excellence", "Continuous learning and reliable, well-engineered solutions."),
+        ("Product Mindset", "Customer-centric thinking that creates lasting value.")]),
+    dict(t="testimonials", items=["michael", "james", "sarah"]),
+])
+
+PAGES["contact"] = dict(title=f"Contact · {NAME}", footer_cta=True, sections=[
+    dict(t="contact"),
+])

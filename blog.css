@@ -1,0 +1,15 @@
+/* blog */
+.post-card{text-decoration:none;color:inherit}
+.post-card h3{font-size:1.2rem}
+.prose{max-width:720px;margin-inline:auto;font-size:1.05rem}
+.prose h2{font-size:1.6rem;margin:2.2em 0 .5em}
+.prose h3{font-size:1.25rem;margin:1.8em 0 .4em}
+.prose p,.prose li{color:var(--ink)}
+.prose p{margin:0 0 1.1em}
+.prose ul,.prose ol{padding-left:1.3em;margin:0 0 1.2em}
+.prose li{margin:.35em 0}
+.prose a{color:var(--accent);text-underline-offset:3px}
+.prose blockquote{margin:1.4em 0;padding:.2em 0 .2em 1.1em;border-left:3px solid var(--accent);color:var(--muted)}
+.post-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.draft-flag{display:inline-block;background:var(--ph);color:var(--ph-ink);font:500 .8rem/1 var(--mono);padding:8px 10px;border-radius:6px;margin-bottom:16px}
+.muted{color:var(--muted)}
