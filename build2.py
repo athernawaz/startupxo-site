@@ -266,7 +266,7 @@ def render(s, link, idx):
             return PRIVACY.replace("we use your details only to answer you.</p>", "we use your details only to answer you.</p><p>If you book a call, the booking is handled by Calendly (Calendly LLC, USA), which processes your name, email and any notes you add under its own privacy policy. We use these details only to prepare for and hold the call.</p>")
         return PRIVACY
     if t == "bloglist":
-        return f'<section><div class="wrap">{blog.render_list(s["posts"], link)}</div></section>'
+        return f'<section><div class="wrap">{blog.render_years(s["posts"], link)}</div></section>'
     if t == "post":
         return blog.render_post(s["post"], link)
     if t == "latest":

@@ -23,10 +23,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 POST_DIR = os.path.join(HERE, "blog", "posts")
 SITE_URL = "https://startupxo.dk"
 PILLAR_LINK = {  # each pillar's call to action points to a service page
-    "Nordic startup pulse": ("custom-development", "Building something new? Talk to us about custom development"),
-    "AI": ("data-and-ai", "Turn AI news into results with our Data & AI services"),
-    "Product management": ("business-application-services", "Need product and delivery muscle? See our business application services"),
-    "Perspective": ("digital-transformation", "Plan your next step with our digital transformation team"),
+    "Nordic startup pulse": ("custom-development", "Building something new? Talk to us about custom software and products"),
+    "AI": ("data-and-ai", "Turn AI news into results with AI-ready data and governance"),
+    "Product management": ("business-application-services", "Need product and delivery muscle? See our business platforms work"),
+    "Perspective": ("digital-transformation", "Plan your next step with AI agents and automation"),
 }
 
 
@@ -111,8 +111,8 @@ def register(PAGES):
         "title": "Blog | Startupxo",
         "desc": "Weekly insights from Startupxo on Nordic startups, AI and product management.",
         "sections": [
-            {"t": "head", "eyebrow": "Blog", "h": "Insights on Nordic startups, AI and product",
-             "p": "Every week we cover what is moving in the Danish and Nordic startup scene, what is new in AI, and practical product management."},
+            {"t": "head", "eyebrow": "Blog", "h": "Our journey through Nordic tech",
+             "p": "Since 2015 we have followed the Danish and Nordic startup scene: the events, the policies and the companies that shaped it. Today we write every week about startups, AI and product management. Here is the whole journey, year by year."},
             {"t": "bloglist", "posts": posts},
         ],
     }
@@ -137,6 +137,37 @@ def render_list(posts, link, limit=None, heading=None):
     return f'<div class="cards">{cards}</div>'
 
 
+def render_years(posts, link):
+    """Blog index: posts grouped by year, newest first, as one continuous journey."""
+    if not posts:
+        return render_list(posts, link)
+    out, years = "", []
+    for p in posts:
+        y = p["date"][:4]
+        if y not in years:
+            years.append(y)
+    for y in years:
+        ps = [p for p in posts if p["date"][:4] == y]
+        n = len(ps)
+        out += (f'<div class="year-block" id="y{y}"><div class="year-head"><h2>{y}</h2><span>{n} post{"s" if n > 1 else ""}</span></div>'
+                + render_list(ps, link) + '</div>')
+    nav = "".join(f'<a href="#y{y}">{y}</a>' for y in years)
+    return f'<nav class="year-nav" aria-label="Jump to year">{nav}</nav>' + out
+
+
+def journey_nav(p, link):
+    pub = [x for x in POSTS if x["status"] == "published"]
+    if p not in pub:
+        return ""
+    i = pub.index(p)
+    newer = pub[i - 1] if i > 0 else None
+    older = pub[i + 1] if i + 1 < len(pub) else None
+    def a(x, label, cls):
+        return (f'<a class="jn {cls}" href="{link("blog/" + x["slug"])}"><span>{label} · {nice_date(x["date"])}</span>'
+                f'<strong>{E(x["title"])}</strong></a>') if x else '<span></span>'
+    return f'<nav class="journey-nav" aria-label="Our journey">{a(older, "Earlier on our journey", "prev")}{a(newer, "Next on our journey", "next")}</nav>'
+
+
 def render_post(p, link):
     svc, cta = PILLAR_LINK.get(p.get("pillar"), PILLAR_LINK["Perspective"])
     draft = '<p class="draft-flag">Draft for review, not published yet</p>' if p["status"] != "published" else ""
@@ -145,7 +176,7 @@ def render_post(p, link):
             + (f'<div class="wrap post-hero"><img src="{E(p["image"])}" alt="{E(p.get("image_alt", ""))}" data-credit="{E(p.get("image_credit", ""))}"></div>' if p.get("image") else "")
             + f'<section><div class="wrap"><article class="prose">{md(p["body"])}{photo_credit(p) if p.get("image_license") in LICENSES else ""}'
             f'<div class="post-cta"><a class="btn" href="{link(svc)}">{E(cta)}</a> <a class="btn ghost" href="{link("blog")}">More posts</a></div>'
-            f'</article></div></section>')
+            f'{journey_nav(p, link)}</article></div></section>')
 
 
 def head_extra(k, PAGES, path):
