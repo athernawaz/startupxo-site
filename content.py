@@ -6,7 +6,7 @@
 NAME = "Startupxo"
 
 # Where every "Book a free intro call" button goes. None = fall back to the contact page (LinkedIn).
-BOOKING_URL = None
+BOOKING_URL = "https://calendly.com/athe/startupxo-intro-call-30-min"
 
 SERVICES = [
     ("digital-transformation", "AI Agents & Automation"),
