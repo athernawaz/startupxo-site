@@ -223,7 +223,7 @@ footer .base{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;d
 .logo{display:inline-flex;align-items:center;gap:.28em;font-family:var(--display);font-size:1.55rem;line-height:1;color:var(--ink);letter-spacing:.01em}
 .logo .l1{font-weight:300}
 .logo .l2{position:relative;font-weight:600;padding:.12em .32em .16em;letter-spacing:.02em}
-.logo .l2::before,.logo .l2::after{content:"";position:absolute;top:0;bottom:0;width:calc(50% - 1.5px);border:1.6px solid var(--logo-box)}
+.logo .l2::before,.logo .l2::after{content:"";position:absolute;top:0;bottom:0;width:calc(50% - .2em);border:2px solid var(--logo-box)}
 .logo .l2::before{left:0;border-right:0}
 .logo .l2::after{right:0;border-left:0}
 .brand{text-decoration:none}
