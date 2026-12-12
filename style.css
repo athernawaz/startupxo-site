@@ -260,3 +260,19 @@ footer .logo{font-size:1.35rem}
 .cookie-bar p{font-size:.92rem;flex:1 1 320px}
 .cookie-bar a{color:var(--accent)}
 .btn.plain::after{content:none}
+/* sales: offer ladder, managed plans, FAQ, managed band */
+.card .meta{font:500 .78rem/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ladder .card{border-top:3px solid var(--accent)}
+.plans{align-items:stretch}
+.card.plan{position:relative;padding-top:30px;display:flex;flex-direction:column}
+.card.plan .btn{align-self:flex-start}
+.card.plan.pop{border:2px solid var(--accent)}
+.card.plan .price{margin-top:auto;font:600 1rem/1.3 var(--display);color:var(--ink)}
+.badge{position:absolute;top:-12px;left:22px;background:var(--accent);color:var(--accent-ink);font:600 .75rem/1 var(--body);padding:6px 10px;border-radius:999px}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 20px}
+.faq summary{cursor:pointer;font:600 1.05rem/1.4 var(--display);padding:16px 0;list-style-position:outside}
+.faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.faq details p{color:var(--muted);padding-bottom:18px;max-width:70ch}
+.band.managed p{color:var(--muted);max-width:60ch}
+.contact-cta .actions{display:flex;flex-wrap:wrap;gap:12px}
