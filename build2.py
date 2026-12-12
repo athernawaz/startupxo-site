@@ -19,8 +19,17 @@ def phx(s):
     """[text] -> highlighted placeholder"""
     return re.sub(r"\[([^\]]+)\]", r'<span class="ph">\1</span>', s)
 
-GA = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-8323PX4S91"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8323PX4S91');</script>"""
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">'
+GA = """<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+window.sxoConsent=(function(){var K='sxo-consent',loaded=false;function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function load(){if(loaded)return;loaded=true;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-8323PX4S91';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-8323PX4S91',{anonymize_ip:true});}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}hide();if(v==='yes')load();}
+function hide(){var b=document.getElementById('cookie-bar');if(b)b.hidden=true}
+function open(){var b=document.getElementById('cookie-bar');if(b)b.hidden=false}
+if(get()==='yes')load();
+document.addEventListener('DOMContentLoaded',function(){if(!get())open();});
+return {set:set,open:open};})();</script>"""
+COOKIE_BAR = """<div id="cookie-bar" class="cookie-bar" role="dialog" aria-label="Cookie choice" hidden><p>We use Google Analytics cookies to understand how visitors use our site, but only if you allow it. <a href="/privacy/">Read more</a></p><div class="actions"><button class="btn ghost plain" type="button" onclick="sxoConsent.set('no')">Decline</button><button class="btn plain" type="button" onclick="sxoConsent.set('yes')">Accept</button></div></div>"""
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23111%22/%3E%3Cpath d=%22M31 14H12v36h19M33 14h19v36H33%22 fill=%22none%22 stroke=%22%23FF7A4D%22 stroke-width=%223%22/%3E%3Ctext x=%2232%22 y=%2241%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 font-size=%2222%22 fill=%22%23fff%22 text-anchor=%22middle%22%3Exo%3C/text%3E%3C/svg%3E">'
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blog.css")).read()
 import hashlib
 CSSV = hashlib.md5(CSS.encode()).hexdigest()[:8]
@@ -29,25 +38,25 @@ def nav(link, cur):
     svc_sub = "".join(f'<li><a href="{link(k)}">{E(v)}</a></li>' for k, v in SERVICES)
     def ac(k): return ' aria-current="page"' if cur == k or (k == "services" and cur in SVC_KEYS) else ""
     return f'''<header class="top"><div class="wrap">
-<a class="brand" href="{link("home")}" aria-label="{NAME} home"><span class="mark" aria-hidden="true"></span><span>Startup<b>xo</b></span></a>
+<a class="brand" href="{link("home")}" aria-label="{NAME} home"><span class="logo"><span class="l1">startup</span><span class="l2">xo</span></span></a>
 <button class="burger" type="button" aria-label="Open menu" onclick="this.closest('.top').classList.toggle('open')">Menu</button>
 <nav class="nav" aria-label="Main"><ul class="menu">
 <li class="has-sub"><a href="{link("services")}"{ac("services")}>Services</a><ul class="sub">{svc_sub}</ul></li>
 <li><a href="{link("industries")}"{ac("industries")}>Industries</a></li>
-<li class="has-sub"><a href="{link("software-and-systems")}"{ac("software-and-systems")}>Products &amp; Platform</a><ul class="sub"><li><a href="{link("software-and-systems")}">Software &amp; Systems</a></li></ul></li>
+<li><a href="{link("software-and-systems")}"{ac("software-and-systems")}>Platforms</a></li>
 <li><a href="{link("about-us")}"{ac("about-us")}>About Us</a></li>
 {f'<li><a href="{link("blog")}"' + (' aria-current="page"' if cur.startswith("blog") else "") + '>Blog</a></li>' if blog.POSTS else ""}
-<li><a class="btn" href="{link("contact")}">Get in touch</a></li>
+<li><a class="btn" href="{link("contact")}"{ac("contact")}>Get in touch</a></li>
 </ul></nav></div></header>'''
 
 def footer(link):
-    return f'''<section class="dark fcta"><span class="tri"></span><div class="wrap"><h2>Empowering Digital Transformation</h2><a class="btn" href="{link("contact")}">Contact us to transform your business</a></div></section>
+    return f'''<section class="dark fcta"><span class="tri"></span><div class="wrap"><h2>Ready to put AI to work?</h2><p class="lead">Tell us where you are today. We reply within two working days.</p><a class="btn" href="{link("contact")}">Book a free intro call</a></div></section>
 <footer><div class="wrap">
 <div class="cols">
-<div><a class="brand" href="{link("home")}"><span class="mark" aria-hidden="true"></span><span>Startup<b>xo</b></span></a><p style="margin-top:14px;max-width:32ch">AI-native digital transformation, consulting and outsourcing.</p></div>
-<div><h4>Company</h4><ul><li><a href="{link("about-us")}">About Us</a></li><li><a href="{link("about-us")}">Our Approach</a></li><li><a href="{link("about-us")}">Careers</a></li></ul></div>
-<div><h4>Explore</h4><ul><li><a href="{link("industries")}">Industries</a></li><li><a href="{link("services")}">Services</a></li><li><a href="{link("software-and-systems")}">Technologies</a></li>{f'<li><a href="{link("blog")}">Blog</a></li>' if blog.POSTS else ""}</ul></div>
-<div><h4>General</h4><ul><li><a href="#"><span class="ph">Privacy Policy</span></a></li><li><a href="{link("contact")}">Contact Us</a></li></ul></div>
+<div><a class="brand" href="{link("home")}" aria-label="{NAME} home"><span class="logo"><span class="l1">startup</span><span class="l2">xo</span></span></a><p style="margin-top:14px;max-width:32ch">AI agents, AI-ready data and sovereign cloud for Nordic companies. Copenhagen, Denmark · CVR 39585227</p></div>
+<div><h4>Company</h4><ul><li><a href="{link("about-us")}">About Us</a></li><li><a href="{link("industries")}">Industries</a></li></ul></div>
+<div><h4>Explore</h4><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li>{f'<li><a href="{link("blog")}">Blog</a></li>' if blog.POSTS else ""}</ul></div>
+<div><h4>General</h4><ul><li><a href="{link("privacy")}">Privacy &amp; cookies</a></li><li><a href="#" onclick="sxoConsent.open();return false">Cookie settings</a></li><li><a href="{link("contact")}">Contact Us</a></li></ul></div>
 </div>
 <div class="base"><span>© 2026 {NAME}</span><span class="social"><a href="https://x.com/StartupXo" target="_blank" rel="noopener">X</a> <a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></span></div>
 </div></footer>'''
@@ -85,6 +94,20 @@ def visual(kind):
     return (f'<figure><div class="visual"><img src="{src}" alt="{E(alt)}" data-credit="Photo: {E(who)} / Unsplash" loading="lazy" decoding="async" onerror="this.remove()"></div>'
             f'</figure>')
 VIS_I = [0]
+HERO = ("photo-1758873269108-7c03a92f7586", "Vitaly Gariev", "Woman presenting ideas to colleagues at a whiteboard")
+def hero_photo():
+    ph, who, alt = HERO
+    return f'<figure class="hero-photo"><img src="{U}{ph}?w=1400&q=75&fm=jpg&fit=crop" alt="{E(alt)}" data-credit="Photo: {E(who)} / Unsplash" fetchpriority="high"></figure>'
+PRIVACY = '''<section class="dark head"><span class="tri"></span><div class="wrap"><span class="eyebrow">Privacy</span><h1>Privacy &amp; cookies</h1><p class="lead">Last updated 12 December 2026</p></div></section>
+<section><div class="wrap"><article class="prose">
+<h2>Who we are</h2><p>Startupxo (CVR 39585227), Copenhagen, Denmark, is responsible for the personal data processed on startupxo.dk.</p>
+<h2>What we collect</h2><p>We do not ask you to enter personal data on this website. If you contact us on LinkedIn or X, those platforms process your messages under their own privacy policies, and we use your details only to answer you.</p>
+<h2>Cookies and analytics</h2><p>We use Google Analytics 4 to understand how visitors use the site, for example which pages are read. Google Analytics only runs, and only sets cookies, if you click "Accept" in the cookie banner. If you decline, no analytics cookies are set. We store your choice in your browser's local storage.</p>
+<p>Google Analytics is provided by Google Ireland Ltd. Data may be transferred to Google LLC in the USA under the EU-US Data Privacy Framework. We have enabled IP anonymisation and do not use the data for advertising.</p>
+<p>You can change your choice at any time: <a href="#" onclick="sxoConsent.open();return false">open cookie settings</a>.</p>
+<h2>Photos and embedded content</h2><p>Some images are loaded from Unsplash and X (Twitter) servers. When your browser loads them, those services receive your IP address, as with any website.</p>
+<h2>Your rights</h2><p>You have the right to access, correct and delete your personal data, and to object to processing. Contact us on LinkedIn to use your rights. You can also complain to the Danish Data Protection Agency (Datatilsynet), datatilsynet.dk.</p>
+</article></div></section>'''
 
 RECORD = '''<figure><div class="record" role="img" aria-label="Example: AI drafts, the team reviews, a named owner decides">
 <div class="record-head"><span>Transformation board · TX-014</span><span class="tag">In progress</span></div>
@@ -107,7 +130,7 @@ def render(s, link, idx):
     t = s["t"]; alt = ' class="alt"' if idx % 2 == 1 else ""
     if t == "hero":
         btns = "".join(f'<a class="btn{"" if pri else " ghost"}" href="{link(k)}">{E(l)}</a>' for l, k, pri in s["buttons"])
-        return f'<section class="dark hero"><div class="wrap herogrid"><div class="herocopy"><span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p><div class="actions">{btns}</div></div>{RECORD}</div></section>'
+        return f'<section class="dark hero"><div class="wrap herogrid"><div class="herocopy"><span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p><div class="actions">{btns}</div></div>{hero_photo()}</div></section>'
     if t == "head":
         extra = ""
         if s.get("p2"): extra += f'<p class="lead">{E(s["p2"])}</p>'
@@ -157,7 +180,7 @@ def render(s, link, idx):
         lg = "".join(f"<span>{E(x)}</span>" for x in s["logos"])
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><div class="logos">{lg}</div></div></section>'
     if t == "workwithus":
-        return f'<section class="band{" alt" if alt else ""}"><div class="wrap"><div><span class="eyebrow">work with us</span><h2>We would love to hear more about your project</h2></div><a class="btn" href="{link("contact")}">Let’s Talk</a></div></section>'
+        return f'<section class="band{" alt" if alt else ""}"><div class="wrap"><div><span class="eyebrow">Work with us</span><h2>Have a project in mind? Let’s talk.</h2></div><a class="btn" href="{link("contact")}">Book a free intro call</a></div></section>'
     if t == "journey":
         st = "".join(f'<div class="jstep"><span class="n">STEP {i+1:02d}</span><h3>{E(h)}</h3><p>{E(d)}</p></div>' for i, (h, d) in enumerate(s["items"]))
         cl = f'<p class="jclose">{E(s["close"])}</p>' if s.get("close") else ""
@@ -180,24 +203,30 @@ def render(s, link, idx):
         c = "".join(f'<div class="prod"><span class="ic" aria-hidden="true">{E(n[:2])}</span><div><h3>{E(n)}</h3><p><b>{E(h)}.</b> {E(d)}</p></div></div>' for n, h, d in s["items"])
         return f'<section{alt}><div class="wrap"><div class="pgrid">{c}</div></div></section>'
     if t == "contact":
-        return f'''<section class="dark head"><span class="tri"></span><div class="wrap"><span class="eyebrow">contact us</span><h1>Would you like more information? We are happy to help you!</h1></div></section>
+        return f'''<section class="dark head"><span class="tri"></span><div class="wrap"><span class="eyebrow">Contact</span><h1>Let's talk about where AI can help you</h1><p class="lead">A free, no-obligation intro call. Tell us about your situation and we'll suggest a practical first step.</p></div></section>
 <section><div class="wrap contact-grid">
-<div class="info"><h2>Contact info:</h2><dl>
-<div><dt>Email</dt><dd><span class="ph">sales@startupxo.com</span></dd></div>
+<div class="info"><h2>Reach us</h2><dl>
+<div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">Startupxo on LinkedIn</a></dd></div>
+<div><dt>X</dt><dd><a href="https://x.com/StartupXo" target="_blank" rel="noopener">@StartupXo</a></dd></div>
 <div><dt>Location</dt><dd>Copenhagen, Denmark</dd></div>
-<div><dt>CVR</dt><dd>39585227</dd></div></dl>
-<h3>Let’s contact for better result</h3><p>Send us a message and our team will get back to you.</p></div>
-<form id="contact-form" novalidate>
-<label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
-<label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
-<label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
-<label for="f-company">Company<input id="f-company" name="company" autocomplete="organization"></label>
-<label for="f-site">Website<input id="f-site" name="website" type="url"></label>
-<label for="f-int">Interested in<select id="f-int" name="interest"><option>General Enquiry</option><option>Product Development</option></select></label>
-<label class="full" for="f-msg">Message<textarea id="f-msg" name="message"></textarea></label>
-<div class="full actions"><button class="btn" type="submit">Send message</button></div>
-<p class="full form-note" id="form-status" role="status">This form is not connected yet. It will be wired up at launch.</p>
-</form></div></section>'''
+<div><dt>CVR</dt><dd>39585227</dd></div></dl></div>
+<div class="contact-cta"><h2>What happens next</h2><ol class="steps"><li><b>Send us a message</b> on LinkedIn with a few lines about your goals.</li><li><b>We reply within two working days</b> to book a 30-minute call.</li><li><b>You get a practical first step</b>, whether or not we work together.</li></ol>
+<div class="actions"><a class="btn" href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">Message us on LinkedIn</a></div></div>
+</div></section>'''
+    if t == "trends":
+        cards = ""
+        for h, d, stat, src, k in s["items"]:
+            cards += (f'<div class="card trend"><h3>{E(h)}</h3><p>{E(d)}</p><p class="stat">{E(stat)} <a href="{src}" target="_blank" rel="noopener">Source</a></p>'
+                      f'<a class="more" href="{link(k)}">How we help</a></div>')
+        src = f' <a href="{s["intro_src"]}" target="_blank" rel="noopener">Source: Statistics Denmark via The Copenhagen Post</a>' if s.get("intro_src") else ""
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["intro"])}{src}</p></div><div class="cards">{cards}</div></div></section>'
+    if t == "ecosystem":
+        ps = [p for p in blog.POSTS if p.get("image_license") == "own"][:3]
+        if not ps: return ""
+        tiles = "".join(f'<a class="eco" href="{link("blog/" + p["slug"])}"><img src="{E(p["image"])}" alt="{E(p["image_alt"])}" loading="lazy"><span><b>{E(p["title"].split(":")[0])}</b><small>{blog.nice_date(p["date"])}</small></span></a>' for p in ps)
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><div class="ecogrid">{tiles}</div></div></section>'
+    if t == "privacy":
+        return PRIVACY
     if t == "bloglist":
         return f'<section><div class="wrap">{blog.render_list(s["posts"], link)}</div></section>'
     if t == "post":
@@ -210,7 +239,7 @@ FORM_JS = '''<script>
 (function(){var f=document.getElementById("contact-form");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var s=document.getElementById("form-status");if(!f.elements.name.value||!f.elements.email.value){s.textContent="Add your name and email so we can reply.";return;}s.textContent="Thanks. The form is not connected yet, so please email us for now.";});})();
 </script>'''
 
-ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["industries", "software-and-systems", "about-us", "contact"] + BLOG_KEYS
+ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["industries", "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
 
 def path_of(k):
     if k == "home": return "/"
@@ -223,7 +252,7 @@ def body(k, link):
     pg = PAGES[k]
     return nav(link, k) + "<main>" + "".join(render(s, link, i) for i, s in enumerate(pg["sections"])) + "</main>" + footer(link)
 
-DESC = f"{NAME} is a technology, consulting and outsourcing firm specialising in AI-native digital transformation."
+DESC = f"{NAME} helps Danish and Nordic companies put AI agents to work, get their data AI-ready and move to secure, sovereign cloud."
 def rel_link(frm):
     depth = len([x for x in path_of(frm).split("/") if x])
     pre = "../" * depth
@@ -238,7 +267,7 @@ for k in ORDER:
 <html lang="en"><head><meta charset="utf-8">{GA}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{E(PAGES[k]["title"])}</title><meta name="description" content="{E(PAGES[k].get("desc") or DESC)}">{blog.head_extra(k, PAGES, path_of(k))}
 {FONTS}<link rel="stylesheet" href="{"../" * len([x for x in path_of(k).split("/") if x])}styles.css?v={CSSV}"></head>
-<body>{body(k, rel_link(k))}{FORM_JS if k == "contact" else ""}</body></html>
+<body>{body(k, rel_link(k))}{COOKIE_BAR}</body></html>
 '''
     open(os.path.join(out, "index.html"), "w").write(doc)
 open(os.path.join(SITE, "styles.css"), "w").write(CSS)
