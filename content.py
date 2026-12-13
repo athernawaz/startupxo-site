@@ -311,6 +311,7 @@ PAGES["managed-services"] = dict(title=f"Managed Services · {NAME}",
         ("Do we have to start with a project?", "No. You can start directly with a managed service, or with a short assessment or pilot first. Most clients start small."),
         ("Can you work alongside our own IT team?", "Yes. We agree clearly who does what, and many clients use us to cover skills their team does not have in-house."),
         ("Where is our data handled?", "We prefer EU regions and European providers, and we document where your data lives as part of the service."),
+        ("How do we get started?", "Book a free intro call, or email sales@startupxo.dk with a few lines about the systems you want looked after. We reply within two working days."),
     ]),
 ])
 
