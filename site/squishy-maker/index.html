@@ -3,9 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Squishy Maker">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Squishy Maker</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -701,6 +708,51 @@ function extra(){V=X[S.lang]||X.en;renderGoal();renderHome();
 const renderAll0=renderAll;renderAll=function(){renderAll0();extra()};
 extra();checkStk();
 
+}
+</script>
+<!-- HOMESCREEN-V1: iPhone/iPad "add to home screen" guide -->
+<div id="a2hs" role="dialog" aria-modal="true" aria-labelledby="a2t"><div class="a2box"><svg id="a2logo" viewBox="0 0 200 200" aria-hidden="true"></svg><h2 id="a2t"></h2><p id="a2p"></p><ol id="a2s"></ol><button class="big go" id="a2ok"></button></div></div>
+<style>
+#a2hs{position:fixed;inset:0;z-index:60;background:#0007;display:none;align-items:flex-end;justify-content:center;padding:12px}
+#a2hs.on{display:flex}
+@media(min-width:700px){#a2hs{align-items:center}}
+.a2box{background:var(--card);color:var(--ink);border-radius:26px;padding:18px;max-width:440px;width:100%;text-align:center;box-shadow:0 8px 0 var(--deep)}
+.a2box h2{margin:0 0 4px;color:var(--deep);font-size:22px}
+.a2box p{margin:0 0 10px;font-size:16px}
+#a2logo{width:84px;height:84px;background:var(--bg1);border-radius:20px}
+#a2s{text-align:start;margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px;counter-reset:a}
+#a2s li{background:var(--bg1);border-radius:14px;padding:8px 10px 8px 44px;position:relative;font-size:16px;counter-increment:a;min-height:44px;display:block;line-height:1.45}
+#a2s li:before{content:counter(a);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--main);color:#fff;display:grid;place-items:center;font-size:15px}
+#a2s svg{width:24px;height:24px;vertical-align:-6px;margin:0 2px}
+#a2ok{width:100%}
+html[data-mode=dark] #a2s li,html[data-mode=dark] #a2logo{background:#3a2842}
+</style>
+<script>
+{
+const ua=navigator.userAgent,ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),iphone=/iPhone|iPod/.test(ua);
+const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+let framed=false;try{framed=window.top!==window}catch(e){framed=true}
+const KEY='squishyA2HS';
+let lang='da';try{lang=(JSON.parse(localStorage.getItem('squishyShop1')||'{}').lang)||'da'}catch(e){}
+const SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="9" width="14" height="13" rx="2.5" fill="none" stroke="#2f7fe0" stroke-width="2"/><path d="M12,15V2M8,6L12,2L16,6" stroke="#2f7fe0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="#555" stroke-width="2"/><path d="M12,8V16M8,12H16" stroke="#555" stroke-width="2" stroke-linecap="round"/></svg>';
+const T={
+da:{t:'Læg spillet på din skærm',p:'Så kan du åbne Squishy Maker med ét tryk, ligesom en app.',s1:w=>'Tryk på Del-knappen '+SHARE+' '+w+'. Ser du ikke den, så tryk først på ••• .',up:'øverst',down:'nederst',s2:'Tryk på '+PLUS+' <b>Føj til hjemmeskærm</b>. Rul lidt ned, hvis du ikke kan se det.',s3:'Tryk på <b>Tilføj</b>. Nu ligger Squishy Maker på din skærm! 🎉',ok:'Okay!'},
+sv:{t:'Lägg spelet på din skärm',p:'Då kan du öppna Squishy Maker med ett tryck, precis som en app.',s1:w=>'Tryck på Dela-knappen '+SHARE+' '+w+'. Ser du den inte, tryck först på ••• .',up:'högst upp',down:'längst ner',s2:'Tryck på '+PLUS+' <b>Lägg till på hemskärmen</b>. Scrolla lite om du inte ser det.',s3:'Tryck på <b>Lägg till</b>. Nu finns Squishy Maker på din skärm! 🎉',ok:'Okej!'},
+no:{t:'Legg spillet på skjermen din',p:'Da kan du åpne Squishy Maker med ett trykk, akkurat som en app.',s1:w=>'Trykk på Del-knappen '+SHARE+' '+w+'. Ser du den ikke, trykk først på ••• .',up:'øverst',down:'nederst',s2:'Trykk på '+PLUS+' <b>Legg til på Hjem-skjerm</b>. Rull litt ned hvis du ikke ser det.',s3:'Trykk på <b>Legg til</b>. Nå ligger Squishy Maker på skjermen din! 🎉',ok:'Ok!'},
+fi:{t:'Lisää peli näytöllesi',p:'Silloin voit avata Squishy Makerin yhdellä napautuksella, ihan kuin sovelluksen.',s1:w=>'Napauta Jaa-painiketta '+SHARE+' '+w+'. Jos et näe sitä, napauta ensin ••• .',up:'ylhäällä',down:'alhaalla',s2:'Napauta '+PLUS+' <b>Lisää Koti-valikkoon</b>. Vieritä vähän alas, jos et näe sitä.',s3:'Napauta <b>Lisää</b>. Nyt Squishy Maker on näytölläsi! 🎉',ok:'Selvä!'},
+is:{t:'Settu leikinn á skjáinn þinn',p:'Þá getur þú opnað Squishy Maker með einni snertingu, eins og app.',s1:w=>'Ýttu á Deila-takkann '+SHARE+' '+w+'. Ef þú sérð hann ekki, ýttu fyrst á ••• .',up:'efst',down:'neðst',s2:'Ýttu á '+PLUS+' <b>Add to Home Screen</b>. Skrunaðu aðeins niður ef þú sérð það ekki.',s3:'Ýttu á <b>Add</b>. Nú er Squishy Maker á skjánum þínum! 🎉',ok:'Allt í lagi!'},
+en:{t:'Put the game on your screen',p:'Then you can open Squishy Maker with one tap, just like an app.',s1:w=>'Tap the Share button '+SHARE+' '+w+'. If you can\'t see it, tap ••• first.',up:'at the top',down:'at the bottom',s2:'Tap '+PLUS+' <b>Add to Home Screen</b>. Scroll down a little if you don\'t see it.',s3:'Tap <b>Add</b>. Now Squishy Maker is on your screen! 🎉',ok:'Okay!'}};
+function show(){const w=T[lang]||T.da,d=document.getElementById('a2hs');
+  document.getElementById('a2t').textContent=w.t;document.getElementById('a2p').textContent=w.p;
+  document.getElementById('a2s').innerHTML='<li>'+w.s1(ipad?w.up:w.down)+'</li><li>'+w.s2+'</li><li>'+w.s3+'</li>';
+  document.getElementById('a2ok').textContent=w.ok;
+  const sl=document.getElementById('slogo');if(sl)document.getElementById('a2logo').innerHTML=sl.innerHTML;
+  d.classList.add('on');document.getElementById('a2ok').focus()}
+document.getElementById('a2ok').onclick=()=>{document.getElementById('a2hs').classList.remove('on');try{localStorage.setItem(KEY,'1')}catch(e){}};
+let seen=false;try{seen=localStorage.getItem(KEY)==='1'}catch(e){}
+if((ipad||iphone)&&!standalone&&!framed&&!seen)setTimeout(show,1200);
+window.squishyHomeGuide=show;
 }
 </script>
 </body>
