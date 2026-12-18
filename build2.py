@@ -53,6 +53,7 @@ def nav(link, cur):
 <nav class="nav" aria-label="Main"><ul class="menu">
 <li class="has-sub"><a href="{link("services")}"{ac("services")}>Services</a><ul class="sub">{svc_sub}</ul></li>
 <li><a href="{link("managed-services")}"{ac("managed-services")}>Managed Services</a></li>
+<li><a href="{link("scorecard")}"{ac("scorecard")}>AI Scorecard</a></li>
 <li><a href="{link("industries")}"{ac("industries")}>Industries</a></li>
 <li><a href="{link("about-us")}"{ac("about-us")}>About Us</a></li>
 {f'<li><a href="{link("blog")}"' + (' aria-current="page"' if cur.startswith("blog") else "") + '>Blog</a></li>' if blog.POSTS else ""}
@@ -104,7 +105,7 @@ def visual(kind):
     return (f'<figure><div class="visual"><img src="{src}" alt="{E(alt)}" data-credit="Photo: {E(who)} / Unsplash" loading="lazy" decoding="async" onerror="this.remove()"></div>'
             f'</figure>')
 VIS_I = [0]
-HERO = ("photo-1758873269108-7c03a92f7586", "Vitaly Gariev", "Woman presenting ideas to colleagues at a whiteboard")
+HERO = ("photo-1758691737568-a1572060ce5a", "Vitaly Gariev", "A diverse team of colleagues with coffee discussing work around a laptop in a bright shared office")
 def hero_photo():
     ph, who, alt = HERO
     return f'<figure class="hero-photo"><img src="{U}{ph}?w=1400&q=75&fm=jpg&fit=crop" alt="{E(alt)}" data-credit="Photo: {E(who)} / Unsplash" fetchpriority="high"></figure>'
