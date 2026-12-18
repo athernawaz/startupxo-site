@@ -105,7 +105,7 @@ def visual(kind):
     return (f'<figure><div class="visual"><img src="{src}" alt="{E(alt)}" data-credit="Photo: {E(who)} / Unsplash" loading="lazy" decoding="async" onerror="this.remove()"></div>'
             f'</figure>')
 VIS_I = [0]
-HERO = ("photo-1758691737568-a1572060ce5a", "Vitaly Gariev", "A diverse team of colleagues with coffee discussing work around a laptop in a bright shared office")
+HERO = ("photo-1758873269317-51888e824b28", "Vitaly Gariev", "A diverse team talking around a light wooden table with plants in a bright, Scandinavian-style startup office")
 def hero_photo():
     ph, who, alt = HERO
     return f'<figure class="hero-photo"><img src="{U}{ph}?w=1400&q=75&fm=jpg&fit=crop" alt="{E(alt)}" data-credit="Photo: {E(who)} / Unsplash" fetchpriority="high"></figure>'
