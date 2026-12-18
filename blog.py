@@ -175,6 +175,7 @@ def render_post(p, link):
             f'<h1>{E(p["title"])}</h1><p class="lead">{E(p.get("summary", ""))}</p></div></section>'
             + (f'<div class="wrap post-hero"><img src="{E(p["image"])}" alt="{E(p.get("image_alt", ""))}" data-credit="{E(p.get("image_credit", ""))}"></div>' if p.get("image") else "")
             + f'<section><div class="wrap"><article class="prose">{md(p["body"])}{photo_credit(p) if p.get("image_license") in LICENSES else ""}'
+            f'<aside class="sc-cta"><span class="eyebrow">Free, about 5 minutes</span><h2>How ready is your company for AI?</h2><p>Answer 10 questions and get your score, your weakest area and three next steps.</p><a class="btn" href="{link("scorecard")}" onclick="if(window.gtag)gtag(&#39;event&#39;,&#39;scorecard_cta_click&#39;,{{location:&#39;blog_post&#39;}})">Take the AI Readiness Scorecard</a></aside>'
             f'<div class="post-cta"><a class="btn" href="{link(svc)}">{E(cta)}</a> <a class="btn ghost" href="{link("blog")}">More posts</a></div>'
             f'{journey_nav(p, link)}</article></div></section>')
 

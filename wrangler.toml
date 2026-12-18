@@ -1,0 +1,9 @@
+# Cloudflare Pages config for startupxo-site (Git-connected, no build command)
+name = "startupxo-site"
+pages_build_output_dir = "site"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "LEADS"
+database_name = "startupxo-leads"
+database_id = "e4ea818c-cbd6-4c6f-a74a-95963171badf"
