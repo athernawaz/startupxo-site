@@ -63,7 +63,7 @@ def footer(link):
     return f'''<section class="dark fcta"><span class="tri"></span><div class="wrap"><h2>Ready to put AI to work?</h2><p class="lead">Tell us where you are today. We reply within two working days.</p><a class="btn" {book_attrs(link, "footer")}>Book a free intro call</a></div></section>
 <footer><div class="wrap">
 <div class="cols">
-<div><a class="brand" href="{link("home")}" aria-label="{NAME} home"><span class="logo"><span class="l1">startup</span><span class="l2">xo</span></span></a><p style="margin-top:14px;max-width:32ch">AI agents, AI-ready data and sovereign cloud for Nordic companies. Copenhagen, Denmark · CVR 39585227</p></div>
+<div><a class="brand" href="{link("home")}" aria-label="{NAME} home"><span class="logo"><span class="l1">startup</span><span class="l2">xo</span></span></a><p style="margin-top:14px;max-width:32ch">AI agents, AI-ready data and sovereign cloud for Nordic companies. Copenhagen, Denmark · CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
 <div><h4>Company</h4><ul><li><a href="{link("about-us")}">About Us</a></li><li><a href="{link("industries")}">Industries</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
 <div><h4>Explore</h4><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li>{f'<li><a href="{link("blog")}">Blog</a></li>' if blog.POSTS else ""}</ul></div>
 <div><h4>General</h4><ul><li><a href="{link("privacy")}">Privacy &amp; cookies</a></li><li><a href="#" onclick="sxoConsent.open();return false">Cookie settings</a></li><li><a href="{link("contact")}">Contact Us</a></li></ul></div>
@@ -108,15 +108,15 @@ HERO = ("photo-1758873269108-7c03a92f7586", "Vitaly Gariev", "Woman presenting i
 def hero_photo():
     ph, who, alt = HERO
     return f'<figure class="hero-photo"><img src="{U}{ph}?w=1400&q=75&fm=jpg&fit=crop" alt="{E(alt)}" data-credit="Photo: {E(who)} / Unsplash" fetchpriority="high"></figure>'
-PRIVACY = '''<section class="dark head"><span class="tri"></span><div class="wrap"><span class="eyebrow">Privacy</span><h1>Privacy &amp; cookies</h1><p class="lead">Last updated 12 December 2026</p></div></section>
+PRIVACY = '''<section class="dark head"><span class="tri"></span><div class="wrap"><span class="eyebrow">Privacy</span><h1>Privacy &amp; cookies</h1><p class="lead">Last updated 13 December 2026</p></div></section>
 <section><div class="wrap"><article class="prose">
 <h2>Who we are</h2><p>Startupxo (CVR 39585227), Copenhagen, Denmark, is responsible for the personal data processed on startupxo.dk.</p>
-<h2>What we collect</h2><p>We do not ask you to enter personal data on this website. If you contact us on LinkedIn or X, those platforms process your messages under their own privacy policies, and we use your details only to answer you.</p>
+<h2>What we collect</h2><p>We do not ask you to enter personal data on this website. If you email us at info@startupxo.dk or sales@startupxo.dk, we receive your name, email address and message, and we use them only to answer you. Our email is delivered through Cloudflare (Email Routing) and stored in Gmail (Google). If you contact us on LinkedIn or X, those platforms process your messages under their own privacy policies, and we use your details only to answer you.</p>
 <h2>Cookies and analytics</h2><p>We use Google Analytics 4 to understand how visitors use the site, for example which pages are read. Google Analytics only runs, and only sets cookies, if you click "Accept" in the cookie banner. If you decline, no analytics cookies are set. We store your choice in your browser's local storage.</p>
 <p>Google Analytics is provided by Google Ireland Ltd. Data may be transferred to Google LLC in the USA under the EU-US Data Privacy Framework. We have enabled IP anonymisation and do not use the data for advertising.</p>
 <p>You can change your choice at any time: <a href="#" onclick="sxoConsent.open();return false">open cookie settings</a>.</p>
 <h2>Photos and embedded content</h2><p>Some images are loaded from Unsplash and X (Twitter) servers. When your browser loads them, those services receive your IP address, as with any website.</p>
-<h2>Your rights</h2><p>You have the right to access, correct and delete your personal data, and to object to processing. Contact us on LinkedIn to use your rights. You can also complain to the Danish Data Protection Agency (Datatilsynet), datatilsynet.dk.</p>
+<h2>Your rights</h2><p>You have the right to access, correct and delete your personal data, and to object to processing. Email <a href="mailto:info@startupxo.dk">info@startupxo.dk</a> to use your rights. You can also complain to the Danish Data Protection Agency (Datatilsynet), datatilsynet.dk.</p>
 </article></div></section>'''
 
 RECORD = '''<figure><div class="record" role="img" aria-label="Example: AI drafts, the team reviews, a named owner decides">
@@ -216,13 +216,15 @@ def render(s, link, idx):
     if t == "contact":
         book = (f'<li><b>Pick a time</b> for a free 30-minute call in our calendar.</li><li><b>Tell us a few lines</b> about your goals when you book, so we come prepared.</li><li><b>You get a practical first step</b>, whether or not we work together.</li>'
                 if BOOKING_URL else
-                '<li><b>Send us a message</b> on LinkedIn with a few lines about your goals.</li><li><b>We reply within two working days</b> to book a 30-minute call.</li><li><b>You get a practical first step</b>, whether or not we work together.</li>')
+                '<li><b>Email us</b> at <a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a> or message us on LinkedIn with a few lines about your goals.</li><li><b>We reply within two working days</b> to book a 30-minute call.</li><li><b>You get a practical first step</b>, whether or not we work together.</li>')
         acts = (f'<a class="btn" {book_attrs(link, "contact")}>Book a free intro call</a><a class="btn ghost" href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">Message us on LinkedIn</a>'
                 if BOOKING_URL else
                 '<a class="btn" href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener" onclick="if(window.gtag)gtag(\'event\',\'book_call_click\',{location:\'contact_linkedin\'})">Message us on LinkedIn</a>')
         return f'''<section class="dark head"><span class="tri"></span><div class="wrap"><span class="eyebrow">Contact</span><h1>Let's talk about where AI can help you</h1><p class="lead">A free, no-obligation intro call about a project or a managed service. Tell us about your situation and we'll suggest a practical first step.</p></div></section>
 <section><div class="wrap contact-grid">
 <div class="info"><h2>Reach us</h2><dl>
+<div><dt>General</dt><dd><a href="mailto:info@startupxo.dk">info@startupxo.dk</a></dd></div>
+<div><dt>Sales</dt><dd><a href="mailto:sales@startupxo.dk" onclick="if(window.gtag)gtag('event','email_click',{{location:'contact_sales'}})">sales@startupxo.dk</a></dd></div>
 <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">Startupxo on LinkedIn</a></dd></div>
 <div><dt>X</dt><dd><a href="https://x.com/StartupXo" target="_blank" rel="noopener">@StartupXo</a></dd></div>
 <div><dt>Location</dt><dd>Copenhagen, Denmark</dd></div>
@@ -274,7 +276,7 @@ def render(s, link, idx):
     raise ValueError(t)
 
 FORM_JS = '''<script>
-(function(){var f=document.getElementById("contact-form");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var s=document.getElementById("form-status");if(!f.elements.name.value||!f.elements.email.value){s.textContent="Add your name and email so we can reply.";return;}s.textContent="Thanks. The form is not connected yet, so please email us for now.";});})();
+(function(){var f=document.getElementById("contact-form");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var s=document.getElementById("form-status");if(!f.elements.name.value||!f.elements.email.value){s.textContent="Add your name and email so we can reply.";return;}s.textContent="Thanks. The form is not connected yet, so please email info@startupxo.dk for now.";});})();
 </script>'''
 
 ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "industries", "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
