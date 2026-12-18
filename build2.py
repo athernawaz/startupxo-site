@@ -2,7 +2,7 @@
 """Startupxo site . Usage: build2.py SITE_DIR PREVIEW_HTML"""
 import os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import PAGES, SERVICES, TESTI, NAME, BOOKING_URL
+from content import PAGES, SERVICES, TESTI, NAME, BOOKING_URL, SCORECARD
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 DRAFTS = "--drafts" in sys.argv  # include draft posts (for review builds only, never for the live site)
@@ -65,7 +65,7 @@ def footer(link):
 <div class="cols">
 <div><a class="brand" href="{link("home")}" aria-label="{NAME} home"><span class="logo"><span class="l1">startup</span><span class="l2">xo</span></span></a><p style="margin-top:14px;max-width:32ch">AI agents, AI-ready data and sovereign cloud for Nordic companies. Copenhagen, Denmark · CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
 <div><h4>Company</h4><ul><li><a href="{link("about-us")}">About Us</a></li><li><a href="{link("industries")}">Industries</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
-<div><h4>Explore</h4><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li>{f'<li><a href="{link("blog")}">Blog</a></li>' if blog.POSTS else ""}</ul></div>
+<div><h4>Explore</h4><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li>{f'<li><a href="{link("blog")}">Blog</a></li>' if blog.POSTS else ""}</ul></div>
 <div><h4>General</h4><ul><li><a href="{link("privacy")}">Privacy &amp; cookies</a></li><li><a href="#" onclick="sxoConsent.open();return false">Cookie settings</a></li><li><a href="{link("contact")}">Contact Us</a></li></ul></div>
 </div>
 <div class="base"><span>© 2026 {NAME}</span><span class="social"><a href="https://x.com/StartupXo" target="_blank" rel="noopener">X</a> <a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></span></div>
@@ -108,10 +108,10 @@ HERO = ("photo-1758873269108-7c03a92f7586", "Vitaly Gariev", "Woman presenting i
 def hero_photo():
     ph, who, alt = HERO
     return f'<figure class="hero-photo"><img src="{U}{ph}?w=1400&q=75&fm=jpg&fit=crop" alt="{E(alt)}" data-credit="Photo: {E(who)} / Unsplash" fetchpriority="high"></figure>'
-PRIVACY = '''<section class="dark head"><span class="tri"></span><div class="wrap"><span class="eyebrow">Privacy</span><h1>Privacy &amp; cookies</h1><p class="lead">Last updated 13 December 2026</p></div></section>
+PRIVACY = '''<section class="dark head"><span class="tri"></span><div class="wrap"><span class="eyebrow">Privacy</span><h1>Privacy &amp; cookies</h1><p class="lead">Last updated 18 December 2026</p></div></section>
 <section><div class="wrap"><article class="prose">
 <h2>Who we are</h2><p>Startupxo (CVR 39585227), Copenhagen, Denmark, is responsible for the personal data processed on startupxo.dk.</p>
-<h2>What we collect</h2><p>We do not ask you to enter personal data on this website. If you email us at info@startupxo.dk or sales@startupxo.dk, we receive your name, email address and message, and we use them only to answer you. Our email is delivered through Cloudflare (Email Routing) and stored in Gmail (Google). If you contact us on LinkedIn or X, those platforms process your messages under their own privacy policies, and we use your details only to answer you.</p>
+<h2>What we collect</h2><p>If you ask for the detailed report of our AI Readiness Scorecard, we store your name, work email, and, if you give them, your company and job title, together with your answers and score. We use them to follow up on your result, to offer you a call about it, and to tell you about our services if you agreed to that. The data is stored with Cloudflare in the EU, kept for up to two years after our last contact, and deleted sooner if you ask. The legal basis is your consent, which you can withdraw at any time.</p><p>If you email us at info@startupxo.dk or sales@startupxo.dk, we receive your name, email address and message, and we use them only to answer you. Our email is delivered through Cloudflare (Email Routing) and stored in Gmail (Google). If you contact us on LinkedIn or X, those platforms process your messages under their own privacy policies, and we use your details only to answer you.</p>
 <h2>Cookies and analytics</h2><p>We use Google Analytics 4 to understand how visitors use the site, for example which pages are read. Google Analytics only runs, and only sets cookies, if you click "Accept" in the cookie banner. If you decline, no analytics cookies are set. We store your choice in your browser's local storage.</p>
 <p>Google Analytics is provided by Google Ireland Ltd. Data may be transferred to Google LLC in the USA under the EU-US Data Privacy Framework. We have enabled IP anonymisation and do not use the data for advertising.</p>
 <p>You can change your choice at any time: <a href="#" onclick="sxoConsent.open();return false">open cookie settings</a>.</p>
@@ -263,6 +263,27 @@ def render(s, link, idx):
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="faq">{qs}</div></div><script type="application/ld+json">{ld}</script></section>'
     if t == "managedband":
         return f'<section class="band managed{" alt" if alt else ""}"><div class="wrap"><div><span class="eyebrow">Managed Services</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><a class="btn ghost" href="{link("managed-services")}">See managed services</a></div></section>'
+    if t == "scorecard":
+        import json
+        qs = ""
+        for i, (area, q, opts) in enumerate(SCORECARD["questions"]):
+            os_ = "".join(f'<label><input type="radio" name="q{i}" value="{v}" required> <span>{E(o)}</span></label>' for v, o in enumerate(opts))
+            qs += f'<fieldset class="scq"><legend><span class="n">{i+1:02d} · {E(SCORECARD["areas"][area][0])}</span>{E(q)}</legend>{os_}</fieldset>'
+        data = json.dumps(SCORECARD).replace("</", "<\\/")
+        js = SC_JS.replace("__BOOK__", book_attrs(link, "scorecard_report").replace("'", "\\'"))
+        return f'''<section><div class="wrap scorecard">
+<form id="sc-form" class="sc-questions" novalidate>{qs}<p class="sc-err" id="sc-err" role="alert"></p><div class="actions"><button class="btn" type="submit">See my score</button></div></form>
+<div id="sc-result" class="sc-result" hidden aria-live="polite"></div>
+<form id="sc-lead" class="sc-lead" hidden novalidate>
+<h2>Get your detailed report</h2><p>See how you score in each of the four areas, your weakest area and what to do about it. We'll also offer you a free 30-minute call to go through it.</p>
+<div class="sc-fields"><label>Name<input name="name" autocomplete="name" required></label><label>Work email<input name="email" type="email" autocomplete="email" required></label><label>Company<input name="company" autocomplete="organization"></label><label>Job title<input name="role" autocomplete="organization-title"></label></div>
+<label class="sc-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<label class="sc-consent"><input type="checkbox" name="consent" required> <span>Startupxo may email me about my result and its services. I can say stop at any time. See our <a href="{link("privacy")}">privacy policy</a>.</span></label>
+<p class="sc-err" id="sc-lead-err" role="alert"></p><div class="actions"><button class="btn" type="submit">Show my detailed report</button></div></form>
+<div id="sc-report" class="sc-report" hidden aria-live="polite"></div>
+</div></section>
+<script type="application/json" id="sc-data">{data}</script>
+<script>{js}</script>'''
     if t == "privacy":
         if BOOKING_URL:
             return PRIVACY.replace("we use your details only to answer you.</p>", "we use your details only to answer you.</p><p>If you book a call, the booking is handled by Calendly (Calendly LLC, USA), which processes your name, email and any notes you add under its own privacy policy. We use these details only to prepare for and hold the call.</p>")
@@ -275,11 +296,36 @@ def render(s, link, idx):
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">From the blog</span><h2>Latest insights</h2><p>Nordic startups, AI and product management, every week.</p></div>{blog.render_list(blog.POSTS, link, limit=3)}<div class="actions" style="margin-top:28px"><a class="btn ghost" href="{link("blog")}">All posts</a></div></div></section>'
     raise ValueError(t)
 
+SC_JS = r"""(function(){var D=JSON.parse(document.getElementById("sc-data").textContent),f=document.getElementById("sc-form"),lf=document.getElementById("sc-lead"),R=document.getElementById("sc-result"),P=document.getElementById("sc-report"),started=false,res=null;
+function ev(n,p){if(window.gtag)gtag("event",n,p||{});}
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML;}
+f.addEventListener("change",function(){if(!started){started=true;ev("scorecard_start");}});
+f.addEventListener("submit",function(e){e.preventDefault();var a=[],missing=0;for(var i=0;i<D.questions.length;i++){var c=f.querySelector('input[name="q'+i+'"]:checked');if(!c)missing++;a.push(c?+c.value:null);}
+if(missing){document.getElementById("sc-err").textContent="Please answer all 10 questions ("+missing+" left).";return;}document.getElementById("sc-err").textContent="";
+var score=a.reduce(function(x,y){return x+y},0),lv=D.levels[0];D.levels.forEach(function(l){if(score>=l[0])lv=l;});
+var areas={};D.questions.forEach(function(q,i){var k=q[0];areas[k]=areas[k]||[0,0];areas[k][0]+=a[i];areas[k][1]+=3;});
+res={answers:a,score:score,level:lv[1],areas:areas};
+R.innerHTML='<span class="eyebrow">Your result</span><h2>'+score+' of 30: '+esc(lv[1])+'</h2><p>'+esc(lv[2])+'</p><h3>Your three next steps</h3><ol>'+lv[3].map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+"</ol>";
+R.hidden=false;lf.hidden=false;f.hidden=true;ev("scorecard_complete",{score:score,level:lv[1]});R.scrollIntoView({behavior:"smooth",block:"start"});});
+lf.addEventListener("submit",function(e){e.preventDefault();var el=lf.elements,err=document.getElementById("sc-lead-err");
+if(!el.name.value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.email.value.trim())){err.textContent="Add your name and a valid work email.";return;}
+if(!el.consent.checked){err.textContent="Please tick the box so we may email you about your result.";return;}err.textContent="";
+var body={kind:"scorecard",name:el.name.value.trim(),email:el.email.value.trim(),company:el.company.value.trim(),role:el.role.value.trim(),website:el.website.value,consent:true,score:res.score,level:res.level,answers:res.answers,page:location.pathname};
+var btn=lf.querySelector("button");btn.disabled=true;
+fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.ok}).catch(function(){return false}).then(function(ok){show(ok);});});
+function show(ok){var keys=Object.keys(res.areas),weak=keys.slice().sort(function(x,y){return res.areas[x][0]/res.areas[x][1]-res.areas[y][0]/res.areas[y][1]})[0];
+var bars=keys.map(function(k){var v=res.areas[k],pc=Math.round(100*v[0]/v[1]);return '<div class="sc-bar"><span>'+esc(D.areas[k][0])+'</span><span class="track"><span style="width:'+pc+'%"></span></span><b>'+v[0]+'/'+v[1]+'</b></div>';}).join("");
+P.innerHTML='<span class="eyebrow">Detailed report</span><h2>How you score by area</h2>'+bars+'<h3>Your weakest area: '+esc(D.areas[weak][0])+'</h3><p>'+esc(D.areas[weak][1])+'</p>'+
+(ok?'<p>Thanks, '+esc(lf.elements.name.value.trim())+'. We will email you within two working days to offer a free 30-minute call about your result.</p>':'<p>We could not save your details just now. Email <a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a> if you would like to talk about your result.</p>')+
+'<div class="actions"><a class="btn" __BOOK__>Book a free intro call now</a></div>';
+P.hidden=false;lf.hidden=true;if(ok)ev("lead_submit",{kind:"scorecard",level:res.level});P.scrollIntoView({behavior:"smooth",block:"start"});}
+})();"""
+
 FORM_JS = '''<script>
 (function(){var f=document.getElementById("contact-form");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var s=document.getElementById("form-status");if(!f.elements.name.value||!f.elements.email.value){s.textContent="Add your name and email so we can reply.";return;}s.textContent="Thanks. The form is not connected yet, so please email info@startupxo.dk for now.";});})();
 </script>'''
 
-ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "industries", "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
+ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "industries", "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
 
 def path_of(k):
     if k == "home": return "/"

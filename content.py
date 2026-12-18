@@ -40,7 +40,7 @@ PAGES["home"] = dict(title=f"{NAME} · AI agents, data and cloud for Nordic comp
     sections=[
     dict(t="hero", eyebrow="AI-native transformation from Copenhagen", h="Make AI work in your business, not just in your slides",
          p="We help Danish and Nordic companies move from AI pilots to real results: agents that take over routine work, data you can trust, and secure cloud you control.",
-         buttons=[("Book a free intro call", "book", True), ("Explore managed services", "managed-services", False)]),
+         buttons=[("Book a free intro call", "book", True), ("Take the free AI Readiness Scorecard", "scorecard", False)]),
     dict(t="trends", eyebrow="Where companies need help now", h="Three shifts every leadership team is dealing with",
          intro=f"59% of Danish companies with 10 or more employees now use AI, up from 15% in 2023. The hard part is no longer starting. It is making AI safe, useful and part of everyday work.",
          intro_src=SRC_DK,
@@ -376,4 +376,42 @@ PAGES["privacy"] = dict(title=f"Privacy & cookies · {NAME}", desc="How Startupx
 
 PAGES["contact"] = dict(title=f"Contact · {NAME}", footer_cta=True, sections=[
     dict(t="contact"),
+])
+
+# AI Readiness Scorecard: 10 questions, 4 options each scored 0-3 (max 30)
+SCORECARD = dict(
+    areas={
+        "use": ("Use cases and value", "Pick two or three processes where AI saves real hours, agree how you will measure it, and give each one a named business owner. Start where the data already exists."),
+        "data": ("Data", "Map where the data for your top use cases lives, who owns it and how good it is. Fix access and quality for those sources first rather than cleaning everything."),
+        "sec": ("Security and cloud", "Decide which AI tools staff may use and with what data, keep sensitive data in EU regions, and put AI and cloud spend on a monthly review."),
+        "gov": ("EU AI Act and NIS2", "Keep a simple inventory of every AI system you use or build, with its purpose, owner and risk level, and check whether NIS2 applies to you or your customers."),
+    },
+    questions=[
+        ("use", "How is AI used in your company today?", ["We don't really use it yet", "Some people use chat tools on their own", "We have run one or more pilots", "AI is part of daily work in at least one process"]),
+        ("use", "Do you have a ranked list of AI use cases with expected value?", ["No", "We have ideas but no ranking", "A list, but value is not estimated", "Yes, ranked by value and effort"]),
+        ("use", "How do you measure whether an AI project worked?", ["We don't measure it", "By how people feel about it", "Some numbers, set after the fact", "Clear goals agreed before we start"]),
+        ("data", "Can you get the data your best use case needs without a project to find it?", ["No, we don't know where it is", "Partly, it is spread across systems", "Mostly, with some manual work", "Yes, it is connected and documented"]),
+        ("data", "How much do people trust the numbers in your reports?", ["Not much, we argue about them", "Depends on the report", "Mostly, with known gaps", "Fully, there is one version of the truth"]),
+        ("data", "Does each important data source have a named owner?", ["No", "A few do", "Most do", "Yes, with clear rules for access and quality"]),
+        ("sec", "Do you have rules for which AI tools staff may use, and with what data?", ["No rules", "Informal advice", "Written rules, not enforced", "Written rules, approved tools and training"]),
+        ("sec", "Where do your AI and cloud workloads run, and do you know what they cost?", ["We don't know", "Mostly outside the EU, cost unclear", "In the EU, cost reviewed now and then", "In the EU or on our own terms, cost reviewed monthly"]),
+        ("gov", "Do you keep a list of the AI systems you use or build, with owner and risk level?", ["No", "We could find out", "Partly", "Yes, and it is kept up to date"]),
+        ("gov", "How ready are you for the EU AI Act and NIS2?", ["We haven't looked at it", "We know it matters but haven't started", "We have started mapping what applies", "We know our duties and have a plan"]),
+    ],
+    levels=[
+        (0, "Exploring", "AI is still mostly ideas and individual tools. The quickest win is focus: pick one valuable use case and get the basics right around it.",
+         ["Agree two or three use cases with clear business owners", "Write simple rules for which AI tools staff may use", "Find out where the data for those use cases lives"]),
+        (11, "Piloting", "You have started, but value is not yet proven or repeatable. The next step is turning pilots into something measured and safe to scale.",
+         ["Set success measures before the next pilot starts", "Fix access and quality for the data your pilots need", "Start an inventory of AI systems for the EU AI Act"]),
+        (21, "Scaling", "AI is part of how you work. The focus now is running it well: quality, cost and compliance, month after month.",
+         ["Monitor accuracy, cost and drift of agents in production", "Review AI and cloud spend monthly", "Keep EU AI Act and NIS2 evidence ready for audits"]),
+    ],
+)
+
+PAGES["scorecard"] = dict(title=f"Free AI Readiness Scorecard · {NAME}",
+    desc="How ready is your company for AI? Answer 10 questions in about 5 minutes and get your score, your weakest area and three next steps. Free, from Startupxo.",
+    sections=[
+    dict(t="head", eyebrow="Free AI Readiness Scorecard", h="How ready is your company for AI?",
+         p="Answer 10 questions in about 5 minutes. You get your score straight away, then a detailed report with your weakest area and what to do next."),
+    dict(t="scorecard"),
 ])
