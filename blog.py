@@ -108,8 +108,8 @@ def register(PAGES):
     """Adds blog pages to PAGES; returns ordered list of new page keys."""
     posts = POSTS
     PAGES["blog"] = {
-        "title": "Blog | Startupxo",
-        "desc": "Weekly insights from Startupxo on Nordic startups, AI and product management.",
+        "title": "Blog: Nordic startups, AI and product management | Startupxo",
+        "desc": "Weekly insights from Startupxo on Danish and Nordic startups, AI agents, the EU AI Act and product management, plus our archive of Copenhagen tech since 2015.",
         "sections": [
             {"t": "head", "eyebrow": "Blog", "h": "Our journey through Nordic tech",
              "p": "Since 2015 we have followed the Danish and Nordic startup scene: the events, the policies and the companies that shaped it. Today we write every week about startups, AI and product management. Here is the whole journey, year by year."},
@@ -119,7 +119,7 @@ def register(PAGES):
     keys = ["blog"]
     for p in posts:
         k = "blog/" + p["slug"]
-        PAGES[k] = {"title": f'{p["title"]} | Startupxo Blog', "desc": p.get("summary", ""), "post": p,
+        PAGES[k] = {"title": f'{p["title"]} | Startupxo', "desc": p.get("summary", ""), "post": p,
                     "sections": [{"t": "post", "post": p}]}
         keys.append(k)
     return keys
@@ -180,21 +180,70 @@ def render_post(p, link):
             f'{journey_nav(p, link)}</article></div></section>')
 
 
+def meta_desc(text, limit=158):
+    """Search engines cut descriptions at about 155-160 characters: cut at a word and add an ellipsis."""
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    return text[:limit - 1].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
+
+
+SAME_AS = ["https://x.com/StartupXo", "https://www.linkedin.com/company/9352452/"]
+ORG = {"@type": "Organization", "@id": SITE_URL + "/#org", "name": "Startupxo", "url": SITE_URL + "/",
+       "logo": SITE_URL + "/icon-512.png", "image": SITE_URL + "/og-default.png", "email": "info@startupxo.dk",
+       "vatID": "DK39585227", "sameAs": SAME_AS,
+       "address": {"@type": "PostalAddress", "addressLocality": "Copenhagen", "addressCountry": "DK"},
+       "areaServed": ["DK", "SE", "NO", "FI", "IS"],
+       "knowsAbout": ["AI agents", "AI governance", "EU AI Act", "Data platforms", "Sovereign cloud", "Digital transformation"]}
+
+
+def short_name(pg):
+    p = pg.get("post")
+    if p:
+        return p["title"]
+    return re.split(r" [·|] |: ", pg["title"])[0]
+
+
+def crumbs(PAGES, path):
+    """BreadcrumbList from the URL path, using page titles."""
+    segs = [x for x in path.split("/") if x]
+    items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"}]
+    for i in range(len(segs)):
+        key = "/".join(segs[:i + 1])
+        pg = PAGES.get(key) or PAGES.get(segs[i])
+        if not pg:
+            continue
+        items.append({"@type": "ListItem", "position": len(items) + 1, "name": short_name(pg),
+                      "item": SITE_URL + "/" + "/".join(segs[:i + 1]) + "/"})
+    return {"@type": "BreadcrumbList", "itemListElement": items}
+
+
 def head_extra(k, PAGES, path):
+    import json
     pg = PAGES[k]
     url = SITE_URL + path
-    title = pg["title"]; desc = pg.get("desc", "")
+    title = pg["title"]; desc = meta_desc(pg.get("desc", ""))
     tags = (f'<link rel="canonical" href="{url}"><meta property="og:site_name" content="Startupxo">'
             f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">'
             f'<meta property="og:url" content="{url}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@StartupXo">'
             f'<link rel="alternate" type="application/rss+xml" title="Startupxo Blog" href="{SITE_URL}/feed.xml">')
     p = pg.get("post")
+    graph = []
+    if k == "home":
+        graph += [ORG, {"@type": "WebSite", "@id": SITE_URL + "/#website", "name": "Startupxo", "url": SITE_URL + "/",
+                        "inLanguage": "en", "publisher": {"@id": SITE_URL + "/#org"}}]
+    else:
+        graph.append(crumbs(PAGES, path))
+    if not (p and p.get("image")):
+        tags += (f'<meta property="og:image" content="{SITE_URL}/og-default.png"><meta property="og:image:width" content="1200">'
+                 f'<meta property="og:image:height" content="630"><meta name="twitter:image" content="{SITE_URL}/og-default.png">')
+    tags += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}).replace("</", "<\\/") + "</script>"
     if p:
-        import json
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": desc,
-              "datePublished": p["date"], "dateModified": p["date"], "mainEntityOfPage": url,
-              "author": {"@type": "Organization", "name": "Startupxo", "url": SITE_URL},
-              "publisher": {"@type": "Organization", "name": "Startupxo", "url": SITE_URL},
+              "datePublished": p["date"], "dateModified": p.get("updated") or p["date"], "mainEntityOfPage": url,
+              "author": {"@type": "Organization", "name": "Startupxo", "url": SITE_URL + "/"},
+              "publisher": {"@type": "Organization", "name": "Startupxo", "url": SITE_URL + "/", "logo": {"@type": "ImageObject", "url": SITE_URL + "/icon-512.png"}},
+              "inLanguage": "en",
               "keywords": p.get("keywords", "")}
         tags += '<meta property="og:type" content="article">'
         if p.get("image"):
@@ -208,10 +257,32 @@ def head_extra(k, PAGES, path):
     return tags
 
 
-def write_feeds(site, paths):
-    """sitemap.xml, feed.xml, robots.txt. paths: list of site paths (published pages only)."""
+def page_dates():
+    """Last-modified date per page for the sitemap: the post date for posts,
+    the last git commit that touched content.py or build2.py for other pages."""
+    import subprocess
+    here = os.path.dirname(os.path.abspath(__file__))
+    try:
+        d = subprocess.run(["git", "-C", here, "log", "-1", "--format=%cs", "--", "content.py", "build2.py"],
+                           capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception:
+        d = ""
+    pub = [x for x in POSTS if x["status"] == "published"]
+    latest = max([x.get("updated") or x["date"] for x in pub] + [d]) if pub else d
+    out = {f'/blog/{x["slug"]}/': x.get("updated") or x["date"] for x in pub}
+    out["/blog/"] = latest
+    out["/"] = latest
+    return out, d
+
+
+def write_feeds(site, paths, PAGES=None):
+    """sitemap.xml, feed.xml, robots.txt, llms.txt. paths: list of site paths (published pages only)."""
     from datetime import datetime
-    sm = "".join(f"<url><loc>{SITE_URL}{p}</loc></url>" for p in paths)
+    dates, default = page_dates()
+    sm = ""
+    for p in paths:
+        lm = dates.get(p, default)
+        sm += f"<url><loc>{SITE_URL}{p}</loc>" + (f"<lastmod>{lm}</lastmod>" if lm else "") + "</url>"
     open(os.path.join(site, "sitemap.xml"), "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     items = ""
@@ -222,7 +293,23 @@ def write_feeds(site, paths):
     open(os.path.join(site, "feed.xml"), "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Startupxo Blog</title><link>{SITE_URL}/blog/</link>'
         f'<description>Nordic startups, AI and product management, every week.</description><language>en</language>{items}</channel></rss>\n')
-    open(os.path.join(site, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
+    open(os.path.join(site, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    # Keep the pages.dev copies of the site out of search results (startupxo.dk is the only real address)
+    open(os.path.join(site, "_headers"), "w").write(
+        "https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n")
+    if PAGES:
+        lines = ["# Startupxo", "", "> Startupxo is a Copenhagen-based technology and consulting firm that helps Danish and Nordic companies "
+                 "put AI agents to work, get their data ready for AI and the EU AI Act, and move to secure, sovereign cloud.", "",
+                 f"Contact: info@startupxo.dk (general), sales@startupxo.dk (sales). CVR 39585227.", "", "## Pages", ""]
+        posts = []
+        for p in paths:
+            pg = next((v for v in PAGES.values() if v.get("_path") == p), None)
+            if not pg:
+                continue
+            line = f'- [{short_name(pg)}]({SITE_URL}{p}): {meta_desc(pg.get("desc", ""), 200)}'
+            (posts if pg.get("post") else lines).append(line)
+        lines += ["", "## Blog posts", ""] + posts
+        open(os.path.join(site, "llms.txt"), "w").write("\n".join(lines) + "\n")
 
 
 POSTS = []

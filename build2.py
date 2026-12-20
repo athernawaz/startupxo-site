@@ -29,7 +29,7 @@ if(get()==='yes')load();
 document.addEventListener('DOMContentLoaded',function(){if(!get())open();});
 return {set:set,open:open};})();</script>"""
 COOKIE_BAR = """<div id="cookie-bar" class="cookie-bar" role="dialog" aria-label="Cookie choice" hidden><p>We use Google Analytics cookies to understand how visitors use our site, but only if you allow it. <a href="/privacy/">Read more</a></p><div class="actions"><button class="btn ghost plain" type="button" onclick="sxoConsent.set('no')">Decline</button><button class="btn plain" type="button" onclick="sxoConsent.set('yes')">Accept</button></div></div>"""
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23140E0B%22/%3E%3Cpath d=%22M31 14H12v36h19M33 14h19v36H33%22 fill=%22none%22 stroke=%22%23FF6A1A%22 stroke-width=%223%22/%3E%3Ctext x=%2232%22 y=%2241%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 font-size=%2222%22 fill=%22%23FBF1E8%22 text-anchor=%22middle%22%3Exo%3C/text%3E%3C/svg%3E">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#140E0B">'
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blog.css")).read()
 import hashlib
 CSSV = hashlib.md5(CSS.encode()).hexdigest()[:8]
@@ -345,20 +345,35 @@ def rel_link(frm):
     pre = "../" * depth
     def f(k):
         t = path_of(k).strip("/")
-        return pre + (t + "/" if t else "") + "index.html"
+        # clean URLs (/services/), not /services/index.html: Cloudflare 308-redirects those, which wastes crawls
+        return (pre + (t + "/" if t else "")) or "./"
     return f
 for k in ORDER:
     out = os.path.join(SITE, path_of(k).strip("/"))
     os.makedirs(out, exist_ok=True)
     doc = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">{GA}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{E(PAGES[k]["title"])}</title><meta name="description" content="{E(PAGES[k].get("desc") or DESC)}">{blog.head_extra(k, PAGES, path_of(k))}
+<title>{E(PAGES[k]["title"])}</title><meta name="description" content="{E(blog.meta_desc(PAGES[k].get("desc") or DESC))}">{blog.head_extra(k, PAGES, path_of(k))}
 {FONTS}<link rel="stylesheet" href="{"../" * len([x for x in path_of(k).split("/") if x])}styles.css?v={CSSV}"></head>
 <body>{body(k, rel_link(k))}{COOKIE_BAR}</body></html>
 '''
     open(os.path.join(out, "index.html"), "w").write(doc)
 open(os.path.join(SITE, "styles.css"), "w").write(CSS)
-blog.write_feeds(SITE, [path_of(k) for k in ORDER if not (PAGES[k].get("post") and PAGES[k]["post"]["status"] != "published")])
+# static brand files (favicons, share image), made by make_assets.py
+import shutil
+STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+for f in os.listdir(STATIC):
+    shutil.copyfile(os.path.join(STATIC, f), os.path.join(SITE, f))
+# real 404 page: Cloudflare Pages serves it with status 404. Without it, every unknown URL returned the home page with 200 (soft 404).
+nf = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found · {NAME}</title><meta name="robots" content="noindex">
+{FONTS}<link rel="stylesheet" href="/styles.css?v={CSSV}"></head>
+<body>{nav(lambda k: path_of(k), "")}<main><section><div class="wrap"><div class="sec-intro"><h1>Page not found</h1><p>The page you are looking for has moved or does not exist.</p><p><a class="btn" href="/">Go to the home page</a> <a class="btn ghost" href="/services/">See our services</a> <a class="btn ghost" href="/blog/">Read the blog</a></p></div></div></section></main>{footer(lambda k: path_of(k))}</body></html>
+'''
+open(os.path.join(SITE, "404.html"), "w").write(nf)
+for k in ORDER: PAGES[k]["_path"] = path_of(k)
+blog.write_feeds(SITE, [path_of(k) for k in ORDER if not (PAGES[k].get("post") and PAGES[k]["post"]["status"] != "published")], PAGES)
 
 # preview: one file, a view per page, routed by hash
 HK = lambda k: k.replace("/", "--")
