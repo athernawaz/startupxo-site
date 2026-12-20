@@ -339,6 +339,7 @@ def body(k, link):
     pg = PAGES[k]
     return nav(link, k) + "<main>" + "".join(render(s, link, i) for i, s in enumerate(pg["sections"])) + "</main>" + footer(link)
 
+BING_META = '<meta name="msvalidate.01" content="A771E12865827E8E9B5959E6BC014BC7">'  # Bing Webmaster Tools ownership, keep
 DESC = f"{NAME} helps Danish and Nordic companies put AI agents to work, get their data AI-ready and move to secure, sovereign cloud."
 def rel_link(frm):
     depth = len([x for x in path_of(frm).split("/") if x])
@@ -353,7 +354,7 @@ for k in ORDER:
     os.makedirs(out, exist_ok=True)
     doc = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">{GA}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{E(PAGES[k]["title"])}</title><meta name="description" content="{E(blog.meta_desc(PAGES[k].get("desc") or DESC))}">{blog.head_extra(k, PAGES, path_of(k))}
+{BING_META if k == "home" else ""}<title>{E(PAGES[k]["title"])}</title><meta name="description" content="{E(blog.meta_desc(PAGES[k].get("desc") or DESC))}">{blog.head_extra(k, PAGES, path_of(k))}
 {FONTS}<link rel="stylesheet" href="{"../" * len([x for x in path_of(k).split("/") if x])}styles.css?v={CSSV}"></head>
 <body>{body(k, rel_link(k))}{COOKIE_BAR}</body></html>
 '''
