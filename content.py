@@ -93,7 +93,7 @@ PAGES["home"] = dict(title=f"{NAME} · AI agents, data and cloud for Nordic comp
          ]),
 ])
 
-PAGES["services"] = dict(title=f"Services · {NAME}", desc="AI agents, AI-ready data and governance, sovereign cloud, custom software, business platforms and team extension from Startupxo.", sections=[
+PAGES["services"] = dict(title=f"AI, data and cloud services for Nordic companies · {NAME}", desc="AI agents, AI-ready data and governance, sovereign cloud, custom software, business platforms and team extension from Startupxo.", sections=[
     dict(t="head", eyebrow="Services", h="Services that turn AI into results", p="Six practices, one team. We take you from first idea to systems running in production, and we can keep them running for you as a managed service.", button=("Book a free intro call", "book")),
     dict(t="cards", cols=3, items=[
         ("01", "AI Agents & Automation", "Agents and automation that take over routine work, with people in control.", ["Agent discovery and design", "Copilot, Agentforce and custom agents", "Monitoring and cost control"], "digital-transformation"),
@@ -269,7 +269,7 @@ svc_page("custom-development", "Custom Software & Products",
      ("Launch & grow", "Release, measure and improve continuously.")],
     desc="Startupxo designs and builds web, mobile and AI-powered products for Nordic companies.")
 
-PAGES["managed-services"] = dict(title=f"Managed Services · {NAME}",
+PAGES["managed-services"] = dict(title=f"Managed AI, data and cloud services · {NAME}",
     desc="Managed AI agents, data platforms and sovereign cloud for Danish and Nordic companies, for a fixed monthly fee. Monitoring, support, EU AI Act and NIS2 evidence and continuous improvement.",
     sections=[
     dict(t="head", eyebrow="Managed Services", h="We run your AI, data and cloud, so your team doesn't have to",
@@ -315,7 +315,7 @@ PAGES["managed-services"] = dict(title=f"Managed Services · {NAME}",
     ]),
 ])
 
-PAGES["industries"] = dict(title=f"Industries · {NAME}", desc="Startupxo brings AI, data and cloud expertise to financial services, retail, logistics, energy, healthcare and the public sector.", sections=[
+PAGES["industries"] = dict(title=f"Industries we serve: AI, data and cloud · {NAME}", desc="Startupxo brings AI, data and cloud expertise to financial services, retail, logistics, energy, healthcare and the public sector.", sections=[
     dict(t="head", eyebrow="Industries", h="Industries", p="Every industry has its own rules, risks and opportunities for AI. We bring that knowledge to every engagement."),
     dict(t="cards", cols=3, items=[
         ("01", "Banking, Financial Services & Insurance", "AI agents for claims and onboarding, fraud detection and compliance-ready data.", [], None),
@@ -331,7 +331,7 @@ PAGES["industries"] = dict(title=f"Industries · {NAME}", desc="Startupxo brings
     dict(t="workwithus"),
 ])
 
-PAGES["software-and-systems"] = dict(title=f"Platforms · {NAME}", desc="The platforms Startupxo works with: Microsoft, Salesforce, SAP, ServiceNow, Databricks, AWS and Google Cloud.", sections=[
+PAGES["software-and-systems"] = dict(title=f"Platforms we work with · {NAME}", desc="The platforms Startupxo works with: Microsoft, Salesforce, SAP, ServiceNow, Databricks, AWS and Google Cloud.", sections=[
     dict(t="head", eyebrow="Platforms", h="Platforms we work with", p="We are vendor-neutral and choose the platform that fits your business, your data and your budget."),
     dict(t="split", h="The right platform for each job",
          p=["From AI agents and data platforms to CRM, ERP and cloud, we know the platforms that power modern Nordic companies.",
@@ -349,7 +349,7 @@ PAGES["software-and-systems"] = dict(title=f"Platforms · {NAME}", desc="The pla
     dict(t="workwithus"),
 ])
 
-PAGES["about-us"] = dict(title=f"About · {NAME}", desc="Startupxo is a Copenhagen-based technology and consulting firm helping companies become AI-native.", sections=[
+PAGES["about-us"] = dict(title=f"About us: AI consultancy in Copenhagen · {NAME}", desc="Startupxo is a Copenhagen-based technology and consulting firm helping companies become AI-native.", sections=[
     dict(t="head", eyebrow="About us", h="A Copenhagen technology and consulting firm, built around people", social=True,
          p="We help companies become AI-native: practical, responsible and focused on the people who use the technology every day."),
     dict(t="split", h="Rooted in Copenhagen's tech community",
@@ -374,7 +374,7 @@ PAGES["privacy"] = dict(title=f"Privacy & cookies · {NAME}", desc="How Startupx
     dict(t="privacy"),
 ])
 
-PAGES["contact"] = dict(title=f"Contact · {NAME}", footer_cta=True, sections=[
+PAGES["contact"] = dict(title=f"Contact us: book an AI intro call · {NAME}", desc="Talk to Startupxo about AI agents, AI-ready data or sovereign cloud. Book a free 30-minute intro call, email info@startupxo.dk or message us on LinkedIn.", footer_cta=True, sections=[
     dict(t="contact"),
 ])
 
