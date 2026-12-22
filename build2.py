@@ -295,8 +295,7 @@ def render(s, link, idx):
     if t == "plans":
         cards = ""
         for name, tag, d, bl, pop in s["items"]:
-            badge = '<span class="badge">Most chosen</span>' if pop else ""
-            cards += f'<div class="card plan{" blue" if pop else ""}">{badge}<h3>{E(name)}</h3><span class="meta">{E(tag)}</span><p>{E(d)}</p>{ticks(bl)}<p class="price">Fixed monthly fee</p><a class="btn" {book_attrs(link, "plan_" + name.lower())}>Get a quote</a></div>'
+            cards += f'<div class="card plan{" blue" if pop else ""}"><h3>{E(name)}</h3><span class="meta">{E(tag)}</span><p>{E(d)}</p>{ticks(bl)}<p class="price">Fixed monthly fee</p><a class="btn" {book_attrs(link, "plan_" + name.lower())}>Get a quote</a></div>'
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["intro"])}</p></div><div class="cards plans">{cards}</div></div></section>'
     if t == "faq":
         qs = "".join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in s["items"])
