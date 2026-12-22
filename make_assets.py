@@ -1,49 +1,73 @@
 """Make the static brand files in static/ (favicons, default share image).
 Run once when the logo changes: python3 -I make_assets.py
-build2.py copies everything in static/ into the site root."""
+build2.py copies everything in static/ into the site root. Fonts: fonts/ (Space Grotesk and DM Sans, SIL Open Font License)."""
 import os
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "static")
 os.makedirs(OUT, exist_ok=True)
-DARK, ORANGE, CREAM = "#140E0B", "#FF6A1A", "#FBF1E8"
-BOLD = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
-REG = "/usr/share/fonts/opentype/inter/Inter-Regular.otf"
+BLUE, INK, PAPER, MUTED = "#3247EE", "#15181F", "#FAFAF9", "#565B67"
 
-SVG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#140E0B"/>'
-       '<path d="M31 14H12v36h19M33 14h19v36H33" fill="none" stroke="#FF6A1A" stroke-width="3"/>'
-       '<text x="32" y="41" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#FBF1E8" text-anchor="middle">xo</text></svg>\n')
+
+def font(name, size, weight):
+    f = ImageFont.truetype(os.path.join(HERE, "fonts", name + ".ttf"), size)
+    axes = f.get_variation_axes()
+    f.set_variation_by_axes([weight if a["maximum"] >= 700 else max(a["minimum"], min(a["maximum"], size)) for a in axes])
+    return f
+
+
+def tight(d, xy, text, f, fill, track):
+    """Draw text with letter spacing (track in em); returns the x where it ends."""
+    x, y = xy
+    for i, c in enumerate(text):
+        d.text((x, y), c, font=f, fill=fill, anchor="ls")
+        x += f.getlength(text[i:i + 2]) - f.getlength(text[i + 1:i + 2]) + track * f.size
+    return x
+
+
+SVG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#3247EE"/>'
+       '<path d="M11 23 29 43M29 23 11 43" stroke="#fff" stroke-width="7" fill="none"/>'
+       '<circle cx="43" cy="33" r="9" stroke="#fff" stroke-width="7" fill="none"/></svg>\n')
 open(os.path.join(OUT, "favicon.svg"), "w").write(SVG)
 
 
 def icon(size):
-    s = size / 64
-    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    n = 1024
+    s = n / 64
+    im = Image.new("RGB", (n, n), BLUE)
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, size - 1, size - 1], radius=12 * s, fill=DARK)
-    w = max(1, round(3 * s))
-    for pts in ([(31, 14), (12, 14), (12, 50), (31, 50)], [(33, 14), (52, 14), (52, 50), (33, 50)]):
-        d.line([(x * s, y * s) for x, y in pts], fill=ORANGE, width=w, joint="curve")
-    f = ImageFont.truetype(BOLD, round(22 * s))
-    d.text((32 * s, 41 * s), "xo", font=f, fill=CREAM, anchor="ms")
-    return im
+    for a, b in (((11, 23), (29, 43)), ((29, 23), (11, 43))):
+        d.line([(a[0] * s, a[1] * s), (b[0] * s, b[1] * s)], fill="white", width=round(7 * s))
+    r = 12.5
+    d.ellipse([(43 - r) * s, (33 - r) * s, (43 + r) * s, (33 + r) * s], outline="white", width=round(7 * s))
+    return im.resize((size, size), Image.LANCZOS)
 
 
-icon(180).convert("RGB").save(os.path.join(OUT, "apple-touch-icon.png"))
+icon(180).save(os.path.join(OUT, "apple-touch-icon.png"))
 icon(512).save(os.path.join(OUT, "icon-512.png"))
 icon(256).save(os.path.join(OUT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
 
 # 1200x630 default share image for pages without their own photo
 W, H = 1200, 630
-im = Image.new("RGB", (W, H), DARK)
+im = Image.new("RGB", (W, H), PAPER)
 d = ImageDraw.Draw(im)
-im.paste(icon(140), (90, 90), icon(140))
-d.text((90, 330), "startup", font=ImageFont.truetype(BOLD, 96), fill=CREAM)
-x = 90 + d.textlength("startup", font=ImageFont.truetype(BOLD, 96))
-d.text((x, 330), "xo", font=ImageFont.truetype(BOLD, 96), fill=ORANGE)
-d.text((90, 460), "AI agents, AI-ready data and sovereign cloud", font=ImageFont.truetype(REG, 40), fill=CREAM)
-d.text((90, 512), "for Danish and Nordic companies", font=ImageFont.truetype(REG, 40), fill=CREAM)
-d.rectangle([0, H - 12, W, H], fill=ORANGE)
+x = tight(d, (72, 112), "startup", font("SpaceGrotesk", 52, 400), INK, -.05)
+x = tight(d, (x + 6, 112), "xo", font("SpaceGrotesk", 52, 700), INK, -.05)
+tight(d, (x, 112), ".", font("SpaceGrotesk", 52, 700), BLUE, 0)
+big = font("SpaceGrotesk", 128, 500)
+tight(d, (68, 300), "Make your", big, INK, -.055)
+x = tight(d, (68, 430), "next move ", big, INK, -.055)
+tight(d, (x - 6, 430), "matter.", big, BLUE, -.055)
+disc = Image.new("L", (880, 880), 0)
+ImageDraw.Draw(disc).ellipse([0, 0, 879, 879], fill=255)
+im.paste(BLUE, (916, 64), disc.resize((220, 220), Image.LANCZOS))
+arrow = Image.new("L", (880, 880), 0)
+ad = ImageDraw.Draw(arrow)
+for pts in ([(300, 580), (570, 310)], [(320, 300), (580, 300), (580, 560)]):
+    ad.line(pts, fill=255, width=38, joint="curve")
+im.paste("white", (916, 64), arrow.resize((220, 220), Image.LANCZOS))
+d.line([(72, 498), (1128, 498)], fill="#D3D6DE", width=2)
+d.text((72, 560), "AI agents, AI-ready data and sovereign cloud for Nordic companies", font=font("DMSans", 31, 400), fill=MUTED, anchor="ls")
 im.save(os.path.join(OUT, "og-default.png"), optimize=True)
 print("ok", sorted(os.listdir(OUT)))

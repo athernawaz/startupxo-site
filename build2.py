@@ -29,7 +29,7 @@ if(get()==='yes')load();
 document.addEventListener('DOMContentLoaded',function(){if(!get())open();});
 return {set:set,open:open};})();</script>"""
 COOKIE_BAR = """<div id="cookie-bar" class="cookie-bar" role="dialog" aria-label="Cookie choice" hidden><p>We use Google Analytics cookies to understand how visitors use our site, but only if you allow it. <a href="/privacy/">Read more</a></p><div class="actions"><button class="btn ghost plain" type="button" onclick="sxoConsent.set('no')">Decline</button><button class="btn plain" type="button" onclick="sxoConsent.set('yes')">Accept</button></div></div>"""
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#140E0B">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#FAFAF9">'
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blog.css")).read()
 import hashlib
 CSSV = hashlib.md5(CSS.encode()).hexdigest()[:8]
@@ -52,22 +52,22 @@ def nav(link, cur):
 <button class="burger" type="button" aria-label="Open menu" onclick="this.closest('.top').classList.toggle('open')">Menu</button>
 <nav class="nav" aria-label="Main"><ul class="menu">
 <li class="has-sub"><a href="{link("services")}"{ac("services")}>Services</a><ul class="sub">{svc_sub}</ul></li>
-<li><a href="{link("managed-services")}"{ac("managed-services")}>Managed Services</a></li>
-<li><a href="{link("scorecard")}"{ac("scorecard")}>AI Scorecard</a></li>
+<li><a href="{link("managed-services")}"{ac("managed-services")}>Managed services</a></li>
+<li><a href="{link("scorecard")}"{ac("scorecard")}>AI scorecard</a></li>
 <li><a href="{link("industries")}"{ac("industries")}>Industries</a></li>
-<li><a href="{link("about-us")}"{ac("about-us")}>About Us</a></li>
-{f'<li><a href="{link("blog")}"' + (' aria-current="page"' if cur.startswith("blog") else "") + '>Blog</a></li>' if blog.POSTS else ""}
-<li><a class="btn" {book_attrs(link, "nav")}>Book a call</a></li>
+<li><a href="{link("about-us")}"{ac("about-us")}>About us</a></li>
+{f'<li><a href="{link("blog")}"' + (' aria-current="page"' if cur.startswith("blog") else "") + '>Insights</a></li>' if blog.POSTS else ""}
+<li><a class="btn" {book_attrs(link, "nav")}>Let's talk</a></li>
 </ul></nav></div></header>'''
 
 def footer(link):
-    return f'''<section class="dark fcta"><span class="tri"></span><div class="wrap"><h2>Ready to put AI to work?</h2><p class="lead">Tell us where you are today. We reply within two working days.</p><a class="btn" {book_attrs(link, "footer")}>Book a free intro call</a></div></section>
+    return f'''<section class="fcta"><div class="wrap"><div class="say"><span class="eyebrow">Your next chapter</span><h2>Good change starts with a conversation.</h2><p>Tell us where you are. Let's work out what comes next.</p></div><div class="go"><a class="btn" {book_attrs(link, "footer")}>Book a free intro call</a><p>30 minutes. No slides. No obligation.</p></div></div></section>
 <footer><div class="wrap">
 <div class="cols">
-<div><a class="brand" href="{link("home")}" aria-label="{NAME} home"><span class="logo"><span class="l1">startup</span><span class="l2">xo</span></span></a><p style="margin-top:14px;max-width:32ch">AI agents, AI-ready data and sovereign cloud for Nordic companies. Copenhagen, Denmark · CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
-<div><h4>Company</h4><ul><li><a href="{link("about-us")}">About Us</a></li><li><a href="{link("industries")}">Industries</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
-<div><h4>Explore</h4><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li>{f'<li><a href="{link("blog")}">Blog</a></li>' if blog.POSTS else ""}</ul></div>
-<div><h4>General</h4><ul><li><a href="{link("privacy")}">Privacy &amp; cookies</a></li><li><a href="#" onclick="sxoConsent.open();return false">Cookie settings</a></li><li><a href="{link("contact")}">Contact Us</a></li></ul></div>
+<div><a class="brand" href="{link("home")}" aria-label="{NAME} home"><span class="logo"><span class="l1">startup</span><span class="l2">xo</span></span></a><p style="margin-top:14px;max-width:32ch">People-first thinking. Technology that moves you forward.<br>Copenhagen, Denmark<br>CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
+<div><h4>Company</h4><ul><li><a href="{link("about-us")}">About us</a></li><li><a href="{link("industries")}">Industries</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
+<div><h4>Explore</h4><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li>{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
+<div><h4>General</h4><ul><li><a href="{link("privacy")}">Privacy &amp; cookies</a></li><li><a href="#" onclick="sxoConsent.open();return false">Cookie settings</a></li><li><a href="{link("contact")}">Contact us</a></li></ul></div>
 </div>
 <div class="base"><span>© 2026 {NAME}</span><span class="social"><a href="https://x.com/StartupXo" target="_blank" rel="noopener">X</a> <a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></span></div>
 </div></footer>'''
@@ -105,17 +105,10 @@ def visual(kind):
     return (f'<figure><div class="visual"><img src="{src}" alt="{E(alt)}" data-credit="Photo: {E(who)} / Unsplash" loading="lazy" decoding="async" onerror="this.remove()"></div>'
             f'</figure>')
 VIS_I = [0]
-HERO_ALT = "Illustration: a doorway shaped like the Startupxo logo opens from a Copenhagen canal at night, to a bridge at dawn, to a bright horizon"
-def hero_photo():
-    """Silent 12 s loop. Without JavaScript, or with reduced motion on, visitors see the still poster."""
-    return (f'<figure class="hero-photo"><video id="hero-loop" muted loop playsinline preload="none" width="1080" height="1350" poster="/whats-next.webp" role="img" aria-label="{E(HERO_ALT)}">'
-            '<source src="/whats-next.webm" type="video/webm"><source src="/whats-next.mp4" type="video/mp4"></video>'
-            '<button type="button" class="hero-pause" id="hero-pause" aria-label="Pause animation" hidden></button></figure>'
-            "<script>(function(){var v=document.getElementById('hero-loop'),b=document.getElementById('hero-pause');if(!v||!b)return;"
-            "function s(){b.classList.toggle('paused',v.paused);b.setAttribute('aria-label',v.paused?'Play animation':'Pause animation')}"
-            "v.muted=true;v.addEventListener('play',s);v.addEventListener('pause',s);b.addEventListener('click',function(){v.paused?v.play():v.pause()});b.hidden=false;s();"
-            "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var p=v.play();if(p)p.catch(s)}})();</script>")
-PRIVACY = '''<section class="dark head"><span class="tri"></span><div class="wrap"><span class="eyebrow">Privacy</span><h1>Privacy &amp; cookies</h1><p class="lead">Last updated 18 December 2026</p></div></section>
+HERO_DISC = ('<div class="hero-disc" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">'
+             '<path pathLength="1" d="M14 86 84 16"/><path class="head" pathLength="1" d="M20 14H86V80"/></svg></div>')
+STAR = '<li class="star" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2 4.2 19.8"/></svg></li>'
+PRIVACY = '''<section class="head"><div class="wrap"><span class="eyebrow">Privacy</span><h1>Privacy &amp; cookies</h1><p class="lead">Last updated 18 December 2026</p></div></section>
 <section><div class="wrap"><article class="prose">
 <h2>Who we are</h2><p>Startupxo (CVR 39585227), Copenhagen, Denmark, is responsible for the personal data processed on startupxo.dk.</p>
 <h2>What we collect</h2><p>If you ask for the detailed report of our AI Readiness Scorecard, we store your name, work email, and, if you give them, your company and job title, together with your answers and score. We use them to follow up on your result, to offer you a call about it, and to tell you about our services if you agreed to that. The data is stored with Cloudflare in the EU, kept for up to two years after our last contact, and deleted sooner if you ask. The legal basis is your consent, which you can withdraw at any time.</p><p>If you email us at info@startupxo.dk or sales@startupxo.dk, we receive your name, email address and message, and we use them only to answer you. Our email is delivered through Cloudflare (Email Routing) and stored in Gmail (Google). If you contact us on LinkedIn or X, those platforms process your messages under their own privacy policies, and we use your details only to answer you.</p>
@@ -167,18 +160,24 @@ def ticks(items):
 def render(s, link, idx):
     t = s["t"]; alt = ' class="alt"' if idx % 2 == 1 else ""
     if t == "hero":
-        btns = "".join(f'<a class="btn{"" if pri else " ghost"}" {btn_href(link, k, "hero")}>{E(l)}</a>' for l, k, pri in s["buttons"])
-        return f'<section class="dark hero"><div class="wrap herogrid"><div class="herocopy"><span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p><div class="actions">{btns}</div></div>{hero_photo()}</div></section>'
+        (l1, k1, _), (l2, k2, _) = s["buttons"]
+        strip = STAR.join(f'<li><a href="{link(k)}">{E(l)}</a></li>' for l, k in s["strip"])
+        return (f'<section class="hero"><div class="wrap"><div class="hero-meta"><span>{E(s["eyebrow"])}</span><span>{E(s["place"])}</span></div>'
+                f'<div class="hero-main"><h1>{E(s["h"]).replace(chr(10), "<br>")} <em>{E(s["accent"])}</em></h1>{HERO_DISC}</div>'
+                f'<div class="hero-foot"><div class="say"><span class="eyebrow">{E(s["kicker"])}</span><p class="lead">{E(s["p"])}</p></div>'
+                f'<div class="go"><a class="btn" {btn_href(link, k1, "hero")}>{E(l1)}</a><a class="textlink" {btn_href(link, k2, "hero")}>{E(l2)}</a></div>'
+                f'<p class="pov">{E(s["pov"][0])} <b>{E(s["pov"][1])}</b></p></div></div></section>'
+                f'<nav class="strip" aria-label="Main services"><div class="wrap"><ul>{strip}</ul></div></nav>')
     if t == "head":
         extra = ""
         if s.get("p2"): extra += f'<p class="lead">{E(s["p2"])}</p>'
         if s.get("button"): extra += f'<div class="actions"><a class="btn" {btn_href(link, s["button"][1], "head")}>{E(s["button"][0])}</a></div>'
-        if s.get("social"): extra += '<div class="social"><span>Follow Us</span><a href="https://x.com/StartupXo" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></div>'
+        if s.get("social"): extra += '<div class="social"><span>Follow us</span><a href="https://x.com/StartupXo" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></div>'
         p = f'<p class="lead">{E(s["p"])}</p>' if s.get("p") else ""
         copy = f'<span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1>{p}{extra}'
         ic = head_icon(CUR[0])
-        if ic: return f'<section class="dark head"><span class="tri"></span><div class="wrap with-icon"><div>{copy}</div>{ic}</div></section>'
-        return f'<section class="dark head"><span class="tri"></span><div class="wrap">{copy}</div></section>'
+        if ic: return f'<section class="head"><div class="wrap with-icon"><div>{copy}</div>{ic}</div></section>'
+        return f'<section class="head"><div class="wrap">{copy}</div></section>'
     if t == "split":
         eb = f'<span class="eyebrow">{E(s["eyebrow"])}</span>' if s.get("eyebrow") and s.get("eyebrow") != s.get("h") else ""
         ps = "".join(f"<p>{E(x)}</p>" for x in s["p"])
@@ -192,15 +191,15 @@ def render(s, link, idx):
         return f'<section{alt}><div class="wrap split"><div class="txt"><h2>{E(s["h"])}</h2>{intro}{bl}{bt}</div>{visual("shape")}</div></section>'
     if t == "phases":
         items = "".join(f'<div class="phase"><h3>{E(h)}</h3>{ticks(l)}</div>' for h, l in s["items"])
-        lk = f'<div class="actions" style="margin-top:28px"><a class="btn ghost" href="{link(s["link"][1])}">{E(s["link"][0])}</a></div>' if s.get("link") else ""
-        return f'<section{alt}><div class="wrap"><p class="phases-intro">{E(s["intro"])}</p><div class="phases">{items}</div>{lk}</div></section>'
+        lk = f'<div class="actions" style="margin-top:44px"><a class="btn ghost" href="{link(s["link"][1])}">{E(s["link"][0])}</a></div>' if s.get("link") else ""
+        return f'<section class="night"><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"]).replace(chr(10), "<br>")}</h2><p>{E(s["intro"])}</p></div><div class="phases">{items}</div>{lk}</div></section>'
     if t == "svcblocks":
         out = ""
         for n, eb, h, d, bl, k in s["items"]:
-            out += f'<div class="svcblock"><div class="txt"><span class="num">{n}</span><span class="eyebrow">{E(eb)}</span><h2>{E(h)}</h2><p>{E(d)}</p>{ticks(bl)}<div class="actions"><a class="btn" href="{link(k)}">Get started</a></div></div>{visual("shape")}</div>'
-        return f'<section{alt}><div class="wrap">{out}</div></section>'
+            out += f'<div class="svcblock"><div class="txt"><span class="eyebrow">{E(eb)}</span><h3>{E(h)}</h3><p>{E(d)}</p>{ticks(bl)}<div class="actions"><a class="btn" href="{link(k)}">Explore this service</a></div></div>{visual("shape")}</div>'
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><div>{out}</div></div></section>'
     if t == "statement":
-        return f'<section class="dark statement"><span class="tri"></span><div class="wrap"><p class="big">{E(s["text"])}</p><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div></section>'
+        return f'<section class="statement{" alt" if alt else ""}"><div class="wrap"><p class="big">{E(s["text"])}</p><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div></section>'
     if t == "highlight":
         return f'<section{alt} class="highlight"><div class="wrap"><div class="sec-intro" style="margin:0"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["label"])}</p></div><div class="big">{E(s["num"])}</div></div></section>'.replace(f'<section{alt} class="highlight">', f'<section class="highlight{" alt" if alt else ""}">')
     if t == "partners":
@@ -217,21 +216,19 @@ def render(s, link, idx):
             cards += f'<div class="card"><span class="n">{n}</span><h3>{E(h)}</h3>{dd}{ticks(bl) if bl else ""}{more}</div>'
         return f'<section{alt}><div class="wrap">{head}<div class="cards">{cards}</div></div></section>'
     if t == "stat":
-        return f'<section class="dark stat-band"><span class="tri"></span><div class="wrap"><span class="big">{E(s["num"])}</span><span class="lbl">{E(s["label"])}</span></div></section>'
+        return f'<section class="stat-band"><div class="wrap"><span class="big">{E(s["num"])}</span><span class="lbl">{E(s["label"])}</span></div></section>'
     if t == "logos":
         lg = "".join(f'<h3 class="logos-h">{E(g)}</h3><ul class="logos">' + "".join(f"<li>{logo_svg(f)}<span>{E(n)}</span></li>" for n, f in items) + "</ul>" for g, items in s["groups"])
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div>{lg}</div></section>'
-    if t == "workwithus":
-        return f'<section class="band{" alt" if alt else ""}"><div class="wrap"><div><span class="eyebrow">Work with us</span><h2>Have a project in mind? Let’s talk.</h2></div><a class="btn" {book_attrs(link, "band")}>Book a free intro call</a></div></section>'
     if t == "journey":
-        st = "".join(f'<div class="jstep"><span class="n">STEP {i+1:02d}</span><h3>{E(h)}</h3><p>{E(d)}</p></div>' for i, (h, d) in enumerate(s["items"]))
+        st = "".join(f'<div class="jstep"><span class="n">Step {i+1}</span><h3>{E(h)}</h3><p>{E(d)}</p></div>' for i, (h, d) in enumerate(s["items"]))
         cl = f'<p class="jclose">{E(s["close"])}</p>' if s.get("close") else ""
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="journey">{st}</div>{cl}</div></section>'
     if t == "glance":
         g = "".join(f'<div><strong>{phx(E(n))}</strong><h3>{E(h)}</h3><p>{E(d)}</p></div>' for n, h, d in s["items"])
-        return f'<section class="dark"><span class="tri"></span><div class="wrap"><div class="sec-intro"><span class="eyebrow">At a Glance</span><h2>{NAME} at a glance</h2></div><div class="glance">{g}</div></div></section>'
+        return f'<section class="night"><div class="wrap"><div class="sec-intro"><span class="eyebrow">At a glance</span><h2>{NAME} at a glance</h2></div><div class="glance">{g}</div></div></section>'
     if t == "missionvision":
-        return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="mv"><div><span class="eyebrow">Our Mission</span><p>{E(s["mission"])}</p></div><div><span class="eyebrow">Our Vision</span><p>{E(s["vision"])}</p></div></div></div></section>'
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="mv"><div><span class="eyebrow">Our mission</span><p>{E(s["mission"])}</p></div><div><span class="eyebrow">Our vision</span><p>{E(s["vision"])}</p></div></div></div></section>'
     if t == "pillars":
         c = "".join(f'<div class="card"><span class="n">0{i+1}</span><h3>{E(h)}</h3><p>{E(d)}</p></div>' for i, (h, d) in enumerate(s["items"]))
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="cards">{c}</div></div></section>'
@@ -251,7 +248,7 @@ def render(s, link, idx):
         acts = (f'<a class="btn" {book_attrs(link, "contact")}>Book a free intro call</a><a class="btn ghost" href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">Message us on LinkedIn</a>'
                 if BOOKING_URL else
                 '<a class="btn" href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener" onclick="if(window.gtag)gtag(\'event\',\'book_call_click\',{location:\'contact_linkedin\'})">Message us on LinkedIn</a>')
-        return f'''<section class="dark head"><span class="tri"></span><div class="wrap"><span class="eyebrow">Contact</span><h1>Let's talk about where AI can help you</h1><p class="lead">A free, no-obligation intro call about a project or a managed service. Tell us about your situation and we'll suggest a practical first step.</p></div></section>
+        return f'''<section class="head"><div class="wrap"><span class="eyebrow">Contact</span><h1>Let's talk about where AI can help you</h1><p class="lead">A free, no-obligation intro call about a project or a managed service. Tell us about your situation and we'll suggest a practical first step.</p></div></section>
 <section><div class="wrap contact-grid">
 <div class="info"><h2>Reach us</h2><dl>
 <div><dt>General</dt><dd><a href="mailto:info@startupxo.dk">info@startupxo.dk</a></dd></div>
@@ -265,8 +262,8 @@ def render(s, link, idx):
 </div></section>'''
     if t == "trends":
         cards = ""
-        for h, d, stat, src, k in s["items"]:
-            cards += (f'<div class="card trend"><h3>{E(h)}</h3><p>{E(d)}</p><p class="stat">{E(stat)} <a href="{src}" target="_blank" rel="noopener">Source</a></p>'
+        for i, (h, d, stat, src, k) in enumerate(s["items"]):
+            cards += (f'<div class="card trend{" blue" if i == 1 else ""}"><h3>{E(h)}</h3><p>{E(d)}</p><p class="stat">{E(stat)} <a href="{src}" target="_blank" rel="noopener">Source</a></p>'
                       f'<a class="more" href="{link(k)}">How we help</a></div>')
         src = f' <a href="{s["intro_src"]}" target="_blank" rel="noopener">Source: Statistics Denmark via The Copenhagen Post</a>' if s.get("intro_src") else ""
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["intro"])}{src}</p></div><div class="cards">{cards}</div></div></section>'
@@ -285,7 +282,7 @@ def render(s, link, idx):
         cards = ""
         for name, tag, d, bl, pop in s["items"]:
             badge = '<span class="badge">Most chosen</span>' if pop else ""
-            cards += f'<div class="card plan{" pop" if pop else ""}">{badge}<h3>{E(name)}</h3><span class="meta">{E(tag)}</span><p>{E(d)}</p>{ticks(bl)}<p class="price">Fixed monthly fee</p><a class="btn{"" if pop else " ghost"}" {book_attrs(link, "plan_" + name.lower())}>Get a quote</a></div>'
+            cards += f'<div class="card plan{" blue" if pop else ""}">{badge}<h3>{E(name)}</h3><span class="meta">{E(tag)}</span><p>{E(d)}</p>{ticks(bl)}<p class="price">Fixed monthly fee</p><a class="btn" {book_attrs(link, "plan_" + name.lower())}>Get a quote</a></div>'
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["intro"])}</p></div><div class="cards plans">{cards}</div></div></section>'
     if t == "faq":
         qs = "".join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in s["items"])
@@ -324,7 +321,7 @@ def render(s, link, idx):
     if t == "post":
         return blog.render_post(s["post"], link)
     if t == "latest":
-        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">From the blog</span><h2>Latest insights</h2><p>Nordic startups, AI and product management, every week.</p></div>{blog.render_list(blog.POSTS, link, limit=3)}<div class="actions" style="margin-top:28px"><a class="btn ghost" href="{link("blog")}">All posts</a></div></div></section>'
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">Ideas to move you forward</span><h2>A fresh perspective</h2><p>Nordic startups, AI and product management, every week.</p></div>{blog.render_list(blog.POSTS, link, limit=3)}<div class="actions" style="margin-top:28px"><a class="btn ghost" href="{link("blog")}">All insights</a></div></div></section>'
     raise ValueError(t)
 
 SC_JS = r"""(function(){var D=JSON.parse(document.getElementById("sc-data").textContent),f=document.getElementById("sc-form"),lf=document.getElementById("sc-lead"),R=document.getElementById("sc-result"),P=document.getElementById("sc-report"),started=false,res=null;
@@ -419,7 +416,7 @@ window.addEventListener("hashchange",show);show();})();
 prev = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Startupxo Site Preview</title>
-<meta name="claude:search" content="A clickable preview of the Startupxo company website: home, services, industries, products, about, contact and blog pages. Switch pages with the top menu. Clean corporate layout with a dark hero, blue accent and card grids.">
+<meta name="claude:search" content="A clickable preview of the Startupxo company website: home, services, industries, products, about, contact and blog pages. Switch pages with the top menu. Clean corporate layout on off-white, with one strong blue, large headlines and joined card grids.">
 <meta name="claude:viewport-fit-sides" content="cover">
 {FONTS}
 <style>{CSS}</style>

@@ -1,6 +1,6 @@
 /* Motion icons for page headers. build2.py inlines this only on pages that show one.
    Amber (--accent-human) always means a person: judgment, approval or ownership. */
-.head-icon { --ink-primary:#FBF1E8; --accent-sovereign:#6FB5A8; --accent-human:#E08A4C; --stroke-subtle:rgba(251,241,232,.26); --on-accent:#140E0B }
+.head-icon { --ink-primary:#15181F; --accent-sovereign:#3247EE; --accent-human:#D97736; --stroke-subtle:rgba(21,24,31,.2); --on-accent:#FFFFFF }
 section.head .wrap.with-icon { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:56px; align-items:center }
 section.head .with-icon > div:first-of-type { display:grid; gap:22px; min-width:0 }
 .head-icon { --sxo-size:clamp(150px,16vw,200px) }
