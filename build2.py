@@ -505,7 +505,7 @@ nf = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found · {NAME}</title><meta name="robots" content="noindex">
 {FONTS}<link rel="stylesheet" href="/styles.css?v={CSSV}"></head>
-<body>{nav(lambda k: path_of(k), "404")}<main><section><div class="wrap"><div class="sec-intro"><h1>Page not found</h1><p>The page you are looking for has moved or does not exist.</p><p><a class="btn" href="/">Go to the home page</a> <a class="btn ghost" href="/services/">See our services</a> <a class="btn ghost" href="/blog/">Read the blog</a></p></div></div></section></main>{footer(lambda k: path_of(k))}</body></html>
+<body>{nav(lambda k: path_of(k), "404")}<main><section><div class="wrap"><div class="sec-intro"><h1>Page not found</h1><p>The page you are looking for has moved or does not exist.</p><div class="actions"><a class="btn" href="/">Go to the home page</a> <a class="btn ghost" href="/services/">See our services</a> <a class="btn ghost" href="/blog/">Read the blog</a></div></div></div></section></main>{footer(lambda k: path_of(k))}</body></html>
 '''
 open(os.path.join(SITE, "404.html"), "w").write(nf)
 for k in ORDER: PAGES[k]["_path"] = path_of(k)
