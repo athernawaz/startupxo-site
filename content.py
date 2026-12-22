@@ -69,7 +69,8 @@ PAGES["home"] = dict(title=f"{NAME} · AI agents, data and cloud for Nordic comp
              ["One fixed monthly fee per plan", "Monitoring, support and monthly reporting", "Continuous improvement and new use cases"], "managed-services"),
          ]),
     dict(t="svcblocks", eyebrow="What we help you do", h="From what's possible to what makes a difference",
-         p="Three connected practices. One shared goal: move your business forward, with confidence.", items=[
+         p="Three connected practices. One shared goal: move your business forward, with confidence.",
+         scenes={"01": "reviewer", "03": "keeper obsidian"}, items=[
         ("01", "AI agents & automation", "Put AI agents to work on the tasks that slow your teams down",
          "We find the workflows where agents pay off, build them on your existing tools, and keep a named person accountable for every decision.",
          ["Process discovery: where agents create value, and where they don't", "Agents for customer service, finance, HR and operations", "Microsoft Copilot, Salesforce Agentforce and custom agents", "Human-in-the-loop design, monitoring and cost control"], "digital-transformation"),
@@ -115,12 +116,15 @@ PAGES["services"] = dict(title=f"AI, data and cloud services for Nordic companie
              ("Cloud and business platforms", [("Microsoft Azure", "azure"), ("Microsoft 365 Copilot", "copilot"), ("Salesforce", "salesforce"), ("SAP", "sap"), ("AWS", "aws"), ("Google Cloud", "google-cloud")]),
              ("AI platforms and models", [("OpenAI", "openai"), ("Anthropic Claude", "claude"), ("Google Gemini", "gemini"), ("Mistral AI", "mistral"), ("Meta Llama", "meta"), ("Hugging Face", "hugging-face")]),
          ]),
-    dict(t="managedband", dark="glow", h="Want us to run it for you?", p="Every practice is also available as a managed service with a fixed monthly fee."),
+    dict(t="managedband", dark="glow", scene="watch", h="Want us to run it for you?", p="Every practice is also available as a managed service with a fixed monthly fee."),
 ])
+
+# Motion illustration in the page header (see scene() in build2.py)
+SVC_SCENES = {"digital-transformation": "reviewer", "data-and-ai": "architect", "cloud-computing": "keeper"}
 
 def svc_page(key, title, intro, s1h, s1p, why_h, why_intro, why, offer_h, offer_intro, offers, stat, j_h, journey, j_close=None, extra=None, desc=None):
     secs = [
-        dict(t="head", eyebrow="Service", h=title, p=intro[0], p2=intro[1]),
+        dict(t="head", eyebrow="Service", h=title, p=intro[0], p2=intro[1], scene=SVC_SCENES.get(key)),
         dict(t="split", h=s1h, p=s1p, visual="shape"),
         dict(t="bullets_split", h=why_h, intro=why_intro, bullets=why, button=("Talk to us", "contact")),
     ]
@@ -279,7 +283,7 @@ svc_page("custom-development", "Custom Software & Products",
 PAGES["managed-services"] = dict(title=f"Managed AI, data and cloud services · {NAME}",
     desc="Managed AI agents, data platforms and sovereign cloud for Danish and Nordic companies, for a fixed monthly fee. Monitoring, support, EU AI Act and NIS2 evidence and continuous improvement.",
     sections=[
-    dict(t="head", eyebrow="Managed Services", h="We run your AI, data and cloud, so your team doesn't have to",
+    dict(t="head", scene="watch", eyebrow="Managed Services", h="We run your AI, data and cloud, so your team doesn't have to",
          p="Go-live is where the real work starts. Agents drift, data breaks, cloud bills grow and regulators ask for evidence. Our managed services keep everything running, safe and improving, for one fixed monthly fee.",
          button=("Book a free intro call", "book")),
     dict(t="cards", h="What we can manage for you", intro="Pick one area or combine them. We can take over systems we built, or systems built by you or another partner after a handover check.", cols=3, items=[
@@ -365,7 +369,7 @@ PAGES["about-us"] = dict(title=f"About us: AI consultancy in Copenhagen · {NAME
     dict(t="split", eyebrow="Our commitment", h="Long-term partners, not one-off projects",
          p=["We build lasting relationships. We work proactively, share what we know and measure ourselves on your results.",
             "We are honest about what AI can and cannot do, and we design every solution around the people who will use it."],
-         button=("Work with us", "contact"), visual="shape", flip=True),
+         button=("Work with us", "contact"), scene="workshop", flip=True),
     dict(t="missionvision", h="Mission and vision",
          mission="To help companies put AI to work in ways that are useful, responsible and built around people.",
          vision="A Nordic business landscape where every company, not just the largest, benefits from AI."),
@@ -416,7 +420,7 @@ SCORECARD = dict(
 PAGES["scorecard"] = dict(title=f"Free AI Readiness Scorecard · {NAME}",
     desc="How ready is your company for AI? Answer 10 questions in about 5 minutes and get your score, your weakest area and three next steps. Free, from Startupxo.",
     sections=[
-    dict(t="head", eyebrow="Free AI Readiness Scorecard", h="How ready is your company for AI?",
+    dict(t="head", scene="workshop", eyebrow="Free AI Readiness Scorecard", h="How ready is your company for AI?",
          p="Answer 10 questions in about 5 minutes. You get your score straight away, then a detailed report with your weakest area and what to do next."),
     dict(t="scorecard"),
 ])
