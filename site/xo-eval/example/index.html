@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+window.sxoConsent=(function(){var K='sxo-consent',loaded=false;function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function load(){if(loaded)return;loaded=true;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-8323PX4S91';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-8323PX4S91',{anonymize_ip:true});}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}hide();if(v==='yes')load();}
+function hide(){var b=document.getElementById('cookie-bar');if(b)b.hidden=true}
+function open(){var b=document.getElementById('cookie-bar');if(b)b.hidden=false}
+if(get()==='yes')load();
+document.addEventListener('DOMContentLoaded',function(){if(!get())open();});
+return {set:set,open:open};})();</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Example check · XO Eval · Startupxo</title><meta name="robots" content="noindex"><meta name="description" content="Click through a made-up XO Eval check of an AI support agent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><meta name="theme-color" content="#FFFFFF"><link rel="stylesheet" href="style.css?v=30ab05df"></head>
+<body><header class="top"><div class="wrap">
+<a class="brand" href="/xo-eval/" aria-label="About XO Eval by Startupxo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="mark-sq" width="64" height="64"/><path class="mark-x" d="M10 10 54 54M10 54 32 32"/><circle class="mark-o" cx="45.7" cy="18.3" r="8.25"/></svg><span><b>xo</b> eval</span></a>
+<a class="btn" href="https://calendly.com/athe/startupxo-intro-call-30-min" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','book_call_click',{location:'xo_eval_example'})">Book a call</a>
+</div></header>
+<main id="main"><noscript><p class="wrap">This example needs JavaScript. <a href="/xo-eval/">Read about XO Eval</a> instead.</p></noscript></main>
+<p id="toast" role="status" hidden></p>
+<script>window.XO_DEMO={home:"/xo-eval/"};</script>
+<script src="core.js?v=30ab05df"></script><script src="example.js?v=30ab05df"></script><script src="report.js?v=30ab05df"></script><script src="app.js?v=30ab05df"></script>
+</body></html>
