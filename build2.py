@@ -127,6 +127,11 @@ RECORD = '''<figure><div class="record" role="img" aria-label="Example: AI draft
 <div class="row"><span class="who">Owner</span><span>Approve rollout and own the outcome</span><span class="tag person">Decides</span></div>
 </div></figure>'''
 
+def logo_svg(name):
+    """Brand mark from logos/, inlined; decorative because the name is printed next to it."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logos", name + ".svg")) as f:
+        return f.read().strip().replace("<svg ", '<svg aria-hidden="true" ', 1)
+
 def ticks(items):
     out = []
     for it in items:
@@ -189,8 +194,8 @@ def render(s, link, idx):
     if t == "stat":
         return f'<section class="dark stat-band"><span class="tri"></span><div class="wrap"><span class="big">{E(s["num"])}</span><span class="lbl">{E(s["label"])}</span></div></section>'
     if t == "logos":
-        lg = "".join(f"<span>{E(x)}</span>" for x in s["logos"])
-        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><div class="logos">{lg}</div></div></section>'
+        lg = "".join(f'<h3 class="logos-h">{E(g)}</h3><ul class="logos">' + "".join(f"<li>{logo_svg(f)}<span>{E(n)}</span></li>" for n, f in items) + "</ul>" for g, items in s["groups"])
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div>{lg}</div></section>'
     if t == "workwithus":
         return f'<section class="band{" alt" if alt else ""}"><div class="wrap"><div><span class="eyebrow">Work with us</span><h2>Have a project in mind? Let’s talk.</h2></div><a class="btn" {book_attrs(link, "band")}>Book a free intro call</a></div></section>'
     if t == "journey":
