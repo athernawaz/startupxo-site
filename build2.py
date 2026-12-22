@@ -105,10 +105,16 @@ def visual(kind):
     return (f'<figure><div class="visual"><img src="{src}" alt="{E(alt)}" data-credit="Photo: {E(who)} / Unsplash" loading="lazy" decoding="async" onerror="this.remove()"></div>'
             f'</figure>')
 VIS_I = [0]
-HERO = ("photo-1758873269317-51888e824b28", "Vitaly Gariev", "A diverse team talking around a light wooden table with plants in a bright, Scandinavian-style startup office")
+HERO_ALT = "Illustration: a doorway shaped like the Startupxo logo opens from a Copenhagen canal at night, to a bridge at dawn, to a bright horizon"
 def hero_photo():
-    ph, who, alt = HERO
-    return f'<figure class="hero-photo"><img src="{U}{ph}?w=1400&q=75&fm=jpg&fit=crop" alt="{E(alt)}" data-credit="Photo: {E(who)} / Unsplash" fetchpriority="high"></figure>'
+    """Silent 12 s loop. Without JavaScript, or with reduced motion on, visitors see the still poster."""
+    return (f'<figure class="hero-photo"><video id="hero-loop" muted loop playsinline preload="none" width="1080" height="1350" poster="/whats-next.webp" role="img" aria-label="{E(HERO_ALT)}">'
+            '<source src="/whats-next.webm" type="video/webm"><source src="/whats-next.mp4" type="video/mp4"></video>'
+            '<button type="button" class="hero-pause" id="hero-pause" aria-label="Pause animation" hidden></button></figure>'
+            "<script>(function(){var v=document.getElementById('hero-loop'),b=document.getElementById('hero-pause');if(!v||!b)return;"
+            "function s(){b.classList.toggle('paused',v.paused);b.setAttribute('aria-label',v.paused?'Play animation':'Pause animation')}"
+            "v.muted=true;v.addEventListener('play',s);v.addEventListener('pause',s);b.addEventListener('click',function(){v.paused?v.play():v.pause()});b.hidden=false;s();"
+            "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var p=v.play();if(p)p.catch(s)}})();</script>")
 PRIVACY = '''<section class="dark head"><span class="tri"></span><div class="wrap"><span class="eyebrow">Privacy</span><h1>Privacy &amp; cookies</h1><p class="lead">Last updated 18 December 2026</p></div></section>
 <section><div class="wrap"><article class="prose">
 <h2>Who we are</h2><p>Startupxo (CVR 39585227), Copenhagen, Denmark, is responsible for the personal data processed on startupxo.dk.</p>
