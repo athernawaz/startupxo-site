@@ -164,6 +164,19 @@ SCENE_ALT = {
     "workshop": "Illustration: two colleagues at a priority board, with the most valuable tile circled",
     "watch": "Illustration: a person sits at a desk with a coffee cup, beside a dial with a full ring and one marker dot",
 }
+# XO product loops (illustrations/products.py): 8 seconds, they start and end on the finished sheet. One per page, with a pause button.
+import products
+LOOPS = {L.key: L for L in (fn() for fn in products.ALL)}
+LOOP_ALT = {
+    "role": "Animation: routine tasks pass straight through a role sheet for a support agent. A refund stops at a gate until a person approves it, and that person signs the sheet.",
+    "eval": "Animation: four cases pass under a magnifying glass. Three pass. One is lifted out because the agent made up a number, and a person sets the switch to pause and signs the test report.",
+    "proof": "Animation: words in three company documents are linked to the answers in a customer's questionnaire. A person signs it when every answer has its source.",
+}
+def loop(k):
+    rd = lambda f: open(os.path.join(ILLU, f)).read().strip()
+    css = re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", rd("products.css"), flags=re.S))
+    return (f'<style>{css}{"".join(LOOPS[k].css)}</style><figure><div class="xop xop-{k}"><svg viewBox="0 0 800 600" role="img" aria-label="{E(LOOP_ALT[k])}">{LOOPS[k].svg}</svg>'
+            f'</div><figcaption>Example, made-up company<button type="button" class="vbtn" aria-label="Pause animation" hidden></button></figcaption><script>{rd("loop.js")}</script></figure>')
 SCENES_ON_PAGE = []
 def scene(spec):
     """Plays once in view and rests. Without JavaScript, or with reduced motion on, visitors see the final frame."""
@@ -216,6 +229,8 @@ def render(s, link, idx):
         bl = ticks(s["bullets"]) if s.get("bullets") else ""
         bt = f'<div class="actions"><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div>' if s.get("button") else ""
         return f'<section{alt}><div class="wrap split{" flip" if s.get("flip") else ""}"><div class="txt">{eb}<h2>{E(s["h"])}</h2>{ps}{bl}{bt}</div>{visual(s.get("visual"), s.get("scene"))}</div></section>'
+    if t == "motion":
+        return f'<section{alt}><div class="wrap split motion"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p>{ticks(s["bullets"])}</div>{loop(s["loop"])}</div></section>'
     if t == "bullets_split":
         intro = f'<p>{E(s["intro"])}</p>' if s.get("intro") else ""
         bl = ticks(s["bullets"]) if s["bullets"] else ""
