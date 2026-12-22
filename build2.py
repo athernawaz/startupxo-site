@@ -108,8 +108,16 @@ def visual(kind, scene_spec=None):
     return (f'<figure><div class="visual"><img src="{src}" alt="{E(alt)}" data-credit="Photo: {E(who)} / Unsplash" loading="lazy" decoding="async" onerror="this.remove()"></div>'
             f'</figure>')
 VIS_I = [0]
-HERO_DISC = ('<div class="hero-disc" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">'
-             '<path pathLength="1" d="M14 86 84 16"/><path class="head" pathLength="1" d="M20 14H86V80"/></svg></div>')
+# Silent 12-second loop in static/ (copenhagen.*), joined from three Pexels clips (free licence):
+# cyclists 17232825 (Alexis B), evening harbour 39312668 (Selim Karadayı), canal boat 31121635 (Damir K).
+# Starts by itself unless the visitor asked for less motion or less data; the button always pauses or plays it.
+HERO_VIDEO = ('''<div class="hero-video"><video muted loop playsinline preload="none" poster="/copenhagen.webp" width="960" height="720" aria-label="Copenhagen: cyclists on a street, people walking by the harbour and a canal boat" data-credit="Videos: Alexis B, Selim Karadayı, Damir K / Pexels"><source src="/copenhagen.mp4" type="video/mp4"></video>'''
+              '''<button type="button" class="vbtn" aria-label="Play video"></button></div>'''
+              '''<script>(function(){var b=document.querySelector(".vbtn"),v=b.previousElementSibling,c=navigator.connection;'''
+              '''function s(){b.classList.toggle("on",!v.paused);b.setAttribute("aria-label",v.paused?"Play video":"Pause video")}'''
+              '''function go(){var p=v.play();if(p)p.catch(function(){})}v.addEventListener("play",s);v.addEventListener("pause",s);'''
+              '''b.addEventListener("click",function(){v.paused?go():v.pause()});'''
+              '''if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(c&&c.saveData))go()})();</script>''')
 STAR = '<li class="star" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2 4.2 19.8"/></svg></li>'
 PRIVACY = '''<section class="head"><div class="wrap"><span class="eyebrow">Privacy</span><h1>Privacy &amp; cookies</h1><p class="lead">Last updated 18 December 2026</p></div></section>
 <section><div class="wrap"><article class="prose">
@@ -178,7 +186,7 @@ def render(s, link, idx):
         (l1, k1, _), (l2, k2, _) = s["buttons"]
         strip = STAR.join(f'<li><a href="{link(k)}">{E(l)}</a></li>' for l, k in s["strip"])
         return (f'<section class="hero"><div class="wrap"><div class="hero-meta"><span>{E(s["eyebrow"])}</span><span>{E(s["place"])}</span></div>'
-                f'<div class="hero-main"><h1>{E(s["h"]).replace(chr(10), "<br>")} <em>{E(s["accent"])}</em></h1>{HERO_DISC}</div>'
+                f'<div class="hero-main"><h1>{E(s["h"]).replace(chr(10), "<br>")} <em>{E(s["accent"])}</em></h1>{HERO_VIDEO}</div>'
                 f'<div class="hero-foot"><div class="say"><span class="eyebrow">{E(s["kicker"])}</span><p class="lead">{E(s["p"])}</p></div>'
                 f'<div class="go"><a class="btn" {btn_href(link, k1, "hero")}>{E(l1)}</a><a class="textlink" {btn_href(link, k2, "hero")}>{E(l2)}</a></div>'
                 f'<p class="pov">{E(s["pov"][0])} <b>{E(s["pov"][1])}</b></p></div></div></section>'
