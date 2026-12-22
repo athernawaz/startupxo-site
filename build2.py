@@ -2,7 +2,7 @@
 """Startupxo site . Usage: build2.py SITE_DIR PREVIEW_HTML"""
 import os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import PAGES, SERVICES, TESTI, NAME, BOOKING_URL, SCORECARD
+from content import PAGES, SERVICES, TESTI, NAME, BOOKING_URL, SCORECARD, REPORT
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 DRAFTS = "--drafts" in sys.argv  # include draft posts (for review builds only, never for the live site)
@@ -45,7 +45,7 @@ def btn_href(link, k, where):
     return book_attrs(link, where) if k == "book" else f'href="{link(k)}"'
 
 def nav(link, cur):
-    svc_sub = "".join(f'<li><a href="{link(k)}">{E(v)}</a></li>' for k, v in SERVICES)
+    svc_sub = "".join(f'<li><a href="{link(k)}">{E(v)}</a></li>' for k, v in SERVICES[:3]) + f'<li><a href="{link("services")}">All services</a></li>'
     def ac(k): return ' aria-current="page"' if cur == k or (k == "services" and cur in SVC_KEYS) else ""
     return f'''<header class="top"><div class="wrap">
 <a class="brand" href="{link("home")}" aria-label="{NAME} home"><span class="logo"><span class="l1">startup</span><span class="l2">xo</span></span></a>
@@ -66,7 +66,7 @@ def footer(link):
 <div class="cols">
 <div><a class="brand" href="{link("home")}" aria-label="{NAME} home"><span class="logo"><span class="l1">startup</span><span class="l2">xo</span></span></a><p style="margin-top:14px;max-width:32ch">People-first thinking. Technology that moves you forward.<br>Copenhagen, Denmark<br>CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
 <div><h4>Company</h4><ul><li><a href="{link("about-us")}">About us</a></li><li><a href="{link("industries")}">Industries</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
-<div><h4>Explore</h4><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li>{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
+<div><h4>Explore</h4><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li><li><a href="{link("sample-report")}">Sample report</a></li>{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
 <div><h4>General</h4><ul><li><a href="{link("privacy")}">Privacy &amp; cookies</a></li><li><a href="#" onclick="sxoConsent.open();return false">Cookie settings</a></li><li><a href="{link("contact")}">Contact us</a></li></ul></div>
 </div>
 <div class="base"><span>© 2026 {NAME}</span><span class="social"><a href="https://x.com/StartupXo" target="_blank" rel="noopener">X</a> <a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></span></div>
@@ -209,9 +209,10 @@ def render(s, link, idx):
         return f'<section class="dark-section"><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"]).replace(chr(10), "<br>")}</h2><p>{E(s["intro"])}</p></div><div class="phases">{items}</div>{lk}</div></section>'
     if t == "svcblocks":
         out = ""
-        for n, eb, h, d, bl, k in s["items"]:
-            out += f'<div class="svcblock"><div class="txt"><span class="eyebrow">{E(eb)}</span><h3>{E(h)}</h3><p>{E(d)}</p>{ticks(bl)}<div class="actions"><a class="btn" href="{link(k)}">Explore this service</a></div></div>{visual("shape", s.get("scenes", {}).get(n))}</div>'
-        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><div>{out}</div></div></section>'
+        src = E(s["src"][0]) + " " + ", ".join(f'<a href="{u}" target="_blank" rel="noopener">{E(l)}</a>' for l, u in s["src"][1])
+        for n, eb, h, d, bl, k, (fact, by, url) in s["items"]:
+            out += f'<div class="svcblock"><div class="txt"><span class="eyebrow">{E(eb)}</span><h3>{E(h)}</h3><p>{E(d)}</p>{ticks(bl)}<p class="fact">{E(fact)} <a href="{url}" target="_blank" rel="noopener">{E(by)}</a></p><div class="actions"><a class="btn" href="{link(k)}">Explore this service</a></div></div>{visual("shape", s.get("scenes", {}).get(n))}</div>'
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])} {src}</p></div><div>{out}</div></div></section>'
     if t == "statement":
         return f'<section class="statement{tone}"><div class="wrap"><p class="big">{E(s["text"])}</p><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div></section>'
     if t == "highlight":
@@ -274,13 +275,15 @@ def render(s, link, idx):
 <div class="contact-cta"><h2>What happens next</h2><ol class="steps">{book}</ol>
 <div class="actions">{acts}</div></div>
 </div></section>'''
-    if t == "trends":
-        cards = ""
-        for i, (h, d, stat, src, k) in enumerate(s["items"]):
-            cards += (f'<div class="card trend{" blue" if i == 1 else ""}"><h3>{E(h)}</h3><p>{E(d)}</p><p class="stat">{E(stat)} <a href="{src}" target="_blank" rel="noopener">Source</a></p>'
-                      f'<a class="more" href="{link(k)}">How we help</a></div>')
-        src = f' <a href="{s["intro_src"]}" target="_blank" rel="noopener">Source: Statistics Denmark via The Copenhagen Post</a>' if s.get("intro_src") else ""
-        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["intro"])}{src}</p></div><div class="cards">{cards}</div></div></section>'
+    if t == "also":
+        rows = "".join(f'<li><a href="{link(k)}"><b>{E(h)}</b><span>{E(d)}</span></a></li>' for h, d, k in s["items"])
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2><p>{E(s["intro"])}</p></div><ul class="also">{rows}</ul></div></section>'
+    if t == "reportteaser":
+        rows = "".join(f'<li><b>{E(c[0])}</b><span>{E(c[2])} hours a year</span></li>' for c in REPORT["cases"][:3])
+        fig = f'<div class="excerpt"><span class="flag">Example, made-up company</span><h3>Where to start with AI</h3><ol>{rows}</ol><p>From section 2, ranked use cases</p></div>'
+        return f'<section{alt}><div class="wrap split"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p><div class="actions"><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div></div>{fig}</div></section>'
+    if t == "report":
+        return render_report(link)
     if t == "ecosystem":
         ps = [p for p in blog.POSTS if p.get("image_license") == "own"][:3]
         if not ps: return ""
@@ -339,6 +342,24 @@ def render(s, link, idx):
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">Ideas to move you forward</span><h2>A fresh perspective</h2><p>Nordic startups, AI and product management, every week.</p></div>{blog.render_list(blog.POSTS, link, limit=3)}<div class="actions" style="margin-top:28px"><a class="btn ghost" href="{link("blog")}">All insights</a></div></div></section>'
     raise ValueError(t)
 
+def render_report(link):
+    R = REPORT
+    bars = "".join(f'<div class="sc-bar"><span>{E(n)}</span><span class="track"><span style="width:{round(100 * a / b)}%"></span></span><b>{a}/{b}</b></div>' for n, a, b in R["scores"])
+    def table(cap, heads, rows, strong):
+        """strong = index of the verdict column. On phones each row becomes a block, labelled by data-l."""
+        th = "".join(f'<th scope="col">{E(h)}</th>' for h in heads)
+        tr = "".join("<tr>" + "".join((f'<th scope="row">{E(c)}</th>' if i == 0 else f'<td data-l="{E(heads[i])}">{("<b>" + E(c) + "</b>") if i == strong else E(c)}</td>') for i, c in enumerate(row)) + "</tr>" for row in rows)
+        return f'<table class="rtable"><caption>{E(cap)}</caption><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>'
+    plan = "".join(f'<div class="jstep"><span class="n">{E(w)}</span><h3>{E(h)}</h3><p>{E(d)}</p></div>' for w, h, d in R["plan"])
+    return f'''<section class="alt"><div class="wrap report">
+<div class="rhead"><span class="flag">Example, made-up company</span><p class="rco">{E(R["company"])}</p><p>{E(R["facts"])}</p></div>
+<div class="rsec"><h2>1. Summary</h2>{"".join(f"<p>{E(p)}</p>" for p in R["summary"])}<div class="rscore"><h3>AI readiness, {E(R["level"])}</h3>{bars}</div></div>
+<div class="rsec"><h2>2. Ranked use cases</h2><p>We ranked five ideas from workshops with four teams by time saved, effort and risk.</p>{table("Use cases ranked by value, effort and risk", ["Use case", "How we estimated it", "Hours saved a year", "Effort", "Verdict"], R["cases"], 4)}</div>
+<div class="rsec"><h2>3. Data and security</h2><p>What the first three use cases need, and whether it is in place.</p>{table("Data and security check", ["Area", "Status", "What we found"], R["checks"], 1)}</div>
+<div class="rsec"><h2>4. EU AI Act and NIS2</h2><p>A practical reading to help you prioritise. It is not legal advice.</p>{table("EU AI Act and NIS2 check", ["Area", "Status", "What we found"], R["rules"], 1)}</div>
+<div class="rsec"><h2>5. 90-day plan</h2><div class="journey">{plan}</div><div class="rdecide"><h3>Decision needed from management</h3><p>{E(R["decision"])}</p></div></div>
+</div></section>'''
+
 SC_JS = r"""(function(){var D=JSON.parse(document.getElementById("sc-data").textContent),f=document.getElementById("sc-form"),lf=document.getElementById("sc-lead"),R=document.getElementById("sc-result"),P=document.getElementById("sc-report"),started=false,res=null;
 function ev(n,p){if(window.gtag)gtag("event",n,p||{});}
 function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML;}
@@ -368,7 +389,7 @@ FORM_JS = '''<script>
 (function(){var f=document.getElementById("contact-form");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var s=document.getElementById("form-status");if(!f.elements.name.value||!f.elements.email.value){s.textContent="Add your name and email so we can reply.";return;}s.textContent="Thanks. The form is not connected yet, so please email info@startupxo.dk for now.";});})();
 </script>'''
 
-ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "industries", "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
+ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "sample-report", "industries", "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
 
 def path_of(k):
     if k == "home": return "/"

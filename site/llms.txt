@@ -7,7 +7,7 @@ Contact: info@startupxo.dk (general), sales@startupxo.dk (sales). CVR 39585227.
 ## Pages
 
 - [Startupxo](https://startupxo.dk/): Startupxo helps Danish and Nordic companies put AI agents to work, get their data ready for AI and the EU AI Act, and move to secure, sovereign cloud.
-- [AI, data and cloud services for Nordic companies](https://startupxo.dk/services/): AI agents, AI-ready data and governance, sovereign cloud, custom software, business platforms and team extension from Startupxo.
+- [AI, data and cloud services for Nordic companies](https://startupxo.dk/services/): AI agents, AI-ready data and governance, and sovereign cloud from Startupxo in Copenhagen, as projects or as a managed service.
 - [AI Agents & Automation](https://startupxo.dk/services/digital-transformation/): Startupxo designs and builds AI agents and intelligent automation for Danish and Nordic companies, with people in control.
 - [AI-Ready Data & Governance](https://startupxo.dk/services/data-and-ai/): Startupxo helps companies build AI-ready data platforms and prepare for the EU AI Act with practical AI governance.
 - [Sovereign Cloud & Security](https://startupxo.dk/services/cloud-computing/): Startupxo delivers secure, sovereign cloud and NIS2-ready security for Danish and Nordic companies.
@@ -16,7 +16,8 @@ Contact: info@startupxo.dk (general), sales@startupxo.dk (sales). CVR 39585227.
 - [Team Extension & Advisory](https://startupxo.dk/services/it-outsourcing-consulting/): Startupxo provides AI, data, cloud and software specialists and technology advisory to Danish and Nordic companies.
 - [Managed AI, data and cloud services](https://startupxo.dk/managed-services/): Managed AI agents, data platforms and sovereign cloud for Danish and Nordic companies, for a fixed monthly fee. Monitoring, support, EU AI Act and NIS2 evidence and continuous improvement.
 - [Free AI Readiness Scorecard](https://startupxo.dk/scorecard/): How ready is your company for AI? Answer 10 questions in about 5 minutes and get your score, your weakest area and three next steps. Free, from Startupxo.
-- [Industries we serve](https://startupxo.dk/industries/): Startupxo brings AI, data and cloud expertise to financial services, retail, logistics, energy, healthcare and the public sector.
+- [Sample AI Readiness Assessment report](https://startupxo.dk/sample-report/): Read a full example of our two-week AI Readiness Assessment: ranked AI use cases, data and security check, EU AI Act and NIS2 status, and a 90-day plan.
+- [Industries we serve](https://startupxo.dk/industries/): AI agents, data and secure cloud for finance and insurance, energy, logistics, manufacturing, life science and NIS2 suppliers in Denmark and the Nordics.
 - [Platforms we work with](https://startupxo.dk/software-and-systems/): The platforms Startupxo works with: Microsoft, Salesforce, SAP, ServiceNow, Databricks, AWS and Google Cloud.
 - [About us](https://startupxo.dk/about-us/): Startupxo is a Copenhagen-based technology and consulting firm helping companies become AI-native.
 - [Contact us](https://startupxo.dk/contact/): Talk to Startupxo about AI agents, AI-ready data or sovereign cloud. Book a free 30-minute intro call, email info@startupxo.dk or message us on LinkedIn.

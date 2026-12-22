@@ -85,3 +85,4 @@
 .prose .sc-cta h2{margin:0}
 .prose .sc-cta a.btn{background:var(--color-on-primary);border-color:var(--color-on-primary);color:var(--color-primary)}
 .prose a.btn.ghost:hover{color:var(--color-on-primary)}
+@media (max-width:640px){.cards > .post-card p{display:none}}
