@@ -1,6 +1,6 @@
 """Make the static brand files in static/ (favicons, default share image).
 Run once when the logo changes: python3 -I make_assets.py
-build2.py copies everything in static/ into the site root. Fonts: fonts/ (Space Grotesk and DM Sans, SIL Open Font License)."""
+build2.py copies everything in static/ into the site root. Fonts: fonts/ (Schibsted Grotesk and DM Sans, SIL Open Font License)."""
 import os
 from PIL import Image, ImageDraw, ImageFont
 
@@ -57,11 +57,11 @@ W, H = 1200, 630
 im = Image.new("RGB", (W, H), PAPER)
 d = ImageDraw.Draw(im)
 im.paste(icon(60), (72, 66))
-x = tight(d, (150, 112), "startup", font("SpaceGrotesk", 52, 400), INK, -.05)
-tight(d, (x + 3, 112), "xo", font("SpaceGrotesk", 52, 700), INK, -.05)
-big = font("SpaceGrotesk", 84, 500)
+x = tight(d, (150, 112), "startup", font("SchibstedGrotesk", 52, 400), INK, -.035)
+tight(d, (x + 3, 112), "xo", font("SchibstedGrotesk", 52, 700), INK, -.035)
+big = font("SchibstedGrotesk", 84, 500)
 for y, t, c in ((224, "AI agents that", INK), (308, "do real work.", INK), (392, "Your people", BLUE), (476, "stay in control.", BLUE)):
-    tight(d, (68, y), t, big, c, -.055)
+    tight(d, (68, y), t, big, c, -.04)
 im.paste(icon(250, .8), (878, 66))
 d.line([(72, 524), (1128, 524)], fill="#E4E7EC", width=2)
 d.text((72, 578), "AI agents, AI-ready data and sovereign cloud for Nordic companies", font=font("DMSans", 31, 400), fill=MUTED, anchor="ls")
