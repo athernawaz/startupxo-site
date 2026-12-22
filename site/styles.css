@@ -68,8 +68,11 @@ p{margin:0}
 .brand{text-decoration:none;color:var(--color-text-primary)}
 .logo{display:inline-flex;align-items:baseline;font-family:var(--display);font-size:1.8rem;line-height:1;letter-spacing:-.06em}
 .logo .l1{font-weight:400}
-.logo .l2{font-weight:700;margin-left:.1em}
-.logo .l2::after{content:".";color:var(--color-primary)}
+.logo .l2{font-weight:700;margin-left:.04em}
+.logo .mark{flex:none;width:1.1em;height:1.1em;margin-right:.34em;align-self:center;fill:none}
+.mark rect{fill:var(--color-primary)}
+.mark path{stroke:var(--color-on-primary);stroke-width:9}
+.mark circle{stroke:var(--color-tertiary-ai);stroke-width:6.5}
 /* header */
 .top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:30;background:var(--color-surface);border-bottom:1px solid var(--color-border)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:31;background:var(--color-surface)}
