@@ -106,7 +106,6 @@ T = {
     "See what you get before you book": "Se, hvad I får, før I booker",
     "Read a complete example of our AI Readiness Assessment: ranked use cases, a data and security check, EU AI Act and NIS2 status, and a 90-day plan. The company is made up. The format is what you would receive.": "Læs et komplet eksempel på vores AI-parathedsanalyse: prioriterede AI-muligheder, tjek af data og sikkerhed, status på AI-forordningen og NIS2 og en 90-dages plan. Virksomheden er opdigtet. Formatet er det, I selv vil få. Rapporten er på engelsk.",
     "Read the sample report": "Læs eksempelrapporten",
-    "Example, made-up company": "Eksempel, casevirksomhed",  # old label, can go once PR 23 is merged
     "Example, case company": "Eksempel, casevirksomhed",
     "Where to start with AI": "Her bør AI starte",
     "Order entry from email and PDF": "Indtastning af ordrer fra e-mail og PDF",
