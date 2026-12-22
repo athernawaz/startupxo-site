@@ -332,7 +332,7 @@ def render(s, link, idx):
         return f'<section class="band managed{tone}"><div class="wrap"><div><span class="eyebrow">XO Eval</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><a class="btn ghost" href="{link("xo-eval")}">See XO Eval</a></div></section>'
     if t == "proofhead":
         P = XO_PROOF
-        fig = (f'<div class="excerpt evalbox proofbox"><span class="flag">Example, case company</span><div><h3>Your customer asks</h3><p>{E(P["q"])}</p></div>'
+        fig = (f'<div class="excerpt evalbox proofbox"><span class="flag">Example, case company</span><p>The company and the answers are made up.</p><div><h3>Your customer asks</h3><p>{E(P["q"])}</p></div>'
                f'<div><h3>Your answer</h3><p>{E(P["a"])}</p></div><div><h3>Proof</h3><blockquote>{E(P["quote"])}</blockquote><p>{E(P["source"])}</p></div></div>')
         return (f'<section class="head"><div class="wrap split"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p>'
                 f'<div class="actions"><a class="btn" {book_attrs(link, "xo_proof")}>Book a free intro call</a><a class="btn ghost" {demo_attrs("head", "proof")}>Try the example</a></div></div>{fig}</div></section>')
