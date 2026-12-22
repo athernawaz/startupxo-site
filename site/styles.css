@@ -95,9 +95,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .langs a{padding:11px 12px;font:500 .95rem/1.2 var(--body);text-decoration:none;color:var(--color-text-primary)}
 .langs a:hover{text-decoration:underline;text-decoration-color:var(--color-tertiary-ai);text-decoration-thickness:2px;text-underline-offset:6px}
 .langs a[aria-current]{background:var(--color-text-primary);color:var(--color-surface)}
-.burger{display:none;background:none;border:1px solid var(--color-text-primary);color:var(--color-text-primary);padding:11px 18px;font:500 .95rem/1.2 var(--body);cursor:pointer}
+/* burger icon: three lines that turn into a cross while the menu is open */
+.burger{display:none;place-items:center;flex:none;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:0;color:var(--color-text-primary);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.burger i,.burger::before,.burger::after{content:"";grid-area:1/1;width:24px;height:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.burger::before{transform:translateY(-7px)}
+.burger::after{transform:translateY(7px)}
+.top.open .burger i{opacity:0}
+.top.open .burger::before{transform:rotate(45deg)}
+.top.open .burger::after{transform:rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.burger i,.burger::before,.burger::after{transition:none}}
 @media (max-width:1300px){
-  .burger{display:inline-block}
+  .burger{display:grid}
   .langs{order:0;margin-left:auto}
   .top .wrap{position:relative;padding-block:14px}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--color-surface);border-block:1px solid var(--color-border);padding:12px max(var(--gut), env(safe-area-inset-right, 0px)) 24px max(var(--gut), env(safe-area-inset-left, 0px));max-height:calc(100dvh - 80px);overflow:auto}
@@ -112,7 +120,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .top .wrap{gap:8px}
   .top .logo{font-size:clamp(1.3rem, 7vw, 1.8rem)}
   .langs a{padding-inline:9px}
-  .burger{padding-inline:12px}
 }
 /* sections: plain, mist, near-black and blue bands */
 section{padding-block:clamp(64px, 8vw, 112px)}

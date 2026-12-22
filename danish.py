@@ -17,7 +17,6 @@ T = {
     "Startupxo · AI agents, data and cloud for Nordic companies": "Startupxo · AI-agenter, data og cloud til nordiske virksomheder",
     "Startupxo helps Danish and Nordic companies put AI agents to work, get their data ready for AI and the EU AI Act, and move to secure, sovereign cloud.": "Startupxo hjælper danske og nordiske virksomheder med at bruge AI-agenter, gøre data klar til AI og EU's AI-forordning og flytte til sikker, suveræn cloud.",
     "Startupxo home": "Startupxo forside",
-    "Open menu": "Åbn menu",
     "Main": "Hovedmenu",
     "Copenhagen: cyclists on a street, people walking by the harbour and a canal boat": "København: cyklister på en gade, mennesker der går langs havnen, og en kanalbåd",
     "Play video": "Afspil video",
