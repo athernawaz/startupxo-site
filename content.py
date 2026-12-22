@@ -581,7 +581,7 @@ PAGES["xo-proof"] = dict(title=f"XO Proof: answer security questionnaires with p
 
 # XO Role: a method, not an app yet (Ather 2026-12-22: test it on paper first). Say that it is new, and never imply that customers use it.
 # The example is made up. Checks: 40 bookings + 6 supplier questions = 46 minutes at 1 minute each; 14 invoices a day = about 16 minutes.
-XO_ROLE = dict(agent="Invoice agent", company="Example, made-up company", steps=[
+XO_ROLE = dict(agent="Invoice agent", company="Example, case company", steps=[
     ("Match the invoice to the order", "On its own"),
     ("Ask the supplier for missing details", "Asks first"),
     ("Book the invoice", "Asks first"),

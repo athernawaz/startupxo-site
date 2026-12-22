@@ -176,7 +176,7 @@ def loop(k):
     rd = lambda f: open(os.path.join(ILLU, f)).read().strip()
     css = re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", rd("products.css"), flags=re.S))
     return (f'<style>{css}{"".join(LOOPS[k].css)}</style><figure><div class="xop xop-{k}"><svg viewBox="0 0 800 600" role="img" aria-label="{E(LOOP_ALT[k])}">{LOOPS[k].svg}</svg>'
-            f'</div><figcaption>Example, made-up company<button type="button" class="vbtn" aria-label="Pause animation" hidden></button></figcaption><script>{rd("loop.js")}</script></figure>')
+            f'</div><figcaption>Example, case company<button type="button" class="vbtn" aria-label="Pause animation" hidden></button></figcaption><script>{rd("loop.js")}</script></figure>')
 SCENES_ON_PAGE = []
 def scene(spec):
     """Plays once in view and rests. Without JavaScript, or with reduced motion on, visitors see the final frame."""
@@ -313,12 +313,12 @@ def render(s, link, idx):
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2><p>{E(s["intro"])}</p></div><ul class="also">{rows}</ul></div></section>'
     if t == "reportteaser":
         rows = "".join(f'<li><b>{E(c[0])}</b><span>{E(c[2])} hours a year</span></li>' for c in REPORT["cases"][:3])
-        fig = f'<div class="excerpt"><span class="flag">Example, made-up company</span><h3>Where to start with AI</h3><ol>{rows}</ol><p>From section 2, ranked use cases</p></div>'
+        fig = f'<div class="excerpt"><span class="flag">Example, case company</span><h3>Where to start with AI</h3><ol>{rows}</ol><p>From section 2, ranked use cases</p></div>'
         return f'<section{alt}><div class="wrap split"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p><div class="actions"><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div></div>{fig}</div></section>'
     if t == "evalhead":
         p, n = XO_EVAL["after"]
         cells = "".join(f'<i class="{"no" if i in XO_EVAL["after_failed"] else ""}"></i>' for i in range(1, n + 1))
-        fig = (f'<div class="excerpt evalbox"><span class="flag">Example, made-up company</span><h2>{E(XO_EVAL["agent"])}</h2>'
+        fig = (f'<div class="excerpt evalbox"><span class="flag">Example, case company</span><h2>{E(XO_EVAL["agent"])}</h2>'
                f'<div class="evalcells" role="img" aria-label="{n} test cases: {p} passed, {n - p} failed">{cells}</div><p><b>{p} of {n} answers passed.</b> Now it waits for a person to review and sign.</p></div>')
         return (f'<section class="head"><div class="wrap split"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p>'
                 f'<div class="actions"><a class="btn" {book_attrs(link, "xo_eval")}>Book a free intro call</a><a class="btn ghost" {demo_attrs("head")}>Try the example check</a></div></div>{fig}</div></section>')
@@ -332,7 +332,7 @@ def render(s, link, idx):
         return f'<section class="band managed{tone}"><div class="wrap"><div><span class="eyebrow">XO Eval</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><a class="btn ghost" href="{link("xo-eval")}">See XO Eval</a></div></section>'
     if t == "proofhead":
         P = XO_PROOF
-        fig = (f'<div class="excerpt evalbox proofbox"><span class="flag">Example, made-up company</span><div><h3>Your customer asks</h3><p>{E(P["q"])}</p></div>'
+        fig = (f'<div class="excerpt evalbox proofbox"><span class="flag">Example, case company</span><p>The company and the answers are made up.</p><div><h3>Your customer asks</h3><p>{E(P["q"])}</p></div>'
                f'<div><h3>Your answer</h3><p>{E(P["a"])}</p></div><div><h3>Proof</h3><blockquote>{E(P["quote"])}</blockquote><p>{E(P["source"])}</p></div></div>')
         return (f'<section class="head"><div class="wrap split"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p>'
                 f'<div class="actions"><a class="btn" {book_attrs(link, "xo_proof")}>Book a free intro call</a><a class="btn ghost" {demo_attrs("head", "proof")}>Try the example</a></div></div>{fig}</div></section>')
@@ -417,7 +417,7 @@ def render_report(link):
         return f'<table class="rtable"><caption>{E(cap)}</caption><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>'
     plan = "".join(f'<div class="jstep"><span class="n">{E(w)}</span><h3>{E(h)}</h3><p>{E(d)}</p></div>' for w, h, d in R["plan"])
     return f'''<section class="alt"><div class="wrap report">
-<div class="rhead"><span class="flag">Example, made-up company</span><p class="rco">{E(R["company"])}</p><p>{E(R["facts"])}</p></div>
+<div class="rhead"><span class="flag">Example, case company</span><p class="rco">{E(R["company"])}</p><p>{E(R["facts"])}</p></div>
 <div class="rsec"><h2>1. Summary</h2>{"".join(f"<p>{E(p)}</p>" for p in R["summary"])}<div class="rscore"><h3>AI readiness, {E(R["level"])}</h3>{bars}</div></div>
 <div class="rsec"><h2>2. Ranked use cases</h2><p>We ranked five ideas from workshops with four teams by time saved, effort and risk.</p>{table("Use cases ranked by value, effort and risk", ["Use case", "How we estimated it", "Hours saved a year", "Effort", "Verdict"], R["cases"], 4)}</div>
 <div class="rsec"><h2>3. Data and security</h2><p>What the first three use cases need, and whether it is in place.</p>{table("Data and security check", ["Area", "Status", "What we found"], R["checks"], 1)}</div>
