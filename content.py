@@ -480,6 +480,9 @@ PAGES["xo-eval"] = dict(title=f"XO Eval: test your AI agent before it goes live 
     sections=[
     dict(t="evalhead", eyebrow="XO Eval", h="Can your AI agent go live?",
          p="A demo shows an agent at its best. XO Eval tests it on real cases, shows what it gets wrong, and lets a named person decide."),
+    dict(t="motion", loop="eval", eyebrow="In 8 seconds", h="Is the agent good enough?",
+         p="Real cases go through the test one by one. The mistakes are lifted out, so nobody can miss them.",
+         bullets=[('Test', 'every case is checked against your rules'), ('Find', 'you see exactly what went wrong'), ('Decide', 'a named person chooses go or pause, and signs')]),
     dict(t="journey", h="How a check works", items=[
         ("Collect the cases", "You pick 50 to 100 real questions or tasks, with names and contact details taken out."),
         ("Set the rules", "We agree what a good answer must do, and which mistakes can never be accepted."),
@@ -546,6 +549,9 @@ PAGES["xo-proof"] = dict(title=f"XO Proof: answer security questionnaires with p
     sections=[
     dict(t="proofhead", eyebrow="XO Proof", h="Answer security questionnaires with proof",
          p="Your customer wants to know how you protect their data. XO Proof finds the answers in your own documents, and a person approves each one."),
+    dict(t="motion", loop="proof", eyebrow="In 8 seconds", h="Can you show your customers?",
+         p="Every answer is tied to the words behind it, in a document you already have.",
+         bullets=[('Find', 'the right words in your own documents'), ('Link', 'each answer points to its source'), ('Approve', 'a named person signs before anything is sent')]),
     dict(t="journey", h="How it works", items=[
         ("Collect your documents", "Policies, plans and procedures that show how you work, with passwords, keys and personal data taken out."),
         ("Add the questionnaire", "The Excel file your customer sent, or questions copied from a Word file, a PDF or a portal."),
@@ -587,6 +593,9 @@ PAGES["xo-role"] = dict(title=f"XO Role: a job description for your AI agent · 
     sections=[
     dict(t="rolehead", eyebrow="XO Role", h="Give your AI agent a job description",
          p="Decide what the agent does on its own, when it asks first, and what is not its job. A named person answers for it and has time to do so."),
+    dict(t="motion", loop="role", eyebrow="In 8 seconds", h="What may the agent do?",
+         p="The role sheet draws the line between routine work and work that needs a yes from a person.",
+         bullets=[('On its own', 'routine tasks go straight through'), ('Asks first', 'anything else stops until a person approves'), ('Answers for it', 'a named person signs the sheet')]),
     dict(t="cards", h="Four questions for every step", intro="An agent's steps do not carry the same risk, so we look at them one at a time.", cols=2, items=[
         ("01", "Reach", "Who feels a mistake: only you, or a customer, supplier or employee?", [], None),
         ("02", "Repair", "Have you tried putting a mistake right, and how long did it take?", [], None),

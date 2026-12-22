@@ -1,0 +1,61 @@
+/* XO product loops (illustrations/products.py). No hex colours here: tokens come from style.css.
+   Cyan only on the person's ring and the O in the logo. Green, amber and coral are states and only used here. */
+.xop{position:relative;aspect-ratio:4/3;overflow:hidden;background:color-mix(in srgb,var(--color-primary) 7%,var(--color-surface));border:1px solid color-mix(in srgb,var(--color-primary) 16%,var(--color-surface))}
+.xop svg{position:absolute;inset:0;width:100%;height:100%;display:block;fill:none;stroke-linecap:butt;stroke-linejoin:miter;--ink:var(--color-text-primary);--rule:color-mix(in srgb,var(--color-primary) 18%,var(--color-surface))}
+.xop svg *{transform-box:view-box}
+.xop .d{stroke-dasharray:1 2}
+.xop .off{opacity:0}
+.xop.is-run .m{animation:var(--a) 8s linear infinite both}
+.xop.is-still .m{animation-play-state:paused}
+.xop :is(.paper,.card,.chip){fill:var(--color-surface);stroke:var(--rule);stroke-width:1.5}
+.xop .card{stroke-width:2.5}
+.xop .paper0{fill:var(--color-surface)}
+.xop .cob{fill:var(--color-primary)}
+.xop .wht{fill:var(--color-on-primary)}
+.xop .obs{fill:var(--ink)}
+.xop .ok{fill:var(--color-state-ok)}.xop .ask{fill:var(--color-state-ask)}.xop .flag{fill:var(--color-state-flag)}
+.xop .ok-s{fill:color-mix(in srgb,var(--color-state-ok) 11%,var(--color-surface))}
+.xop .ask-s{fill:color-mix(in srgb,var(--color-state-ask) 14%,var(--color-surface))}
+.xop .flag-s2{fill:color-mix(in srgb,var(--color-state-flag) 13%,var(--color-surface))}
+.xop .cob-s{fill:color-mix(in srgb,var(--color-primary) 9%,var(--color-surface))}
+.xop .cob-s2{fill:color-mix(in srgb,var(--color-primary) 13%,var(--color-surface))}
+.xop .ok-e{stroke:var(--color-state-ok)}.xop .flag-e{stroke:var(--color-state-flag);stroke-width:3.5}
+.xop .cobl{stroke:var(--color-primary);stroke-width:2;fill:var(--color-surface)}
+.xop .cobl2{stroke:var(--color-primary);stroke-width:3;fill:var(--color-surface)}
+.xop .node{fill:var(--color-primary)}.xop .nodel{stroke:var(--color-primary);stroke-width:2.5}
+.xop .ring{fill:var(--color-surface);stroke:var(--color-tertiary-ai);stroke-width:6}
+.xop .mx{stroke:var(--color-on-primary);stroke-width:9}.xop .mo{stroke:var(--color-tertiary-ai);stroke-width:6.5}
+.xop .tw{stroke:var(--color-on-primary);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.xop .tc{stroke:var(--color-primary);stroke-width:3.5}
+.xop .sealin{stroke:var(--color-on-primary);stroke-width:1.5}
+.xop .icon{stroke:var(--color-on-primary);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.xop .ink3{stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.xop .rule{stroke:var(--rule);stroke-width:1.5}
+.xop .tie{stroke:var(--color-primary);stroke-width:2.5}
+.xop .lane-ok{stroke:var(--color-state-ok);stroke-width:4}.xop .lane-ask{stroke:var(--color-state-ask);stroke-width:4}
+.xop .bar{fill:color-mix(in srgb,var(--color-primary) 17%,var(--color-surface))}
+.xop path.bar{fill:none;stroke:var(--color-state-ask);stroke-width:7}
+.xop .post{stroke:var(--color-state-ask);stroke-width:14}
+.xop .pulse{stroke:var(--color-state-ask);stroke-width:4}
+.xop .cursor{fill:var(--ink);stroke:var(--color-surface);stroke-width:3;paint-order:stroke}
+.xop .dotg{fill:color-mix(in srgb,var(--color-primary) 34%,var(--color-surface))}
+.xop .track{fill:var(--rule)}
+.xop .track2{fill:var(--color-canvas);stroke:var(--rule);stroke-width:1.5}
+.xop .slot{stroke:var(--rule);stroke-width:1.5;stroke-dasharray:5 5}
+.xop .belt{stroke:var(--ink);stroke-width:4}.xop .roll{stroke:var(--ink);stroke-width:2.5;fill:var(--color-surface)}
+.xop .glass{fill:color-mix(in srgb,var(--color-primary) 3%,var(--color-surface))}
+.xop .lensr{stroke:var(--ink);stroke-width:10}.xop .handle{stroke:var(--ink);stroke-width:24;stroke-linecap:round}
+.xop .scan{fill:var(--color-primary)}
+.xop .ho{stroke:var(--ink);stroke-width:5;stroke-linejoin:round}.xop .hf{fill:var(--color-surface)}
+.xop .box{stroke:var(--rule);stroke-width:2.5}
+.xop .tether{stroke:var(--color-primary);stroke-width:4.5;stroke-dasharray:0 10;stroke-linecap:round}
+.xop .maskl{stroke:var(--color-on-primary);stroke-width:14}
+.xop .pin{stroke:var(--color-on-primary);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.xop text{fill:var(--ink);font-family:var(--body);font-size:23px;font-weight:500}
+.xop :is(.h1,.t3){font-family:var(--display);font-weight:600;letter-spacing:-.02em}
+.xop .h1{font-size:29px;fill:var(--color-on-primary)}.xop .h2{font-size:22px;fill:var(--color-on-primary-body)}
+.xop .t1{font-weight:600}.xop .t3{font-size:28px}.xop .t4{font-size:22px;fill:var(--color-text-body)}.xop .t5{font-size:22px;font-weight:600}
+.xop .okt{fill:color-mix(in srgb,var(--color-state-ok) 82%,var(--ink))}
+.xop .askt{fill:color-mix(in srgb,var(--color-state-ask) 52%,var(--ink))}
+.xop .flagt{fill:color-mix(in srgb,var(--color-state-flag) 62%,var(--ink));font-weight:600}
+.xop .cobt{fill:var(--color-primary)}.xop .onb{fill:var(--color-on-primary)}.xop .mut{fill:var(--color-text-body)}.xop .ink-t{font-weight:600}
