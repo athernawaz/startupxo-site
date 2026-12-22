@@ -44,7 +44,7 @@ PAGES["home"] = dict(title=f"{NAME} · AI agents, data and cloud for Nordic comp
          buttons=[("Book a free intro call", "book", True), ("Take the free AI Readiness Scorecard", "scorecard", False)],
          pov=("Technology is the enabler.", "People are the difference."),
          strip=[("AI agents & automation", "digital-transformation"), ("AI-ready data & governance", "data-and-ai"), ("Sovereign cloud & security", "cloud-computing")]),
-    dict(t="trends", eyebrow="Where companies need help now", h="Three shifts every leadership team is dealing with",
+    dict(t="trends", dark="glow", eyebrow="Where companies need help now", h="Three shifts every leadership team is dealing with",
          intro=f"59% of Danish companies with 10 or more employees now use AI, up from 15% in 2023. The hard part is no longer starting. It is making AI safe, useful and part of everyday work.",
          intro_src=SRC_DK,
          items=[
@@ -115,7 +115,7 @@ PAGES["services"] = dict(title=f"AI, data and cloud services for Nordic companie
              ("Cloud and business platforms", [("Microsoft Azure", "azure"), ("Microsoft 365 Copilot", "copilot"), ("Salesforce", "salesforce"), ("SAP", "sap"), ("AWS", "aws"), ("Google Cloud", "google-cloud")]),
              ("AI platforms and models", [("OpenAI", "openai"), ("Anthropic Claude", "claude"), ("Google Gemini", "gemini"), ("Mistral AI", "mistral"), ("Meta Llama", "meta"), ("Hugging Face", "hugging-face")]),
          ]),
-    dict(t="managedband", h="Want us to run it for you?", p="Every practice is also available as a managed service with a fixed monthly fee."),
+    dict(t="managedband", dark="glow", h="Want us to run it for you?", p="Every practice is also available as a managed service with a fixed monthly fee."),
 ])
 
 def svc_page(key, title, intro, s1h, s1p, why_h, why_intro, why, offer_h, offer_intro, offers, stat, j_h, journey, j_close=None, extra=None, desc=None):
@@ -126,7 +126,7 @@ def svc_page(key, title, intro, s1h, s1p, why_h, why_intro, why, offer_h, offer_
     ]
     if extra: secs.append(extra)
     secs += [
-        dict(t="cards", h=offer_h, intro=offer_intro, cols=3, items=[(f"{i+1:02d}", t, d, b, None) for i, (t, d, b) in enumerate(offers)]),
+        dict(t="cards", dark="glow", h=offer_h, intro=offer_intro, cols=3, items=[(f"{i+1:02d}", t, d, b, None) for i, (t, d, b) in enumerate(offers)]),
         dict(t="journey", h=j_h, items=journey, close=j_close),
         dict(t="managedband", **MANAGED_BAND.get(key, MANAGED_BAND["_"])),
     ]
@@ -290,7 +290,7 @@ PAGES["managed-services"] = dict(title=f"Managed AI, data and cloud services · 
         ("03", "Managed Cloud & Security", "Secure, European cloud with predictable cost.",
          ["Monitoring, alerting and patching", "Backup and restore tests", "NIS2 security evidence and reporting", "Monthly FinOps review of cloud and AI spend"], "cloud-computing"),
     ]),
-    dict(t="plans", eyebrow="Plans", h="Three levels of service",
+    dict(t="plans", dark="glow", eyebrow="Plans", h="Three levels of service",
          intro="Every plan has one fixed monthly fee, set after a free assessment of your systems. No surprise hourly bills.",
          items=[
             ("Run", "Keep it stable", "For systems that work and need to stay that way.",
@@ -332,7 +332,7 @@ PAGES["industries"] = dict(title=f"Industries we serve: AI, data and cloud · {N
         ("05", "Healthcare & Life Sciences", "Secure, compliant data and AI that reduces administrative load.", [], None),
         ("06", "Public Sector", "Digital services, responsible AI and secure, sovereign platforms.", [], None),
     ]),
-    dict(t="split", eyebrow="Industry expertise", h="Specialised knowledge, practical impact",
+    dict(t="split", dark="glow", eyebrow="Industry expertise", h="Specialised knowledge, practical impact",
          p=["Our team has delivered transformation projects for organisations of every size.",
             "We combine industry knowledge with hands-on AI, data and cloud skills to deliver measurable results."], visual="shape"),
 ])
@@ -342,7 +342,7 @@ PAGES["software-and-systems"] = dict(title=f"Platforms we work with · {NAME}", 
     dict(t="split", h="The right platform for each job",
          p=["From AI agents and data platforms to CRM, ERP and cloud, we know the platforms that power modern Nordic companies.",
             "We integrate them so data and processes flow end to end."], visual="shape"),
-    dict(t="products", items=[
+    dict(t="products", dark="glow", items=[
         ("Microsoft Copilot & Copilot Studio", "AI assistants and agents", "Copilot in Microsoft 365 and custom agents built in Copilot Studio."),
         ("Microsoft Azure & Fabric", "Cloud, data and AI", "Secure cloud infrastructure, Azure AI services and Microsoft Fabric for analytics."),
         ("Salesforce & Agentforce", "Customer platform with AI agents", "Sales, service and marketing on one platform, with Agentforce agents."),
@@ -360,7 +360,7 @@ PAGES["about-us"] = dict(title=f"About us: AI consultancy in Copenhagen · {NAME
     dict(t="split", h="Rooted in Copenhagen's tech community",
          p=["Startupxo has been part of Copenhagen's startup scene since 2015, at its events, in its communities and in its conversations, from UX Camp to Global Talent Summit.",
             "Together with trusted delivery partners, we provide full-cycle support: strategy, design, build, run and continuous improvement."], visual="shape"),
-    dict(t="ecosystem", eyebrow="In the room", h="Where you will find us",
+    dict(t="ecosystem", dark="glow", eyebrow="In the room", h="Where you will find us",
          p="We learn from the community and give back to it. Read what we took away from the events we joined."),
     dict(t="split", eyebrow="Our commitment", h="Long-term partners, not one-off projects",
          p=["We build lasting relationships. We work proactively, share what we know and measure ourselves on your results.",

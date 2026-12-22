@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "static")
 os.makedirs(OUT, exist_ok=True)
-BLUE, INK, PAPER, MUTED = "#3247EE", "#15181F", "#FAFAF9", "#565B67"
+BLUE, INK, PAPER, MUTED = "#1B42E0", "#0E1117", "#FAFAFB", "#475467"
 
 
 def font(name, size, weight):
@@ -26,7 +26,7 @@ def tight(d, xy, text, f, fill, track):
     return x
 
 
-SVG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#3247EE"/>'
+SVG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1B42E0"/>'
        '<path d="M11 23 29 43M29 23 11 43" stroke="#fff" stroke-width="7" fill="none"/>'
        '<circle cx="43" cy="33" r="9" stroke="#fff" stroke-width="7" fill="none"/></svg>\n')
 open(os.path.join(OUT, "favicon.svg"), "w").write(SVG)
@@ -67,7 +67,7 @@ ad = ImageDraw.Draw(arrow)
 for pts in ([(300, 580), (570, 310)], [(320, 300), (580, 300), (580, 560)]):
     ad.line(pts, fill=255, width=38, joint="curve")
 im.paste("white", (916, 64), arrow.resize((220, 220), Image.LANCZOS))
-d.line([(72, 498), (1128, 498)], fill="#D3D6DE", width=2)
+d.line([(72, 498), (1128, 498)], fill="#E4E7EC", width=2)
 d.text((72, 560), "AI agents, AI-ready data and sovereign cloud for Nordic companies", font=font("DMSans", 31, 400), fill=MUTED, anchor="ls")
 im.save(os.path.join(OUT, "og-default.png"), optimize=True)
 print("ok", sorted(os.listdir(OUT)))
