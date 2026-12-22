@@ -1,0 +1,83 @@
+.sxo-guard.is-run .bar1 { animation:sxo-guard-bar1 4.2s both }
+@keyframes sxo-guard-bar1 {
+  0% { transform:translate(-67px,-6px) rotate(-13deg) scale(0.62,1); animation-timing-function:cubic-bezier(.4,0,.6,1) }
+  2.38% { transform:translate(-67px,-6px) rotate(-13deg) scale(0.62,1); animation-timing-function:cubic-bezier(.5,0,.75,.6) }
+  25% { transform:translate(-34px,-2.7px) rotate(-5.8500000000000005deg) scale(0.81,1); animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  50% { transform:translate(0px,0px) rotate(0deg) scale(1,1); animation-timing-function:linear }
+  100% { transform:translate(0px,0px) rotate(0deg) scale(1,1); animation-timing-function:linear }
+}
+.sxo-guard.is-run .clean1 { animation:sxo-guard-clean1 4.2s both }
+@keyframes sxo-guard-clean1 {
+  0% { opacity:0; animation-timing-function:linear }
+  22.62% { opacity:0; animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  38.1% { opacity:1; animation-timing-function:linear }
+  100% { opacity:1; animation-timing-function:linear }
+}
+.sxo-guard.is-run .bar2 { animation:sxo-guard-bar2 4.2s both }
+@keyframes sxo-guard-bar2 {
+  0% { transform:translate(-67px,-1px) rotate(8deg) scale(1.08,1); animation-timing-function:cubic-bezier(.4,0,.6,1) }
+  5.71% { transform:translate(-67px,-1px) rotate(8deg) scale(1.08,1); animation-timing-function:cubic-bezier(.5,0,.75,.6) }
+  28.33% { transform:translate(-34px,-0.45px) rotate(3.6deg) scale(1.04,1); animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  53.33% { transform:translate(0px,0px) rotate(0deg) scale(1,1); animation-timing-function:linear }
+  100% { transform:translate(0px,0px) rotate(0deg) scale(1,1); animation-timing-function:linear }
+}
+.sxo-guard.is-run .clean2 { animation:sxo-guard-clean2 4.2s both }
+@keyframes sxo-guard-clean2 {
+  0% { opacity:0; animation-timing-function:linear }
+  25.95% { opacity:0; animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  41.43% { opacity:1; animation-timing-function:linear }
+  100% { opacity:1; animation-timing-function:linear }
+}
+.sxo-guard.is-run .bar3 { animation:sxo-guard-bar3 4.2s both }
+@keyframes sxo-guard-bar3 {
+  0% { transform:translate(-67px,-1px) rotate(-6deg) scale(0.78,1); animation-timing-function:cubic-bezier(.4,0,.6,1) }
+  9.05% { transform:translate(-67px,-1px) rotate(-6deg) scale(0.78,1); animation-timing-function:cubic-bezier(.5,0,.75,.6) }
+  31.67% { transform:translate(-34px,-0.45px) rotate(-2.7deg) scale(0.89,1); animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  56.67% { transform:translate(0px,0px) rotate(0deg) scale(1,1); animation-timing-function:linear }
+  100% { transform:translate(0px,0px) rotate(0deg) scale(1,1); animation-timing-function:linear }
+}
+.sxo-guard.is-run .clean3 { animation:sxo-guard-clean3 4.2s both }
+@keyframes sxo-guard-clean3 {
+  0% { opacity:0; animation-timing-function:linear }
+  29.29% { opacity:0; animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  44.76% { opacity:1; animation-timing-function:linear }
+  100% { opacity:1; animation-timing-function:linear }
+}
+.sxo-guard.is-run .bar4 { animation:sxo-guard-bar4 4.2s both }
+@keyframes sxo-guard-bar4 {
+  0% { transform:translate(-67px,2px) rotate(12deg) scale(0.56,1); animation-timing-function:cubic-bezier(.4,0,.6,1) }
+  12.38% { transform:translate(-67px,2px) rotate(12deg) scale(0.56,1); animation-timing-function:cubic-bezier(.5,0,.75,.6) }
+  35% { transform:translate(-34px,0.9px) rotate(5.4deg) scale(0.78,1); animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  60% { transform:translate(0px,0px) rotate(0deg) scale(1,1); animation-timing-function:linear }
+  100% { transform:translate(0px,0px) rotate(0deg) scale(1,1); animation-timing-function:linear }
+}
+.sxo-guard.is-run .clean4 { animation:sxo-guard-clean4 4.2s both }
+@keyframes sxo-guard-clean4 {
+  0% { opacity:0; animation-timing-function:linear }
+  32.62% { opacity:0; animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  48.1% { opacity:1; animation-timing-function:linear }
+  100% { opacity:1; animation-timing-function:linear }
+}
+.sxo-guard.is-run .bar5 { animation:sxo-guard-bar5 4.2s both }
+@keyframes sxo-guard-bar5 {
+  0% { transform:translate(-67px,6px) rotate(-8deg) scale(1.0,1); animation-timing-function:cubic-bezier(.4,0,.6,1) }
+  15.71% { transform:translate(-67px,6px) rotate(-8deg) scale(1.0,1); animation-timing-function:cubic-bezier(.5,0,.75,.6) }
+  38.33% { transform:translate(-34px,2.7px) rotate(-3.6deg) scale(1.0,1); animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  63.33% { transform:translate(0px,0px) rotate(0deg) scale(1,1); animation-timing-function:linear }
+  100% { transform:translate(0px,0px) rotate(0deg) scale(1,1); animation-timing-function:linear }
+}
+.sxo-guard.is-run .clean5 { animation:sxo-guard-clean5 4.2s both }
+@keyframes sxo-guard-clean5 {
+  0% { opacity:0; animation-timing-function:linear }
+  35.95% { opacity:0; animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  51.43% { opacity:1; animation-timing-function:linear }
+  100% { opacity:1; animation-timing-function:linear }
+}
+.sxo-guard.is-run .plumb { animation:sxo-guard-plumb 4.2s both }
+@keyframes sxo-guard-plumb {
+  0% { stroke-dashoffset:1;opacity:0; animation-timing-function:linear }
+  52.38% { stroke-dashoffset:1;opacity:0; animation-timing-function:linear }
+  52.62% { stroke-dashoffset:1;opacity:1; animation-timing-function:cubic-bezier(.45,.05,.2,1) }
+  76.19% { stroke-dashoffset:0;opacity:1; animation-timing-function:linear }
+  100% { stroke-dashoffset:0;opacity:1; animation-timing-function:linear }
+}
