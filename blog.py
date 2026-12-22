@@ -111,7 +111,7 @@ def register(PAGES):
         "title": "Blog: Nordic startups, AI and product management | Startupxo",
         "desc": "Weekly insights from Startupxo on Danish and Nordic startups, AI agents, the EU AI Act and product management, plus our archive of Copenhagen tech since 2015.",
         "sections": [
-            {"t": "head", "eyebrow": "Blog", "h": "Our journey through Nordic tech",
+            {"t": "head", "eyebrow": "Insights", "h": "Our journey through Nordic tech",
              "p": "Since 2015 we have followed the Danish and Nordic startup scene: the events, the policies and the companies that shaped it. Today we write every week about startups, AI and product management. Here is the whole journey, year by year."},
             {"t": "bloglist", "posts": posts},
         ],
@@ -171,7 +171,7 @@ def journey_nav(p, link):
 def render_post(p, link):
     svc, cta = PILLAR_LINK.get(p.get("pillar"), PILLAR_LINK["Perspective"])
     draft = '<p class="draft-flag">Draft for review, not published yet</p>' if p["status"] != "published" else ""
-    return (f'<section class="dark head"><span class="tri"></span><div class="wrap">{draft}<span class="eyebrow">{E(p.get("pillar", "Blog"))} · {nice_date(p["date"])}</span>'
+    return (f'<section class="head"><div class="wrap">{draft}<span class="eyebrow">{E(p.get("pillar", "Blog"))} · {nice_date(p["date"])}</span>'
             f'<h1>{E(p["title"])}</h1><p class="lead">{E(p.get("summary", ""))}</p></div></section>'
             + (f'<div class="wrap post-hero"><img src="{E(p["image"])}" alt="{E(p.get("image_alt", ""))}" data-credit="{E(p.get("image_credit", ""))}"></div>' if p.get("image") else "")
             + f'<section><div class="wrap"><article class="prose">{md(p["body"])}{photo_credit(p) if p.get("image_license") in LICENSES else ""}'

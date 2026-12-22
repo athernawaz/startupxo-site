@@ -1,6 +1,6 @@
 # Startupxo site content: one file per page.
 # Section types: hero, head, split, phases, svcblocks, statement, industries_teaser, highlight,
-# partners, cards, stat, logos, workwithus, glance, missionvision, pillars, testimonials, contact,
+# partners, cards, stat, logos, glance, missionvision, pillars, testimonials, contact,
 # products, bullets_split, journey
 
 NAME = "Startupxo"
@@ -38,9 +38,12 @@ MANAGED_BAND = {
 PAGES["home"] = dict(title=f"{NAME} · AI agents, data and cloud for Nordic companies",
     desc="Startupxo helps Danish and Nordic companies put AI agents to work, get their data ready for AI and the EU AI Act, and move to secure, sovereign cloud.",
     sections=[
-    dict(t="hero", eyebrow="AI-native transformation from Copenhagen", h="Make AI work in your business, not just in your slides",
-         p="We help Danish and Nordic companies move from AI pilots to real results: agents that take over routine work, data you can trust, and secure cloud you control.",
-         buttons=[("Book a free intro call", "book", True), ("Take the free AI Readiness Scorecard", "scorecard", False)]),
+    dict(t="hero", eyebrow="Independent thinking. Real-world impact.", place="Copenhagen · Nordics", h="Make your\nnext move", accent="matter.",
+         kicker="Strategy meets action",
+         p="AI agents that take over routine work, data you can trust and secure cloud you control. We help Danish and Nordic companies turn their next big ambition into real progress.",
+         buttons=[("Book a free intro call", "book", True), ("Take the free AI Readiness Scorecard", "scorecard", False)],
+         pov=("Technology is the enabler.", "People are the difference."),
+         strip=[("AI agents & automation", "digital-transformation"), ("AI-ready data & governance", "data-and-ai"), ("Sovereign cloud & security", "cloud-computing")]),
     dict(t="trends", eyebrow="Where companies need help now", h="Three shifts every leadership team is dealing with",
          intro=f"59% of Danish companies with 10 or more employees now use AI, up from 15% in 2023. The hard part is no longer starting. It is making AI safe, useful and part of everyday work.",
          intro_src=SRC_DK,
@@ -65,7 +68,8 @@ PAGES["home"] = dict(title=f"{NAME} · AI agents, data and cloud for Nordic comp
              "We run, monitor and improve your AI agents, data platform and cloud, so your team can focus on the business.",
              ["One fixed monthly fee per plan", "Monitoring, support and monthly reporting", "Continuous improvement and new use cases"], "managed-services"),
          ]),
-    dict(t="svcblocks", items=[
+    dict(t="svcblocks", eyebrow="What we help you do", h="From what's possible to what makes a difference",
+         p="Three connected practices. One shared goal: move your business forward, with confidence.", items=[
         ("01", "AI agents & automation", "Put AI agents to work on the tasks that slow your teams down",
          "We find the workflows where agents pay off, build them on your existing tools, and keep a named person accountable for every decision.",
          ["Process discovery: where agents create value, and where they don't", "Agents for customer service, finance, HR and operations", "Microsoft Copilot, Salesforce Agentforce and custom agents", "Human-in-the-loop design, monitoring and cost control"], "digital-transformation"),
@@ -76,7 +80,8 @@ PAGES["home"] = dict(title=f"{NAME} · AI agents, data and cloud for Nordic comp
          "We design and run cloud platforms with clear data residency, strong security and predictable cost, ready for AI workloads.",
          ["Cloud strategy with EU data residency and exit plans", "Migration and modernisation on Azure, AWS and Google Cloud", "Security, NIS2 readiness and resilience", "FinOps: visibility and control of cloud and AI spend"], "cloud-computing"),
     ]),
-    dict(t="phases", intro="Wherever you are on the journey, we start from your situation, not a template.",
+    dict(t="phases", eyebrow="How we work", h="A clear path.\nNot another endless project.",
+         intro="Start with the right questions. Prove the value. Build the capability to keep moving.",
          items=[("Explore", ["AI opportunity workshop", "Use-case and value mapping", "Readiness check: data, people, risk"]),
                 ("Pilot", ["Working prototype in weeks", "Real users and real data", "Clear success measures"]),
                 ("Scale", ["Production-grade agents and data", "Integration with core systems", "Training and change support"]),
@@ -111,7 +116,6 @@ PAGES["services"] = dict(title=f"AI, data and cloud services for Nordic companie
              ("AI platforms and models", [("OpenAI", "openai"), ("Anthropic Claude", "claude"), ("Google Gemini", "gemini"), ("Mistral AI", "mistral"), ("Meta Llama", "meta"), ("Hugging Face", "hugging-face")]),
          ]),
     dict(t="managedband", h="Want us to run it for you?", p="Every practice is also available as a managed service with a fixed monthly fee."),
-    dict(t="workwithus"),
 ])
 
 def svc_page(key, title, intro, s1h, s1p, why_h, why_intro, why, offer_h, offer_intro, offers, stat, j_h, journey, j_close=None, extra=None, desc=None):
@@ -125,7 +129,6 @@ def svc_page(key, title, intro, s1h, s1p, why_h, why_intro, why, offer_h, offer_
         dict(t="cards", h=offer_h, intro=offer_intro, cols=3, items=[(f"{i+1:02d}", t, d, b, None) for i, (t, d, b) in enumerate(offers)]),
         dict(t="journey", h=j_h, items=journey, close=j_close),
         dict(t="managedband", **MANAGED_BAND.get(key, MANAGED_BAND["_"])),
-        dict(t="workwithus"),
     ]
     PAGES[key] = dict(title=f"{title} · {NAME}", desc=desc or intro[0], sections=secs)
 
@@ -332,7 +335,6 @@ PAGES["industries"] = dict(title=f"Industries we serve: AI, data and cloud · {N
     dict(t="split", eyebrow="Industry expertise", h="Specialised knowledge, practical impact",
          p=["Our team has delivered transformation projects for organisations of every size.",
             "We combine industry knowledge with hands-on AI, data and cloud skills to deliver measurable results."], visual="shape"),
-    dict(t="workwithus"),
 ])
 
 PAGES["software-and-systems"] = dict(title=f"Platforms we work with · {NAME}", desc="The platforms Startupxo works with: Microsoft, Salesforce, SAP, ServiceNow, Databricks, AWS and Google Cloud.", sections=[
@@ -350,7 +352,6 @@ PAGES["software-and-systems"] = dict(title=f"Platforms we work with · {NAME}", 
         ("Databricks & Snowflake", "Modern data platforms", "Lakehouse and cloud data platforms ready for AI."),
         ("AWS & Google Cloud", "Cloud and AI services", "Infrastructure and AI services when they are the best fit."),
     ]),
-    dict(t="workwithus"),
 ])
 
 PAGES["about-us"] = dict(title=f"About us: AI consultancy in Copenhagen · {NAME}", desc="Startupxo is a Copenhagen-based technology and consulting firm helping companies become AI-native.", sections=[
