@@ -58,7 +58,7 @@ def nav(link, cur):
     def ac(k): return ' aria-current="page"' if cur == k or (k == "services" and cur in SVC_KEYS) or (k == "products" and cur in [x[0] for x in XO_PRODUCTS]) else ""
     return f'''<header class="top"><div class="wrap">
 <a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a>
-<button class="burger" type="button" aria-label="Open menu" onclick="this.closest('.top').classList.toggle('open')">Menu</button>
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.closest('.top').classList.toggle('open'))"><i></i></button>
 <nav class="nav" aria-label="Main"><ul class="menu">
 <li class="has-sub"><a href="{link("services")}"{ac("services")}>Services</a><ul class="sub">{svc_sub}</ul></li>
 <li class="has-sub"><a href="{link("products")}"{ac("products")}>Products</a><ul class="sub">{prod_sub}</ul></li>
