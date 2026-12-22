@@ -1,0 +1,11 @@
+<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ink" stroke-width="2" d="M60.0 9.0L60.0 5.0M96.1 23.9L98.9 21.1M111.0 60.0L115.0 60.0M96.1 96.1L98.9 98.9M60.0 111.0L60.0 115.0M23.9 96.1L21.1 98.9M9.0 60.0L5.0 60.0M23.9 23.9L21.1 21.1"/>
+  <circle class="hair" cx="60" cy="60" r="40"/>
+  <path class="sov draw arc" pathLength="1" stroke-linecap="butt" d="M60 20a40 40 0 1 1 0 80a40 40 0 1 1 0-80"/>
+  <circle class="ink-f" cx="60" cy="60" r="4"/>
+  <g class="orbit">
+    <path class="ink c beam" stroke-width="1.5" d="M60 29v23M60 68v23"/>
+    <circle class="ink-f c sys" cx="60" cy="100" r="7"/>
+    <circle class="hum-f c human" cx="60" cy="20" r="7"/>
+  </g>
+</svg>

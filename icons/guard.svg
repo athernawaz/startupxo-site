@@ -1,0 +1,11 @@
+<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <g class="hair" stroke-width="2.5"><path d="M11 37h30" transform="translate(0 -6) rotate(-13 26 37) translate(9.9 0) scale(0.62 1)"/><path d="M11 51h30" transform="translate(0 -1) rotate(8 26 51) translate(-2.1 0) scale(1.08 1)"/><path d="M11 65h30" transform="translate(0 -1) rotate(-6 26 65) translate(5.7 0) scale(0.78 1)"/><path d="M11 79h30" transform="translate(0 2) rotate(12 26 79) translate(11.4 0) scale(0.56 1)"/><path d="M11 93h30" transform="translate(0 6) rotate(-8 26 93) translate(0.0 0) scale(1.0 1)"/></g>
+  <g class="c bar1"><path class="ink" stroke-width="4" d="M78 37h30"/><path class="sov clean1" stroke-width="4" d="M78 37h30"/></g>
+  <g class="c bar2"><path class="ink" stroke-width="4" d="M78 51h30"/><path class="sov clean2" stroke-width="4" d="M78 51h30"/></g>
+  <g class="c bar3"><path class="ink" stroke-width="4" d="M78 65h30"/><path class="sov clean3" stroke-width="4" d="M78 65h30"/></g>
+  <g class="c bar4"><path class="ink" stroke-width="4" d="M78 79h30"/><path class="sov clean4" stroke-width="4" d="M78 79h30"/></g>
+  <g class="c bar5"><path class="ink" stroke-width="4" d="M78 93h30"/><path class="sov clean5" stroke-width="4" d="M78 93h30"/></g>
+  <path class="ink" d="M53 26v84M67 26v84M48 110h24"/>
+  <path class="hum draw plumb" pathLength="1" stroke-width="1.5" stroke-linecap="butt" d="M60 20v84"/>
+  <circle class="hum-f" cx="60" cy="16" r="5.5"/>
+</svg>

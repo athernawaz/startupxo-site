@@ -1,0 +1,37 @@
+.sxo-rhythm .orbit { transform-box:view-box; transform-origin:60px 60px }
+.sxo-rhythm.is-run .arc { animation:sxo-rhythm-arc 7.2s both }
+@keyframes sxo-rhythm-arc {
+  0% { stroke-dashoffset:1;opacity:0; animation-timing-function:linear }
+  1.39% { stroke-dashoffset:1;opacity:0; animation-timing-function:linear }
+  1.53% { stroke-dashoffset:1;opacity:1; animation-timing-function:cubic-bezier(.45,.05,.35,1) }
+  33.33% { stroke-dashoffset:0;opacity:1; animation-timing-function:linear }
+  100% { stroke-dashoffset:0;opacity:1; animation-timing-function:linear }
+}
+.sxo-rhythm.is-run .beam { animation:sxo-rhythm-beam 7.2s both }
+@keyframes sxo-rhythm-beam {
+  0% { opacity:0;transform:scale(1,.25); animation-timing-function:linear }
+  33.33% { opacity:0;transform:scale(1,.25); animation-timing-function:cubic-bezier(.45,.05,.2,1) }
+  41.67% { opacity:1;transform:scale(1,1); animation-timing-function:linear }
+  100% { opacity:1;transform:scale(1,1); animation-timing-function:linear }
+}
+.sxo-rhythm.is-run .sys { animation:sxo-rhythm-sys 7.2s both }
+@keyframes sxo-rhythm-sys {
+  0% { transform:translate(0px,0px) rotate(0deg) scale(0.4,0.4);opacity:0; animation-timing-function:linear }
+  33.33% { transform:translate(0px,0px) rotate(0deg) scale(0.4,0.4);opacity:0; animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  40.28% { transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1; animation-timing-function:linear }
+  100% { transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1; animation-timing-function:linear }
+}
+.sxo-rhythm.is-run .human { animation:sxo-rhythm-human 7.2s both }
+@keyframes sxo-rhythm-human {
+  0% { transform:translate(0px,0px) rotate(0deg) scale(0.4,0.4);opacity:0; animation-timing-function:linear }
+  31.94% { transform:translate(0px,0px) rotate(0deg) scale(0.4,0.4);opacity:0; animation-timing-function:cubic-bezier(.45,.05,.2,1) }
+  40.28% { transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1; animation-timing-function:linear }
+  100% { transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1; animation-timing-function:linear }
+}
+.sxo-rhythm.is-run .orbit { animation:sxo-rhythm-orbit 7.2s both }
+@keyframes sxo-rhythm-orbit {
+  0% { transform:rotate(-360deg); animation-timing-function:linear }
+  37.5% { transform:rotate(-360deg); animation-timing-function:cubic-bezier(.42,0,.28,1) }
+  86.11% { transform:rotate(0deg); animation-timing-function:linear }
+  100% { transform:rotate(0deg); animation-timing-function:linear }
+}

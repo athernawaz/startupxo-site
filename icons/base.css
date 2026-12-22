@@ -1,0 +1,17 @@
+/* Motion icons for page headers. build2.py inlines this only on pages that show one.
+   Amber (--accent-human) always means a person: judgment, approval or ownership. */
+.head-icon { --ink-primary:#FBF1E8; --accent-sovereign:#6FB5A8; --accent-human:#E08A4C; --stroke-subtle:rgba(251,241,232,.26); --on-accent:#140E0B }
+section.head .wrap.with-icon { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:56px; align-items:center }
+section.head .with-icon > div:first-of-type { display:grid; gap:22px; min-width:0 }
+.head-icon { --sxo-size:clamp(150px,16vw,200px) }
+@media (max-width:880px) { section.head .wrap.with-icon { grid-template-columns:1fr; gap:24px } .head-icon { --sxo-size:104px; order:-1; justify-self:start; margin-left:-7px } }
+.sxo-icon { display:inline-block; width:var(--sxo-size,96px); aspect-ratio:1; line-height:0; -webkit-tap-highlight-color:transparent }
+.sxo-icon svg { width:100%; height:100%; display:block; overflow:hidden }
+.sxo-icon .c { transform-box:fill-box; transform-origin:center }
+.sxo-icon .ink { stroke:var(--ink-primary,#1C232B) } .sxo-icon .ink-f { fill:var(--ink-primary,#1C232B) }
+.sxo-icon .sov { stroke:var(--accent-sovereign,#1F6E66) } .sxo-icon .sov-f { fill:var(--accent-sovereign,#1F6E66) }
+.sxo-icon .hum { stroke:var(--accent-human,#D97736) } .sxo-icon .hum-f { fill:var(--accent-human,#D97736) }
+.sxo-icon .hair { stroke:var(--stroke-subtle,rgba(28,35,43,.18)) } .sxo-icon .on { stroke:var(--on-accent,#F7F6F2) }
+.sxo-icon .draw { stroke-dasharray:1; stroke-dashoffset:0 }
+.sxo-icon.is-armed * { animation-play-state:paused !important }
+@media (prefers-reduced-motion:reduce) { .sxo-icon * { animation:none !important } }

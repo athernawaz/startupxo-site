@@ -1,0 +1,37 @@
+.sxo-cloud .p { transform-box:fill-box; transform-origin:center bottom }
+.sxo-cloud.is-run .body { animation:sxo-cloud-body 4.5s both }
+@keyframes sxo-cloud-body {
+  0% { transform:translate(0px,-13px) rotate(0deg) scale(1,1); animation-timing-function:cubic-bezier(.65,0,.35,1) }
+  14.44% { transform:translate(0px,-16px) rotate(0deg) scale(1,1); animation-timing-function:cubic-bezier(.65,0,.35,1) }
+  28.89% { transform:translate(0px,-13px) rotate(0deg) scale(1,1); animation-timing-function:cubic-bezier(.65,0,.35,1) }
+  52.22% { transform:translate(0px,0px) rotate(0deg) scale(1,1); animation-timing-function:linear }
+  100% { transform:translate(0px,0px) rotate(0deg) scale(1,1); animation-timing-function:linear }
+}
+.sxo-cloud.is-run .pillar1 { animation:sxo-cloud-pillar1 4.5s both }
+@keyframes sxo-cloud-pillar1 {
+  0% { transform:scale(1,0); animation-timing-function:linear }
+  38.89% { transform:scale(1,0); animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  57.78% { transform:scale(1,1); animation-timing-function:linear }
+  100% { transform:scale(1,1); animation-timing-function:linear }
+}
+.sxo-cloud.is-run .pillar2 { animation:sxo-cloud-pillar2 4.5s both }
+@keyframes sxo-cloud-pillar2 {
+  0% { transform:scale(1,0); animation-timing-function:linear }
+  36.67% { transform:scale(1,0); animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  55.56% { transform:scale(1,1); animation-timing-function:linear }
+  100% { transform:scale(1,1); animation-timing-function:linear }
+}
+.sxo-cloud.is-run .pillar3 { animation:sxo-cloud-pillar3 4.5s both }
+@keyframes sxo-cloud-pillar3 {
+  0% { transform:scale(1,0); animation-timing-function:linear }
+  38.89% { transform:scale(1,0); animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  57.78% { transform:scale(1,1); animation-timing-function:linear }
+  100% { transform:scale(1,1); animation-timing-function:linear }
+}
+.sxo-cloud.is-run .shield { animation:sxo-cloud-shield 4.5s both }
+@keyframes sxo-cloud-shield {
+  0% { transform:translate(0px,-7px) rotate(0deg) scale(1,1);opacity:0; animation-timing-function:linear }
+  55.56% { transform:translate(0px,-7px) rotate(0deg) scale(1,1);opacity:0; animation-timing-function:cubic-bezier(.45,.05,.2,1) }
+  77.78% { transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1; animation-timing-function:linear }
+  100% { transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1; animation-timing-function:linear }
+}

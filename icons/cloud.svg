@@ -1,0 +1,8 @@
+<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ink" d="M8 104h104"/>
+  <g class="sov-f"><rect class="p pillar1" x="37" y="69" width="8" height="33.5"/><rect class="p pillar2" x="56" y="69" width="8" height="33.5"/><rect class="p pillar3" x="75" y="69" width="8" height="33.5"/></g>
+  <g class="body">
+    <path class="ink" d="M34 67.5H88a15.5 15.5 0 0 0 3.5-30.6A25 25 0 0 0 44.5 31 18.6 18.6 0 0 0 34 67.5Z"/>
+    <path class="hum-f shield" d="M61 35.5l9.5 3.400v7.100c0 6-4 10-9.5 12.200-5.5-2.200-9.5-6.200-9.5-12.200v-7.100z"/>
+  </g>
+</svg>

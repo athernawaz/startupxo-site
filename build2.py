@@ -138,6 +138,22 @@ def logo_svg(name):
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logos", name + ".svg")) as f:
         return f.read().strip().replace("<svg ", '<svg aria-hidden="true" ', 1)
 
+# One motion icon per page header, at most. Page key: (icon file, description)
+HEAD_ICONS = {
+    "data-and-ai": ("guard", "Illustration: uneven data passes through a gate and becomes five even bars"),
+    "cloud-computing": ("cloud", "Illustration: a cloud settles onto three pillars on solid ground, with a shield at its centre"),
+    "scorecard": ("roadmap", "Illustration: four assessed options line up as a ranked list, with the first one highlighted"),
+    "managed-services": ("rhythm", "Illustration: a dial completes one full turn, then two balanced nodes circle it and come to rest"),
+}
+def head_icon(key):
+    """Plays once in view and rests. Without JavaScript, or with reduced motion on, visitors see the final frame."""
+    if key not in HEAD_ICONS: return ""
+    k, alt = HEAD_ICONS[key]
+    rd = lambda f: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", f)).read().strip()
+    squash = lambda c: re.sub(r"\s*\n\s*", " ", re.sub(r"/\*.*?\*/", "", c, flags=re.S)).strip()
+    return (f'<style>{squash(rd("base.css"))} {squash(rd(k + ".css"))}</style>'
+            f'<div class="sxo-icon sxo-{k} head-icon" role="img" aria-label="{E(alt)}">{rd(k + ".svg")}</div><script>{rd("motion-icons.js")}</script>')
+
 def ticks(items):
     out = []
     for it in items:
@@ -159,7 +175,10 @@ def render(s, link, idx):
         if s.get("button"): extra += f'<div class="actions"><a class="btn" {btn_href(link, s["button"][1], "head")}>{E(s["button"][0])}</a></div>'
         if s.get("social"): extra += '<div class="social"><span>Follow Us</span><a href="https://x.com/StartupXo" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></div>'
         p = f'<p class="lead">{E(s["p"])}</p>' if s.get("p") else ""
-        return f'<section class="dark head"><span class="tri"></span><div class="wrap"><span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1>{p}{extra}</div></section>'
+        copy = f'<span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1>{p}{extra}'
+        ic = head_icon(CUR[0])
+        if ic: return f'<section class="dark head"><span class="tri"></span><div class="wrap with-icon"><div>{copy}</div>{ic}</div></section>'
+        return f'<section class="dark head"><span class="tri"></span><div class="wrap">{copy}</div></section>'
     if t == "split":
         eb = f'<span class="eyebrow">{E(s["eyebrow"])}</span>' if s.get("eyebrow") and s.get("eyebrow") != s.get("h") else ""
         ps = "".join(f"<p>{E(x)}</p>" for x in s["p"])

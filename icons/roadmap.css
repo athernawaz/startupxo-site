@@ -1,0 +1,79 @@
+.sxo-roadmap .b { transform-box:fill-box; transform-origin:left center }
+.sxo-roadmap.is-run .node1 { animation:sxo-roadmap-node1 4.6s both }
+@keyframes sxo-roadmap-node1 {
+  0% { transform:translate(58px,11px) rotate(0deg) scale(2.2,2.2);opacity:0.22; animation-timing-function:linear }
+  5.87% { transform:translate(58px,11px) rotate(0deg) scale(2.2,2.2);opacity:0.22; animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  17.83% { transform:translate(58px,11px) rotate(0deg) scale(2.2,2.2);opacity:1; animation-timing-function:linear }
+  27.17% { transform:translate(58px,11px) rotate(0deg) scale(2.2,2.2);opacity:1; animation-timing-function:cubic-bezier(.45,.05,.2,1) }
+  44.57% { transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1; animation-timing-function:linear }
+  100% { transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1; animation-timing-function:linear }
+}
+.sxo-roadmap.is-run .node2 { animation:sxo-roadmap-node2 4.6s both }
+@keyframes sxo-roadmap-node2 {
+  0% { transform:translate(58px,33px) rotate(0deg) scale(2.2,2.2);opacity:0.22; animation-timing-function:linear }
+  8.91% { transform:translate(58px,33px) rotate(0deg) scale(2.2,2.2);opacity:0.22; animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  20.87% { transform:translate(58px,33px) rotate(0deg) scale(2.2,2.2);opacity:1; animation-timing-function:linear }
+  28.7% { transform:translate(58px,33px) rotate(0deg) scale(2.2,2.2);opacity:1; animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  46.09% { transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1; animation-timing-function:linear }
+  100% { transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1; animation-timing-function:linear }
+}
+.sxo-roadmap.is-run .bar2 { animation:sxo-roadmap-bar2 4.6s both }
+@keyframes sxo-roadmap-bar2 {
+  0% { transform:scale(0,1); animation-timing-function:linear }
+  43.91% { transform:scale(0,1); animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  59.13% { transform:scale(1,1); animation-timing-function:linear }
+  100% { transform:scale(1,1); animation-timing-function:linear }
+}
+.sxo-roadmap.is-run .node3 { animation:sxo-roadmap-node3 4.6s both }
+@keyframes sxo-roadmap-node3 {
+  0% { transform:translate(20px,-33px) rotate(0deg) scale(2.2,2.2);opacity:0.22; animation-timing-function:linear }
+  4.35% { transform:translate(20px,-33px) rotate(0deg) scale(2.2,2.2);opacity:0.22; animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  16.3% { transform:translate(20px,-33px) rotate(0deg) scale(2.2,2.2);opacity:1; animation-timing-function:linear }
+  30.22% { transform:translate(20px,-33px) rotate(0deg) scale(2.2,2.2);opacity:1; animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  47.61% { transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1; animation-timing-function:linear }
+  100% { transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1; animation-timing-function:linear }
+}
+.sxo-roadmap.is-run .bar3 { animation:sxo-roadmap-bar3 4.6s both }
+@keyframes sxo-roadmap-bar3 {
+  0% { transform:scale(0,1); animation-timing-function:linear }
+  45.43% { transform:scale(0,1); animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  60.65% { transform:scale(1,1); animation-timing-function:linear }
+  100% { transform:scale(1,1); animation-timing-function:linear }
+}
+.sxo-roadmap.is-run .node4 { animation:sxo-roadmap-node4 4.6s both }
+@keyframes sxo-roadmap-node4 {
+  0% { transform:translate(20px,-11px) rotate(0deg) scale(2.2,2.2);opacity:0.22; animation-timing-function:linear }
+  7.39% { transform:translate(20px,-11px) rotate(0deg) scale(2.2,2.2);opacity:0.22; animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  19.35% { transform:translate(20px,-11px) rotate(0deg) scale(2.2,2.2);opacity:1; animation-timing-function:linear }
+  31.74% { transform:translate(20px,-11px) rotate(0deg) scale(2.2,2.2);opacity:1; animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  49.13% { transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1; animation-timing-function:linear }
+  100% { transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1; animation-timing-function:linear }
+}
+.sxo-roadmap.is-run .bar4 { animation:sxo-roadmap-bar4 4.6s both }
+@keyframes sxo-roadmap-bar4 {
+  0% { transform:scale(0,1); animation-timing-function:linear }
+  46.96% { transform:scale(0,1); animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  62.17% { transform:scale(1,1); animation-timing-function:linear }
+  100% { transform:scale(1,1); animation-timing-function:linear }
+}
+.sxo-roadmap.is-run .pick { animation:sxo-roadmap-pick 4.6s both }
+@keyframes sxo-roadmap-pick {
+  0% { opacity:0; animation-timing-function:linear }
+  50% { opacity:0; animation-timing-function:cubic-bezier(.45,.05,.2,1) }
+  59.78% { opacity:1; animation-timing-function:linear }
+  100% { opacity:1; animation-timing-function:linear }
+}
+.sxo-roadmap.is-run .track { animation:sxo-roadmap-track 4.6s both }
+@keyframes sxo-roadmap-track {
+  0% { opacity:0; animation-timing-function:linear }
+  40.22% { opacity:0; animation-timing-function:cubic-bezier(.22,1,.36,1) }
+  48.91% { opacity:1; animation-timing-function:linear }
+  100% { opacity:1; animation-timing-function:linear }
+}
+.sxo-roadmap.is-run .fill { animation:sxo-roadmap-fill 4.6s both }
+@keyframes sxo-roadmap-fill {
+  0% { transform:scale(0,1); animation-timing-function:linear }
+  54.35% { transform:scale(0,1); animation-timing-function:cubic-bezier(.45,.05,.2,1) }
+  78.26% { transform:scale(1,1); animation-timing-function:linear }
+  100% { transform:scale(1,1); animation-timing-function:linear }
+}
