@@ -503,3 +503,116 @@ PAGES["xo-eval"] = dict(title=f"XO Eval: test your AI agent before it goes live 
 ])
 # Shown on the AI agents service page, just before the managed services band
 PAGES["digital-transformation"]["sections"].insert(-1, dict(t="evalband", h="Already have an agent?", p="Test it on real cases before it meets your customers. XO Eval shows what it gets wrong, and a named person decides."))
+
+# The three XO products, in the order a customer meets them. Shown on /products/, on the home page and at the end of each product page.
+# (page key, name, the question it answers, what it does, status line)
+XO_PRODUCTS = [
+    ("xo-role", "XO Role", "What may the agent do?",
+     "A job description for an AI agent. It says what the agent does on its own, when it asks first, and who answers for it.", "New: looking for the first companies"),
+    ("xo-eval", "XO Eval", "Is the agent good enough?",
+     "A test on real cases before the agent goes live. You see what it gets wrong, and a named person decides.", "Try the example check"),
+    ("xo-proof", "XO Proof", "Can you show your customers?",
+     "Answers to a customer's security questionnaire, drawn from your own documents, with the proof behind each one.", "Try the example questionnaire"),
+]
+def other_products(key):
+    return dict(t="also", h="The other XO products", intro="Each one works on its own. In all three, a named person has the last word.",
+                items=[(n, d, k) for k, n, q, d, st in XO_PRODUCTS if k != key])
+
+PAGES["products"] = dict(title=f"XO products: control over AI agents and security · {NAME}",
+    desc="Three products from Startupxo: XO Role sets what an AI agent may do, XO Eval tests it, and XO Proof answers security questionnaires with proof.",
+    sections=[
+    dict(t="head", eyebrow="Products", h="Three products that keep people in charge",
+         p="Give an AI agent a clear job, test it before it goes live, and show your customers that you are in control.", button=("Book a free intro call", "book")),
+    dict(t="xoproducts"),
+    dict(t="journey", h="How we work with you", items=[
+        ("Choose one question", "Start with the product that answers what you need to know now. You do not need all three."),
+        ("We run it with you", "You bring the agent or the questionnaire. We do the work together with the people who know it."),
+        ("A person decides", "AI drafts and grades. A named person in your company approves and signs."),
+        ("You keep the result", "You get a document you can use without us: a role sheet, a test report or a filled-in questionnaire.")]),
+])
+PAGES["home"]["sections"].insert(-1, dict(t="xoproducts", eyebrow="Our products", h="Keep AI agents and security under control",
+    p="Three products, each built around one question. A named person always has the last word."))
+
+# XO Proof: answers security questionnaires. The app itself is in xo-proof/, and build2.py puts its made-up example at /xo-proof/example/.
+# The question, answer and quote below come from that example (xo-proof/example.js, question 10). Keep them the same as in the app.
+XO_PROOF = dict(
+    q="How quickly will you tell us about an incident that affects us?",
+    a="We tell affected customers within 24 hours after we have confirmed an incident.",
+    quote="Customers who are affected are told within 24 hours after we have confirmed an incident.",
+    source="Incident plan, reviewed 2 June 2026",
+)
+PAGES["xo-proof"] = dict(title=f"XO Proof: answer security questionnaires with proof · {NAME}",
+    desc="XO Proof drafts answers to a customer's security questionnaire from your own documents and shows the exact words behind each one. Try an example.",
+    sections=[
+    dict(t="proofhead", eyebrow="XO Proof", h="Answer security questionnaires with proof",
+         p="Your customer wants to know how you protect their data. XO Proof finds the answers in your own documents, and a person approves each one."),
+    dict(t="journey", h="How it works", items=[
+        ("Collect your documents", "Policies, plans and procedures that show how you work, with passwords, keys and personal data taken out."),
+        ("Add the questionnaire", "The Excel file your customer sent, or questions copied from a Word file, a PDF or a portal."),
+        ("Get drafts with proof", "AI drafts each answer and points to the words it relies on. A computer check confirms that the words really are in your document."),
+        ("Approve and sign", "A person reads and approves the answers one by one. A named person signs, and the file is ready to send.")]),
+    dict(t="cards", dark="glow", h="Three honest results", intro="Every answer is marked, so you know where to look before you promise anything to a customer.", cols=3, items=[
+        ("01", "Proven", "The words were found in your document, and they support the answer.", [], None),
+        ("02", "Check", "There is something in your documents, but it covers only part of the answer. A person takes a closer look.", [], None),
+        ("03", "No proof", "Nothing in your documents answers the question. XO Proof says so, and adds it to your list of what to fix.", [], None),
+    ]),
+    dict(t="cards", h="What you get", intro="One questionnaire answered, and less work with the next one.", cols=3, items=[
+        ("01", "Your customer's file, filled in", "If they sent an Excel file, they get the same file back with the approved answers in it.", [], None),
+        ("02", "A proof report", "In English or Danish, with every answer, the words behind it and who approved it.", [], None),
+        ("03", "A list of what to fix", "What your customer asked for and your documents cannot show yet, sorted by topic.", [], None),
+    ]),
+    dict(t="faq", h="Questions about XO Proof", items=[
+        ("Why do we get these questionnaires?", "Large customers have to know how secure their suppliers are. The EU's NIS2 rules, for example, ask the companies they cover to manage security in their supply chain."),
+        ("Who writes the answers?", "Claude, an AI model from Anthropic, writes the drafts from your documents. Nothing goes into your customer's file until a person has approved it."),
+        ("What if we do not have a document for something?", "Then the answer is marked as no proof. A person can still answer from their own knowledge, and the report shows that no document stands behind it."),
+        ("Is it safe to use our security documents?", "Use only documents you have cleared for this, and take out passwords, keys and personal data first. Claude reads the text when it drafts answers."),
+        ("Which files can you use?", "Word, PDF and text files as documents, and Excel or CSV for the questionnaire. Scanned PDFs cannot be read yet."),
+        ("Does this make us NIS2 compliant?", "No. XO Proof shows what you can document today and what is missing. It is not a certificate or legal advice."),
+        ("Can we use XO Proof ourselves?", "Not yet. We do the questionnaire with you. If you would like to run it on your own, tell us on the intro call."),
+    ]),
+    other_products("xo-proof"),
+])
+
+# XO Role: a method, not an app yet (Ather 2026-12-22: test it on paper first). Say that it is new, and never imply that customers use it.
+# The example is made up. Checks: 40 bookings + 6 supplier questions = 46 minutes at 1 minute each; 14 invoices a day = about 16 minutes.
+XO_ROLE = dict(agent="Invoice agent", company="Example, made-up company", steps=[
+    ("Match the invoice to the order", "On its own"),
+    ("Ask the supplier for missing details", "Asks first"),
+    ("Book the invoice", "Asks first"),
+    ("Change a supplier's bank details", "Not its job"),
+    ("Pay", "Not its job"),
+])
+PAGES["xo-role"] = dict(title=f"XO Role: a job description for your AI agent · {NAME}",
+    desc="XO Role sets what an AI agent may do on its own, when it must ask first and who answers for it, with a trial period and an end date.",
+    sections=[
+    dict(t="rolehead", eyebrow="XO Role", h="Give your AI agent a job description",
+         p="Decide what the agent does on its own, when it asks first, and what is not its job. A named person answers for it and has time to do so."),
+    dict(t="cards", h="Four questions for every step", intro="An agent's steps do not carry the same risk, so we look at them one at a time.", cols=2, items=[
+        ("01", "Reach", "Who feels a mistake: only you, or a customer, supplier or employee?", [], None),
+        ("02", "Repair", "Have you tried putting a mistake right, and how long did it take?", [], None),
+        ("03", "Record", "What has this agent shown so far, on real cases?", [], None),
+        ("04", "Room", "Does a named person have time to check this every day?", [], None),
+    ]),
+    dict(t="split_text", dark="glow", eyebrow="From the example", h="Count the checker's time, too",
+         p=["A made-up wholesaler gets 40 invoices a day. If a person checks every booking and every question to a supplier, that is 46 checks, or 46 minutes a day. The person has 20.",
+            "So the trial starts with 14 invoices a day, which takes about 16 minutes to check. The agent gets more to do when it has shown that it can."]),
+    dict(t="journey", h="How it works", items=[
+        ("List the steps", "We go through the agent's job with the people who do that work today."),
+        ("Sort them", "Each step becomes on its own, asks first, or not its job. Fixed rules make sure the result does not depend on who is in the room."),
+        ("Try the limits", "When the agent runs, we try the steps it must not take, and time how long it takes to stop it."),
+        ("Sign, with an end date", "A named person signs for a trial period. After that, the role is renewed, changed or ended.")]),
+    dict(t="cards", h="What you get", intro="A short set of documents that management, the team and the supplier of the agent can all use.", cols=3, items=[
+        ("01", "A role sheet", "One page with the steps, the limits, the named people, their stand-ins and the end date.", [], None),
+        ("02", "A setup list", "The exact permissions and limits to switch on, for whoever built the agent.", [], None),
+        ("03", "A test log", "Which limits were tried, what happened, and how long the stop took.", [], None),
+    ]),
+    dict(t="faq", h="Questions about XO Role", items=[
+        ("Is XO Role ready to use?", "It is new, and we are looking for the first companies to try it with. It is a working session with us, not an app."),
+        ("Do we need to have an agent already?", "No. It is a good first step before you build or buy one. The limits and the stop are tested once the agent runs."),
+        ("Can the agent change its own limits?", "No. Only a person can change them. The agent may always stop itself."),
+        ("How does it fit with XO Eval?", "XO Role sets the job and the limits. XO Eval then tests whether the agent does that job well enough to go live."),
+        ("Does it make us compliant with the EU AI Act?", "Not on its own. It documents who oversees the agent and how, but it is not legal advice or a certificate."),
+    ]),
+    other_products("xo-role"),
+])
+PAGES["xo-eval"]["sections"].append(other_products("xo-eval"))
