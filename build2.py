@@ -2,7 +2,7 @@
 """Startupxo site . Usage: build2.py SITE_DIR PREVIEW_HTML"""
 import os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import PAGES, SERVICES, TESTI, NAME, BOOKING_URL, SCORECARD, REPORT
+from content import PAGES, SERVICES, TESTI, NAME, BOOKING_URL, SCORECARD, REPORT, XO_EVAL
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 DRAFTS = "--drafts" in sys.argv  # include draft posts (for review builds only, never for the live site)
@@ -50,8 +50,12 @@ def book_attrs(link, where):
 def btn_href(link, k, where):
     return book_attrs(link, where) if k == "book" else f'href="{link(k)}"'
 
+def demo_attrs(where):
+    """href + tracking for the buttons that open the clickable XO Eval example."""
+    return f"""href="/xo-eval/example/" onclick="if(window.gtag)gtag('event','xo_eval_example_open',{{location:'{where}'}})\""""
+
 def nav(link, cur):
-    svc_sub = "".join(f'<li><a href="{link(k)}">{E(v)}</a></li>' for k, v in SERVICES[:3]) + f'<li><a href="{link("services")}">All services</a></li>'
+    svc_sub = "".join(f'<li><a href="{link(k)}">{E(v)}</a></li>' for k, v in SERVICES[:3]) + f'<li><a href="{link("xo-eval")}">XO Eval</a></li><li><a href="{link("services")}">All services</a></li>'
     def ac(k): return ' aria-current="page"' if cur == k or (k == "services" and cur in SVC_KEYS) else ""
     other, label, code = (path_of(cur), "English", "en") if DA[0] else (danish.PATHS.get(cur, danish.PATHS["home"]), "Dansk", "da")
     lang = f'<li><a class="lang" href="{other}" lang="{code}" hreflang="{code}">{label}</a></li>'
@@ -75,7 +79,7 @@ def footer(link):
 <div class="cols">
 <div><a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a><p style="margin-top:14px;max-width:32ch">People-first thinking. Technology that moves you forward.<br>Copenhagen, Denmark<br>CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
 <div><h4>Company</h4><ul><li><a href="{link("about-us")}">About us</a></li><li><a href="{link("industries")}">Industries</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
-<div><h4>Explore</h4><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li><li><a href="{link("sample-report")}">Sample report</a></li>{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
+<div><h4>Explore</h4><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li><li><a href="{link("sample-report")}">Sample report</a></li><li><a href="{link("xo-eval")}">XO Eval</a></li>{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
 <div><h4>General</h4><ul><li><a href="{link("privacy")}">Privacy &amp; cookies</a></li><li><a href="#" onclick="sxoConsent.open();return false">Cookie settings</a></li><li><a href="{link("contact")}">Contact us</a></li></ul></div>
 </div>
 <div class="base"><span>© 2026 {NAME}</span><span class="social"><a href="https://x.com/StartupXo" target="_blank" rel="noopener">X</a> <a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></span></div>
@@ -299,6 +303,21 @@ def render(s, link, idx):
         rows = "".join(f'<li><b>{E(c[0])}</b><span>{E(c[2])} hours a year</span></li>' for c in REPORT["cases"][:3])
         fig = f'<div class="excerpt"><span class="flag">Example, made-up company</span><h3>Where to start with AI</h3><ol>{rows}</ol><p>From section 2, ranked use cases</p></div>'
         return f'<section{alt}><div class="wrap split"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p><div class="actions"><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div></div>{fig}</div></section>'
+    if t == "evalhead":
+        p, n = XO_EVAL["after"]
+        cells = "".join(f'<i class="{"no" if i in XO_EVAL["after_failed"] else ""}"></i>' for i in range(1, n + 1))
+        fig = (f'<div class="excerpt evalbox"><span class="flag">Example, made-up company</span><h2>{E(XO_EVAL["agent"])}</h2>'
+               f'<div class="evalcells" role="img" aria-label="{n} test cases: {p} passed, {n - p} failed">{cells}</div><p><b>{p} of {n} answers passed.</b> Now it waits for a person to review and sign.</p></div>')
+        return (f'<section class="head"><div class="wrap split"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p>'
+                f'<div class="actions"><a class="btn" {book_attrs(link, "xo_eval")}>Book a free intro call</a><a class="btn ghost" {demo_attrs("head")}>Try the example check</a></div></div>{fig}</div></section>')
+    if t == "evalfound":
+        (a, n), (b, m) = XO_EVAL["before"], XO_EVAL["after"]
+        rows = "".join(f'<li><strong>{c}</strong><div><h3>{E(h)}</h3><p>{E(d)}</p></div></li>' for c, h, d in XO_EVAL["patterns"])
+        return (f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div>'
+                f'<ol class="evalfound">{rows}</ol><p class="jclose">The first draft passed {a} of {n} cases. After new instructions it passed {b} of {m}, and one answer had become too long.</p>'
+                f'<div class="actions" style="margin-top:32px"><a class="btn" {demo_attrs("findings")}>Try the example check</a></div></div></section>')
+    if t == "evalband":
+        return f'<section class="band managed{tone}"><div class="wrap"><div><span class="eyebrow">XO Eval</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><a class="btn ghost" href="{link("xo-eval")}">See XO Eval</a></div></section>'
     if t == "report":
         return render_report(link)
     if t == "ecosystem":
@@ -406,7 +425,7 @@ FORM_JS = '''<script>
 (function(){var f=document.getElementById("contact-form");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var s=document.getElementById("form-status");if(!f.elements.name.value||!f.elements.email.value){s.textContent="Add your name and email so we can reply.";return;}s.textContent="Thanks. The form is not connected yet, so please email info@startupxo.dk for now.";});})();
 </script>'''
 
-ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "sample-report", "industries", "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
+ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "sample-report", "xo-eval", "industries", "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
 
 def path_of(k):
     if k == "home": return "/"
@@ -504,6 +523,26 @@ import shutil
 STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 for f in os.listdir(STATIC):
     shutil.copyfile(os.path.join(STATIC, f), os.path.join(SITE, f))
+# XO Eval example: the real app from xo-eval/, locked to its made-up check. Nothing is saved or sent.
+XE_SRC, XE_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "xo-eval"), os.path.join(SITE, "xo-eval", "example")
+os.makedirs(XE_OUT, exist_ok=True)
+XE_FILES = ["style.css", "core.js", "example.js", "report.js", "app.js"]
+for f in XE_FILES: shutil.copyfile(os.path.join(XE_SRC, f), os.path.join(XE_OUT, f))
+XEV = hashlib.md5(b"".join(open(os.path.join(XE_SRC, f), "rb").read() for f in XE_FILES)).hexdigest()[:8]
+open(os.path.join(XE_OUT, "index.html"), "w").write(f'''<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">{GA}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Example check · XO Eval · {NAME}</title><meta name="robots" content="noindex"><meta name="description" content="Click through a made-up XO Eval check of an AI support agent.">
+{FONTS}<link rel="stylesheet" href="style.css?v={XEV}"></head>
+<body><header class="top"><div class="wrap">
+<a class="brand" href="/xo-eval/" aria-label="About XO Eval by {NAME}"><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="mark-sq" width="64" height="64"/><path class="mark-x" d="M10 10 54 54M10 54 32 32"/><circle class="mark-o" cx="45.7" cy="18.3" r="8.25"/></svg><span><b>xo</b> eval</span></a>
+<a class="btn" {book_attrs(lambda k: path_of(k), "xo_eval_example")}>Book a call</a>
+</div></header>
+<main id="main"><noscript><p class="wrap">This example needs JavaScript. <a href="/xo-eval/">Read about XO Eval</a> instead.</p></noscript></main>
+<p id="toast" role="status" hidden></p>
+<script>window.XO_DEMO={{home:"/xo-eval/"}};</script>
+{"".join(f'<script src="{f}?v={XEV}"></script>' for f in XE_FILES if f.endswith(".js"))}
+</body></html>
+''')
 # real 404 page: Cloudflare Pages serves it with status 404. Without it, every unknown URL returned the home page with 200 (soft 404).
 nf = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

@@ -389,6 +389,11 @@ T = {
     "You get a practical first step": "I får et praktisk første skridt",
     ", whether or not we work together.": ", uanset om vi arbejder sammen eller ej.",
     "Message us on LinkedIn": "Skriv til os på LinkedIn",
+    # XO Eval links (the page itself is in English only)
+    "XO Eval": "XO Eval",
+    "Already have an agent?": "Har I allerede en agent?",
+    "Test it on real cases before it meets your customers. XO Eval shows what it gets wrong, and a named person decides.": "Test den på rigtige sager, før den møder jeres kunder. XO Eval viser, hvad den gør forkert, og en navngiven person træffer beslutningen.",
+    "See XO Eval": "Se XO Eval",
     # added by the page scripts
     "Pause video": "Sæt video på pause",
     "Read post": "Læs artiklen",

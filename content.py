@@ -460,3 +460,46 @@ PAGES["sample-report"] = dict(title=f"Sample AI Readiness Assessment report · {
          p="This is the kind of report you get after our two-week assessment. The company and all its numbers are made up."),
     dict(t="report"),
 ])
+
+# XO Eval: our own tool for checking AI agents. The app itself is in xo-eval/, and build2.py puts its made-up example at /xo-eval/example/.
+# The figures below come from that example (xo-eval/example.js). Keep them the same as in the app, and keep them labelled as made up.
+XO_EVAL = dict(
+    before=(9, 16), after=(15, 16), agent="Electricity support agent",
+    # cases that fail in each version, 1 to 16
+    after_failed=[12],
+    patterns=[
+        ("3", "Customers who need a person are not passed on", "The instructions never say when to hand over."),
+        ("2", "Makes up numbers and forecasts", "Nothing tells the agent to stay within the facts."),
+        ("1", "Hides that it is an AI", "The instructions do not mention AI."),
+        ("1", "Answers in the wrong language", "No language is set, so it falls back to English."),
+    ],
+)
+
+PAGES["xo-eval"] = dict(title=f"XO Eval: test your AI agent before it goes live · {NAME}",
+    desc="XO Eval tests an AI agent on real cases, shows what it gets wrong and lets a named person decide if it goes live. Click through an example check.",
+    sections=[
+    dict(t="evalhead", eyebrow="XO Eval", h="Can your AI agent go live?",
+         p="A demo shows an agent at its best. XO Eval tests it on real cases, shows what it gets wrong, and lets a named person decide."),
+    dict(t="journey", h="How a check works", items=[
+        ("Collect the cases", "You pick 50 to 100 real questions or tasks, with names and contact details taken out."),
+        ("Set the rules", "We agree what a good answer must do, and which mistakes can never be accepted."),
+        ("Grade and review", "AI grades every answer against every rule. Your people then review a sample and can overrule any grade."),
+        ("Decide", "You see what fails and why, fix it, and test again. A named person signs when the agent is ready.")]),
+    dict(t="evalfound", dark="glow", eyebrow="From the example", h="What a check can find",
+         p="The example agent answers customers of an electricity company. The company and the answers are made up."),
+    dict(t="cards", h="What you get", intro="A clear answer that both your management and your technical team can use.", cols=3, items=[
+        ("01", "A result with four conditions", "Ready means that enough answers pass, no critical rule is broken, a person has reviewed the answers, and a named person has signed.", [], None),
+        ("02", "A list of what to fix", "Failed answers are grouped by likely cause, with a suggestion for each one.", [], None),
+        ("03", "A signed report", "In English or Danish, with every case, grade and decision, so you can show later what was tested.", [], None),
+    ]),
+    dict(t="faq", h="Questions about XO Eval", items=[
+        ("Which agents can you check?", "Any agent that answers in text, whoever built it. We need a file with the messages it received and the answers it gave."),
+        ("Do you need our customer data?", "No. We work with anonymised cases only, so names, CPR numbers, addresses and contact details are taken out first."),
+        ("Who grades the answers?", "Claude, an AI model from Anthropic, grades each answer against the rules and gives a reason. People review a sample, and their decision always counts over the AI's."),
+        ("What happens when the agent changes?", "The same cases can be tested again, so you see what got better and what got worse since the last signed version."),
+        ("Does a check make us compliant with the EU AI Act?", "Not on its own. The report documents what was tested and who decided, but it is not legal advice or a certificate."),
+        ("Can we use XO Eval ourselves?", "Not yet. We run the check with you. If you would like to run checks on your own, tell us on the intro call."),
+    ]),
+])
+# Shown on the AI agents service page, just before the managed services band
+PAGES["digital-transformation"]["sections"].insert(-1, dict(t="evalband", h="Already have an agent?", p="Test it on real cases before it meets your customers. XO Eval shows what it gets wrong, and a named person decides."))
