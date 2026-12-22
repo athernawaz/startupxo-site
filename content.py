@@ -105,7 +105,11 @@ PAGES["services"] = dict(title=f"AI, data and cloud services for Nordic companie
     ]),
     dict(t="logos", eyebrow="Platforms we work with", h="Built on platforms you already trust",
          p="We work vendor-neutral and pick the platform that fits your business, your data and your budget.",
-         logos=["Microsoft Azure", "Microsoft 365 Copilot", "Salesforce", "SAP", "AWS", "Google Cloud"]),
+         # (name, file in logos/)
+         groups=[
+             ("Cloud and business platforms", [("Microsoft Azure", "azure"), ("Microsoft 365 Copilot", "copilot"), ("Salesforce", "salesforce"), ("SAP", "sap"), ("AWS", "aws"), ("Google Cloud", "google-cloud")]),
+             ("AI platforms and models", [("OpenAI", "openai"), ("Anthropic Claude", "claude"), ("Google Gemini", "gemini"), ("Mistral AI", "mistral"), ("Meta Llama", "meta"), ("Hugging Face", "hugging-face")]),
+         ]),
     dict(t="managedband", h="Want us to run it for you?", p="Every practice is also available as a managed service with a fixed monthly fee."),
     dict(t="workwithus"),
 ])

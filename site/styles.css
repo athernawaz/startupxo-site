@@ -125,9 +125,13 @@ ul.ticks b{color:var(--ink);font-weight:600}
 .stat-band .big{font:700 clamp(3.2rem, 7vw, 5rem)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stat-band .lbl{font:500 .9rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 /* logos */
-.logos{display:grid;grid-template-columns:repeat(6, 1fr);gap:12px}
-.logos span{border:1px dashed var(--line);border-radius:10px;padding:20px 10px;text-align:center;font:500 .85rem var(--mono);color:var(--muted)}
+.logos{display:grid;grid-template-columns:repeat(6, 1fr);gap:12px;list-style:none;margin:0;padding:0}
+.logos li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:24px 10px;text-align:center;font:500 .9rem/1.3 var(--body);color:var(--ink)}
+.logos svg{display:block;height:40px;width:auto;max-width:80px}
+.logos-h{font:600 .95rem/1.3 var(--body);letter-spacing:0;color:var(--muted);margin:0 0 14px}
+.logos + .logos-h{margin-top:32px}
 @media (max-width:860px){.logos{grid-template-columns:repeat(3, 1fr)}}
+@media (max-width:480px){.logos{grid-template-columns:repeat(2, 1fr)}}
 /* bands */
 .band .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .band .wrap > div{display:grid;gap:12px}
