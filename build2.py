@@ -29,10 +29,14 @@ if(get()==='yes')load();
 document.addEventListener('DOMContentLoaded',function(){if(!get())open();});
 return {set:set,open:open};})();</script>"""
 COOKIE_BAR = """<div id="cookie-bar" class="cookie-bar" role="dialog" aria-label="Cookie choice" hidden><p>We use Google Analytics cookies to understand how visitors use our site, but only if you allow it. <a href="/privacy/">Read more</a></p><div class="actions"><button class="btn ghost plain" type="button" onclick="sxoConsent.set('no')">Decline</button><button class="btn plain" type="button" onclick="sxoConsent.set('yes')">Accept</button></div></div>"""
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#FFFFFF">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><meta name="theme-color" content="#FFFFFF">'
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blog.css")).read()
 import hashlib
 CSSV = hashlib.md5(CSS.encode()).hexdigest()[:8]
+
+# Logo: the X-with-an-O mark (same shape as SVG in make_assets.py) and the name. Colours come from style.css.
+MARK = '<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64"/><path d="M10 10 54 54M10 54 32 32"/><circle cx="45.7" cy="18.3" r="8.25"/></svg>'
+LOGO = f'<span class="logo">{MARK}<span class="l1">startup</span><span class="l2">xo</span></span>'
 
 def book_attrs(link, where):
     """href + tracking for every 'book a call' button. Uses BOOKING_URL when set, else the contact page."""
@@ -48,7 +52,7 @@ def nav(link, cur):
     svc_sub = "".join(f'<li><a href="{link(k)}">{E(v)}</a></li>' for k, v in SERVICES[:3]) + f'<li><a href="{link("services")}">All services</a></li>'
     def ac(k): return ' aria-current="page"' if cur == k or (k == "services" and cur in SVC_KEYS) else ""
     return f'''<header class="top"><div class="wrap">
-<a class="brand" href="{link("home")}" aria-label="{NAME} home"><span class="logo"><span class="l1">startup</span><span class="l2">xo</span></span></a>
+<a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a>
 <button class="burger" type="button" aria-label="Open menu" onclick="this.closest('.top').classList.toggle('open')">Menu</button>
 <nav class="nav" aria-label="Main"><ul class="menu">
 <li class="has-sub"><a href="{link("services")}"{ac("services")}>Services</a><ul class="sub">{svc_sub}</ul></li>
@@ -64,7 +68,7 @@ def footer(link):
     return f'''<section class="fcta"><div class="wrap"><div class="say"><span class="eyebrow">Your next chapter</span><h2>Good change starts with a conversation.</h2><p>Tell us where you are. Let's work out what comes next.</p></div><div class="go"><a class="btn" {book_attrs(link, "footer")}>Book a free intro call</a><p>30 minutes. No slides. No obligation.</p></div></div></section>
 <footer><div class="wrap">
 <div class="cols">
-<div><a class="brand" href="{link("home")}" aria-label="{NAME} home"><span class="logo"><span class="l1">startup</span><span class="l2">xo</span></span></a><p style="margin-top:14px;max-width:32ch">People-first thinking. Technology that moves you forward.<br>Copenhagen, Denmark<br>CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
+<div><a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a><p style="margin-top:14px;max-width:32ch">People-first thinking. Technology that moves you forward.<br>Copenhagen, Denmark<br>CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
 <div><h4>Company</h4><ul><li><a href="{link("about-us")}">About us</a></li><li><a href="{link("industries")}">Industries</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
 <div><h4>Explore</h4><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li><li><a href="{link("sample-report")}">Sample report</a></li>{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
 <div><h4>General</h4><ul><li><a href="{link("privacy")}">Privacy &amp; cookies</a></li><li><a href="#" onclick="sxoConsent.open();return false">Cookie settings</a></li><li><a href="{link("contact")}">Contact us</a></li></ul></div>
