@@ -94,8 +94,11 @@ PAGE_IMGS = {
  "business-application-services": [9, 1], "it-outsourcing-consulting": [11, 9, 6],
  "custom-development": [3, 12], "industries": [8], "managed-services": [5, 11], "software-and-systems": [4, 2], "about-us": [1, 6],
 }
-def visual(kind):
+def visual(kind, scene_spec=None):
     FIG[0] += 1
+    if scene_spec:
+        VIS_I[0] += 1  # keeps the photo order of the other sections
+        return scene(scene_spec)
     lst = PAGE_IMGS.get(CUR[0], [])
     i = sum(1 for _ in range(0)) 
     idx = VIS_I[0]; VIS_I[0] += 1
@@ -131,21 +134,30 @@ def logo_svg(name):
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logos", name + ".svg")) as f:
         return f.read().strip().replace("<svg ", '<svg aria-hidden="true" ', 1)
 
-# One motion icon per page header, at most. Page key: (icon file, description)
-HEAD_ICONS = {
-    "data-and-ai": ("guard", "Illustration: uneven data passes through a gate and becomes five even bars"),
-    "cloud-computing": ("cloud", "Illustration: a cloud settles onto three pillars on solid ground, with a shield at its centre"),
-    "scorecard": ("roadmap", "Illustration: four assessed options line up as a ranked list, with the first one highlighted"),
-    "managed-services": ("rhythm", "Illustration: a dial completes one full turn, then two balanced nodes circle it and come to rest"),
+# Motion illustrations (illustrations/): at most two different scenes per page. content.py picks one with scene="key" or "key obsidian".
+ILLU = os.path.join(os.path.dirname(os.path.abspath(__file__)), "illustrations")
+sys.path.insert(0, ILLU)
+import scenes
+SCENES = {sc.key: sc for sc in (fn() for fn in scenes.ALL)}
+SCENE_ALT = {
+    "reviewer": "Illustration: a hand places an approval stamp on the top one of three task slips",
+    "architect": "Illustration: a person holds a ruler level inside a tall frame, with five data bars in even rows",
+    "keeper": "Illustration: a person holds an anchor pin set in the ground, beside a European cloud resting on three pillars",
+    "workshop": "Illustration: two colleagues at a priority board, with the most valuable tile circled",
+    "watch": "Illustration: a person sits at a desk with a coffee cup, beside a dial with a full ring and one marker dot",
 }
-def head_icon(key):
+SCENES_ON_PAGE = []
+def scene(spec):
     """Plays once in view and rests. Without JavaScript, or with reduced motion on, visitors see the final frame."""
-    if key not in HEAD_ICONS: return ""
-    k, alt = HEAD_ICONS[key]
-    rd = lambda f: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", f)).read().strip()
-    squash = lambda c: re.sub(r"\s*\n\s*", " ", re.sub(r"/\*.*?\*/", "", c, flags=re.S)).strip()
-    return (f'<style>{squash(rd("base.css"))} {squash(rd(k + ".css"))}</style>'
-            f'<div class="sxo-icon sxo-{k} head-icon" role="img" aria-label="{E(alt)}">{rd(k + ".svg")}</div><script>{rd("motion-icons.js")}</script>')
+    k, _, tone = spec.partition(" ")
+    assert k not in SCENES_ON_PAGE and len(SCENES_ON_PAGE) < 2, f"{CUR[0]}: use at most two different scenes per page"
+    rd = lambda f: open(os.path.join(ILLU, f)).read().strip()
+    squash = lambda c: re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", c, flags=re.S)).strip()
+    base = "" if SCENES_ON_PAGE else squash(rd("scene.css"))
+    SCENES_ON_PAGE.append(k)
+    return (f'<style>{base}{"".join(SCENES[k].css)}{squash(rd("tail.css"))}</style>'
+            f'<figure><div class="visual scene {tone}"><div class="sxo-icon sxo-scene sxo-{k}" role="img" aria-label="{E(SCENE_ALT[k])}">'
+            f'<svg viewBox="0 0 480 360" aria-hidden="true" focusable="false">{SCENES[k].svg}</svg></div></div></figure><script>{rd("player.js")}</script>')
 
 def ticks(items):
     out = []
@@ -178,15 +190,14 @@ def render(s, link, idx):
         if s.get("social"): extra += '<div class="social"><span>Follow us</span><a href="https://x.com/StartupXo" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></div>'
         p = f'<p class="lead">{E(s["p"])}</p>' if s.get("p") else ""
         copy = f'<span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1>{p}{extra}'
-        ic = head_icon(CUR[0])
-        if ic: return f'<section class="head"><div class="wrap with-icon"><div>{copy}</div>{ic}</div></section>'
+        if s.get("scene"): return f'<section class="head"><div class="wrap with-scene"><div>{copy}</div>{scene(s["scene"])}</div></section>'
         return f'<section class="head"><div class="wrap">{copy}</div></section>'
     if t == "split":
         eb = f'<span class="eyebrow">{E(s["eyebrow"])}</span>' if s.get("eyebrow") and s.get("eyebrow") != s.get("h") else ""
         ps = "".join(f"<p>{E(x)}</p>" for x in s["p"])
         bl = ticks(s["bullets"]) if s.get("bullets") else ""
         bt = f'<div class="actions"><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div>' if s.get("button") else ""
-        return f'<section{alt}><div class="wrap split{" flip" if s.get("flip") else ""}"><div class="txt">{eb}<h2>{E(s["h"])}</h2>{ps}{bl}{bt}</div>{visual(s.get("visual"))}</div></section>'
+        return f'<section{alt}><div class="wrap split{" flip" if s.get("flip") else ""}"><div class="txt">{eb}<h2>{E(s["h"])}</h2>{ps}{bl}{bt}</div>{visual(s.get("visual"), s.get("scene"))}</div></section>'
     if t == "bullets_split":
         intro = f'<p>{E(s["intro"])}</p>' if s.get("intro") else ""
         bl = ticks(s["bullets"]) if s["bullets"] else ""
@@ -199,7 +210,7 @@ def render(s, link, idx):
     if t == "svcblocks":
         out = ""
         for n, eb, h, d, bl, k in s["items"]:
-            out += f'<div class="svcblock"><div class="txt"><span class="eyebrow">{E(eb)}</span><h3>{E(h)}</h3><p>{E(d)}</p>{ticks(bl)}<div class="actions"><a class="btn" href="{link(k)}">Explore this service</a></div></div>{visual("shape")}</div>'
+            out += f'<div class="svcblock"><div class="txt"><span class="eyebrow">{E(eb)}</span><h3>{E(h)}</h3><p>{E(d)}</p>{ticks(bl)}<div class="actions"><a class="btn" href="{link(k)}">Explore this service</a></div></div>{visual("shape", s.get("scenes", {}).get(n))}</div>'
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><div>{out}</div></div></section>'
     if t == "statement":
         return f'<section class="statement{tone}"><div class="wrap"><p class="big">{E(s["text"])}</p><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div></section>'
@@ -293,6 +304,8 @@ def render(s, link, idx):
         ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["items"]]})
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="faq">{qs}</div></div><script type="application/ld+json">{ld}</script></section>'
     if t == "managedband":
+        if s.get("scene"):
+            return f'<section class="band managed{tone}"><div class="wrap with-scene"><div><span class="eyebrow">Managed Services</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p><div class="actions"><a class="btn ghost" href="{link("managed-services")}">See managed services</a></div></div>{scene(s["scene"])}</div></section>'
         return f'<section class="band managed{tone}"><div class="wrap"><div><span class="eyebrow">Managed Services</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><a class="btn ghost" href="{link("managed-services")}">See managed services</a></div></section>'
     if t == "scorecard":
         import json
@@ -365,7 +378,7 @@ def path_of(k):
 
 def body(k, link):
     FIG[0] = 1 if k == "home" else 0
-    CUR[0] = k; VIS_I[0] = 0
+    CUR[0] = k; VIS_I[0] = 0; SCENES_ON_PAGE.clear()
     pg = PAGES[k]
     return nav(link, k) + "<main>" + "".join(render(s, link, i) for i, s in enumerate(pg["sections"])) + "</main>" + footer(link)
 

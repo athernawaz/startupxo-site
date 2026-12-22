@@ -1,0 +1,3 @@
+/* comes after each scene's keyframes, so these win */
+.sxo-icon.is-armed *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.sxo-icon *{animation:none!important}}
