@@ -29,7 +29,7 @@ if(get()==='yes')load();
 document.addEventListener('DOMContentLoaded',function(){if(!get())open();});
 return {set:set,open:open};})();</script>"""
 COOKIE_BAR = """<div id="cookie-bar" class="cookie-bar" role="dialog" aria-label="Cookie choice" hidden><p>We use Google Analytics cookies to understand how visitors use our site, but only if you allow it. <a href="/privacy/">Read more</a></p><div class="actions"><button class="btn ghost plain" type="button" onclick="sxoConsent.set('no')">Decline</button><button class="btn plain" type="button" onclick="sxoConsent.set('yes')">Accept</button></div></div>"""
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#FAFAF9">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#FFFFFF">'
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")).read() + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blog.css")).read()
 import hashlib
 CSSV = hashlib.md5(CSS.encode()).hexdigest()[:8]
@@ -105,7 +105,7 @@ def visual(kind):
     return (f'<figure><div class="visual"><img src="{src}" alt="{E(alt)}" data-credit="Photo: {E(who)} / Unsplash" loading="lazy" decoding="async" onerror="this.remove()"></div>'
             f'</figure>')
 VIS_I = [0]
-HERO_DISC = ('<div class="hero-disc" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">'
+HERO_DISC = ('<div class="hero-disc" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">'
              '<path pathLength="1" d="M14 86 84 16"/><path class="head" pathLength="1" d="M20 14H86V80"/></svg></div>')
 STAR = '<li class="star" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2 4.2 19.8"/></svg></li>'
 PRIVACY = '''<section class="head"><div class="wrap"><span class="eyebrow">Privacy</span><h1>Privacy &amp; cookies</h1><p class="lead">Last updated 18 December 2026</p></div></section>
@@ -158,7 +158,10 @@ def ticks(items):
     return f'<ul class="ticks">{"".join(out)}</ul>'
 
 def render(s, link, idx):
-    t = s["t"]; alt = ' class="alt"' if idx % 2 == 1 else ""
+    t = s["t"]
+    # section tone: obsidian band when content.py sets dark=True ("glow" adds the one radial glow a page may have), else canvas / white in turn
+    tone = {True: "dark-section", "glow": "dark-section glow"}.get(s.get("dark"), "alt" if idx % 2 == 1 else "")
+    alt = f' class="{tone}"' if tone else ""; tone = " " + tone if tone else ""
     if t == "hero":
         (l1, k1, _), (l2, k2, _) = s["buttons"]
         strip = STAR.join(f'<li><a href="{link(k)}">{E(l)}</a></li>' for l, k in s["strip"])
@@ -192,16 +195,16 @@ def render(s, link, idx):
     if t == "phases":
         items = "".join(f'<div class="phase"><h3>{E(h)}</h3>{ticks(l)}</div>' for h, l in s["items"])
         lk = f'<div class="actions" style="margin-top:44px"><a class="btn ghost" href="{link(s["link"][1])}">{E(s["link"][0])}</a></div>' if s.get("link") else ""
-        return f'<section class="night"><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"]).replace(chr(10), "<br>")}</h2><p>{E(s["intro"])}</p></div><div class="phases">{items}</div>{lk}</div></section>'
+        return f'<section class="dark-section"><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"]).replace(chr(10), "<br>")}</h2><p>{E(s["intro"])}</p></div><div class="phases">{items}</div>{lk}</div></section>'
     if t == "svcblocks":
         out = ""
         for n, eb, h, d, bl, k in s["items"]:
             out += f'<div class="svcblock"><div class="txt"><span class="eyebrow">{E(eb)}</span><h3>{E(h)}</h3><p>{E(d)}</p>{ticks(bl)}<div class="actions"><a class="btn" href="{link(k)}">Explore this service</a></div></div>{visual("shape")}</div>'
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><div>{out}</div></div></section>'
     if t == "statement":
-        return f'<section class="statement{" alt" if alt else ""}"><div class="wrap"><p class="big">{E(s["text"])}</p><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div></section>'
+        return f'<section class="statement{tone}"><div class="wrap"><p class="big">{E(s["text"])}</p><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div></section>'
     if t == "highlight":
-        return f'<section{alt} class="highlight"><div class="wrap"><div class="sec-intro" style="margin:0"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["label"])}</p></div><div class="big">{E(s["num"])}</div></div></section>'.replace(f'<section{alt} class="highlight">', f'<section class="highlight{" alt" if alt else ""}">')
+        return f'<section{alt} class="highlight"><div class="wrap"><div class="sec-intro" style="margin:0"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["label"])}</p></div><div class="big">{E(s["num"])}</div></div></section>'.replace(f'<section{alt} class="highlight">', f'<section class="highlight{tone}">')
     if t == "partners":
         ps = "".join(f'<div class="partner"><div class="plogo"><a href="{u}" target="_blank" rel="noopener">{E(n)}</a><small>{E(cap)}</small></div><p>{E(d)}</p></div>' for n, cap, d, u in s["partners"])
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><div class="partners">{ps}</div></div></section>'
@@ -226,9 +229,9 @@ def render(s, link, idx):
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="journey">{st}</div>{cl}</div></section>'
     if t == "glance":
         g = "".join(f'<div><strong>{phx(E(n))}</strong><h3>{E(h)}</h3><p>{E(d)}</p></div>' for n, h, d in s["items"])
-        return f'<section class="night"><div class="wrap"><div class="sec-intro"><span class="eyebrow">At a glance</span><h2>{NAME} at a glance</h2></div><div class="glance">{g}</div></div></section>'
+        return f'<section class="dark-section"><div class="wrap"><div class="sec-intro"><span class="eyebrow">At a glance</span><h2>{NAME} at a glance</h2></div><div class="glance">{g}</div></div></section>'
     if t == "missionvision":
-        return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="mv"><div><span class="eyebrow">Our mission</span><p>{E(s["mission"])}</p></div><div><span class="eyebrow">Our vision</span><p>{E(s["vision"])}</p></div></div></div></section>'
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="mv"><div><span class="eyebrow">Our mission</span><p>{E(s["mission"])}</p></div><div class="dark-section"><span class="eyebrow">Our vision</span><p>{E(s["vision"])}</p></div></div></div></section>'
     if t == "pillars":
         c = "".join(f'<div class="card"><span class="n">0{i+1}</span><h3>{E(h)}</h3><p>{E(d)}</p></div>' for i, (h, d) in enumerate(s["items"]))
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="cards">{c}</div></div></section>'
@@ -290,7 +293,7 @@ def render(s, link, idx):
         ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["items"]]})
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="faq">{qs}</div></div><script type="application/ld+json">{ld}</script></section>'
     if t == "managedband":
-        return f'<section class="band managed{" alt" if alt else ""}"><div class="wrap"><div><span class="eyebrow">Managed Services</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><a class="btn ghost" href="{link("managed-services")}">See managed services</a></div></section>'
+        return f'<section class="band managed{tone}"><div class="wrap"><div><span class="eyebrow">Managed Services</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><a class="btn ghost" href="{link("managed-services")}">See managed services</a></div></section>'
     if t == "scorecard":
         import json
         qs = ""
