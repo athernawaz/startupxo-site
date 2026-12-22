@@ -260,6 +260,20 @@ ul.ticks b{font-weight:600}
   .rtable tbody th,.rtable td{border:0;padding:3px 0}
   .rtable td::before{content:attr(data-l) ": "}
 }
+/* XO Eval page */
+.head .split{display:grid;gap:clamp(32px, 6vw, 80px)}
+.evalbox{background:var(--color-surface)}
+.evalbox h2{font-size:1.45rem;line-height:1.25;letter-spacing:-.03em}
+.evalbox p b{color:var(--color-text-primary);font-weight:600}
+.evalcells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.evalcells i{aspect-ratio:1;background:var(--color-primary)}
+.evalcells .no{background:linear-gradient(45deg,transparent 46%,var(--color-text-primary) 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,var(--color-text-primary) 46% 54%,transparent 54%);border:1px solid var(--color-text-primary)}
+.evalfound{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px, 5vw, 72px)}
+.evalfound li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:26px 0;border-top:1px solid var(--color-border)}
+.evalfound strong{font:500 3.4rem/.95 var(--display);letter-spacing:-.05em}
+.evalfound li div{display:grid;gap:8px;align-content:start}
+.evalfound p{color:var(--color-text-body)}
+@media (max-width:760px){.evalfound{grid-template-columns:minmax(0,1fr)}}
 /* process band and at a glance */
 .phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;counter-reset:ph}
 .phase{counter-increment:ph;min-width:0}
