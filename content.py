@@ -56,7 +56,7 @@ PAGES["home"] = dict(title=f"{NAME} · AI agents, data and cloud for Nordic comp
              "Gartner expects over 75% of European enterprises to move workloads to reduce geopolitical risk by 2030, up from under 5% in 2025.", SRC_AGENTS, "cloud-computing"),
          ]),
     dict(t="offers", eyebrow="Three ways to start", h="Start small, prove value, then let us run it",
-         intro="Clear scope, fixed price and a named contact from day one. Most clients start with an assessment and move to a managed service once the value is proven.",
+         intro="Clear scope, fixed price and a named contact from day one. Begin with an assessment, and move to a managed service once the value is proven.",
          items=[
             ("Step 1", "AI Readiness Assessment", "2 weeks · fixed price",
              "We map your processes, data and risks and hand you a ranked list of AI use cases with expected value.",
@@ -319,8 +319,8 @@ PAGES["managed-services"] = dict(title=f"Managed AI, data and cloud services · 
         ("What does it cost?", "Each plan has a fixed monthly fee based on the number and size of the systems we look after. We agree the fee after a free assessment, so you know the cost before you sign."),
         ("Can you take over systems you did not build?", "Yes. We start with a handover check of the documentation, access and current state, and tell you openly if something needs fixing first."),
         ("Who owns the data, code and accounts?", "You do. We work in your accounts and tenants, and everything we build or change belongs to you."),
-        ("Do we have to start with a project?", "No. You can start directly with a managed service, or with a short assessment or pilot first. Most clients start small."),
-        ("Can you work alongside our own IT team?", "Yes. We agree clearly who does what, and many clients use us to cover skills their team does not have in-house."),
+        ("Do we have to start with a project?", "No. You can start directly with a managed service, or with a short assessment or pilot first."),
+        ("Can you work alongside our own IT team?", "Yes. We agree clearly who does what, and can cover skills your team does not have in-house."),
         ("Where is our data handled?", "We prefer EU regions and European providers, and we document where your data lives as part of the service."),
         ("How do we get started?", "Book a free intro call, or email sales@startupxo.dk with a few lines about the systems you want looked after. We reply within two working days."),
     ]),
@@ -337,8 +337,7 @@ PAGES["industries"] = dict(title=f"Industries we serve: AI, data and cloud · {N
         ("06", "Public Sector", "Digital services, responsible AI and secure, sovereign platforms.", [], None),
     ]),
     dict(t="split", dark="glow", eyebrow="Industry expertise", h="Specialised knowledge, practical impact",
-         p=["Our team has delivered transformation projects for organisations of every size.",
-            "We combine industry knowledge with hands-on AI, data and cloud skills to deliver measurable results."], visual="shape"),
+         p=["We combine industry knowledge with hands-on AI, data and cloud skills to deliver measurable results."], visual="shape"),
 ])
 
 PAGES["software-and-systems"] = dict(title=f"Platforms we work with · {NAME}", desc="The platforms Startupxo works with: Microsoft, Salesforce, SAP, ServiceNow, Databricks, AWS and Google Cloud.", sections=[
