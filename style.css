@@ -296,6 +296,12 @@ ul.ticks b{font-weight:600}
 .proofbox blockquote{margin:0;padding:14px 16px;border:1px solid var(--color-primary);color:var(--color-text-primary)}
 .cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:640px){.cards.two{grid-template-columns:minmax(0,1fr)}}
+/* XO product logos: Ather's own artwork, with its rounded corners */
+.xologo{display:block;width:72px;height:72px;justify-self:start}
+.card .xologo{margin-bottom:8px}
+.also .xologo{width:48px;height:48px}
+.also a.has-logo{grid-template-columns:auto minmax(0,1fr) minmax(0,1.4fr) auto}
+@media (max-width:640px){.also a.has-logo{grid-template-columns:auto minmax(0,1fr) auto}.also .has-logo .xologo{grid-row:1 / span 2;align-self:start}.also .has-logo span{grid-column:2}}
 .card .pname{font-size:clamp(1.8rem, 2.6vw, 2.2rem)}
 .split.top-aligned{align-items:start}
 @media (max-width:760px){.evalfound{grid-template-columns:minmax(0,1fr)}}
