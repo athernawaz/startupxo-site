@@ -503,7 +503,8 @@ addEventListener('focus', async () => { if (db && !S.job && !S.loading && !S.bus
 async function start(kept) {
   if (DEMO) {
     downloads = { save: async f => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([f.data], { type: /\.html$/.test(f.filename) ? 'text/html' : /\.csv$/.test(f.filename) ? 'text/csv' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })); a.download = f.filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); } };
-    capsKnown = true; S.loading = false; return openQ('example', 'x10');
+    capsKnown = true; S.loading = false; await openQ('example', 'x10');
+    scrollTo(0, 0); main.querySelector('h1')?.focus({ preventScroll: true }); return; // a visitor starts at the title and the example label
   }
   if (kept?.d) { S.d = kept.d; S.view = 'new'; }
   if (kept?.typed) S.typed = kept.typed;

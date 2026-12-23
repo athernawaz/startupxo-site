@@ -85,13 +85,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu > li{list-style:none;position:relative}
 .menu > li > a:not(.btn){display:block;padding:12px 13px;text-decoration:none;font-weight:500;font-size:.95rem;white-space:nowrap}
 .menu > li > a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--color-tertiary-ai);text-decoration-thickness:2px;text-underline-offset:8px}
-.menu > li > a[aria-current="page"]{color:var(--color-primary)}
+.menu > li > a[aria-current]{color:var(--color-primary)}
 .menu .btn{margin-left:16px;padding:.95em 1.2em;background:transparent;color:var(--color-text-primary);border-color:var(--color-text-primary);white-space:nowrap}
 .menu .btn:hover{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-on-primary)}
 .has-sub > a::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .sub{display:none;position:absolute;top:100%;left:0;min-width:290px;background:var(--color-surface);border:1px solid var(--color-border);padding:8px;margin:0;list-style:none}
 .has-sub:hover .sub,.has-sub:focus-within .sub{display:block}
+@media (min-width:1201px){.has-sub.shut .sub{display:none}}
 .sub a{display:block;padding:11px 12px;text-decoration:none;font-size:.95rem}
+.sub a[aria-current]{color:var(--color-primary);font-weight:600}
 .sub a:hover{background:var(--color-primary);color:var(--color-on-primary)}
 /* burger icon: three lines that turn into a cross while the menu is open */
 .burger{display:none;place-items:center;flex:none;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:0;color:var(--color-text-primary);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -107,6 +109,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .top .wrap{position:relative;padding-block:14px}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--color-surface);border-block:1px solid var(--color-border);padding:12px max(var(--gut), env(safe-area-inset-right, 0px)) 24px max(var(--gut), env(safe-area-inset-left, 0px));max-height:calc(100dvh - 80px);overflow:auto}
   .top.open .nav{display:block}
+  .top.open ~ .cookie-bar{display:none} /* it comes back when the menu closes */
   .menu{flex-direction:column;align-items:stretch}
   .menu > li > a:not(.btn){padding-inline:0;font-size:1.1rem}
   .has-sub > a::after{content:none}
