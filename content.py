@@ -604,8 +604,8 @@ PAGES["xo-role"] = dict(title=f"XO Role: a job description for your AI agent · 
     dict(t="rolehead", eyebrow="XO Role", h="Give your AI agent a job description",
          p="Decide what the agent does on its own, when it asks first, and what is not its job. A named person answers for it and has time to do so."),
     dict(t="motion", loop="role", eyebrow="In 8 seconds", h="What may the agent do?",
-         p="The role sheet draws the line between routine work and work that needs a yes from a person.",
-         bullets=[('On its own', 'routine tasks go straight through'), ('Asks first', 'anything else stops until a person approves'), ('Answers for it', 'a named person signs the sheet')]),
+         p="The role sheet says what the agent does alone, what needs a yes from a person, and what it never does.",
+         bullets=[('On its own', 'routine tasks go straight through'), ('Asks first', 'these steps wait until a person approves'), ('Not its job', 'the agent never does these'), ('Answers for it', 'a named person signs the sheet')]),
     dict(t="cards", h="Four questions for every step", intro="An agent's steps do not carry the same risk, so we look at them one at a time.", cols=2, items=[
         ("01", "Reach", "Who feels a mistake: only you, or a customer, supplier or employee?", [], None),
         ("02", "Repair", "Have you tried putting a mistake right, and how long did it take?", [], None),
