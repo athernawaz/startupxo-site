@@ -517,6 +517,16 @@ XO_PRODUCTS = [
     ("xo-proof", "XO Proof", "Can you show your customers?",
      "Answers to a customer's security questionnaire, drawn from your own documents, with the proof behind each one.", "Try the example questionnaire"),
 ]
+# Photos of people at the top of the product pages (static/xo-*-people.webp). All three: Unsplash License, free for commercial use, no credit required.
+# Stock photos: never present the people as customers or staff.
+XO_PHOTOS = {
+    "xo-role": dict(alt="Three colleagues lean over a document and talk it through", credit="Vitaly Gariev",
+                    source="https://unsplash.com/photos/three-professionals-discussing-a-document-together-CqKpj9LqvUM"),
+    "xo-eval": dict(alt="Four colleagues look at a computer screen while one of them points at it", credit="Vitaly Gariev",
+                    source="https://unsplash.com/photos/team-collaborating-around-a-computer-in-an-office-UikYLDQj9_I"),
+    "xo-proof": dict(alt="A woman in a grey suit shows a document to a man across the table", credit="Vitaly Gariev",
+                     source="https://unsplash.com/photos/woman-in-suit-shows-document-to-man-2AOIg7Qvu8w"),
+}
 def other_products(key):
     return dict(t="also", h="The other XO products", intro="Each one works on its own. In all three, a named person has the last word.",
                 items=[(n, d, k) for k, n, q, d, st in XO_PRODUCTS if k != key])
