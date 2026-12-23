@@ -2,7 +2,7 @@
 """Startupxo site . Usage: build2.py SITE_DIR PREVIEW_HTML"""
 import os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import PAGES, SERVICES, TESTI, NAME, BOOKING_URL, SCORECARD, REPORT, XO_EVAL, XO_PROOF, XO_ROLE, XO_PRODUCTS
+from content import PAGES, SERVICES, TESTI, NAME, BOOKING_URL, SCORECARD, REPORT, XO_EVAL, XO_PROOF, XO_ROLE, XO_PRODUCTS, XO_PHOTOS
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 DRAFTS = "--drafts" in sys.argv  # include draft posts (for review builds only, never for the live site)
@@ -54,7 +54,7 @@ def demo_attrs(where, app="eval"):
 
 def nav(link, cur):
     svc_sub = "".join(f'<li><a href="{link(k)}">{E(v)}</a></li>' for k, v in SERVICES[:3]) + f'<li><a href="{link("services")}">All services</a></li>'
-    prod_sub = "".join(f'<li><a href="{link(k)}">{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS) + f'<li><a href="{link("products")}">All products</a></li>'
+    prod_sub = "".join(f'<li><a class="xoitem" href="{link(k)}">{xo_logo(k)}{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS) + f'<li><a href="{link("products")}">All products</a></li>'
     def ac(k): return ' aria-current="page"' if cur == k or (k == "services" and cur in SVC_KEYS) or (k == "products" and cur in [x[0] for x in XO_PRODUCTS]) else ""
     return f'''<header class="top"><div class="wrap">
 <a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a>
@@ -192,8 +192,14 @@ def scene(spec):
 
 XO_KEYS = [x[0] for x in XO_PRODUCTS]
 def xo_logo(k):
-    """Product logo (static/xo-*-logo.webp); decorative because the product name is printed next to it."""
-    return f'<img class="xologo" src="/{k}-logo.webp" width="72" height="72" alt="">'
+    """Black product icon from logos/xo-*.svg. It takes the text colour, so it turns white on dark. Decorative: the name is printed next to it."""
+    return f'<span class="xologo">{logo_svg(k)}</span>'
+def xo_head(k, s, buttons, card, note=""):
+    """Top of a product page: icon and name, headline, photo of people, and a small example on the photo's lower edge."""
+    ph = XO_PHOTOS[k]
+    return (f'<section class="head xohead"><div class="wrap"><div class="txt"><p class="xoname">{xo_logo(k)}{E(s["eyebrow"])}</p><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p>'
+            f'<div class="actions">{buttons}</div>{note}</div>'
+            f'<div class="xofig"><img src="/{k}-people.webp" width="1600" height="900" alt="{E(ph["alt"])}" data-credit="{E(ph["credit"])}" fetchpriority="high">{card}</div></div></section>')
 
 def ticks(items):
     out = []
@@ -323,10 +329,9 @@ def render(s, link, idx):
     if t == "evalhead":
         p, n = XO_EVAL["after"]
         cells = "".join(f'<i class="{"no" if i in XO_EVAL["after_failed"] else ""}"></i>' for i in range(1, n + 1))
-        fig = (f'<div class="excerpt evalbox"><span class="flag">Example, case company</span><h2>{E(XO_EVAL["agent"])}</h2>'
-               f'<div class="evalcells" role="img" aria-label="{n} test cases: {p} passed, {n - p} failed">{cells}</div><p><b>{p} of {n} answers passed.</b> Now it waits for a person to review and sign.</p></div>')
-        return (f'<section class="head"><div class="wrap split"><div class="txt">{xo_logo("xo-eval")}<span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p>'
-                f'<div class="actions"><a class="btn" {book_attrs(link, "xo_eval")}>Book a free intro call</a><a class="btn ghost" {demo_attrs("head")}>Try the example check</a></div></div>{fig}</div></section>')
+        card = (f'<div class="excerpt evalbox"><span class="flag">Example, case company</span><h2>{E(XO_EVAL["agent"])}</h2>'
+                f'<div class="evalcells" role="img" aria-label="{n} test cases: {p} passed, {n - p} failed">{cells}</div><p><b>{p} of {n} answers passed.</b> Now it waits for a person to review and sign.</p></div>')
+        return xo_head("xo-eval", s, f'<a class="btn" {book_attrs(link, "xo_eval")}>Book a free intro call</a><a class="btn ghost" {demo_attrs("head")}>Try the example check</a>', card)
     if t == "evalfound":
         (a, n), (b, m) = XO_EVAL["before"], XO_EVAL["after"]
         rows = "".join(f'<li><strong>{c}</strong><div><h3>{E(h)}</h3><p>{E(d)}</p></div></li>' for c, h, d in XO_EVAL["patterns"])
@@ -337,15 +342,15 @@ def render(s, link, idx):
         return f'<section class="band managed{tone}"><div class="wrap"><div><span class="eyebrow">XO Eval</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><a class="btn ghost" href="{link("xo-eval")}">See XO Eval</a></div></section>'
     if t == "proofhead":
         P = XO_PROOF
-        fig = (f'<div class="excerpt evalbox proofbox"><span class="flag">Example, case company</span><p>The company and the answers are made up.</p><div><h3>Your customer asks</h3><p>{E(P["q"])}</p></div>'
-               f'<div><h3>Your answer</h3><p>{E(P["a"])}</p></div><div><h3>Proof</h3><blockquote>{E(P["quote"])}</blockquote><p>{E(P["source"])}</p></div></div>')
-        return (f'<section class="head"><div class="wrap split"><div class="txt">{xo_logo("xo-proof")}<span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p>'
-                f'<div class="actions"><a class="btn" {book_attrs(link, "xo_proof")}>Book a free intro call</a><a class="btn ghost" {demo_attrs("head", "proof")}>Try the example</a></div></div>{fig}</div></section>')
+        card = (f'<div class="excerpt evalbox proofbox"><span class="flag">Example, case company</span><div><h3>Your customer asks</h3><p>{E(P["q"])}</p></div>'
+                f'<div><h3>Proof in your own document</h3><blockquote>{E(P["quote"])}</blockquote><p>{E(P["source"])}. The company and the text are made up.</p></div></div>')
+        return xo_head("xo-proof", s, f'<a class="btn" {book_attrs(link, "xo_proof")}>Book a free intro call</a><a class="btn ghost" {demo_attrs("head", "proof")}>Try the example</a>', card)
     if t == "rolehead":
-        rows = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in XO_ROLE["steps"])
-        fig = f'<div class="excerpt evalbox"><span class="flag">{E(XO_ROLE["company"])}</span><h2>{E(XO_ROLE["agent"])}, trial period</h2><ol>{rows}</ol></div>'
-        return (f'<section class="head"><div class="wrap split"><div class="txt">{xo_logo("xo-role")}<span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p>'
-                f'<div class="actions"><a class="btn" {book_attrs(link, "xo_role")}>Book a free intro call</a></div><p>XO Role is new, and we are looking for the first companies to try it with.</p></div>{fig}</div></section>')
+        # one step of each kind; the rest is in XO_ROLE["steps"]
+        first = {b: a for a, b in reversed(XO_ROLE["steps"])}
+        rows = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for b, a in reversed(first.items()))
+        card = f'<div class="excerpt evalbox"><span class="flag">{E(XO_ROLE["company"])}</span><h2>{E(XO_ROLE["agent"])}, trial period</h2><ol>{rows}</ol></div>'
+        return xo_head("xo-role", s, f'<a class="btn" {book_attrs(link, "xo_role")}>Book a free intro call</a>', card, "<p>XO Role is new, and we are looking for the first companies to try it with.</p>")
     if t == "split_text":
         return f'<section{alt}><div class="wrap split top-aligned"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2></div><div class="txt">{"".join(f"<p>{E(p)}</p>" for p in s["p"])}</div></div></section>'
     if t == "xoproducts":
