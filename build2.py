@@ -2,7 +2,7 @@
 """Startupxo site . Usage: build2.py SITE_DIR PREVIEW_HTML"""
 import os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import PAGES, SERVICES, TESTI, NAME, BOOKING_URL, SCORECARD, REPORT, XO_EVAL, XO_PROOF, XO_ROLE, XO_PRODUCTS, XO_PHOTOS
+from content import PAGES, SERVICES, TESTI, NAME, BOOKING_URL, SCORECARD, REPORT, XO_EVAL, XO_PROOF, XO_ROLE, XO_PRODUCTS, XO_PHOTOS, SOLUTIONS
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 DRAFTS = "--drafts" in sys.argv  # include draft posts (for review builds only, never for the live site)
@@ -69,6 +69,7 @@ def nav(link, cur):
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.closest('.top').classList.toggle('open'))"><i></i></button>
 <nav class="nav" aria-label="Main"><ul class="menu">
 <li class="has-sub"><a href="{link("services")}"{ac("services")}>Services</a><ul class="sub">{svc_sub}</ul></li>
+<li><a href="{link("solutions")}"{ac("solutions")}>Agents</a></li>
 <li class="has-sub"><a href="{link("products")}"{ac("products")}>Products</a><ul class="sub">{prod_sub}</ul></li>
 <li><a href="{link("managed-services")}"{ac("managed-services")}>Managed services</a></li>
 <li><a href="{link("scorecard")}"{ac("scorecard")}>AI scorecard</a></li>
@@ -84,7 +85,7 @@ def footer(link):
 <div class="cols">
 <div><a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a><p style="margin-top:14px;max-width:32ch">People-first thinking. Technology that moves you forward.<br>Copenhagen, Denmark<br>CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
 <div><h4>Company</h4><ul><li><a href="{link("about-us")}">About us</a></li><li><a href="{link("industries")}">Industries</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
-<div><h4>Explore</h4><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li><li><a href="{link("sample-report")}">Sample report</a></li>{"".join(f'<li><a href="{link(k)}">{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS)}{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
+<div><h4>Explore</h4><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("solutions")}">Agents to start with</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li><li><a href="{link("sample-report")}">Sample report</a></li>{"".join(f'<li><a href="{link(k)}">{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS)}{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
 <div><h4>General</h4><ul><li><a href="{link("privacy")}">Privacy &amp; cookies</a></li><li><a href="#" onclick="sxoConsent.open();return false">Cookie settings</a></li><li><a href="{link("contact")}">Contact us</a></li></ul></div>
 </div>
 <div class="base"><span>© 2026 {NAME}</span><span class="social"><a href="https://x.com/StartupXo" target="_blank" rel="noopener">X</a> <a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></span></div>
@@ -359,12 +360,47 @@ def render(s, link, idx):
         rows = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for b, a in reversed(first.items()))
         card = f'<div class="excerpt evalbox"><span class="flag">{E(XO_ROLE["company"])}</span><h2>{E(XO_ROLE["agent"])}, trial period</h2><ol>{rows}</ol></div>'
         return xo_head("xo-role", s, f'<a class="btn" {book_attrs(link, "xo_role")}>Book a free intro call</a>', card, "<p>XO Role is new, and we are looking for the first companies to try it with.</p>")
+    if t == "watchhead":
+        card = ('<div class="excerpt evalbox"><span class="flag">Example, case company</span><h2>Today at 10:40</h2>'
+                '<ol><li><b>Waiting for a person</b><span>6 decisions</span></li><li><b>Done by the agents alone</b><span>58 of 75 tasks</span></li><li><b>Order agent, mistakes</b><span>2 of 400, limit 4</span></li></ol></div>')
+        return xo_head("xo-watch", s, f'<a class="btn" {demo_attrs("head", "watch")}>Try the example day</a><a class="btn ghost" {book_attrs(link, "xo_watch")}>Book a free intro call</a>', card, "<p>XO Watch is new, and we are looking for the first companies to build it with.</p>")
+    if t == "factband":
+        return (f'<section{alt}><div class="wrap factband"><strong>{E(s["num"])}</strong><div class="txt"><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p><p class="src">Source: <a href="{s["src"][1]}" target="_blank" rel="noopener">{E(s["src"][0])}</a></p></div></div></section>')
+    if t == "watchday":
+        rows = "".join(f'<li{" class=person" if p else ""}><time>{a}</time><p>{E(b)}</p></li>' for a, b, p in [
+            ("10:41", "A control finds an order with the wrong quantity. The agent carries on: 3 mistakes in the last 400 orders, and the limit is 4.", 0),
+            ("10:42", "A second wrong order from the same customer. That makes 4.", 0),
+            ("10:43", "A third. The agent passes its limit and stops itself. The three orders are held before they reach the warehouse.", 0),
+            ("10:43", "Karen, who answers for the agent, gets a message. So does her stand-in. New orders go to customer service.", 0),
+            ("10:48", "Karen reads the cause, starts the agent again, and sends that one customer's orders to a person.", 1)])
+        return (f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><ol class="watchday">{rows}</ol>'
+                f'<div class="actions" style="margin-top:36px"><a class="btn" {demo_attrs("badday", "watch")}>Play the bad day yourself</a></div></div></section>')
+    if t == "trywatch":
+        return (f'<section{alt}><div class="wrap split trywatch"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p>'
+                f'<p class="trynote">Example, case company. This is one of the decisions in the XO Watch example.</p><div class="actions"><a class="btn ghost" {demo_attrs("home", "watch")}>See the whole day</a></div></div>'
+                '<div class="trybox" id="trybox"><p class="tryhead"><b>Order agent</b><span>Asks Karen, customer service</span></p><h3>400 pump seals instead of 40?</h3>'
+                '<dl><div><dt>The order says</dt><dd>400 pump seals</dd></div><div><dt>This customer usually buys</dt><dd>40, five times this year</dd></div><div><dt>The agent suggests</dt><dd>Ask the customer first</dd></div></dl>'
+                '<div class="trygo"><button class="btn plain" type="button" data-r="ask">Ask the customer first</button><button class="btn ghost plain" type="button" data-r="go">Enter 400 as written</button></div>'
+                '<div class="trydone" role="status" hidden></div></div></div>'
+                '<script>(function(){var b=document.getElementById("trybox"),d=b.querySelector(".trydone"),g=b.querySelector(".trygo"),T={ask:["Question sent to the customer. The order waits.","Asked the customer to confirm 400 pump seals"],go:["Order entered with 400 pump seals.","Entered 400 pump seals as written"]};'
+                'b.addEventListener("click",function(e){var x=e.target.closest("[data-r],[data-undo]");if(!x)return;if(x.dataset.undo){d.hidden=true;g.hidden=false;g.querySelector("button").focus();return}'
+                'var t=T[x.dataset.r];d.innerHTML="<p><b>"+t[0]+"</b></p><p class=trylog><span>10:41</span><i></i>"+t[1]+", decided by a person</p><p>You decided, and the record shows it. The agent keeps a note of every choice like this.</p><button class=linkbtn type=button data-undo=1>Choose again</button>";g.hidden=true;d.hidden=false})})();</script></section>')
+    if t == "solteaser":
+        rows = "".join(f'<li><a href="{link("solutions")}" data-sol="{x["id"]}"><b>{E(x["name"])}</b><span>{E(x["line"])}</span></a></li>' for x in SOLUTIONS)
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><ul class="also">{rows}</ul></div></section>'
+    if t == "solutions":
+        import json
+        tabs = "".join(f'<button type="button" role="tab" id="sol-{x["id"]}" aria-controls="solpanel" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}" data-i="{i}"><b>{E(x["name"])}</b><span>{E(x["who"])}</span></button>' for i, x in enumerate(SOLUTIONS))
+        data = json.dumps(SOLUTIONS).replace("</", "<\\/")
+        js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "solutions.js")).read()
+        return (f'<section{alt}><div class="wrap solgrid"><div class="soltabs" role="tablist" aria-label="Agents to start with" aria-orientation="vertical">{tabs}</div><div class="solpanel" id="solpanel" role="tabpanel" tabindex="0" aria-labelledby="sol-orders"></div></div>'
+                f'<script type="application/json" id="sol-data">{data}</script><script>{js.replace("__BOOK__", book_attrs(link, "solutions").replace(chr(39), "&#39;"))}</script></section>')
     if t == "split_text":
         return f'<section{alt}><div class="wrap split top-aligned"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2></div><div class="txt">{"".join(f"<p>{E(p)}</p>" for p in s["p"])}</div></div></section>'
     if t == "xoproducts":
         head = f'<div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div>' if s.get("h") else ""
         cards = "".join(f'<div class="card">{xo_logo(k)}<span class="meta">{E(q)}</span><{"h3" if head else "h2"} class="pname">{E(n)}</{"h3" if head else "h2"}><p>{E(d)}</p><p class="stat">{E(st)}</p><a class="more" href="{link(k)}">See {E(n)}</a></div>' for k, n, q, d, st in XO_PRODUCTS)
-        return f'<section{alt}><div class="wrap">{head}<div class="cards">{cards}</div></div></section>'
+        return f'<section{alt}><div class="wrap">{head}<div class="cards{" two" if len(XO_PRODUCTS) == 4 else ""}">{cards}</div></div></section>'
     if t == "report":
         return render_report(link)
     if t == "ecosystem":
@@ -472,7 +508,7 @@ FORM_JS = '''<script>
 (function(){var f=document.getElementById("contact-form");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var s=document.getElementById("form-status");if(!f.elements.name.value||!f.elements.email.value){s.textContent="Add your name and email so we can reply.";return;}s.textContent="Thanks. The form is not connected yet, so please email info@startupxo.dk for now.";});})();
 </script>'''
 
-ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "sample-report", "products", "xo-role", "xo-eval", "xo-proof", "industries", "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
+ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "sample-report", "solutions", "products", "xo-role", "xo-eval", "xo-watch", "xo-proof", "industries", "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
 
 def path_of(k):
     if k == "home": return "/"
@@ -534,6 +570,7 @@ def write_example(app, name, title, desc, files, menu=""):
 write_example("xo-eval", "XO Eval", "Example check", "Click through a made-up XO Eval check of an AI support agent.", ["style.css", "core.js", "example.js", "report.js", "app.js"])
 write_example("xo-proof", "XO Proof", "Example questionnaire", "Click through a made-up security questionnaire answered with XO Proof.", ["style.css", "jszip.min.js", "core.js", "files.js", "example.js", "report.js", "app.js"],
               '<nav aria-label="Main"><button data-do="open" data-id="example" id="nav-list">Answers</button><button data-do="fix" id="nav-fix">To fix</button></nav>\n')
+# TODO before publishing: write /xo-watch/example/ as its own page (xo-watch/ uses the tokens in styles.css)
 # real 404 page: Cloudflare Pages serves it with status 404. Without it, every unknown URL returned the home page with 200 (soft 404).
 nf = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
