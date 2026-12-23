@@ -54,14 +54,22 @@ def demo_attrs(where, app="eval"):
     """href + tracking for the buttons that open the clickable XO Eval or XO Proof example."""
     return f"""href="/xo-{app}/example/" onclick="if(window.gtag)gtag('event','xo_{app}_example_open',{{location:'{where}'}})\""""
 
+# Escape closes the open menu: the burger menu on small screens, a dropdown on wide ones (it opens again on the next hover or focus)
+MENU_JS = """<script>(function(){var t=document.querySelector('.top'),b=t.querySelector('.burger');
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;
+if(t.classList.contains('open')){t.classList.remove('open');b.setAttribute('aria-expanded',false);b.focus();return}
+t.querySelectorAll('.has-sub').forEach(function(l){if(!l.matches(':hover,:focus-within'))return;var a=l.firstElementChild;if(l.contains(document.activeElement)&&document.activeElement!==a)a.focus();l.classList.add('shut')})});
+t.querySelectorAll('.has-sub').forEach(function(l){function o(){l.classList.remove('shut')}l.addEventListener('mouseenter',o);l.addEventListener('focusout',function(e){if(!l.contains(e.relatedTarget))o()})})})();</script>"""
+
 def nav(link, cur):
-    svc_sub = "".join(f'<li><a href="{link(k)}">{E(v)}</a></li>' for k, v in SERVICES[:3]) + f'<li><a href="{link("services")}">All services</a></li>'
-    prod_sub = "".join(f'<li><a class="xoitem" href="{link(k)}">{xo_logo(k)}{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS) + f'<li><a href="{link("products")}">All products</a></li>'
-    def ac(k): return ' aria-current="page"' if cur == k or (k == "services" and cur in SVC_KEYS) or (k == "products" and cur in [x[0] for x in XO_PRODUCTS]) else ""
+    def here(k): return ' aria-current="page"' if cur == k else ""
+    svc_sub = "".join(f'<li><a href="{link(k)}"{here(k)}>{E(v)}</a></li>' for k, v in SERVICES[:3]) + f'<li><a href="{link("services")}"{here("services")}>All services</a></li>'
+    prod_sub = "".join(f'<li><a class="xoitem" href="{link(k)}"{here(k)}>{xo_logo(k)}{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS) + f'<li><a href="{link("products")}"{here("products")}>All products</a></li>'
+    def ac(k): return here(k) or (' aria-current="true"' if (k == "services" and cur in SVC_KEYS) or (k == "products" and cur in [x[0] for x in XO_PRODUCTS]) else "")
     # language switch: always in the header, outside the phone menu. English-only pages lead to the Danish home page and say so.
-    here, only_en = ("da" if DA[0] else "en"), cur not in danish.PATHS
+    now, only_en = ("da" if DA[0] else "en"), cur not in danish.PATHS
     def lang(code, short, name, href, note=""):
-        return f'<a href="{href}" lang="{code}" hreflang="{code}" aria-label="{short}, {name}"{note}{" aria-current=" + chr(34) + "true" + chr(34) if code == here else ""}>{short}</a>'
+        return f'<a href="{href}" lang="{code}" hreflang="{code}" aria-label="{short}, {name}"{note}{" aria-current=" + chr(34) + "true" + chr(34) if code == now else ""}>{short}</a>'
     langs = '<div class="langs" role="group" aria-label="Language">' + lang("en", "EN", "English", path_of(cur) if cur in PAGES else "/") + lang("da", "DA", "Dansk", danish.PATHS.get(cur, danish.PATHS["home"]), ' title="Denne side findes kun på engelsk. Gå til den danske forside."' if only_en else "") + "</div>"
     return f'''<header class="top"><div class="wrap">
 <a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a>
@@ -76,7 +84,7 @@ def nav(link, cur):
 <li><a href="{link("about-us")}"{ac("about-us")}>About us</a></li>
 {f'<li><a href="{link("blog")}"' + (' aria-current="page"' if cur.startswith("blog") else "") + '>Insights</a></li>' if blog.POSTS else ""}
 <li><a class="btn" {book_attrs(link, "nav")}>Let's talk</a></li>
-</ul></nav></div></header>'''
+</ul></nav></div></header>{MENU_JS}'''
 
 def footer(link):
     return f'''<section class="fcta"><div class="wrap"><div class="say"><span class="eyebrow">Your next chapter</span><h2>Good change starts with a conversation.</h2><p>Tell us where you are. Let's work out what comes next.</p></div><div class="go"><a class="btn" {book_attrs(link, "footer")}>Book a free intro call</a><p>30 minutes. No slides. No obligation.</p></div></div></section>
