@@ -198,6 +198,11 @@ def scene(spec):
             f'<figure><div class="visual scene {tone}"><div class="sxo-icon sxo-scene sxo-{k}" role="img" aria-label="{E(SCENE_ALT[k])}">'
             f'<svg viewBox="0 0 480 360" aria-hidden="true" focusable="false">{SCENES[k].svg}</svg></div></div></figure><script>{rd("player.js")}</script>')
 
+XO_KEYS = [x[0] for x in XO_PRODUCTS]
+def xo_logo(k):
+    """Product logo (static/xo-*-logo.webp); decorative because the product name is printed next to it."""
+    return f'<img class="xologo" src="/{k}-logo.webp" width="72" height="72" alt="">'
+
 def ticks(items):
     out = []
     for it in items:
@@ -317,7 +322,7 @@ def render(s, link, idx):
 <div class="actions">{acts}</div></div>
 </div></section>'''
     if t == "also":
-        rows = "".join(f'<li><a href="{link(k)}"><b>{E(h)}</b><span>{E(d)}</span></a></li>' for h, d, k in s["items"])
+        rows = "".join(f'<li><a href="{link(k)}"{' class="has-logo"' if k in XO_KEYS else ""}>{xo_logo(k) if k in XO_KEYS else ""}<b>{E(h)}</b><span>{E(d)}</span></a></li>' for h, d, k in s["items"])
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2><p>{E(s["intro"])}</p></div><ul class="also">{rows}</ul></div></section>'
     if t == "reportteaser":
         rows = "".join(f'<li><b>{E(c[0])}</b><span>{E(c[2])} hours a year</span></li>' for c in REPORT["cases"][:3])
@@ -328,7 +333,7 @@ def render(s, link, idx):
         cells = "".join(f'<i class="{"no" if i in XO_EVAL["after_failed"] else ""}"></i>' for i in range(1, n + 1))
         fig = (f'<div class="excerpt evalbox"><span class="flag">Example, case company</span><h2>{E(XO_EVAL["agent"])}</h2>'
                f'<div class="evalcells" role="img" aria-label="{n} test cases: {p} passed, {n - p} failed">{cells}</div><p><b>{p} of {n} answers passed.</b> Now it waits for a person to review and sign.</p></div>')
-        return (f'<section class="head"><div class="wrap split"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p>'
+        return (f'<section class="head"><div class="wrap split"><div class="txt">{xo_logo("xo-eval")}<span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p>'
                 f'<div class="actions"><a class="btn" {book_attrs(link, "xo_eval")}>Book a free intro call</a><a class="btn ghost" {demo_attrs("head")}>Try the example check</a></div></div>{fig}</div></section>')
     if t == "evalfound":
         (a, n), (b, m) = XO_EVAL["before"], XO_EVAL["after"]
@@ -342,18 +347,18 @@ def render(s, link, idx):
         P = XO_PROOF
         fig = (f'<div class="excerpt evalbox proofbox"><span class="flag">Example, case company</span><p>The company and the answers are made up.</p><div><h3>Your customer asks</h3><p>{E(P["q"])}</p></div>'
                f'<div><h3>Your answer</h3><p>{E(P["a"])}</p></div><div><h3>Proof</h3><blockquote>{E(P["quote"])}</blockquote><p>{E(P["source"])}</p></div></div>')
-        return (f'<section class="head"><div class="wrap split"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p>'
+        return (f'<section class="head"><div class="wrap split"><div class="txt">{xo_logo("xo-proof")}<span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p>'
                 f'<div class="actions"><a class="btn" {book_attrs(link, "xo_proof")}>Book a free intro call</a><a class="btn ghost" {demo_attrs("head", "proof")}>Try the example</a></div></div>{fig}</div></section>')
     if t == "rolehead":
         rows = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in XO_ROLE["steps"])
         fig = f'<div class="excerpt evalbox"><span class="flag">{E(XO_ROLE["company"])}</span><h2>{E(XO_ROLE["agent"])}, trial period</h2><ol>{rows}</ol></div>'
-        return (f'<section class="head"><div class="wrap split"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p>'
+        return (f'<section class="head"><div class="wrap split"><div class="txt">{xo_logo("xo-role")}<span class="eyebrow">{E(s["eyebrow"])}</span><h1>{E(s["h"])}</h1><p class="lead">{E(s["p"])}</p>'
                 f'<div class="actions"><a class="btn" {book_attrs(link, "xo_role")}>Book a free intro call</a></div><p>XO Role is new, and we are looking for the first companies to try it with.</p></div>{fig}</div></section>')
     if t == "split_text":
         return f'<section{alt}><div class="wrap split top-aligned"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2></div><div class="txt">{"".join(f"<p>{E(p)}</p>" for p in s["p"])}</div></div></section>'
     if t == "xoproducts":
         head = f'<div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div>' if s.get("h") else ""
-        cards = "".join(f'<div class="card"><span class="meta">{E(q)}</span><{"h3" if head else "h2"} class="pname">{E(n)}</{"h3" if head else "h2"}><p>{E(d)}</p><p class="stat">{E(st)}</p><a class="more" href="{link(k)}">See {E(n)}</a></div>' for k, n, q, d, st in XO_PRODUCTS)
+        cards = "".join(f'<div class="card">{xo_logo(k)}<span class="meta">{E(q)}</span><{"h3" if head else "h2"} class="pname">{E(n)}</{"h3" if head else "h2"}><p>{E(d)}</p><p class="stat">{E(st)}</p><a class="more" href="{link(k)}">See {E(n)}</a></div>' for k, n, q, d, st in XO_PRODUCTS)
         return f'<section{alt}><div class="wrap">{head}<div class="cards">{cards}</div></div></section>'
     if t == "report":
         return render_report(link)
