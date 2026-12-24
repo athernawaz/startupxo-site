@@ -1,6 +1,7 @@
 ---
 title: Denmark bucked the trend in startup funding in 2023
 date: 2024-01-08
+written: 2026-12-12
 pillar: Nordic startup pulse
 summary: While venture investment across Europe fell by about 37% in 2023, Denmark grew. Health tech led the way. Here is what is behind the numbers.
 keywords: Danish venture capital 2023, Dealroom, healthtech Denmark, startup funding Europe, Danish startups

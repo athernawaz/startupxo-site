@@ -1,6 +1,7 @@
 ---
 title: Global Talent Summit 2016: why Denmark needs international talent
 date: 2016-11-17
+written: 2026-12-12
 pillar: Perspective
 summary: We joined Global Talent Summit 2016, hosted by the Confederation of Danish Industry, to hear how Denmark can attract and keep international talent. Denmark already ranks near the top for developing talent, but companies still struggle to hire the specialists they need.
 keywords: Global Talent Summit 2016, international talent Denmark, Dansk Industri, IMD World Talent Report, Copenhagen tech jobs
@@ -11,7 +12,7 @@ image_credit: Startupxo
 image_license: own
 image_source: https://x.com/StartupXo/status/799210097117450240
 ---
-Today we spent the day at Global Talent Summit 2016, hosted by the Confederation of Danish Industry (DI), [listening to international talent in Denmark and many insightful talks](https://x.com/StartupXo/status/799210097117450240). The room was full of companies, public bodies and the international professionals they want to attract.
+We spent the day at Global Talent Summit 2016, hosted by the Confederation of Danish Industry (DI), [listening to international talent in Denmark and many insightful talks](https://x.com/StartupXo/status/799210097117450240). The room was full of companies, public bodies and the international professionals they want to attract.
 
 ## Denmark develops talent well
 

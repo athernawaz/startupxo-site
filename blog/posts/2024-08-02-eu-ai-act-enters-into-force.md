@@ -1,6 +1,7 @@
 ---
 title: The EU AI Act is now law. What Danish companies should do next
 date: 2024-08-02
+written: 2026-12-12
 pillar: AI
 summary: The world's first comprehensive AI law entered into force on 1 August. Denmark is already Europe's top AI adopter among businesses, which makes getting the rules right even more important.
 keywords: EU AI Act, AI regulation, AI governance, Denmark AI adoption, Eurostat AI enterprises

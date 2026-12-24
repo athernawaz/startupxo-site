@@ -1,6 +1,7 @@
 ---
 title: UX Camp CPH 2015: what Copenhagen's UX community taught us
 date: 2015-04-25
+written: 2026-12-12
 pillar: Product management
 summary: We spent two days at UX Camp CPH 2015, where Denmark's user experience community met to share methods, mistakes and ideas. These are the lessons we took back to our own product work.
 keywords: UX Camp CPH, UX Copenhagen, user experience Denmark, product management, stakeholder design

@@ -1,6 +1,7 @@
 ---
 title: Copenhagen gets a home for fintech
 date: 2016-11-15
+written: 2026-12-12
 pillar: Nordic startup pulse
 summary: Copenhagen Fintech has officially opened, backed by the city, the banks and the financial services union. Here is why a shared hub matters for a sector that is usually split between incumbents and startups.
 keywords: Copenhagen Fintech, fintech Denmark, Danish banks, fintech startups Copenhagen, financial innovation

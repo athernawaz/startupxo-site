@@ -1,6 +1,7 @@
 /* blog */
 .post-card{text-decoration:none;color:inherit}
 .post-card h3{font-size:1.2rem}
+.lookback{border-left:2px solid var(--color-primary);padding-left:16px;margin-top:20px;font-weight:500;color:var(--color-text-primary)}
 .prose{max-width:720px;margin-inline:auto;font-size:1.05rem}
 .prose h2{font-size:1.6rem;margin:2.2em 0 .5em}
 .prose h3{font-size:1.25rem;margin:1.8em 0 .4em}

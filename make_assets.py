@@ -64,6 +64,6 @@ for y, t, c in ((224, "AI agents that", INK), (308, "do real work.", INK), (392,
     tight(d, (68, y), t, big, c, -.04)
 im.paste(icon(250, .8), (878, 66))
 d.line([(72, 524), (1128, 524)], fill="#E4E7EC", width=2)
-d.text((72, 578), "AI agents, AI-ready data and sovereign cloud for Nordic companies", font=font("DMSans", 31, 400), fill=MUTED, anchor="ls")
+d.text((72, 578), "AI agents with a named owner, for Nordic companies", font=font("DMSans", 31, 400), fill=MUTED, anchor="ls")
 im.save(os.path.join(OUT, "og-default.png"), optimize=True)
 print("ok", sorted(os.listdir(OUT)))

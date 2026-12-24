@@ -409,6 +409,19 @@ blockquote cite small{display:block;font-weight:400;color:var(--color-text-body)
 .orderline .ask{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;border:1px solid var(--color-border);background:var(--color-surface);padding:24px 28px}
 .orderline .ask p{max-width:60ch;color:var(--color-text-body)}.orderline .ask b{color:var(--color-text-primary)}
 @media (max-width:640px){.track{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 4px}}
+/* who does what: the agent's part and its owner's part. The cyan dot marks the person. */
+.who{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:12px 16px;margin:0}
+.who dt{font-weight:500;color:var(--color-text-body)}
+.who dt.own{color:var(--color-text-primary);font-weight:600}
+.who dt.own::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--color-tertiary-ai);margin-right:.45em;vertical-align:.08em}
+.who dd{margin:0;color:var(--color-text-primary)}
+.who.sheet{background:var(--color-surface);border:1px solid var(--color-border);padding:clamp(24px, 2.6vw, 36px);gap:18px 16px}
+@media (max-width:480px){.who{grid-template-columns:minmax(0,1fr);gap:4px}.who dd+dt{margin-top:10px}}
+.actions.after{margin-top:36px}
+.bigmark{margin:0;max-width:320px;justify-self:center;width:100%}
+.bigmark .mark{display:block;width:100%;height:auto;fill:none}
+.xosub{margin:0 0 20px}
+.cards+.xosub{margin-top:48px}
 .xogroup+.xogroup{margin-top:clamp(56px, 7vw, 96px)}
 .sub .subh{padding:12px 12px 4px;font-size:.82rem;color:var(--color-text-body)}
 .cphoto{--p:clamp(24px, 2.6vw, 36px);display:block;width:calc(100% + 2*var(--p));max-width:none;margin:calc(-1*var(--p)) calc(-1*var(--p)) 10px;aspect-ratio:16/8;height:auto;object-fit:cover}

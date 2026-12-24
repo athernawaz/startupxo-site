@@ -1,6 +1,7 @@
 ---
 title: Corti raises USD 60 million: AI that helps clinicians
 date: 2023-09-22
+written: 2026-12-12
 pillar: AI
 summary: Copenhagen healthtech company Corti has raised a USD 60 million Series B for its AI co-pilot for healthcare professionals. It is a strong example of AI that supports people instead of replacing them.
 keywords: Corti, healthcare AI, Series B, Copenhagen healthtech, AI co-pilot, Danish AI startups

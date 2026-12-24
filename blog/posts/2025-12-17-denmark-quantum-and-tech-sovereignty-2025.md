@@ -1,6 +1,7 @@
 ---
 title: Quantum, cloud and sovereignty: Denmark's tech year at the helm of the EU
 date: 2025-12-17
+written: 2026-12-12
 pillar: Perspective
 summary: Denmark has led the Council of the EU since July, with security and competitiveness at the top of the agenda. In November, Copenhagen hosted Europe's largest quantum technology conference yet. Here is what the year tells us.
 keywords: Danish EU presidency 2025, EQTC 2025 Copenhagen, quantum technology, tech sovereignty, EU cloud and AI
