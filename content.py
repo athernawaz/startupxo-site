@@ -323,7 +323,7 @@ PAGES["industries"] = dict(title=f"Industries we serve: AI, data and cloud · {N
     ]),
     dict(t="split", dark="glow", eyebrow="Where to start", h="Find the work worth automating first",
          p=["In two weeks, our AI Readiness Assessment maps your processes, data and risks and gives you a ranked list of use cases.",
-            "The sample report shows what that looks like for a made-up manufacturer."], visual="shape", button=("Read the sample report", "sample-report")),
+            "The sample report shows what that looks like for an example case company in manufacturing."], visual="shape", button=("Read the sample report", "sample-report")),
 ])
 
 PAGES["software-and-systems"] = dict(title=f"Platforms we work with · {NAME}", desc="The platforms Startupxo works with: Microsoft, Salesforce, SAP, ServiceNow, Databricks, AWS and Google Cloud.", sections=[

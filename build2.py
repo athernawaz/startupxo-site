@@ -84,11 +84,12 @@ def footer(link):
 <footer><div class="wrap">
 <div class="cols">
 <div><a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a><p style="margin-top:14px;max-width:32ch">People-first thinking. Technology that moves you forward.<br>Copenhagen, Denmark<br>CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
-<div><h4>Company</h4><ul><li><a href="{link("about-us")}">About us</a></li><li><a href="{link("industries")}">Industries</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
-<div><h4>Explore</h4><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li><li><a href="{link("sample-report")}">Sample report</a></li>{"".join(f'<li><a href="{link(k)}">{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS)}{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
-<div><h4>General</h4><ul><li><a href="{link("privacy")}">Privacy &amp; cookies</a></li><li><a href="#" onclick="sxoConsent.open();return false">Cookie settings</a></li><li><a href="{link("contact")}">Contact us</a></li></ul></div>
+<div><h2>Products</h2><ul>{"".join(f'<li><a href="{link(k)}">{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS)}<li><a href="{link("products")}">All products</a></li></ul></div>
+<div><h2>Explore</h2><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li><li><a href="{link("sample-report")}">Sample report</a></li>{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
+<div><h2>Company</h2><ul><li><a href="{link("about-us")}">About us</a></li><li><a href="{link("industries")}">Industries</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
+<div><h2>General</h2><ul><li><a href="{link("privacy")}">Privacy &amp; cookies</a></li><li><a href="#" onclick="sxoConsent.open();return false">Cookie settings</a></li><li><a href="{link("contact")}">Contact us</a></li></ul></div>
 </div>
-<div class="base"><span>© 2026 {NAME}</span><span class="social"><a href="https://x.com/StartupXo" target="_blank" rel="noopener">X</a> <a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></span></div>
+<div class="base"><span>© 2026 {NAME}</span><span class="social"><a href="https://x.com/StartupXo" target="_blank" rel="noopener" aria-label="Startupxo on X">X</a> <a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></span></div>
 </div></footer>'''
 
 FIG = [0]
@@ -281,11 +282,12 @@ def render(s, link, idx):
         head = ""
         if s.get("h"):
             head = f'<div class="sec-intro"><h2>{E(s["h"])}</h2>{("<p>" + E(s["intro"]) + "</p>") if s.get("intro") else ""}</div>'
+        H = ("h3", "h3") if s.get("h") else ('h2 class="h3"', "h2")   # no section heading above: the cards are the next level
         cards = ""
         for n, h, d, bl, k in s["items"]:
             more = f'<a class="more" href="{link(k)}">Read more</a>' if k else ""
             dd = f"<p>{E(d)}</p>" if d else ""
-            cards += f'<div class="card"><span class="n">{n}</span><h3>{E(h)}</h3>{dd}{ticks(bl) if bl else ""}{more}</div>'
+            cards += f'<div class="card"><span class="n">{n}</span><{H[0]}>{E(h)}</{H[1]}>{dd}{ticks(bl) if bl else ""}{more}</div>'
         return f'<section{alt}><div class="wrap">{head}<div class="cards{" two" if s.get("cols") == 2 else ""}">{cards}</div></div></section>'
     if t == "stat":
         return f'<section class="stat-band"><div class="wrap"><span class="big">{E(s["num"])}</span><span class="lbl">{E(s["label"])}</span></div></section>'
@@ -355,8 +357,8 @@ def render(s, link, idx):
         return f'<section class="band managed{tone}"><div class="wrap"><div><span class="eyebrow">XO Eval</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><a class="btn ghost" href="{link("xo-eval")}">See XO Eval</a></div></section>'
     if t == "proofhead":
         P = XO_PROOF
-        card = (f'<div class="excerpt evalbox proofbox"><span class="flag">Example, case company</span><div><h3>Your customer asks</h3><p>{E(P["q"])}</p></div>'
-                f'<div><h3>Proof in your own document</h3><blockquote>{E(P["quote"])}</blockquote><p>{E(P["source"])}. The company and the text are made up.</p></div></div>')
+        card = (f'<div class="excerpt evalbox proofbox"><span class="flag">Example, case company</span><div><h2>Your customer asks</h2><p>{E(P["q"])}</p></div>'
+                f'<div><h2>Proof in your own document</h2><blockquote>{E(P["quote"])}</blockquote><p>{E(P["source"])}. The company and the text are made up.</p></div></div>')
         return xo_head("xo-proof", s, f'<a class="btn" {book_attrs(link, "xo_proof")}>Book a free intro call</a><a class="btn ghost" {demo_attrs("head", "proof")}>Try the example</a>', card)
     if t == "rolehead":
         # one step of each kind; the rest is in XO_ROLE["steps"]
@@ -378,8 +380,8 @@ def render(s, link, idx):
                 f'<div class="ask"><p><b>4 of 6 valves are ready.</b> The agent suggests sending them today and the last two tomorrow. A person decides.</p><a class="btn" {demo_attrs("orders", "control").replace("/example/", "/example/#orders", 1)}>Decide in the example</a></div></figure></div></section>')
     if t == "askhead":
         A = XO_ASK
-        card = (f'<div class="excerpt evalbox proofbox"><span class="flag">Example, case company</span><div><h3>Someone asks</h3><p>{E(A["q"])}</p></div>'
-                f'<div><h3>XO Ask answers</h3><blockquote>{E(A["a"])}</blockquote><p>Source: {E(A["source"])}</p></div></div>')
+        card = (f'<div class="excerpt evalbox proofbox"><span class="flag">Example, case company</span><div><h2>Someone asks</h2><p>{E(A["q"])}</p></div>'
+                f'<div><h2>XO Ask answers</h2><blockquote>{E(A["a"])}</blockquote><p>Source: {E(A["source"])}</p></div></div>')
         return xo_head("xo-ask", s, f'<a class="btn" {book_attrs(link, "xo_ask")}>Book a free intro call</a><a class="btn ghost" {demo_attrs("head", "ask")}>Try the example</a>', card, NEW)
     if t == "financehead":
         rows = "".join(f'<li><span>{E(n)}<small>{E(st)}</small></span><b>{E(m)}</b><i class="s-{c}"></i></li>' for n, m, st, c in FINANCE)
@@ -389,7 +391,11 @@ def render(s, link, idx):
         return f'<section{alt}><div class="wrap split top-aligned"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2></div><div class="txt">{"".join(f"<p>{E(p)}</p>" for p in s["p"])}</div></div></section>'
     if t == "xoproducts":
         head = f'<div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div>' if s.get("h") else ""
-        card = lambda k, n, q, d, st, H: f'<div class="card">{xo_logo(k)}<span class="meta">{E(q)}</span><{H} class="pname">{E(n)}</{H}><p>{E(d)}</p><p class="stat">{E(st)}</p><a class="more" href="{link(k)}">See {E(n)}</a></div>'
+        def stat(k, st):   # "New: try the example": the words about the example open it. XO Role has no example.
+            new, words = ("New: ", st[5:]) if st.startswith("New: ") else ("", st)
+            if "example" not in words: return f'<p class="stat">{E(st)}</p>'
+            return f'<p class="stat try">{new}<a {demo_attrs("card", k)}>{E(words)}</a></p>'
+        card = lambda k, n, q, d, st, H: f'<div class="card">{xo_logo(k)}<span class="meta">{E(q)}</span><{H} class="pname">{E(n)}</{H}><p>{E(d)}</p>{stat(k, st)}<a class="more" href="{link(k)}">See {E(n)}</a></div>'
         if head:   # home page: all six, short
             return f'<section{alt}><div class="wrap">{head}<div class="cards xogrid">{"".join(card(*x, "h3") for x in XO_PRODUCTS)}</div></div></section>'
         photo = lambda k: f'<img class="cphoto" src="/{k}-people.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">'
@@ -428,7 +434,7 @@ def render(s, link, idx):
         qs = ""
         for i, (area, q, opts) in enumerate(SCORECARD["questions"]):
             os_ = "".join(f'<label><input type="radio" name="q{i}" value="{v}" required> <span>{E(o)}</span></label>' for v, o in enumerate(opts))
-            qs += f'<fieldset class="scq"><legend><span class="n">{i+1:02d} · {E(SCORECARD["areas"][area][0])}</span>{E(q)}</legend>{os_}</fieldset>'
+            qs += f'<fieldset class="scq"><legend><span class="n">{i+1:02d} · {E(SCORECARD["areas"][area][0])}</span>{E(q)}</legend><p class="sc-miss" id="miss{i}" hidden>Choose one answer.</p>{os_}</fieldset>'
         data = json.dumps(SCORECARD).replace("</", "<\\/")
         js = SC_JS.replace("__BOOK__", book_attrs(link, "scorecard_report").replace("'", "\\'"))
         return f'''<section><div class="wrap scorecard">
@@ -477,9 +483,11 @@ def render_report(link):
 SC_JS = r"""(function(){var D=JSON.parse(document.getElementById("sc-data").textContent),f=document.getElementById("sc-form"),lf=document.getElementById("sc-lead"),R=document.getElementById("sc-result"),P=document.getElementById("sc-report"),started=false,res=null;
 function ev(n,p){if(window.gtag)gtag("event",n,p||{});}
 function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML;}
-f.addEventListener("change",function(){if(!started){started=true;ev("scorecard_start");}});
-f.addEventListener("submit",function(e){e.preventDefault();var a=[],missing=0;for(var i=0;i<D.questions.length;i++){var c=f.querySelector('input[name="q'+i+'"]:checked');if(!c)missing++;a.push(c?+c.value:null);}
-if(missing){document.getElementById("sc-err").textContent="Please answer all 10 questions ("+missing+" left).";return;}document.getElementById("sc-err").textContent="";
+function mark(i,on){var s=f.querySelectorAll(".scq")[i];s.classList.toggle("missed",on);document.getElementById("miss"+i).hidden=!on;s.querySelectorAll("input").forEach(function(x){if(on)x.setAttribute("aria-describedby","miss"+i);else x.removeAttribute("aria-describedby");});}
+f.addEventListener("change",function(e){if(e.target.name){mark(+e.target.name.slice(1),false);if(!f.querySelector(".missed"))document.getElementById("sc-err").textContent="";}if(!started){started=true;ev("scorecard_start");}});
+f.addEventListener("submit",function(e){e.preventDefault();var a=[],missing=[];for(var i=0;i<D.questions.length;i++){var c=f.querySelector('input[name="q'+i+'"]:checked');mark(i,!c);if(!c)missing.push(i);a.push(c?+c.value:null);}
+if(missing.length){document.getElementById("sc-err").textContent=missing.length===1?"Question "+(missing[0]+1)+" has no answer yet.":missing.length+" questions have no answer yet.";
+var first=f.querySelectorAll(".scq")[missing[0]];first.querySelector("input").focus({preventScroll:true});first.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});return;}document.getElementById("sc-err").textContent="";
 var score=a.reduce(function(x,y){return x+y},0),lv=D.levels[0];D.levels.forEach(function(l){if(score>=l[0])lv=l;});
 var areas={};D.questions.forEach(function(q,i){var k=q[0];areas[k]=areas[k]||[0,0];areas[k][0]+=a[i];areas[k][1]+=3;});
 res={answers:a,score:score,level:lv[1],areas:areas};
