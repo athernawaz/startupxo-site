@@ -724,7 +724,7 @@ PAGES["finance-reporting"] = dict(title=f"Finance & Reporting: an agent prepares
     dict(t="motion", loop="finance", eyebrow="In 8 seconds", h="Can we close the month sooner?",
          p="Order, delivery and invoice must agree. When they do, the agent books the invoice. When they do not, it stops.",
          bullets=[("On its own", "invoices that match the order"), ("Asks first", "a price or quantity that is off"), ("Not its job", "a new bank account, or paying")]),
-    dict(t="cards", h="Four jobs, one owner", intro="Start with one of them. Most companies begin with the invoices.", cols=2, items=[
+    dict(t="cards", h="Four jobs, one owner", intro="Start with one of them. We suggest the invoices.", cols=2, items=[
         ("01", "Match invoices", "The agent compares invoice, order and delivery, and shows you only the ones that differ.", [], None),
         ("02", "Close the month", "It prepares each closing step with its result. A person signs them one by one.", [], None),
         ("03", "Draft the report", "Numbers next to the budget, with a short explanation and where it comes from.", [], None),
