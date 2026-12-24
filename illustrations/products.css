@@ -59,3 +59,7 @@
 .xop .askt{fill:color-mix(in srgb,var(--color-state-ask) 52%,var(--ink))}
 .xop .flagt{fill:color-mix(in srgb,var(--color-state-flag) 62%,var(--ink));font-weight:600}
 .xop .cobt{fill:var(--color-primary)}.xop .onb{fill:var(--color-on-primary)}.xop .mut{fill:var(--color-text-body)}.xop .ink-t{font-weight:600}
+.xop .tok{stroke:var(--color-state-ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.xop .mailicon{stroke:var(--color-primary);stroke-width:3;stroke-linejoin:round}
+.xop .under{stroke:var(--color-surface);stroke-width:5}
+.xop .buffer{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:7 6}

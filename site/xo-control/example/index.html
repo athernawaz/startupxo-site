@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+window.sxoConsent=(function(){var K='sxo-consent',loaded=false;function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function load(){if(loaded)return;loaded=true;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-8323PX4S91';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-8323PX4S91',{anonymize_ip:true});}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}hide();if(v==='yes')load();}
+function hide(){var b=document.getElementById('cookie-bar');if(b)b.hidden=true}
+function open(){var b=document.getElementById('cookie-bar');if(b)b.hidden=false}
+if(get()==='yes')load();
+document.addEventListener('DOMContentLoaded',function(){if(!get())open();});
+return {set:set,open:open};})();</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Example · XO Control · Startupxo</title><meta name="robots" content="noindex"><meta name="description" content="Click through an example of XO Control: decide what waits, change a limit and follow an order.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><meta name="theme-color" content="#FFFFFF"><link rel="stylesheet" href="style.css?v=1031e89e"></head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="xtop"><div><a class="brand" href="/xo-control/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64"/><path d="M10 10 54 54M10 54 32 32"/><circle cx="45.7" cy="18.3" r="8.25"/></svg><span>XO Control<small>About this product</small></span></a><a class="btn sm" href="https://calendly.com/athe/startupxo-intro-call-30-min" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','book_call_click',{location:'xo_control_example'})">Book a call</a></div></header>
+<div class="exnote"><div><p><b>Example, case company.</b> A valve manufacturer. All names and numbers are made up, and nothing is saved or sent.</p><div class="me"><span class="avatar" id="meInitials">HL</span><span>Signed in: <b id="meName">Henrik Lind, Operations director</b></span></div></div></div>
+<main class="app-main" id="main" tabindex="-1"><noscript><p>This example needs JavaScript. <a href="/xo-control/">Read about XO Control</a> instead.</p></noscript>
+<div class="page-header"><div><span class="eyebrow">XO Control</span>
+<h1>Four agents at work. Three people in charge.</h1>
+<p class="sub">See what each agent did, what waits for a person, and who decided. Today is 8 December 2026.</p></div></div>
+<ul class="try" aria-label="Try this first"><li><button type="button" onclick="jumpTo('approvals')">Decide about an invoice</button></li><li><button type="button" onclick="jumpTo('agents')">Change what an agent may do</button></li><li><button type="button" onclick="jumpTo('orders')">Follow one order</button></li></ul>
+<div class="action-banner" id="approvalBanner"><div><strong id="bannerTitle"></strong><span>The agents stopped here because their role sheet says a person decides.</span></div><button type="button" class="btn sm" onclick="jumpTo('approvals')">See what waits</button></div>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-label">Agents running</div><div class="kpi-val" id="kpiActive"></div><div class="kpi-note">Each has a named owner</div></div>
+<div class="kpi-card"><div class="kpi-label">Waiting for a person</div><div class="kpi-val" id="kpiWaiting"></div><div class="kpi-note">Nothing moves without a decision</div></div>
+<div class="kpi-card"><div class="kpi-label">Tasks in 30 days</div><div class="kpi-val">1,842</div><div class="kpi-note">4 mistakes, 11 changed by a person</div></div>
+<div class="kpi-card"><div class="kpi-label">Time saved in 30 days</div><div class="kpi-val">68.5 h</div><div class="kpi-note">Estimate, after checking time</div></div>
+</div>
+<div class="tabs" role="tablist" aria-label="Parts of XO Control">
+<button type="button" role="tab" class="active" data-tab="agents" onclick="switchTab('agents')">Agents</button>
+<button type="button" role="tab" data-tab="approvals" onclick="switchTab('approvals')">Waiting (<span id="tabWaitCount"></span>)</button>
+<button type="button" role="tab" data-tab="orders" onclick="switchTab('orders')">Follow one order</button>
+<button type="button" role="tab" data-tab="audit" onclick="switchTab('audit')">Log</button>
+<button type="button" role="tab" data-tab="report" onclick="switchTab('report')">Monthly report</button>
+</div>
+
+<section id="tab-agents">
+<div class="panel" style="margin-bottom:16px"><div class="panel-head"><h3>Who did the work in the last 30 days?</h3><div class="legend"><span><i class="i-ok"></i>Agent, on its own</span><span><i class="i-ask"></i>A person was asked</span><span><i class="i-flag"></i>Stopped</span></div></div><div class="chart" id="workChart"></div></div>
+<div class="agents-grid" id="agentsGrid"></div>
+<div class="panel" id="agentInspector"><div class="panel-head"><div><h3 id="inspTitle"></h3><div style="font-size:13px;color:var(--color-text-body);margin-top:2px" id="inspSub"></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn subtle sm" id="btnRunEval" onclick="reRunEval()">Test it again</button><button type="button" class="btn flag sm" id="btnPauseAgent" onclick="togglePauseAgent()">Pause agent</button></div></div>
+<div class="panel-body inspector-grid"><div><h4 style="font-size:15px;margin-bottom:6px">What may it do?</h4>
+<p class="dual-note" style="margin:0 0 12px">A change counts at once, and the log shows who made it. Items that already wait are checked again. A looser limit never lets the agent finish a waiting item by itself.</p><div id="inspRules"></div></div>
+<div style="display:grid;gap:12px;align-content:start">
+<div class="doc"><span class="where">Last test with XO Eval</span><div style="font:600 22px/1.2 var(--display)" id="inspEvalScore"></div><p id="inspEvalNote"></p><span class="where" id="inspEvalDate"></span></div>
+<div class="doc"><span class="where">Last 30 days</span><div style="display:grid;gap:4px" id="inspValue"></div></div></div></div></div>
+</section>
+
+<section id="tab-approvals" hidden><div class="panel"><div class="panel-head"><h3>Waiting for a person</h3><span style="font-size:13px;color:var(--color-text-body)">Each decision goes in the log with your name and the time</span></div>
+<table class="data-table stack"><thead><tr><th>Item and agent</th><th>What it is about</th><th>Why it stopped</th><th>Owner</th><th>Decision</th></tr></thead><tbody id="approvalsTbody"></tbody></table></div></section>
+
+<section id="tab-audit" hidden><div class="filter-bar"><div style="font-size:14px;color:var(--color-text-body)">Every step, who did it and when.</div>
+<label style="font-size:13.5px">Show <select id="auditAgentFilter"><option value="all">all agents</option><option>Invoice agent</option><option>Order agent</option><option>XO Ask</option><option>Security answers agent</option></select></label></div>
+<div class="panel"><table class="data-table stack"><thead><tr><th>Time</th><th>Agent</th><th>What happened</th><th>Result</th><th>Who</th><th></th></tr></thead><tbody id="auditTbody"></tbody></table></div></section>
+
+<section id="tab-report" hidden><div class="panel"><div class="panel-head"><div><h3>Monthly report, November 2026</h3><div style="font-size:13px;color:var(--color-text-body);margin-top:2px">One page for the management team</div></div><button type="button" class="btn subtle sm" onclick="window.print()">Print</button></div>
+<div class="panel-body report-grid"><div><h4 style="font-size:16px;margin-bottom:4px">Hours saved</h4><div class="chart" id="hoursChart" style="padding:12px 0"></div></div>
+<div><h4 style="font-size:16px;margin-bottom:12px">In control?</h4><ul class="check-list">
+<li><span>Role sheets signed for all four agents</span><span class="badge ok">Yes</span></li>
+<li><span>Steps taken outside the role sheet</span><span class="badge ok">0</span></li>
+<li><span>Tasks changed by a person</span><span class="badge ok">11 of 1,842</span></li>
+<li><span>Mistakes found</span><span class="badge ask">4, all corrected</span></li>
+<li><span>Next test with XO Eval</span><span class="badge primary">15 January 2027</span></li></ul></div></div></div></section>
+
+<section id="tab-orders" hidden aria-label="Follow one order">
+<div class="page-header" style="margin:4px 0 18px"><div><h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem)">Where is the order, and who has to act?</h2>
+<p class="sub">The order agent follows each order through stock, quality and transport. The customer sees an update only after a person has approved it.</p></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" id="btnViewInternal" onclick="setView('internal')">What you see</button><button type="button" class="btn subtle sm" id="btnViewPortal" onclick="setView('portal')">What the customer sees</button></div></div>
+<section id="view-internal"><div class="kpi-grid three">
+<div class="kpi-card"><div class="kpi-label">Open orders</div><div class="kpi-val">28</div><div class="kpi-note">26 on track when the day began</div></div>
+<div class="kpi-card"><div class="kpi-label">Waiting for a person</div><div class="kpi-val" id="opsWaitKpi"></div><div class="kpi-note">Orders that cannot move on</div></div>
+<div class="kpi-card"><div class="kpi-label">Delivered on time</div><div class="kpi-val">96.4%</div><div class="kpi-note">Last 30 days</div></div></div>
+<div class="ops-grid"><div>
+<div class="order-card" id="card-8841" tabindex="-1" data-focus-host aria-label="ORD-8841"><div class="order-head"><div><div class="mono" style="color:var(--color-text-body)">ORD-8841 · Wind service customer</div><h3 style="font-size:18px;margin-top:2px">6 high-pressure valves, DN80</h3></div><span class="badge" id="badge-8841"></span></div>
+<div class="stage-track"><div class="stage-step done"><strong>1. Received</strong>PDF, 3 Dec</div><div class="stage-step done"><strong>2. Confirmed</strong>By the agent</div><div class="stage-step" id="st-8841"></div><div class="stage-step"><strong>4. Quality</strong>Certificate</div><div class="stage-step"><strong>5. Transport</strong>Carrier booked</div><div class="stage-step"><strong>6. Delivered</strong>Goal: 10 Dec</div></div>
+<div class="doc"><p><strong style="color:var(--color-text-primary)">The agent suggests:</strong> send the 4 valves that are ready today, and the last 2 tomorrow at 15:00. The customer can then start the turbine service as planned.</p><div style="display:flex;gap:8px;flex-wrap:wrap" id="actions-8841"></div></div></div>
+<div class="order-card" id="card-8844" tabindex="-1" data-focus-host aria-label="ORD-8844"><div class="order-head"><div><div class="mono" style="color:var(--color-text-body)">ORD-8844 · Offshore customer</div><h3 style="font-size:18px;margin-top:2px">2 relief valves for very low temperatures</h3></div><span class="badge" id="badge-8844"></span></div>
+<div class="stage-track"><div class="stage-step done"><strong>1. Received</strong>2 Dec</div><div class="stage-step done"><strong>2. Confirmed</strong>By the agent</div><div class="stage-step done"><strong>3. Stock</strong>Picked</div><div class="stage-step" id="st-8844"></div><div class="stage-step"><strong>5. Transport</strong>Pickup 15:00</div><div class="stage-step"><strong>6. Delivered</strong>Goal: 9 Dec</div></div>
+<div class="doc"><p id="why-8844"></p><div style="display:flex;gap:8px;flex-wrap:wrap" id="actions-8844"></div></div></div></div>
+<aside class="panel"><div class="panel-head"><h3>Parts in stock</h3></div><div class="chart" id="stockChart"></div><div class="panel-body" style="border-top:1px solid var(--color-border);display:grid;gap:10px;font-size:13.5px"><p>Valve bodies are below the minimum of 20. The agent suggests buying 20 more. Nothing is ordered until a person sends it.</p><div id="poBox"></div></div></aside></div></section>
+<section id="view-portal" hidden><div class="portal-frame"><div class="portal-chrome"><div>The customer's page for ORD-8841</div><div>Read only</div></div><div class="portal-body">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px"><h2 style="font-size:24px">Your order: 6 high-pressure valves</h2><span class="badge ok">On track</span></div>
+<div class="action-banner" style="background:var(--color-primary-soft);border-color:var(--color-primary-line);border-left-color:var(--color-primary)"><div><strong id="portalNoticeTitle"></strong><span id="portalNoticeText"></span></div></div>
+<div class="stage-track"><div class="stage-step done"><strong>1. Confirmed</strong>3 Dec</div><div class="stage-step done"><strong>2. Planned</strong>Production</div><div class="stage-step" id="portalStep3"></div><div class="stage-step"><strong>4. Quality</strong>Certificate</div><div class="stage-step"><strong>5. On its way</strong>With the carrier</div><div class="stage-step"><strong>6. Delivered</strong>At your site</div></div></div></div>
+<p style="font-size:13.5px;color:var(--color-text-body);margin:12px 0 0" id="portalHint"></p></section>
+<div class="panel" style="margin-top:16px"><div class="panel-head"><h3>What happened with the orders</h3><button class="btn subtle sm" type="button" onclick="jumpTo('audit')">Open the log</button></div><ol class="log-list" id="opsLog" aria-live="polite"></ol></div>
+</section>
+
+<div class="next"><p><strong>Would this work in your company?</strong> Tell us about one task, and we will say honestly whether an agent fits.</p><div><a class="btn" href="https://calendly.com/athe/startupxo-intro-call-30-min" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','book_call_click',{location:'xo_control_example_end'})">Book a free intro call</a><a class="btn subtle" href="/xo-control/">About XO Control</a></div></div>
+</main>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"><span id="toastText"></span><button type="button">Close</button></div>
+<script src="common.js?v=1031e89e"></script><script src="motion.js?v=1031e89e"></script><script src="app.js?v=1031e89e"></script>
+</body></html>

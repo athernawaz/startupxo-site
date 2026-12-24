@@ -2,7 +2,7 @@
 """Startupxo site . Usage: build2.py SITE_DIR PREVIEW_HTML"""
 import os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import PAGES, SERVICES, TESTI, NAME, BOOKING_URL, SCORECARD, REPORT, XO_EVAL, XO_PROOF, XO_ROLE, XO_PRODUCTS, XO_PHOTOS
+from content import PAGES, SERVICES, TESTI, NAME, BOOKING_URL, SCORECARD, REPORT, XO_EVAL, XO_PROOF, XO_ROLE, XO_PRODUCTS, XO_PHOTOS, XO_WORK, XO_CONTROL, XO_ASK, FINANCE
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 DRAFTS = "--drafts" in sys.argv  # include draft posts (for review builds only, never for the live site)
@@ -49,8 +49,9 @@ def btn_href(link, k, where):
     return book_attrs(link, where) if k == "book" else f'href="{link(k)}"'
 
 def demo_attrs(where, app="eval"):
-    """href + tracking for the buttons that open the clickable XO Eval or XO Proof example."""
-    return f"""href="/xo-{app}/example/" onclick="if(window.gtag)gtag('event','xo_{app}_example_open',{{location:'{where}'}})\""""
+    """href + tracking for the buttons that open a clickable example. app: eval, proof, control, ask or finance-reporting."""
+    slug = app if "-" in app else "xo-" + app
+    return f"""href="/{slug}/example/" onclick="if(window.gtag)gtag('event','{slug.replace("-", "_")}_example_open',{{location:'{where}'}})\""""
 
 # Escape closes the open menu: the burger menu on small screens, a dropdown on wide ones (it opens again on the next hover or focus)
 MENU_JS = """<script>(function(){var t=document.querySelector('.top'),b=t.querySelector('.burger');
@@ -62,7 +63,7 @@ t.querySelectorAll('.has-sub').forEach(function(l){function o(){l.classList.remo
 def nav(link, cur):
     def here(k): return ' aria-current="page"' if cur == k else ""
     svc_sub = "".join(f'<li><a href="{link(k)}"{here(k)}>{E(v)}</a></li>' for k, v in SERVICES[:3]) + f'<li><a href="{link("services")}"{here("services")}>All services</a></li>'
-    prod_sub = "".join(f'<li><a class="xoitem" href="{link(k)}"{here(k)}>{xo_logo(k)}{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS) + f'<li><a href="{link("products")}"{here("products")}>All products</a></li>'
+    prod_sub = "".join((f'<li class="subh">{"Agents that do the work" if k in XO_WORK else "Keep agents under control"}</li>' if k in ("xo-role", XO_WORK[0]) else "") + f'<li><a class="xoitem" href="{link(k)}"{here(k)}>{xo_logo(k)}{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS) + f'<li><a href="{link("products")}"{here("products")}>All products</a></li>'
     def ac(k): return here(k) or (' aria-current="true"' if (k == "services" and cur in SVC_KEYS) or (k == "products" and cur in [x[0] for x in XO_PRODUCTS]) else "")
     return f'''<header class="top"><div class="wrap">
 <a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a>
@@ -179,6 +180,9 @@ LOOP_ALT = {
     "role": "Animation: routine tasks pass straight through a role sheet for a support agent. A refund stops at a gate until a person approves it, and that person signs the sheet.",
     "eval": "Animation: four cases pass under a magnifying glass. Three pass. One is lifted out because the agent made up a number, and a person sets the switch to pause and signs the test report.",
     "proof": "Animation: words in three company documents are linked to the answers in a customer's questionnaire. A person signs it when every answer has its source.",
+    "control": "Animation: three agents work on their own. One reaches a limit and stops. A person approves the next step, the log records it, and the person signs the week.",
+    "ask": "Animation: someone asks why an invoice was stopped. The answer points to the words in the order, and a person approves the email to the supplier.",
+    "finance": "Animation: an agent compares orders, deliveries and invoices. One matches, one waits for a person because the price is too high, and one is stopped because of a new bank account.",
 }
 def loop(k):
     rd = lambda f: open(os.path.join(ILLU, f)).read().strip()
@@ -209,6 +213,7 @@ def xo_head(k, s, buttons, card, note=""):
             f'<div class="actions">{buttons}</div>{note}</div>'
             f'<div class="xofig"><img src="/{k}-people.webp" width="1600" height="900" alt="{E(ph["alt"])}" data-credit="{E(ph["credit"])}" fetchpriority="high">{card}</div></div></section>')
 
+NEW = "<p>This is new, and we are looking for the first companies to try it with.</p>"
 def ticks(items):
     out = []
     for it in items:
@@ -359,12 +364,38 @@ def render(s, link, idx):
         rows = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for b, a in reversed(first.items()))
         card = f'<div class="excerpt evalbox"><span class="flag">{E(XO_ROLE["company"])}</span><h2>{E(XO_ROLE["agent"])}, trial period</h2><ol>{rows}</ol></div>'
         return xo_head("xo-role", s, f'<a class="btn" {book_attrs(link, "xo_role")}>Book a free intro call</a>', card, "<p>XO Role is new, and we are looking for the first companies to try it with.</p>")
+    if t == "controlhead":
+        top = max(sum(r[1:]) for r in XO_CONTROL)
+        rows = "".join(f'<li><span>{E(n)}</span><span class="mix" role="img" aria-label="{a} on its own, {b} asked a person, {c} stopped"><i class="s-ok" style="width:{100*a/top:.1f}%"></i><i class="s-ask" style="width:{100*b/top:.1f}%"></i>{f'<i class="s-flag" style="width:{100*c/top:.1f}%"></i>' if c else ""}</span><b>{a+b+c}</b></li>' for n, a, b, c in XO_CONTROL)
+        card = (f'<div class="excerpt evalbox"><span class="flag">Example, case company</span><h2>Tasks in 30 days</h2><ul class="mixlist">{rows}</ul>'
+                '<p class="mixkey"><span><i class="s-ok"></i>On its own</span><span><i class="s-ask"></i>Asked a person</span><span><i class="s-flag"></i>Stopped</span></p></div>')
+        return xo_head("xo-control", s, f'<a class="btn" {book_attrs(link, "xo_control")}>Book a free intro call</a><a class="btn ghost" {demo_attrs("head", "control")}>Try the example</a>', card, NEW)
+    if t == "orderline":
+        steps = [("Received", "done"), ("Confirmed", "done"), ("Stock", "ask"), ("Quality", ""), ("Transport", ""), ("Delivered", "")]
+        track = "".join(f'<li{f' class="s-{c}"' if c else ""}><span>{E(h)}</span></li>' for h, c in steps)
+        return (f'<section{alt}><div class="wrap orderline"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div>'
+                f'<figure><figcaption>Example, case company: 6 valves for a wind service customer</figcaption><ol class="track">{track}</ol>'
+                f'<div class="ask"><p><b>4 of 6 valves are ready.</b> The agent suggests sending them today and the last two tomorrow. A person decides.</p><a class="btn" {demo_attrs("orders", "control").replace("/example/", "/example/#orders", 1)}>Decide in the example</a></div></figure></div></section>')
+    if t == "askhead":
+        A = XO_ASK
+        card = (f'<div class="excerpt evalbox proofbox"><span class="flag">Example, case company</span><div><h3>Someone asks</h3><p>{E(A["q"])}</p></div>'
+                f'<div><h3>XO Ask answers</h3><blockquote>{E(A["a"])}</blockquote><p>Source: {E(A["source"])}</p></div></div>')
+        return xo_head("xo-ask", s, f'<a class="btn" {book_attrs(link, "xo_ask")}>Book a free intro call</a><a class="btn ghost" {demo_attrs("head", "ask")}>Try the example</a>', card, NEW)
+    if t == "financehead":
+        rows = "".join(f'<li><span>{E(n)}<small>{E(st)}</small></span><b>{E(m)}</b><i class="s-{c}"></i></li>' for n, m, st, c in FINANCE)
+        card = f'<div class="excerpt evalbox"><span class="flag">Example, case company</span><h2>Supplier invoices</h2><ul class="invlist">{rows}</ul></div>'
+        return xo_head("finance-reporting", s, f'<a class="btn" {book_attrs(link, "finance_reporting")}>Book a free intro call</a><a class="btn ghost" {demo_attrs("head", "finance-reporting")}>Try the example</a>', card, NEW)
     if t == "split_text":
         return f'<section{alt}><div class="wrap split top-aligned"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2></div><div class="txt">{"".join(f"<p>{E(p)}</p>" for p in s["p"])}</div></div></section>'
     if t == "xoproducts":
         head = f'<div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div>' if s.get("h") else ""
-        cards = "".join(f'<div class="card">{xo_logo(k)}<span class="meta">{E(q)}</span><{"h3" if head else "h2"} class="pname">{E(n)}</{"h3" if head else "h2"}><p>{E(d)}</p><p class="stat">{E(st)}</p><a class="more" href="{link(k)}">See {E(n)}</a></div>' for k, n, q, d, st in XO_PRODUCTS)
-        return f'<section{alt}><div class="wrap">{head}<div class="cards">{cards}</div></div></section>'
+        card = lambda k, n, q, d, st, H: f'<div class="card">{xo_logo(k)}<span class="meta">{E(q)}</span><{H} class="pname">{E(n)}</{H}><p>{E(d)}</p><p class="stat">{E(st)}</p><a class="more" href="{link(k)}">See {E(n)}</a></div>'
+        if head:   # home page: all six, short
+            return f'<section{alt}><div class="wrap">{head}<div class="cards xogrid">{"".join(card(*x, "h3") for x in XO_PRODUCTS)}</div></div></section>'
+        photo = lambda k: f'<img class="cphoto" src="/{k}-people.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">'
+        def group(h, p, items, cols): return f'<div class="xogroup"><div class="sec-intro"><h2>{E(h)}</h2><p>{E(p)}</p></div><div class="cards {cols}">{"".join(card(*x, "h3").replace('<div class="card">', '<div class="card">' + photo(x[0]), 1) for x in items)}</div></div>'
+        return (f'<section{alt}><div class="wrap">' + group("Agents that do the work", "They prepare, and a person decides what goes out.", [x for x in XO_PRODUCTS if x[0] in XO_WORK], "two")
+                + group("Keep agents under control", "Set the limits, test, watch and prove it. In that order, or one at a time.", [x for x in XO_PRODUCTS if x[0] not in XO_WORK], "two") + "</div></section>")
     if t == "report":
         return render_report(link)
     if t == "ecosystem":
@@ -472,7 +503,7 @@ FORM_JS = '''<script>
 (function(){var f=document.getElementById("contact-form");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var s=document.getElementById("form-status");if(!f.elements.name.value||!f.elements.email.value){s.textContent="Add your name and email so we can reply.";return;}s.textContent="Thanks. The form is not connected yet, so please email info@startupxo.dk for now.";});})();
 </script>'''
 
-ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "sample-report", "products", "xo-role", "xo-eval", "xo-proof", "industries", "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
+ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "sample-report", "products", *[x[0] for x in XO_PRODUCTS], "industries", "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
 
 def path_of(k):
     if k == "home": return "/"
@@ -534,6 +565,30 @@ def write_example(app, name, title, desc, files, menu=""):
 write_example("xo-eval", "XO Eval", "Example check", "Click through a made-up XO Eval check of an AI support agent.", ["style.css", "core.js", "example.js", "report.js", "app.js"])
 write_example("xo-proof", "XO Proof", "Example questionnaire", "Click through a made-up security questionnaire answered with XO Proof.", ["style.css", "jszip.min.js", "core.js", "files.js", "example.js", "report.js", "app.js"],
               '<nav aria-label="Main"><button data-do="open" data-id="example" id="nav-list">Answers</button><button data-do="fix" id="nav-fix">To fix</button></nav>\n')
+# XO Control, XO Ask and Finance & Reporting examples: body.html and app.js per product, the shared look and helpers from xo-workspace/.
+def write_workspace(app, name, title, desc, who, role):
+    root = os.path.dirname(os.path.abspath(__file__)); out = os.path.join(SITE, app, "example"); os.makedirs(out, exist_ok=True)
+    src = {f: os.path.join(root, "xo-workspace", f) for f in ("style.css", "common.js", "motion.js")} | {"app.js": os.path.join(root, app, "app.js")}
+    for f, p in src.items(): shutil.copyfile(p, os.path.join(out, f))
+    v = hashlib.md5(b"".join(open(p, "rb").read() for p in src.values())).hexdigest()[:8]
+    open(os.path.join(out, "index.html"), "w").write(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8">{GA}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title} · {E(name)} · {NAME}</title><meta name="robots" content="noindex"><meta name="description" content="{desc}">
+{FONTS}<link rel="stylesheet" href="style.css?v={v}"></head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="xtop"><div><a class="brand" href="/{app}/">{MARK}<span>{E(name)}<small>About this product</small></span></a><a class="btn sm" {book_attrs(lambda k: path_of(k), app.replace("-", "_") + "_example")}>Book a call</a></div></header>
+<div class="exnote"><div><p><b>Example, case company.</b> A valve manufacturer. All names and numbers are made up, and nothing is saved or sent.</p><div class="me"><span class="avatar" id="meInitials">{"".join(w[0] for w in who.split())}</span><span>Signed in: <b id="meName">{E(who)}, {E(role)}</b></span></div></div></div>
+<main class="app-main" id="main" tabindex="-1"><noscript><p>This example needs JavaScript. <a href="/{app}/">Read about {E(name)}</a> instead.</p></noscript>
+{open(os.path.join(root, app, "body.html"), encoding="utf8").read()}
+<div class="next"><p><strong>Would this work in your company?</strong> Tell us about one task, and we will say honestly whether an agent fits.</p><div><a class="btn" {book_attrs(lambda k: path_of(k), app.replace("-", "_") + "_example_end")}>Book a free intro call</a><a class="btn subtle" href="/{app}/">About {E(name)}</a></div></div>
+</main>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"><span id="toastText"></span><button type="button">Close</button></div>
+{"".join(f'<script src="{f}?v={v}"></script>' for f in ("common.js", "motion.js", "app.js"))}
+</body></html>
+''')
+write_workspace("xo-control", "XO Control", "Example", "Click through an example of XO Control: decide what waits, change a limit and follow an order.", "Henrik Lind", "Operations director")
+write_workspace("xo-ask", "XO Ask", "Example", "Click through an example of XO Ask: ask a question, open the source and switch person.", "Mette Krogh", "Finance")
+write_workspace("finance-reporting", "Finance & Reporting", "Example", "Click through an example: check invoices, sign the month-end close and test the cash forecast.", "Mette Krogh", "Finance")
 # real 404 page: Cloudflare Pages serves it with status 404. Without it, every unknown URL returned the home page with 200 (soft 404).
 nf = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
