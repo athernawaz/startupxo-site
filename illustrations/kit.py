@@ -1,8 +1,8 @@
 """Drawing and motion kit for the Startupxo scenes.
 
-Figures are built from tapered limbs in two layers: an ink layer (every limb stroked) under a
-paper layer (the same limbs, fill only). What stays visible is one clean outline around the whole
-arm or hand, so joints never show, whatever the pose.
+Figures are cut from solid shapes. Tapered limbs come in two layers: a gap layer (every limb stroked in
+the panel colour) under a fill layer (the same limbs). What stays visible is one thin gap around the whole
+arm or hand, like cut paper, so joints never show, whatever the pose.
 """
 from math import atan2, acos, asin, cos, sin, hypot, degrees, radians, pi
 
@@ -94,9 +94,9 @@ class Scene:
 class Arm:
     """Two-bone arm whose hand follows a path. Drawn in the final pose; motion is the difference."""
     def __init__(self, sc, name, shoulder, l1, l2, bend, target, t0=0, t1=0, N=14, body=None,
-                 r=(11, 8.5, 6.5), hand=None, detail="", cuff=True, k=1, turn=None):
+                 r=(13, 10, 7.5), hand=None, k=1, turn=None, sleeve="c-w", skin="c-s", held="", seam=True):
         """target(t) -> wrist position. body(t) -> (shift x, y, degrees, pivot) of the parent group.
-        turn(t) -> extra wrist degrees."""
+        turn(t) -> extra wrist degrees. held: svg that travels with the hand, drawn under the fingers."""
         self.name = name
         S = shoulder
         def solve(t):
@@ -125,17 +125,15 @@ class Arm:
         place = lambda q: (W[0] + k * (q[0] * c - q[1] * s_), W[1] + k * (q[0] * s_ + q[1] * c), q[2] * k)
         self.place = place
         hs = "".join(chain(*[place(q) for q in ch]) for ch in (hand or []))
-        # cuff line across the wrist
-        nx, ny = -s_, c
-        cx, cy = W[0] - 3 * k * c, W[1] - 3 * k * s_
-        cf = (f'<path class="ink" d="M{n(cx + nx * r[2] * k)} {n(cy + ny * r[2] * k)}L{n(cx - nx * r[2] * k)} {n(cy - ny * r[2] * k)}"/>' if cuff else "")
         g = lambda cls, body_: f'<g class="{name}-{cls}">{body_}</g>'
-        hh = lambda cl, p: g("h", f'<path class="{cl}" d="{p}"/>')
-        self.ink = g("u", f'<path class="o" d="{up}"/>' + g("f", hh("o", hs) + f'<path class="o" d="{fo}"/>'))
-        self.fill = g("u", f'<path class="p" d="{up}"/>' + g("f", hh("p", hs) + f'<path class="p" d="{fo}"/>{cf}' + g("h", detail)))
+        hh = lambda cl, extra="": g("h", extra + f'<path class="{cl}" d="{hs}"/>')
+        self.ink = g("u", f'<path class="o" d="{up}"/>' + g("f", hh("o") + f'<path class="o" d="{fo}"/>'))
+        # hides the gap over the shoulder, so the sleeve grows out of the jumper
+        self.seam = f'<circle class="{sleeve}" cx="{n(S[0])}" cy="{n(S[1])}" r="{n(r[0] * k + 3)}"/>' if seam else ""
+        self.fill = g("u", f'<path class="{sleeve}" d="{up}"/>' + g("f", hh(skin, held) + f'<path class="{sleeve}" d="{fo}"/>'))
 
     def svg(self):
-        return self.ink + self.fill
+        return self.ink + self.seam + self.fill
 
 
 # hands in wrist space: x runs along the forearm, y is towards the palm side for bend=+1

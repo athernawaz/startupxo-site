@@ -1,7 +1,7 @@
 (function () {
   if (window.sxoMotion) { window.sxoMotion.scan(); return; }          // safe to paste more than once
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
-  var M = window.sxoMotion = { loop: false, rate: 1, all: [] };
+  var M = window.sxoMotion = { loop: false, rate: 1.2, all: [] };
   function anims(el) { return el.getAnimations ? el.getAnimations({ subtree: true }).filter(function (a) { return a.animationName; }) : []; }
   function speed(el) { anims(el).forEach(function (a) { a.playbackRate = M.rate; }); }
   function rest(el) { el.classList.remove('is-run', 'is-armed'); }     // no classes = resolved frame
