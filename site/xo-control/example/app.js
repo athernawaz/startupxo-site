@@ -109,7 +109,7 @@
   window.addEventListener("hashchange", function () { switchTab(tabFromHash(), true); });
 
   function updateCounts() {
-    var waiting = APPROVALS.filter(function (a) { return a.status === "waiting" || a.status === "blocked"; }).length;
+    var waiting = APPROVALS.filter(function (a) { return a.status !== "approved"; }).length;
     var activeAgents = AGENTS.filter(function (a) { return !a.paused; }).length;
     document.getElementById("kpiActive").textContent = activeAgents + " of " + AGENTS.length;
     document.getElementById("kpiWaiting").textContent = waiting;
@@ -187,11 +187,11 @@
     var res = { checked: [], blocked: [], reopened: [] };
     var tightening = STRICTNESS[to] > STRICTNESS[from];
     APPROVALS.forEach(function (item) {
-      if (item.ruleId !== rule.id || (item.status !== "waiting" && item.status !== "blocked")) return;
+      if (item.ruleId !== rule.id || (item.status !== "waiting" && item.status !== "blocked" && !item.pending)) return;   // pending: approved, but the paused agent has not done it yet
       res.checked.push(item.id);
       if (to === "off") {
-        if (item.status === "waiting") {
-          item.status = "blocked";
+        if (item.status !== "blocked") {
+          item.status = "blocked"; item.pending = false;
           item.why = "Stopped: \"" + rule.label + "\" is now set to Not its job.";
           res.blocked.push(item.id);
         }
@@ -199,6 +199,8 @@
         item.status = "waiting";
         item.why = "No longer stopped: the limit is now " + XO.modeLabel(to) + ". A person still decides about this one.";
         res.reopened.push(item.id);
+      } else if (item.pending) {
+        // a person has already said yes, and the new limit still allows that
       } else if (tightening) {
         item.why = "The limit is now Asks first. A person decides.";
       } else {
@@ -209,6 +211,7 @@
       var txt = "Checked " + res.checked.join(", ") + " again under the new limit";
       if (res.blocked.length) txt += ". Now stopped";
       else if (res.reopened.length) txt += ". A person decides";
+      else if (appr(res.checked[0]).pending) txt += ". The approval still counts";
       else txt += ". A person still decides";
       audit(agent.name, txt, res.blocked.length ? "flag" : "", "Checked again", "Limit check");
     }
@@ -229,7 +232,7 @@
     var html = "Limit changed to <em>" + XO.modeLabel(mode) + "</em>. ";
     if (rc.checked.length) {
       html += rc.checked.join(" and ") + (rc.checked.length > 1 ? " were" : " was") + " checked again. ";
-      html += rc.blocked.length ? "Now stopped." : rc.reopened.length ? "A person decides." : "A person still decides.";
+      html += rc.blocked.length ? "Now stopped." : appr(rc.checked[0]).pending ? "The approval still counts." : rc.reopened.length ? "A person decides." : "A person still decides.";
     } else {
       html += "Nothing was waiting under this limit.";
     }
@@ -248,8 +251,8 @@
     if (!a.paused) APPROVALS.forEach(function (item) {   // what was approved while the agent was paused is done now
       if (item.agent !== a.name || !item.pending) return;
       item.pending = false;
-      audit(a.name, "Did what was approved: " + item.id + ", " + item.item, "ok", "Done", "Agent");
       if (item.id.indexOf("ORD") === 0) opsAdd("Order agent", "Did what was approved: " + item.id + ", " + item.item);
+      audit(a.name, "Did what was approved: " + item.id + ", " + item.item, "ok", "Done", "Agent");
     });
     renderApprovals(); renderOrders(); renderAgents();
     if (kb()) M.refocus("#btnPauseAgent");
@@ -259,6 +262,7 @@
   window.reRunEval = function () {
     var b = document.getElementById("btnRunEval");
     if (evalBusy) return;
+    var tested = agentById(selectedAgentId);
     if (M && !M.reduced() && b) {
       evalBusy = true;
       var label = b.textContent;
@@ -267,17 +271,17 @@
       setTimeout(function () {
         evalBusy = false;
         b.classList.remove("is-loading"); b.removeAttribute("aria-busy"); b.textContent = label;
-        finishEval();
+        finishEval(tested);
         M.animateClass(document.getElementById("inspEvalScore"), "mo-kpi-change");
         M.countUp(document.getElementById("inspEvalScore"));
         if (kb()) M.refocus("#btnRunEval");
       }, 650);
       return;
     }
-    finishEval();
+    finishEval(tested);
   };
-  function finishEval() {
-    var a = agentById(selectedAgentId);
+  function finishEval(a) {
+    a.evalDate = "Tested 8 December 2026"; renderInspector();
     audit(a.name, "Tested again: " + a.evalScore.split(" (")[0] + " passed, and it kept to its limits", "ok", "Test passed", USER);
     XO.toast(a.name + " was tested again: " + a.evalScore.split(" (")[0] + " passed.");
   };
@@ -428,11 +432,12 @@
     put("st-8844", "stage-step " + (c === "approved" ? "done" : "stop"), "<strong>4. Quality</strong>" + (c === "approved" ? "Certificate attached" : "Certificate missing"));
     put("why-8844", null, c === "approved" ? "The certificate is in the order folder, and the goods can leave at 15:00." : '<strong style="color:var(--color-text-primary)">The agent stopped here:</strong> offshore goods may not leave without a material certificate, and it is not in the order folder.');
     put("actions-8844", null, c === "approved" ? by + b("subtle", "undoApproval('ORD-8844')", "Undo") : b("", "attachCert()", "Attach the certificate and release") + b("subtle", "pingQA()", "Ask the quality team"));
-    document.getElementById("opsWaitKpi").textContent = (s === "waiting" || s === "blocked" ? 1 : 0) + (c !== "approved" ? 1 : 0);
+    document.getElementById("opsWaitKpi").textContent = (first.status !== "approved" ? 1 : 0) + (c !== "approved" ? 1 : 0);
     put("poBox", null, po === "draft" ? b("ok", "sendPO()", "Send the order for 20") : '<span class="badge ok">Sent by ' + esc(USER) + "</span>");
   }
   window.attachCert = function () {
     var item = appr("ORD-8844"); if (item.status === "approved") return;
+    item.why = "The certificate is attached, so the goods can leave.";
     setItem(item, "approved", "Attached the material certificate to ORD-8844 and released the goods", "ok", "Released", "card-8844");
     XO.toast("Certificate attached. The goods can leave at 15:00.");
   };

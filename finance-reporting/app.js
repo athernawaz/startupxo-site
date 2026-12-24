@@ -161,7 +161,7 @@
     var i = inv(id);
     if (i.orig === "ok") { i.status = "ask"; i.label = "Opened again"; i.detailNote = "Opened again by " + USER + "."; addLog(USER, "Opened " + id + " again."); }
     else { i.status = i.orig; i.label = i.origLabel; i.detailNote = null; addLog(USER, "Undid the decision on " + id + "."); }
-    renderInvoices(); invFocus(); XO.toast("Undid the decision on " + id + ".");
+    renderInvoices(); invFocus(); XO.toast(i.orig === "ok" ? id + " is open again and waits for you." : "Undid the decision on " + id + ".");
   };
   window.startIban = function (id) {
     ibanCheck[id] = true;
@@ -232,6 +232,7 @@
     host.innerHTML = ar === "drafted" ? '<div class="draft-box" style="margin-bottom:12px"><strong>A person sends this, not the agent</strong><pre>To: two customers with a late invoice\nSubject: Your invoice is past its due date\n\nOur records show that the invoice below has not been paid. When can we expect the payment? Thank you.</pre>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ok sm" onclick="approveAr()">Approve and send</button><button type="button" class="btn subtle sm" onclick="discardAr()">Throw away</button></div></div>'
       : ar === "approved" ? '<p style="margin:0 0 12px"><span class="badge ok">Two reminders sent by ' + USER + "</span></p>" : "";
+    document.getElementById("cashAlertSub").textContent = ar === "approved" ? "Reminders for two late invoices, DKK 1.1 million in all, have been sent." : "The agent suggests a reminder for two late invoices, DKK 1.1 million in all. A person sends it.";
     document.querySelector("#cashAlert button").hidden = ar !== "none";
   }
   window.draftAr = function () { ar = "drafted"; renderAr(); addLog("Finance agent", "Wrote a reminder for two late invoices. Not sent."); if (M) M.focusAfter(document.getElementById("arDraft")); };

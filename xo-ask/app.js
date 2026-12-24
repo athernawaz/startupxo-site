@@ -68,7 +68,8 @@
     }
     window.openFirstSource = function () {
       if (!document.querySelector(".source-pill")) askQuestion("cert");
-      document.querySelector(".source-pill").click();
+      var pill = document.querySelector(".source-pill");
+      if (pill.getAttribute("aria-pressed") !== "true") pill.click();
     };
 
     function renderChat() {
@@ -182,7 +183,7 @@
       inp.value = "";
       var l = q.toLowerCase().replace(/[?!.,]/g, " ").replace(/\s+/g, " ").trim(), has = function (r) { return r.test(l); };
       // the whole sentence must be one of the prepared questions, or a close variant: a question that only shares a word with one gets no answer
-      var key = has(/\b(salary|salaries|payroll|bonus|bonuses|wages?)\b|\b(who|managers?|directors?|colleagues?)\b.*\bearn(s|ed)?\b/) ? "salary"
+      var key = has(/\b(salary|salaries|payroll|wages?)\b|\b(managers?|directors?|colleagues?)\b.*\bearn(s|ed)?\b/) ? "salary"
         : has(/^why (was|is|did) (the )?(invoice )?(inv-2026-)?419 (stopped|stop|held|on hold|waiting|blocked)$/) ? "variance"
         : has(/^(which|what) invoices (are )?(wait|waiting|pending|open)( for (approval|a person|me|finance))?( today| now)?$/) ? "waiting"
         : has(/^when (do|must|should) (we|i) (need|have|send|include) (a |the )?(material )?certificates?$|^when is a (material )?certificate (needed|required)$/) ? "cert"
