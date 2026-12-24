@@ -3,7 +3,7 @@
 <p class="sub">Every answer shows its source, and XO Ask only looks where the person who asks may look. It writes emails, and a person sends them.</p></div>
 <div><div style="font-size:13px;color:var(--color-text-body);margin-bottom:6px">Ask as</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" id="roleFinBtn" onclick="setRole('finance')">Mette, Finance</button><button type="button" class="btn subtle sm" id="roleOpsBtn" onclick="setRole('ops')">Søren, Operations</button></div></div></div>
 <ul class="try" aria-label="Try this first"><li><button type="button" onclick="openFirstSource()">Open a source</button></li><li><button type="button" onclick="askQuestion('salary')">Ask something it may not answer</button></li><li><button type="button" onclick="setRole('ops');askQuestion('variance')">Ask the same as Søren</button></li></ul>
-<div class="ask-layout"><div class="chat-panel"><div class="panel-head"><h3 id="chatUserLabel"></h3><span class="badge ok">Reads and writes drafts. Sends nothing.</span></div>
+<div class="ask-layout"><div class="chat-panel"><div class="panel-head"><h2 id="chatUserLabel"></h2><span class="badge ok">Reads and writes drafts. Sends nothing.</span></div>
 <div class="chat-stream" id="chatStream" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation" tabindex="0"></div>
 <div class="prompts-wrap"><div style="font-size:13.5px;font-weight:600;margin-bottom:8px">Pick a question, or write your own</div><div class="prompt-grid">
 <button type="button" class="prompt-btn" onclick="askQuestion('variance')">Why was invoice INV-2026-419 stopped?</button>
@@ -11,6 +11,6 @@
 <button type="button" class="prompt-btn" onclick="askQuestion('cert')">When do we need a material certificate?</button>
 <button type="button" class="prompt-btn" onclick="askQuestion('delayed')">Which orders may be late this week?</button></div>
 <form class="ask-form" onsubmit="handleCustom(event)"><label class="sr-only" for="customInput">Your question</label><input id="customInput" type="text" placeholder="Write your own question" autocomplete="off"><button class="btn sm" type="submit">Ask</button></form></div></div>
-<aside class="right-rail"><div class="panel" id="sourcePanel" tabindex="-1" data-focus-host><div class="panel-head"><h3>The source</h3></div><div class="panel-body" id="sourceBody" aria-live="polite"></div></div>
-<div class="panel"><div class="panel-head"><h3 id="permTitle"></h3></div><div class="panel-body"><ul class="perm-list" id="permList"></ul></div></div></aside></div>
-<div class="panel" style="margin-top:18px"><div class="panel-head"><h3>Log</h3></div><ol class="log-list" id="wsLog" aria-live="polite" aria-label="What happened, newest first"></ol></div>
+<aside class="right-rail"><div class="panel" id="sourcePanel" tabindex="-1" data-focus-host><div class="panel-head"><h2>The source</h2></div><div class="panel-body" id="sourceBody" aria-live="polite"></div></div>
+<div class="panel"><div class="panel-head"><h2 id="permTitle"></h2></div><div class="panel-body"><ul class="perm-list" id="permList"></ul></div></div></aside></div>
+<div class="panel" style="margin-top:18px"><div class="panel-head"><h2>Log</h2></div><ol class="log-list" id="wsLog" aria-live="polite" aria-label="What happened, newest first"></ol></div>

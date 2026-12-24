@@ -1,6 +1,7 @@
 ---
 title: Keeping startups alive through COVID-19
 date: 2020-05-28
+written: 2026-12-12
 pillar: Nordic startup pulse
 summary: Innovation Fund Denmark is distributing DKK 350 million in extra support to entrepreneurs, startups and small knowledge companies hit by the crisis. Here is what is available and how to think about the months ahead.
 keywords: COVID-19 startups Denmark, Innovation Fund Denmark, Innobooster, startup support, crisis management

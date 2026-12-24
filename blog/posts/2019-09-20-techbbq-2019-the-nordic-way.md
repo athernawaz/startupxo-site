@@ -1,8 +1,9 @@
 ---
 title: TechBBQ 2019: the Nordic way grows up
 date: 2019-09-20
+written: 2026-12-12
 pillar: Nordic startup pulse
-summary: Copenhagen's startup summit gathered more than 7,500 people this week. The theme, #TheNordicWay, asked founders to stop comparing themselves with Silicon Valley and build on their own strengths.
+summary: Copenhagen's startup summit gathered more than 7,500 people. The theme, #TheNordicWay, asked founders to stop comparing themselves with Silicon Valley and build on their own strengths.
 keywords: TechBBQ 2019, Nordic startups, TheNordicWay, Copenhagen startup summit, Nordic investors
 status: published
 image: https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=1600&q=80

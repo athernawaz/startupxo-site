@@ -1,6 +1,7 @@
 ---
 title: What investors look for: idea, team and momentum
 date: 2015-04-26
+written: 2026-12-12
 pillar: Nordic startup pulse
 summary: At UX Camp CPH 2015 one slide summed up how investors judge a startup: great idea plus great team plus forward momentum. Here is what each part means, and how Copenhagen's support scene helps founders build all three.
 keywords: what investors look for, Copenhagen startups, startup funding Denmark, Accelerace, growth hacking

@@ -1,12 +1,12 @@
 # Startupxo
 
-> Startupxo is a Copenhagen-based technology and consulting firm that helps Danish and Nordic companies put AI agents to work, get their data ready for AI and the EU AI Act, and move to secure, sovereign cloud.
+> Startupxo is a Copenhagen-based technology and consulting firm that helps Danish and Nordic companies put AI agents to work on routine tasks. Every agent has a named owner. Data governance and sovereign cloud make it safe.
 
 Contact: info@startupxo.dk (general), sales@startupxo.dk (sales). CVR 39585227.
 
 ## Pages
 
-- [Startupxo](https://startupxo.dk/): Startupxo helps Danish and Nordic companies put AI agents to work, get their data ready for AI and the EU AI Act, and move to secure, sovereign cloud.
+- [Startupxo](https://startupxo.dk/): We build and run AI agents for invoices, month-end close and other routine work in Danish and Nordic companies. Every agent has a named owner.
 - [AI, data and cloud services for Nordic companies](https://startupxo.dk/services/): AI agents, AI-ready data and governance, and sovereign cloud from Startupxo in Copenhagen, as projects or as a managed service.
 - [AI Agents & Automation](https://startupxo.dk/services/digital-transformation/): Startupxo designs and builds AI agents and intelligent automation for Danish and Nordic companies, with people in control.
 - [AI-Ready Data & Governance](https://startupxo.dk/services/data-and-ai/): Startupxo helps companies build AI-ready data platforms and prepare for the EU AI Act with practical AI governance.
@@ -17,7 +17,7 @@ Contact: info@startupxo.dk (general), sales@startupxo.dk (sales). CVR 39585227.
 - [Managed AI, data and cloud services](https://startupxo.dk/managed-services/): Managed AI agents, data platforms and sovereign cloud for Danish and Nordic companies, for a fixed monthly fee. Monitoring, support, EU AI Act and NIS2 evidence and continuous improvement.
 - [Free AI Readiness Scorecard](https://startupxo.dk/scorecard/): How ready is your company for AI? Answer 10 questions in about 5 minutes and get your score, your weakest area and three next steps. Free, from Startupxo.
 - [Sample AI Readiness Assessment report](https://startupxo.dk/sample-report/): Read a full example of our two-week AI Readiness Assessment: ranked AI use cases, data and security check, EU AI Act and NIS2 status, and a 90-day plan.
-- [Products](https://startupxo.dk/products/): Agents that answer questions and prepare finance, and four products that keep them under control: XO Role, XO Eval, XO Control and XO Proof.
+- [Products](https://startupxo.dk/products/): Two agents that do routine work, and four tools for the person who owns an agent: XO Role, XO Eval, XO Control and XO Proof.
 - [XO Ask](https://startupxo.dk/xo-ask/): XO Ask answers questions from your own documents and shows the source each time. It respects who may see what, and says so when it does not know.
 - [Finance & Reporting](https://startupxo.dk/finance-reporting/): An AI agent matches invoices, prepares the month-end close and drafts the report. Your finance team decides and signs. Try the clickable example.
 - [XO Role](https://startupxo.dk/xo-role/): XO Role sets what an AI agent may do on its own, when it must ask first and who answers for it, with a trial period and an end date.
@@ -30,7 +30,7 @@ Contact: info@startupxo.dk (general), sales@startupxo.dk (sales). CVR 39585227.
 - [Contact us](https://startupxo.dk/contact/): Talk to Startupxo about AI agents, AI-ready data or sovereign cloud. Book a free 30-minute intro call, email info@startupxo.dk or message us on LinkedIn.
 - [Privacy & cookies](https://startupxo.dk/privacy/): How Startupxo handles personal data and cookies on startupxo.dk.
 - [Blog](https://startupxo.dk/blog/): Weekly insights from Startupxo on Danish and Nordic startups, AI agents, the EU AI Act and product management, plus our archive of Copenhagen tech since 2015.
-- [Startupxo](https://startupxo.dk/da/): Startupxo hjælper danske og nordiske virksomheder med at bruge AI-agenter, gøre data klar til AI og EU's AI-forordning og flytte til sikker, suveræn cloud.
+- [Startupxo](https://startupxo.dk/da/): Vi bygger og driver AI-agenter til fakturaer, månedsafslutning og andet rutinearbejde i danske og nordiske virksomheder. Hver agent har en navngiven ejer.
 - [AI-agenter og automatisering](https://startupxo.dk/da/ai-agenter/): Startupxo designer og bygger AI-agenter og intelligent automatisering til danske og nordiske virksomheder, hvor mennesker har kontrollen.
 - [AI-klar data og governance](https://startupxo.dk/da/data-og-governance/): Startupxo hjælper virksomheder med at bygge dataplatforme, der er klar til AI, og med at forberede sig på AI-forordningen med praktisk AI-governance.
 - [Suveræn cloud og sikkerhed](https://startupxo.dk/da/cloud-og-sikkerhed/): Startupxo leverer sikker, suveræn cloud og NIS2-klar sikkerhed til danske og nordiske virksomheder.
@@ -51,7 +51,7 @@ Contact: info@startupxo.dk (general), sales@startupxo.dk (sales). CVR 39585227.
 - [Pleo becomes Denmark's newest unicorn](https://startupxo.dk/blog/pleo-becomes-a-unicorn/): Copenhagen-based Pleo has raised USD 150 million at a USD 1.7 billion valuation. Its story shows how a focused product for small businesses can grow into a European leader.
 - [Trustpilot goes public: a milestone for Danish tech](https://startupxo.dk/blog/trustpilot-lists-in-london/): Trustpilot, founded in Denmark, has listed on the London Stock Exchange in a deal that values it at about £1.1 billion. Here is what the listing means for the Danish startup scene.
 - [Keeping startups alive through COVID-19](https://startupxo.dk/blog/covid-19-support-for-danish-startups/): Innovation Fund Denmark is distributing DKK 350 million in extra support to entrepreneurs, startups and small knowledge companies hit by the crisis. Here is what is available and how to think about…
-- [TechBBQ 2019: the Nordic way grows up](https://startupxo.dk/blog/techbbq-2019-the-nordic-way/): Copenhagen's startup summit gathered more than 7,500 people this week. The theme, #TheNordicWay, asked founders to stop comparing themselves with Silicon Valley and build on their own strengths.
+- [TechBBQ 2019: the Nordic way grows up](https://startupxo.dk/blog/techbbq-2019-the-nordic-way/): Copenhagen's startup summit gathered more than 7,500 people. The theme, #TheNordicWay, asked founders to stop comparing themselves with Silicon Valley and build on their own strengths.
 - [Denmark's AI strategy bets on responsible AI](https://startupxo.dk/blog/denmark-national-ai-strategy/): The government has launched a national strategy for artificial intelligence, with principles for responsible AI, more open public data and a shared Danish language resource. Here is what it means…
 - [Digital Hub Denmark: a national push for AI, IoT and big data](https://startupxo.dk/blog/digital-hub-denmark-launch/): Government and business have launched Digital Hub Denmark to make the country one of Europe's main tech hubs. Here is what it should mean for companies and startups.
 - [GDPR arrives on Friday. Are Danish companies ready?](https://startupxo.dk/blog/gdpr-arrives-are-danish-companies-ready/): The EU's new data protection rules apply from 25 May, and only about half of Danish companies expect to be ready. Here is what to focus on in the first months.

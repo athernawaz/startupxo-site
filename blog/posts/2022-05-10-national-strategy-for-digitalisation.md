@@ -1,6 +1,7 @@
 ---
 title: Denmark's new digital strategy: 61 initiatives, nine visions
 date: 2022-05-10
+written: 2026-12-12
 pillar: Perspective
 summary: The government has presented a national strategy for digitalisation with 61 initiatives, from cyber security to digital SMEs and green transition. Here is our reading of what matters for business.
 keywords: national strategy for digitalisation Denmark, digital SMEs, cyber security, Digitalisation Council, Danish digital policy

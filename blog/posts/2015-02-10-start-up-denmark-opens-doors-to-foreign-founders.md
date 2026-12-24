@@ -1,6 +1,7 @@
 ---
 title: Start-up Denmark opens the door to founders from abroad
 date: 2015-02-10
+written: 2026-12-12
 pillar: Nordic startup pulse
 summary: Denmark now has a dedicated residence permit for entrepreneurs from outside the EU. It is a small pilot, but it sends a clear signal that Copenhagen wants to compete for global founders.
 keywords: Start-up Denmark, startup visa Denmark, foreign entrepreneurs, Copenhagen startups, international talent
