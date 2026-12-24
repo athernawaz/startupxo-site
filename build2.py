@@ -175,11 +175,11 @@ sys.path.insert(0, ILLU)
 import scenes
 SCENES = {sc.key: sc for sc in (fn() for fn in scenes.ALL)}
 SCENE_ALT = {
-    "reviewer": "Illustration: a hand places an approval stamp on the top one of three task slips",
-    "architect": "Illustration: a person holds a ruler level inside a tall frame, with five data bars in even rows",
-    "keeper": "Illustration: a person holds an anchor pin set in the ground, beside a European cloud resting on three pillars",
-    "workshop": "Illustration: two colleagues at a priority board, with the most valuable tile circled",
-    "watch": "Illustration: a person sits at a desk with a coffee cup, beside a dial with a full ring and one marker dot",
+    "reviewer": "Illustration: a hand stamps its approval on the top one of three drafts that came out of a machine",
+    "architect": "Illustration: a person holds a ruler level across a large board, and every row of data lines up with it",
+    "keeper": "Illustration: a person turns their own key in a cloud, and every drawer inside is closed",
+    "workshop": "Illustration: two colleagues at a priority board, with the most valuable note circled",
+    "watch": "Illustration: a person at a desk watches three lines on a screen. One dropped and runs level again after they stepped in",
 }
 # XO product loops (illustrations/products.py): 8 seconds, they start and end on the finished sheet. One per page, with a pause button.
 import products

@@ -14,6 +14,7 @@
   --color-elevated:#FFFFFF;
   --color-border:#E4E7EC;
   /* Light typography */
+  --color-obsidian:#0E1117;      /* always dark, also inside dark sections: used by the illustrations */
   --color-text-primary:#0E1117;
   --color-text-body:#475467;
   --color-text-muted:#667085;
