@@ -14,6 +14,7 @@
   --color-elevated:#FFFFFF;
   --color-border:#E4E7EC;
   /* Light typography */
+  --color-obsidian:#0E1117;      /* always dark, also inside dark sections: used by the illustrations */
   --color-text-primary:#0E1117;
   --color-text-body:#475467;
   --color-text-muted:#667085;
@@ -51,7 +52,7 @@ img{max-width:100%}
 h1,h2,h3,h4{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
 h1{font-size:clamp(2.6rem, 6vw, 5rem);line-height:1.04;letter-spacing:-.035em}
 h2{font-size:clamp(2rem, 3.6vw, 2.9rem);line-height:1.16;letter-spacing:-.03em}
-h3{font-size:1.45rem;line-height:1.25;letter-spacing:-.03em}
+h3,h2.h3{font-size:1.45rem;line-height:1.25;letter-spacing:-.03em}
 p{margin:0}
 .eyebrow{font:500 .8rem/1.4 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--color-primary)}
 .ph{background:var(--color-border);color:var(--color-primary);padding:0 .3em}
@@ -227,6 +228,8 @@ ul.ticks b{font-weight:600}
 .card.blue :focus-visible{outline-color:var(--color-on-primary)}
 .card .stat{font-size:.95rem;color:var(--color-text-primary);border-top:1px solid var(--color-border);padding-top:16px;margin-top:auto}
 .card .stat a{font-size:.88rem;color:var(--color-text-body);white-space:nowrap}
+.card .stat.try a{display:inline-block;padding-block:10px;margin-block:-10px;font-size:inherit;color:var(--color-primary);text-underline-offset:4px}
+.card .stat.try a:hover{text-decoration-color:var(--color-tertiary-ai);text-decoration-thickness:2px}
 .card .stat + .more{margin-top:0;padding-top:4px}
 .card .meta{font-size:.95rem;font-weight:500;color:var(--color-primary)}
 .ladder .card h3,.plans .card h3{font-size:1.65rem}
@@ -294,7 +297,7 @@ ul.ticks b{font-weight:600}
 .evalfound p{color:var(--color-text-body)}
 /* XO Proof excerpt and product cards */
 .proofbox > div{display:grid;gap:6px}
-.proofbox h3{font:500 .88rem/1.4 var(--body);letter-spacing:0;color:var(--color-text-primary)}
+.xofig .excerpt.proofbox h2{font:500 .88rem/1.4 var(--body);letter-spacing:0;color:var(--color-text-primary)}
 .proofbox div:nth-of-type(-n+2) p{font-size:1.05rem;color:var(--color-text-primary)}
 .proofbox blockquote{margin:0;padding:14px 16px;border:1px solid var(--color-primary);color:var(--color-text-primary)}
 .cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -406,6 +409,19 @@ blockquote cite small{display:block;font-weight:400;color:var(--color-text-body)
 .orderline .ask{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;border:1px solid var(--color-border);background:var(--color-surface);padding:24px 28px}
 .orderline .ask p{max-width:60ch;color:var(--color-text-body)}.orderline .ask b{color:var(--color-text-primary)}
 @media (max-width:640px){.track{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 4px}}
+/* who does what: the agent's part and its owner's part. The cyan dot marks the person. */
+.who{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:12px 16px;margin:0}
+.who dt{font-weight:500;color:var(--color-text-body)}
+.who dt.own{color:var(--color-text-primary);font-weight:600}
+.who dt.own::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--color-tertiary-ai);margin-right:.45em;vertical-align:.08em}
+.who dd{margin:0;color:var(--color-text-primary)}
+.who.sheet{background:var(--color-surface);border:1px solid var(--color-border);padding:clamp(24px, 2.6vw, 36px);gap:18px 16px}
+@media (max-width:480px){.who{grid-template-columns:minmax(0,1fr);gap:4px}.who dd+dt{margin-top:10px}}
+.actions.after{margin-top:36px}
+.bigmark{margin:0;max-width:320px;justify-self:center;width:100%}
+.bigmark .mark{display:block;width:100%;height:auto;fill:none}
+.xosub{margin:0 0 20px}
+.cards+.xosub{margin-top:48px}
 .xogroup+.xogroup{margin-top:clamp(56px, 7vw, 96px)}
 .sub .subh{padding:12px 12px 4px;font-size:.82rem;color:var(--color-text-body)}
 .cphoto{--p:clamp(24px, 2.6vw, 36px);display:block;width:calc(100% + 2*var(--p));max-width:none;margin:calc(-1*var(--p)) calc(-1*var(--p)) 10px;aspect-ratio:16/8;height:auto;object-fit:cover}
@@ -463,14 +479,17 @@ textarea{min-height:130px;resize:vertical}
 .fcta .btn:hover{background:var(--color-text-primary);border-color:var(--color-text-primary);color:var(--color-on-primary)}
 .fcta :focus-visible{outline-color:var(--color-on-primary)}
 footer{padding-block:64px 28px;color:var(--color-text-body);font-size:.97rem}
-footer .cols{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:36px}
+footer .cols{display:grid;grid-template-columns:1.8fr repeat(4,minmax(0,1fr));gap:36px}
 footer .logo{font-size:2.1rem}
-footer h4{font:500 .8rem/1.4 var(--body);letter-spacing:.07em;text-transform:uppercase;margin-bottom:14px}
+footer h2{font:500 .8rem/1.4 var(--body);letter-spacing:.07em;text-transform:uppercase;margin-bottom:14px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 footer li a,footer .social a{color:var(--color-text-primary)}
 footer a{text-decoration:none}
+footer .social{gap:4px;margin-right:-12px}
+footer .social a{display:grid;place-items:center;min-width:44px;min-height:44px;padding-inline:12px}
 footer a:hover{color:var(--color-primary)}
-footer .base{border-top:1px solid var(--color-border);margin-top:48px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .base{border-top:1px solid var(--color-border);margin-top:48px;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:1000px){footer .cols{grid-template-columns:repeat(4,minmax(0,1fr))}footer .cols > :first-child{grid-column:1/-1}}
 @media (max-width:760px){footer .cols{grid-template-columns:1fr 1fr}footer .cols > :first-child{grid-column:1/-1}}
 /* blueprint grid behind the hero, page headers, obsidian bands and the closing cobalt band (Ather 2026-12-22):
    hairlines with a small dot on every crossing. Lines and dots mix from the colour tokens; one cell is 62px, so 20 cells match the 1240px content width. */
@@ -516,6 +535,7 @@ section.dark-section{--fade:linear-gradient(to bottom, black, transparent 78%)}
 /* blog */
 .post-card{text-decoration:none;color:inherit}
 .post-card h3{font-size:1.2rem}
+.lookback{border-left:2px solid var(--color-primary);padding-left:16px;margin-top:20px;font-weight:500;color:var(--color-text-primary)}
 .prose{max-width:720px;margin-inline:auto;font-size:1.05rem}
 .prose h2{font-size:1.6rem;margin:2.2em 0 .5em}
 .prose h3{font-size:1.25rem;margin:1.8em 0 .4em}
@@ -564,6 +584,8 @@ section.dark-section{--fade:linear-gradient(to bottom, black, transparent 78%)}
 .scq input{accent-color:var(--color-primary);margin-top:.25em}
 .scq input:checked+span{color:var(--color-text-primary);font-weight:600}
 .sc-err{color:var(--color-primary);font-weight:600;min-height:1.2em;margin:0}
+.scq.missed{border-color:var(--color-primary);outline:1px solid var(--color-primary)}
+.sc-miss{color:var(--color-primary);font-weight:600;font-size:.95rem;margin:0}
 .sc-result,.sc-report,.sc-lead{border:1px solid var(--color-border);padding:28px;background:var(--color-surface);display:grid;gap:12px;margin-bottom:24px}
 .sc-result{border-color:var(--color-primary)}
 .sc-result ol{margin:0;padding-left:1.2em;display:grid;gap:6px}

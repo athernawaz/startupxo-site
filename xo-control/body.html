@@ -18,27 +18,27 @@
 </div>
 
 <section id="tab-agents">
-<div class="panel" style="margin-bottom:16px"><div class="panel-head"><h3>Who did the work in the last 30 days?</h3><div class="legend"><span><i class="i-ok"></i>Agent, on its own</span><span><i class="i-ask"></i>A person was asked</span><span><i class="i-flag"></i>Stopped</span></div></div><div class="chart" id="workChart"></div></div>
+<div class="panel" style="margin-bottom:16px"><div class="panel-head"><h2>Who did the work in the last 30 days?</h2><div class="legend"><span><i class="i-ok"></i>Agent, on its own</span><span><i class="i-ask"></i>A person was asked</span><span><i class="i-flag"></i>Stopped</span></div></div><div class="chart" id="workChart"></div></div>
 <div class="agents-grid" id="agentsGrid"></div>
-<div class="panel" id="agentInspector"><div class="panel-head"><div><h3 id="inspTitle"></h3><div style="font-size:13px;color:var(--color-text-body);margin-top:2px" id="inspSub"></div></div>
+<div class="panel" id="agentInspector"><div class="panel-head"><div><h2 id="inspTitle"></h2><div style="font-size:13px;color:var(--color-text-body);margin-top:2px" id="inspSub"></div></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn subtle sm" id="btnRunEval" onclick="reRunEval()">Test it again</button><button type="button" class="btn flag sm" id="btnPauseAgent" onclick="togglePauseAgent()">Pause agent</button></div></div>
-<div class="panel-body inspector-grid"><div><h4 style="font-size:15px;margin-bottom:6px">What may it do?</h4>
+<div class="panel-body inspector-grid"><div><h3 style="font-size:15px;margin-bottom:6px">What may it do?</h3>
 <p class="dual-note" style="margin:0 0 12px">A change counts at once, and the log shows who made it. Items that already wait are checked again. A looser limit never lets the agent finish a waiting item by itself.</p><div id="inspRules"></div></div>
 <div style="display:grid;gap:12px;align-content:start">
 <div class="doc"><span class="where">Last test with XO Eval</span><div style="font:600 22px/1.2 var(--display)" id="inspEvalScore"></div><p id="inspEvalNote"></p><span class="where" id="inspEvalDate"></span></div>
 <div class="doc"><span class="where">Last 30 days</span><div style="display:grid;gap:4px" id="inspValue"></div></div></div></div></div>
 </section>
 
-<section id="tab-approvals" hidden><div class="panel"><div class="panel-head"><h3>Waiting for a person</h3><span style="font-size:13px;color:var(--color-text-body)">Each decision goes in the log with your name and the time</span></div>
+<section id="tab-approvals" hidden><div class="panel"><div class="panel-head"><h2>Waiting for a person</h2><span style="font-size:13px;color:var(--color-text-body)">Each decision goes in the log with your name and the time</span></div>
 <table class="data-table stack"><thead><tr><th>Item and agent</th><th>What it is about</th><th>Why it stopped</th><th>Owner</th><th>Decision</th></tr></thead><tbody id="approvalsTbody"></tbody></table></div></section>
 
 <section id="tab-audit" hidden><div class="filter-bar"><div style="font-size:14px;color:var(--color-text-body)">Every step, who did it and when.</div>
 <label style="font-size:13.5px">Show <select id="auditAgentFilter"><option value="all">all agents</option><option>Invoice agent</option><option>Order agent</option><option>XO Ask</option><option>Security answers agent</option></select></label></div>
 <div class="panel"><table class="data-table stack"><thead><tr><th>Time</th><th>Agent</th><th>What happened</th><th>Result</th><th>Who</th><th></th></tr></thead><tbody id="auditTbody"></tbody></table></div></section>
 
-<section id="tab-report" hidden><div class="panel"><div class="panel-head"><div><h3>Monthly report, November 2026</h3><div style="font-size:13px;color:var(--color-text-body);margin-top:2px">One page for the management team</div></div><button type="button" class="btn subtle sm" onclick="window.print()">Print</button></div>
-<div class="panel-body report-grid"><div><h4 style="font-size:16px;margin-bottom:4px">Hours saved</h4><div class="chart" id="hoursChart" style="padding:12px 0"></div></div>
-<div><h4 style="font-size:16px;margin-bottom:12px">In control?</h4><ul class="check-list">
+<section id="tab-report" hidden><div class="panel"><div class="panel-head"><div><h2>Monthly report, November 2026</h2><div style="font-size:13px;color:var(--color-text-body);margin-top:2px">One page for the management team</div></div><button type="button" class="btn subtle sm" onclick="window.print()">Print</button></div>
+<div class="panel-body report-grid"><div><h3 style="font-size:16px;margin-bottom:4px">Hours saved</h3><div class="chart" id="hoursChart" style="padding:12px 0"></div></div>
+<div><h3 style="font-size:16px;margin-bottom:12px">In control?</h3><ul class="check-list">
 <li><span>Role sheets signed for all four agents</span><span class="badge ok">Yes</span></li>
 <li><span>Steps taken outside the role sheet</span><span class="badge ok">0</span></li>
 <li><span>Tasks changed by a person</span><span class="badge ok">11 of 1,842</span></li>

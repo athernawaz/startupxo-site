@@ -1,6 +1,7 @@
 ---
 title: Techfestival and the Copenhagen Letter: putting people before products
 date: 2017-09-16
+written: 2026-12-12
 pillar: Product management
 summary: Copenhagen's first Techfestival ended with a public letter calling for technology that serves people, not just business metrics. It is a useful checklist for anyone who builds products.
 keywords: Techfestival 2017, Copenhagen Letter, humane technology, product ethics, Copenhagen tech events

@@ -62,7 +62,7 @@
 
     function showSource(src) {
       var d = src && SOURCES[src];
-      document.getElementById("sourceBody").innerHTML = d ? '<div class="doc"><div><h4>' + esc(src) + '</h4><span class="where">' + esc(d[0]) + "</span></div>" +
+      document.getElementById("sourceBody").innerHTML = d ? '<div class="doc"><div><h3>' + esc(src) + '</h3><span class="where">' + esc(d[0]) + "</span></div>" +
         d[1].map(function (l) { return l.charAt(0) === "=" ? "<mark>" + esc(l.slice(1)) + "</mark>" : "<p>" + esc(l) + "</p>"; }).join("") + "</div>"
         : '<p class="doc-empty">Click a source under an answer, and the page opens here with the words marked.</p>';
     }
@@ -74,6 +74,7 @@
 
     function renderChat() {
       var el = document.getElementById("chatStream");
+      var at = el.scrollTop;
       var prevIds = Array.prototype.map.call(el.querySelectorAll(".msg"), function (x) { return x.dataset.msg; });
       messages.forEach(function (m) { if (!m.mid) m.mid = "m" + (++msgSeq); });
       el.innerHTML = !messages.length ? '<div class="empty"><b>Nothing asked yet</b>' + ROLES[currentRole].name.split(" ")[0] + " sees only their own questions.</div>" : messages.map(function(m, idx) {
@@ -108,8 +109,10 @@
           actionHtml +
         '</div>';
       }).join("");
-      el.scrollTop = el.scrollHeight;
       var newOnes = Array.prototype.filter.call(el.querySelectorAll(".msg"), function (x) { return prevIds.indexOf(x.dataset.msg) < 0; });
+      /* A new question goes to the top of the window, so it is never cut off. A draft opens where its button was. */
+      var asked = newOnes.filter(function (x) { return x.classList.contains("user"); }).pop();
+      el.scrollTop = asked ? el.scrollTop + asked.getBoundingClientRect().top - el.getBoundingClientRect().top - 18 : newOnes.length ? el.scrollHeight : at;
       bindCitations(el);
       if (newOnes.length && prevIds.length >= 0) animateNew(newOnes, prevIds.length === 0 && !askedOnce);
     }

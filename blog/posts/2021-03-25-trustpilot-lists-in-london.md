@@ -1,6 +1,7 @@
 ---
 title: Trustpilot goes public: a milestone for Danish tech
 date: 2021-03-25
+written: 2026-12-12
 pillar: Nordic startup pulse
 summary: Trustpilot, founded in Denmark, has listed on the London Stock Exchange in a deal that values it at about £1.1 billion. Here is what the listing means for the Danish startup scene.
 keywords: Trustpilot IPO, London Stock Exchange, Danish unicorn, Danish tech exits, Peter Holten Mühlmann

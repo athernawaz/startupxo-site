@@ -13,6 +13,7 @@ image_alt: What the photo shows, e.g. "Founders talking at a startup event in Co
 image_credit: Photographer name
 image_license: own | unsplash | pexels | cc0 | cc-by | cc-by-sa | press
 image_source: URL of the photo's page (Unsplash/Pexels/Wikimedia Commons/press kit)
+written: 2026-12-12   (only for a post that looks back at an earlier date: the day it was really written; readers and search engines both get it)
 ---
 Markdown body: ## headings, paragraphs, - lists, 1. lists, **bold**, *italic*, [links](url), > quotes.
 """
@@ -104,6 +105,21 @@ def nice_date(d):
     return f"{int(dd)} {months[int(m) - 1]} {y}"
 
 
+def real_date(p):
+    """The day a post was really published. Archive posts sort by the event they look back at (date) but were written later (written)."""
+    return p.get("written") or p["date"]
+
+
+def label_date(p):
+    return ("Looking back at " if p.get("written") else "") + nice_date(p["date"])
+
+
+def look_back(p):
+    if not p.get("written"):
+        return ""
+    return f'<p class="lookback">Written in {nice_date(p["written"]).split(" ", 1)[1]}, looking back.</p>'
+
+
 def register(PAGES):
     """Adds blog pages to PAGES; returns ordered list of new page keys."""
     posts = POSTS
@@ -112,7 +128,8 @@ def register(PAGES):
         "desc": "Weekly insights from Startupxo on Danish and Nordic startups, AI agents, the EU AI Act and product management, plus our archive of Copenhagen tech since 2015.",
         "sections": [
             {"t": "head", "eyebrow": "Insights", "h": "Our journey through Nordic tech",
-             "p": "Since 2015 we have followed the Danish and Nordic startup scene: the events, the policies and the companies that shaped it. Today we write every week about startups, AI and product management. Here is the whole journey, year by year."},
+             "p": "Since 2015 we have followed the Danish and Nordic startup scene: the events, the policies and the companies that shaped it. Today we write every week about startups, AI and product management. The articles about 2015 to August 2026 were written in December 2026, looking back."},
+            {"t": "ownagent"},
             {"t": "bloglist", "posts": posts},
         ],
     }
@@ -132,7 +149,7 @@ def render_list(posts, link, limit=None, heading=None):
     cards = "".join(
         f'<a class="card post-card" href="{link("blog/" + p["slug"])}">'
         + (f'<img class="post-thumb" src="{E(p["image"])}" alt="{E(p.get("image_alt", ""))}" data-credit="{E(p.get("image_credit", ""))}" loading="lazy">' if p.get("image") else "")
-        + f'<span class="n">{E(p.get("pillar", ""))} · {nice_date(p["date"])}</span>'
+        + f'<span class="n">{E(p.get("pillar", ""))} · {label_date(p)}</span>'
         f'<h3>{E(p["title"])}</h3><p>{E(p.get("summary", ""))}</p><span class="more">Read post</span></a>' for p in ps)
     return f'<div class="cards">{cards}</div>'
 
@@ -171,8 +188,8 @@ def journey_nav(p, link):
 def render_post(p, link):
     svc, cta = PILLAR_LINK.get(p.get("pillar"), PILLAR_LINK["Perspective"])
     draft = '<p class="draft-flag">Draft for review, not published yet</p>' if p["status"] != "published" else ""
-    return (f'<section class="head"><div class="wrap">{draft}<span class="eyebrow">{E(p.get("pillar", "Blog"))} · {nice_date(p["date"])}</span>'
-            f'<h1>{E(p["title"])}</h1><p class="lead">{E(p.get("summary", ""))}</p></div></section>'
+    return (f'<section class="head"><div class="wrap">{draft}<span class="eyebrow">{E(p.get("pillar", "Blog"))} · {label_date(p)}</span>'
+            f'<h1>{E(p["title"])}</h1><p class="lead">{E(p.get("summary", ""))}</p>{look_back(p)}</div></section>'
             + (f'<div class="wrap post-hero"><img src="{E(p["image"])}" alt="{E(p.get("image_alt", ""))}" data-credit="{E(p.get("image_credit", ""))}"></div>' if p.get("image") else "")
             + f'<section><div class="wrap"><article class="prose">{md(p["body"])}{photo_credit(p) if p.get("image_license") in LICENSES else ""}'
             f'<aside class="sc-cta"><span class="eyebrow">Free, about 5 minutes</span><h2>How ready is your company for AI?</h2><p>Answer 10 questions and get your score, your weakest area and three next steps.</p><a class="btn" href="{link("scorecard")}" onclick="if(window.gtag)gtag(&#39;event&#39;,&#39;scorecard_cta_click&#39;,{{location:&#39;blog_post&#39;}})">Take the AI Readiness Scorecard</a></aside>'
@@ -194,6 +211,7 @@ ORG = {"@type": "Organization", "@id": SITE_URL + "/#org", "name": "Startupxo", 
        "vatID": "DK39585227", "sameAs": SAME_AS,
        "address": {"@type": "PostalAddress", "addressLocality": "Copenhagen", "addressCountry": "DK"},
        "areaServed": ["DK", "SE", "NO", "FI", "IS"],
+       "slogan": "AI agents with a named owner",
        "knowsAbout": ["AI agents", "AI governance", "EU AI Act", "Data platforms", "Sovereign cloud", "Digital transformation"]}
 
 
@@ -240,11 +258,13 @@ def head_extra(k, PAGES, path):
     tags += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}).replace("</", "<\\/") + "</script>"
     if p:
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": desc,
-              "datePublished": p["date"], "dateModified": p.get("updated") or p["date"], "mainEntityOfPage": url,
+              "datePublished": real_date(p), "dateModified": p.get("updated") or real_date(p), "mainEntityOfPage": url,
               "author": {"@type": "Organization", "name": "Startupxo", "url": SITE_URL + "/"},
               "publisher": {"@type": "Organization", "name": "Startupxo", "url": SITE_URL + "/", "logo": {"@type": "ImageObject", "url": SITE_URL + "/icon-512.png"}},
               "inLanguage": "en",
               "keywords": p.get("keywords", "")}
+        if p.get("written"):
+            ld["temporalCoverage"] = p["date"]
         tags += '<meta property="og:type" content="article">'
         if p.get("image"):
             tags += f'<meta property="og:image" content="{E(p["image"])}"><meta name="twitter:image" content="{E(p["image"])}">'
@@ -268,8 +288,8 @@ def page_dates():
     except Exception:
         d = ""
     pub = [x for x in POSTS if x["status"] == "published"]
-    latest = max([x.get("updated") or x["date"] for x in pub] + [d]) if pub else d
-    out = {f'/blog/{x["slug"]}/': x.get("updated") or x["date"] for x in pub}
+    latest = max([x.get("updated") or real_date(x) for x in pub] + [d]) if pub else d
+    out = {f'/blog/{x["slug"]}/': x.get("updated") or real_date(x) for x in pub}
     out["/blog/"] = latest
     out["/"] = latest
     return out, d
@@ -287,7 +307,7 @@ def write_feeds(site, paths, PAGES=None):
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     items = ""
     for p in [x for x in POSTS if x["status"] == "published"][:20]:
-        d = datetime.strptime(p["date"], "%Y-%m-%d").strftime("%a, %d %b %Y 08:00:00 +0100")
+        d = datetime.strptime(real_date(p), "%Y-%m-%d").strftime("%a, %d %b %Y 08:00:00 +0100")
         u = f'{SITE_URL}/blog/{p["slug"]}/'
         items += f'<item><title>{E(p["title"])}</title><link>{u}</link><guid>{u}</guid><pubDate>{d}</pubDate><description>{E(p.get("summary", ""))}</description></item>'
     open(os.path.join(site, "feed.xml"), "w").write(
@@ -299,7 +319,7 @@ def write_feeds(site, paths, PAGES=None):
         "https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n")
     if PAGES:
         lines = ["# Startupxo", "", "> Startupxo is a Copenhagen-based technology and consulting firm that helps Danish and Nordic companies "
-                 "put AI agents to work, get their data ready for AI and the EU AI Act, and move to secure, sovereign cloud.", "",
+                 "put AI agents to work on routine tasks. Every agent has a named owner. Data governance and sovereign cloud make it safe.", "",
                  f"Contact: info@startupxo.dk (general), sales@startupxo.dk (sales). CVR 39585227.", "", "## Pages", ""]
         posts = []
         for p in paths:

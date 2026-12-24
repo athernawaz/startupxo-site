@@ -90,7 +90,7 @@
     var exc = INVOICES.filter(function (i) { return i.status !== "ok"; }).length;
     document.getElementById("kpiExc").textContent = exc;
     document.getElementById("kpiMatched").textContent = 147 + INVOICES.filter(function (i) { return i.orig === "ok" && i.label === i.origLabel; }).length + " of 151";
-    document.getElementById("kpiExcNote").textContent = INVOICES.filter(function (i) { return i.status !== "ok"; }).map(function (i) { return i.kind; }).join(", ") || "Nothing waits";
+    document.getElementById("kpiExcNote").textContent = INVOICES.filter(function (i) { return i.status !== "ok"; }).map(function (i) { return i.kind; }).join(", ").replace(/^./, function (c) { return c.toUpperCase(); }) || "Nothing waits";
     document.getElementById("invTbody").innerHTML = INVOICES.map(function (i) {
       return '<tr data-status="' + i.status + "|" + esc(i.label) + '" class="inv-row ' + (i.id === selectedInv ? "selected" : "") + '" data-inv="' + i.id + '" tabindex="0" role="button" aria-pressed="' + (i.id === selectedInv) + '" onclick="selectInv(\'' + i.id + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();selectInv(\'' + i.id + '\')}">' +
         '<td class="mono">' + i.id + '</td><td><div style="font-weight:500;">' + esc(i.supplier) + '</div><div style="font-size:12px;color:var(--color-text-muted);">' + i.po + "</div></td>" +
@@ -123,7 +123,7 @@
     var prevSig = det.dataset.sig, prevInv = det.dataset.inv;
     det.dataset.sig = i.status + "|" + i.label + "|" + !!ibanCheck[id]; det.dataset.inv = id;
     det.innerHTML =
-      '<div class="panel-head"><h3>' + id + '</h3><span class="badge ' + i.status + '">' + esc(i.label) + "</span></div>" +
+      '<div class="panel-head"><h2>' + id + '</h2><span class="badge ' + i.status + '">' + esc(i.label) + "</span></div>" +
       '<div class="panel-body"><div style="font-weight:600;font-size:15px;">' + esc(i.supplier) + '</div><div class="diff-box">' +
       '<div class="diff-line"><span>The invoice says</span><strong class="mono">' + i.amount + "</strong></div>" +
       '<div class="diff-line"><span>The order says (' + i.po + ')</span><strong class="mono">' + i.poAmt + "</strong></div>" +

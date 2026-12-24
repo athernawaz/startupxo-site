@@ -1,6 +1,7 @@
 ---
 title: GDPR arrives on Friday. Are Danish companies ready?
 date: 2018-05-23
+written: 2026-12-12
 pillar: Perspective
 summary: The EU's new data protection rules apply from 25 May, and only about half of Danish companies expect to be ready. Here is what to focus on in the first months.
 keywords: GDPR Denmark, data protection, Dansk Erhverv GDPR survey, compliance, personal data

@@ -1,6 +1,7 @@
 ---
 title: Digital Hub Denmark: a national push for AI, IoT and big data
 date: 2018-06-08
+written: 2026-12-12
 pillar: Nordic startup pulse
 summary: Government and business have launched Digital Hub Denmark to make the country one of Europe's main tech hubs. Here is what it should mean for companies and startups.
 keywords: Digital Hub Denmark, Danish tech hub, AI Denmark, DTU Science Park, deep tech startups

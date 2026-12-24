@@ -1,6 +1,7 @@
 ---
 title: Denmark's AI strategy bets on responsible AI
 date: 2019-03-18
+written: 2026-12-12
 pillar: AI
 summary: The government has launched a national strategy for artificial intelligence, with principles for responsible AI, more open public data and a shared Danish language resource. Here is what it means for companies.
 keywords: national AI strategy Denmark, responsible AI, Danish Digital Summit 2019, public data, Danish language AI
