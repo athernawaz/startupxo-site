@@ -1,4 +1,4 @@
-"""XO Role, XO Eval and XO Proof: three 8-second loops that read as one family.
+"""The product loops: six 8-second pictures that read as one family.
 
 Shared parts: a white sheet with a cobalt header (the document the client keeps), the person badge with a cyan
 ring (the one thing a person decides), a signature and a seal. Every loop starts and ends on the finished sheet,
@@ -86,7 +86,7 @@ def sheet(x, y, w, h, name, kind):
     return rect("paper", x, y, w, h), rect("cob", x, y, w, 62) + mark + text("h1", x + 66, y + 41, name) + text("h2", x + w - 20, y + 40, kind, "end")
 
 def sign_off(L, sign_xy, seal_xy, t, stamp):
-    """The person signs and the sheet is sealed. The same ending in all three."""
+    """The person signs and the sheet is sealed. The same ending in all of them."""
     L.draw("sign", t, .7)
     L.kf("seal", (OUT, "opacity:1;transform:none"), (IN, "opacity:0;transform:scale(1.7)"), (t + .75, "opacity:0;transform:scale(1.7)", "cubic-bezier(.5,0,.8,.6)"),
          (t + 1.0, "opacity:1;transform:scale(.94)", ARRIVE), (t + 1.25, "opacity:1;transform:none"), origin=(0, 0))
@@ -301,4 +301,126 @@ def proof():
     return L
 
 
-ALL = [role, eval_, proof]
+# ===================================================================== XO CONTROL
+def move_in(L, name, spot, rest, t_in, t_arrive, t_go, t_back, frm=(760, 640)):
+    """The person comes in, presses, and then becomes the signature. spot and rest are positions on the picture."""
+    d = lambda p: f"transform:translate({n(p[0] - rest[0])}px,{n(p[1] - rest[1])}px)"
+    L.kf(name, (OUT, "opacity:1;transform:none"), (IN, "opacity:0;" + d(frm)), (t_in, "opacity:1;" + d(frm), MOVE), (t_arrive, "opacity:1;" + d(spot)),
+         (t_go, "opacity:1;" + d(spot), MOVE), (t_back, "opacity:1;transform:none"))
+    return at(*rest, a(name, person(30)))
+
+def press(L, name, t0, t, x, y, w):
+    """A button that is there from t0, is pressed at t and is gone at rest."""
+    L.kf(name, (0, HIDE + ";transform:none"), (t0, "opacity:0;transform:translate(0,6px)", ARRIVE), (t0 + .3, SHOW + ";transform:none"), (t - .1, SHOW + ";transform:none"),
+         (t - .02, SHOW + ";transform:scale(.94)"), (t + .1, SHOW + ";transform:none"), (t + .11, HIDE + ";transform:none"), origin=(x + w / 2, y + 21))
+    return a(name + " off", rect("cob", x, y, w, 42), text("t2 onb", x + w / 2, y + 29, "Approve", "middle"))
+
+def control():
+    L = Loop("control")
+    X, W, yes = 60, 680, 4.75
+    paper, head = sheet(X, 40, W, 520, "XO Control", "This week")
+    L.kf("sheet", (0, "transform:none"), (.18, "transform:none", LEAVE), (OUT, "transform:translate(0,-590px)"), (IN, "transform:translate(0,590px)", ARRIVE), (1.4, "transform:none"))
+    rows = ""
+    for i, (name, t0) in enumerate((("Invoice agent", 1.6), ("Order agent", 1.8), ("XO Ask", 2.0))):
+        y = 102 + i * 92
+        rows += text("t3", X + 30, y + 57, name) + rect("track", 320, y + 40, 210, 14) + line("rule", (X, y + 92), (X + W, y + 92))
+        if i != 1:
+            L.kf(f"b{i}", (OUT, "transform:none"), (IN, "transform:scaleX(0)"), (t0, "transform:scaleX(0)", "linear"), (t0 + 3.4, "transform:none"), origin=(320, 0))
+            rows += a(f"b{i}", rect("ok", 320, y + 40, 210, 14)); L.show(f"r{i}", t0, .3)
+            rows += a(f"r{i}", circ("ok", 568, y + 47, 7), text("t1 okt", 586, y + 55, "Running"))
+    # the middle agent gets to a step it may not take alone
+    y = 194
+    L.kf("b1", (OUT, "transform:none"), (IN, "transform:scaleX(0)"), (1.8, "transform:scaleX(0)", "linear"), (2.9, "transform:scaleX(.55)"), (yes + .1, "transform:scaleX(.55)", EASE), (yes + .7, "transform:none"), origin=(320, 0))
+    L.kf("w1", (0, HIDE), (2.85, HIDE), (2.95, SHOW), (yes, SHOW), (yes + .1, HIDE))
+    L.show("ok1", yes + .12, .2)
+    for i, t0 in enumerate((3.0, 3.6)):
+        L.kf(f"pul{i}", (0, "opacity:0;transform:none"), (t0, "opacity:0;transform:none"), (t0 + .04, "opacity:.8;transform:none", "ease-out"), (t0 + .6, "opacity:0;transform:scale(2.6)"), origin=(435, y + 47))
+    rows += a("w1 off", rect("ask-s", X + 1, y, W - 2, 92), text("t3", X + 30, y + 57, "Order agent"), rect("track", 320, y + 40, 210, 14))
+    rows += a("b1", rect("ok", 320, y + 40, 210, 14)) + "".join(a(f"pul{i} off", circ("pulse", 435, y + 47, 12)) for i in (0, 1)) + a("w1 off", circ("ask", 435, y + 47, 12))
+    rows += a("ok1", tick("tok", 568, y + 46, .8), text("t1 okt", 586, y + 55, "Approved")) + press(L, "btn", 3.0, yes, 566, y + 25, 142)
+    L.show("log", yes + .5, .35, "translate(-14px,0)")
+    foot = a("log", rect("cob-s", X + 1, 378, W - 2, 56), text("t4", X + 30, 414, "Log"), text("t2", X + 100, 414, "Split delivery approved by a person"))
+    foot += line("rule", (180, 526), (420, 526)) + sign_off(L, (190, 504), (672, 497), 6.2, seal())
+    L.svg = a("sheet", paper, rows, foot, head) + move_in(L, "who", (716, 268), (120, 498), 3.4, 4.3, 5.35, 6.05)
+    return L
+
+
+# ===================================================================== XO ASK
+def ask():
+    L = Loop("ask")
+    X, W = 32, 430
+    paper, head = sheet(X, 40, W, 520, "XO Ask", "Answer")
+    L.kf("sheet", (0, "transform:none"), (.18, "transform:none", LEAVE), (OUT, "transform:translate(-480px,0)"), (IN, "transform:translate(-480px,0)", ARRIVE), (1.3, "transform:none"))
+    # the facts are the ones in the clickable example (xo-ask/app.js)
+    L.show("q", 1.4, .35, "translate(0,14px)")
+    top = a("q", rect("obs", X + 20, 122, W - 40, 58), text("t2 onb", X + 40, 159, "Why was the invoice stopped?"))
+    L.flash("dots", 1.95, 2.75)
+    top += a("dots off", *[circ("dotg", X + 40 + k * 24, 226, 7) for k in range(3)])
+    L.show("ans", 3.35, .35, "translate(0,10px)"); L.show("src", 3.75, .3, "translate(0,8px)")
+    top += a("ans", text("t3", X + 20, 226, "4.2% above the order"), text("t4", X + 20, 260, "More than 1% goes to a person."))
+    top += a("src", rect("cob-s2", X + 20, 280, 222, 42), rect("cob", X + 20, 280, 5, 42), text("t2 cobt", X + 38, 309, "Order PO-7731"))
+    # two pages: the order holds the words, the invoice is checked against it
+    dx, dw, docs = 530, 244, ""
+    for i, (y, rot, name, words, t0) in enumerate(((60, 1.4, "Order PO-7731", "DKK 5,134 each", 2.2), (270, -1.2, "Invoice 419", "DKK 5,350 each", 2.7))):
+        L.kf(f"doc{i}", (0, "transform:none"), (.18, "transform:none", LEAVE), (OUT, "transform:translate(340px,0)"), (IN, "transform:translate(340px,0)"), (1.6 + i * .15, "transform:translate(340px,0)", ARRIVE), (2.1 + i * .15, "transform:none"))
+        L.kf(f"hl{i}", (OUT, "transform:none;opacity:1"), (IN, "transform:scaleX(0);opacity:0"), (t0, "transform:scaleX(0);opacity:1", EASE), (t0 + .35, "transform:none;opacity:1"), origin=(dx + 12, 0))
+        docs += a(f"doc{i}", f'<g transform="rotate({rot} {dx + dw/2} {y + 90})">', rect("card", dx, y, dw, 178), text("t5", dx + 18, y + 38, name), rect("bar", dx + 18, y + 58, 170, 8),
+                  a(f"hl{i}", rect("cob-s2" if i == 0 else "ask-s", dx + 10, y + 80, 224, 42), rect("cob" if i == 0 else "ask", dx + 10, y + 80, 5, 42)), text("t2", dx + 26, y + 109, words), rect("bar", dx + 18, y + 138, 200, 8), rect("bar", dx + 18, y + 154, 120, 8), "</g>")
+    d = f"M{dx + 8} 161C{dx - 34} 161 {X + 470} 301 {X + 244} 301"
+    L.kf("tm", (0, "stroke-dashoffset:0;opacity:1"), (.1, "stroke-dashoffset:0;opacity:1"), (.3, "stroke-dashoffset:0;opacity:0"), (IN, "stroke-dashoffset:1;opacity:0"), (3.8, "stroke-dashoffset:1;opacity:1", EASE), (4.25, "stroke-dashoffset:0;opacity:1"))
+    tether = f'<mask id="xop-a" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="600">' + path("m d tm maskl", d, ' pathLength="1"') + '</mask><g mask="url(#xop-a)">' + path("tether", d) + "</g>"
+    # the email waits for a person
+    yes = 5.3
+    L.show("mail", 4.3, .4, "translate(0,20px)"); L.show("sent", yes + .12, .2)
+    L.kf("wait", (0, HIDE), (4.3, HIDE), (4.6, SHOW), (yes, SHOW), (yes + .1, HIDE))
+    ex, ey = X + 20, 346
+    mail = a("mail", rect("chip", ex, ey, W - 40, 72), path("mailicon", f"M{ex+18} {ey+22}H{ex+58}V{ey+50}H{ex+18}ZM{ex+18} {ey+22}L{ex+38} {ey+38}L{ex+58} {ey+22}"), text("t2", ex + 76, ey + 44, "To the supplier"))
+    mail += a("wait off", rect("ask", ex, ey, 6, 72)) + a("sent", rect("ok", ex, ey, 6, 72), tick("tok", ex + 300, ey + 35, .8), text("t1 okt", ex + 318, ey + 44, "Sent")) + press(L, "btn", 4.55, yes, ex + 244, ey + 15, 132)
+    foot = line("rule", (X + 100, 526), (X + 290, 526)) + '<g transform="translate(%s 506) scale(.95)">' % (X + 106) + sign_off(L, (0, 0), (274, -8), 6.3, seal()) + "</g>"
+    L.svg = docs + a("sheet", paper, top, mail, foot, head) + tether + move_in(L, "who", (438, 424), (X + 54, 498), 4.5, 5.05, 5.65, 6.25, frm=(560, 660))
+    return L
+
+
+# ===================================================================== FINANCE & REPORTING
+def finance():
+    L = Loop("finance")
+    X, W, yes = 250, 518, 4.6
+    paper, head = sheet(X, 40, W, 520, "Finance", "November")
+    L.kf("sheet", (0, "transform:none"), (.18, "transform:none", LEAVE), (OUT, "transform:translate(560px,0)"), (IN, "transform:translate(560px,0)", ARRIVE), (1.35, "transform:none"))
+    # the three papers that must agree
+    papers = ""
+    begin = (1.9, 2.7, 3.5)
+    for i, name in enumerate(("Order", "Delivery", "Invoice")):
+        y = 52 + i * 172
+        L.kf(f"p{i}", (0, "transform:none"), (.18, "transform:none", LEAVE), (OUT, "transform:translate(-260px,0)"), (IN, "transform:translate(-260px,0)"), (.95 + i * .12, "transform:translate(-260px,0)", ARRIVE), (1.5 + i * .12, "transform:none"))
+        st = [(0, HIDE)]
+        for t0 in begin: st += [(t0, HIDE), (t0 + .12 + i * .06, SHOW), (t0 + .5, SHOW), (t0 + .62, HIDE)]
+        L.kf(f"s{i}", *st)
+        papers += a(f"p{i}", rect("card", 32, y, 160, 144), text("t5", 50, y + 38, name), rect("bar", 50, y + 56, 110, 8), rect("bar", 50, y + 74, 84, 8), a(f"s{i} off", rect("cob-s2", 42, y + 94, 140, 34), rect("cob", 42, y + 94, 5, 34)), rect("dotg", 58, y + 106, 70, 10),
+                    line("tie", (192, y + 72), (222, y + 72)))
+    papers += a("p1", line("tie", (222, 124), (222, 468)), line("tie", (222, 296), (250, 296)))
+    # the facts are the ones in the clickable example (finance-reporting/app.js)
+    rows = ""
+    for i, ((name, amount), t0) in enumerate(zip((("Fastener supplier", "14,100"), ("Casting supplier", "64,200"), ("Seal supplier", "18,950")), begin)):
+        y = 102 + i * 84
+        L.show(f"n{i}", t0 - .3, .3, "translate(-14px,0)")
+        if i == 1:
+            L.kf("w1", (0, HIDE), (t0 + .5, HIDE), (t0 + .7, SHOW), (yes, SHOW), (yes + .1, HIDE)); L.show("m1", yes + .12, .2)
+            rows += a("w1 off", rect("ask-s", X + 1, y, W - 2, 84), rect("ask", X + 1, y, 6, 84), text("t1 askt", X + 26, y + 64, "Price 4.2% too high"))
+        else: L.show(f"m{i}", t0 + .5, .25)
+        if i == 2: rows += a("m2", rect("flag-s2", X + 1, y, W - 2, 84), rect("flag", X + 1, y, 6, 84), text("t1 flagt", X + 26, y + 64, "Stopped: new bank account"))
+        else: rows += a(f"m{i}", text("t1 okt", X + 26, y + 64, "Matched" if i == 0 else "Approved by Finance"), rect("ok", X + W - 62, y + 26, 32, 32), tick("tw", X + W - 46, y + 42, .95))
+        rows += a(f"n{i}", text("t2", X + 26, y + 34, name), text("t2", X + W - 176, y + 34, amount, "end")) + line("rule", (X, y + 84), (X + W, y + 84))
+    rows += press(L, "btn", 3.45, yes, X + W - 158, 207, 142)
+    # cash, week by week, against the line you want to keep above
+    bars = text("t4", X + 26, 392, "Cash, 90 days")
+    for i, v in enumerate((4.2, 3.8, 3.4, 4.0, 4.5, 4.8)):
+        L.kf(f"c{i}", (OUT, "transform:none"), (IN, "transform:scaleY(0)"), (4.9 + i * .08, "transform:scaleY(0)", ARRIVE), (5.4 + i * .08, "transform:none"), origin=(0, 440))
+        bars += a(f"c{i}", rect("cob", X + 236 + i * 43, 440 - v * 14, 30, v * 14))
+    bars += line("under", (X + 224, 440 - 35), (X + 500, 440 - 35)) + line("buffer", (X + 224, 440 - 35), (X + 500, 440 - 35)) + line("rule", (X, 454), (X + W, 454))
+    foot = line("rule", (X + 108, 538), (X + 320, 538)) + sign_off(L, (X + 118, 516), (X + W - 60, 507), 6.25, seal())
+    L.svg = papers + a("sheet", paper, rows, bars, foot, head) + move_in(L, "who", (X + W - 14, 262), (X + 56, 507), 3.6, 4.25, 5.2, 6.0)
+    return L
+
+
+ALL = [role, eval_, control, proof, ask, finance]

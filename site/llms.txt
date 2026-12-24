@@ -17,9 +17,12 @@ Contact: info@startupxo.dk (general), sales@startupxo.dk (sales). CVR 39585227.
 - [Managed AI, data and cloud services](https://startupxo.dk/managed-services/): Managed AI agents, data platforms and sovereign cloud for Danish and Nordic companies, for a fixed monthly fee. Monitoring, support, EU AI Act and NIS2 evidence and continuous improvement.
 - [Free AI Readiness Scorecard](https://startupxo.dk/scorecard/): How ready is your company for AI? Answer 10 questions in about 5 minutes and get your score, your weakest area and three next steps. Free, from Startupxo.
 - [Sample AI Readiness Assessment report](https://startupxo.dk/sample-report/): Read a full example of our two-week AI Readiness Assessment: ranked AI use cases, data and security check, EU AI Act and NIS2 status, and a 90-day plan.
-- [XO products](https://startupxo.dk/products/): Three products from Startupxo: XO Role sets what an AI agent may do, XO Eval tests it, and XO Proof answers security questionnaires with proof.
+- [Products](https://startupxo.dk/products/): Agents that answer questions and prepare finance, and four products that keep them under control: XO Role, XO Eval, XO Control and XO Proof.
+- [XO Ask](https://startupxo.dk/xo-ask/): XO Ask answers questions from your own documents and shows the source each time. It respects who may see what, and says so when it does not know.
+- [Finance & Reporting](https://startupxo.dk/finance-reporting/): An AI agent matches invoices, prepares the month-end close and drafts the report. Your finance team decides and signs. Try the clickable example.
 - [XO Role](https://startupxo.dk/xo-role/): XO Role sets what an AI agent may do on its own, when it must ask first and who answers for it, with a trial period and an end date.
 - [XO Eval](https://startupxo.dk/xo-eval/): XO Eval tests an AI agent on real cases, shows what it gets wrong and lets a named person decide if it goes live. Click through an example check.
+- [XO Control](https://startupxo.dk/xo-control/): XO Control shows what each AI agent did, what waits for a person and who decided. Change a limit or pause an agent at any time. Try an example.
 - [XO Proof](https://startupxo.dk/xo-proof/): XO Proof drafts answers to a customer's security questionnaire from your own documents and shows the exact words behind each one. Try an example.
 - [Industries we serve](https://startupxo.dk/industries/): AI agents, data and secure cloud for finance and insurance, energy, logistics, manufacturing, life science and NIS2 suppliers in Denmark and the Nordics.
 - [Platforms we work with](https://startupxo.dk/software-and-systems/): The platforms Startupxo works with: Microsoft, Salesforce, SAP, ServiceNow, Databricks, AWS and Google Cloud.

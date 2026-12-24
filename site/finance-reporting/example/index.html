@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+window.sxoConsent=(function(){var K='sxo-consent',loaded=false;function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function load(){if(loaded)return;loaded=true;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-8323PX4S91';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-8323PX4S91',{anonymize_ip:true});}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}hide();if(v==='yes')load();}
+function hide(){var b=document.getElementById('cookie-bar');if(b)b.hidden=true}
+function open(){var b=document.getElementById('cookie-bar');if(b)b.hidden=false}
+if(get()==='yes')load();
+document.addEventListener('DOMContentLoaded',function(){if(!get())open();});
+return {set:set,open:open};})();</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Example · Finance &amp; Reporting · Startupxo</title><meta name="robots" content="noindex"><meta name="description" content="Click through an example: check invoices, sign the month-end close and test the cash forecast.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><meta name="theme-color" content="#FFFFFF"><link rel="stylesheet" href="style.css?v=2e1325fc"></head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="xtop"><div><a class="brand" href="/finance-reporting/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64"/><path d="M10 10 54 54M10 54 32 32"/><circle cx="45.7" cy="18.3" r="8.25"/></svg><span>Finance &amp; Reporting<small>About this product</small></span></a><a class="btn sm" href="https://calendly.com/athe/startupxo-intro-call-30-min" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','book_call_click',{location:'finance_reporting_example'})">Book a call</a></div></header>
+<div class="exnote"><div><p><b>Example, case company.</b> A valve manufacturer. All names and numbers are made up, and nothing is saved or sent.</p><div class="me"><span class="avatar" id="meInitials">MK</span><span>Signed in: <b id="meName">Mette Krogh, Finance</b></span></div></div></div>
+<main class="app-main" id="main" tabindex="-1"><noscript><p>This example needs JavaScript. <a href="/finance-reporting/">Read about Finance &amp; Reporting</a> instead.</p></noscript>
+<div class="page-header"><div><span class="eyebrow">Finance &amp; Reporting</span>
+<h1>The agent prepares. Finance signs.</h1>
+<p class="sub">November 2026 is being closed. The agent has matched the invoices, prepared the close and drafted the report. Mette Krogh decides.</p></div></div>
+<ul class="try" aria-label="Try this first"><li><button type="button" onclick="jumpTo('invoices')">Check a price that is too high</button></li><li><button type="button" onclick="jumpTo('close')">Sign the last closing steps</button></li><li><button type="button" onclick="lateCash()">Test a late payment</button></li></ul><div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Invoices matched</div>
+          <div class="kpi-val" id="kpiMatched">148 of 151</div>
+          <div class="kpi-note">Order, delivery and price agree</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Waiting for Finance</div>
+          <div class="kpi-val" id="kpiExc">3</div>
+          <div class="kpi-note" id="kpiExcNote"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Closing steps signed</div>
+          <div class="kpi-val" id="kpiClose">4 / 6</div>
+          <div class="kpi-note" id="kpiCloseNote"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Lowest cash, 90 days</div>
+          <div class="kpi-val" id="kpiMinCash">DKK 3.4M</div>
+          <div class="kpi-note" id="kpiCashNote"></div>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Parts of Finance and Reporting">
+        <button type="button" role="tab" class="active" data-tab="invoices" onclick="switchTab('invoices')">Invoices</button>
+        <button type="button" role="tab" data-tab="close" onclick="switchTab('close')">Month-end close</button>
+        <button type="button" role="tab" data-tab="mgmt" onclick="switchTab('mgmt')">Report</button>
+        <button type="button" role="tab" data-tab="cash" onclick="switchTab('cash')">Cash</button>
+      </div>
+
+      <!-- TAB 1: INVOICE MATCHING -->
+      <section id="tab-invoices" class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Supplier invoices</h3>
+            <span class="badge primary">More than 1% off: asks first</span>
+          </div>
+          <table class="data-table stack">
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Supplier and order</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="invTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="panel" id="invDetail"></div>
+      </section>
+
+      <!-- TAB 2: MONTH-END CLOSE -->
+      <section id="tab-close" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Closing November 2026</h3>
+            <span style="font-size:12.5px;color:var(--color-text-muted);">The agent prepares each step, and Finance signs it</span>
+          </div>
+          <table class="data-table stack">
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Prepared by</th>
+                <th>Result</th>
+                <th>Status</th>
+                <th>Signature</th>
+              </tr>
+            </thead>
+            <tbody id="closeTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: MANAGEMENT REPORT -->
+      <section id="tab-mgmt" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Management report, November 2026</h3>
+              <div style="font-size:12.5px;color:var(--color-text-muted);margin-top:2px;">The agent wrote the explanations and shows where each one comes from</div>
+            </div>
+            <button class="btn ok sm" id="btnLockReport" onclick="lockReport()"></button>
+          </div>
+          <div class="panel-body">
+            <div class="table-scroll" role="region" aria-label="Management report table" tabindex="0"><table class="data-table stack" style="margin-bottom:16px;">
+              <thead>
+                <tr>
+                  <th>Line</th>
+                  <th>Actual</th>
+                  <th>Budget</th>
+                  <th>Difference</th>
+                  <th>Why, and where it says so</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:500;">Revenue</td>
+                  <td data-l="Actual" class="mono">DKK 14.8M</td><td data-l="Budget" class="mono">DKK 14.2M</td>
+                  <td><span class="badge ok">+4.2%</span></td>
+                  <td>Two offshore orders were delivered early (sales ledger, account 4010).</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:500;">Materials</td>
+                  <td data-l="Actual" class="mono">DKK 6.9M</td><td data-l="Budget" class="mono">DKK 6.5M</td>
+                  <td><span class="badge ask">+6.2%</span></td>
+                  <td>Two suppliers added a surcharge for steel (account 5120, supplier price lists).</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:500;">Express transport</td>
+                  <td data-l="Actual" class="mono">DKK 0.62M</td><td data-l="Budget" class="mono">DKK 0.45M</td>
+                  <td><span class="badge flag">+37.8%</span></td>
+                  <td>Three split deliveries in week 47 (warehouse log).</td>
+                </tr>
+              </tbody>
+            </table></div>
+            <p style="font-size:13.5px;color:var(--color-text-body)" id="reportNote"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: 90-DAY CASH FLOW -->
+      <section id="tab-cash" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Cash for the next 90 days, DKK million</h3>
+            <span class="badge primary">From invoices, bank balance and salary dates</span>
+          </div>
+          <div class="panel-body">
+            <div class="scenario-row">
+              <button class="btn sm" id="sc-base" onclick="setScenario('base')">As planned</button>
+              <button class="btn subtle sm" id="sc-late" onclick="setScenario('late')">What if the largest customer pays 14 days late?</button>
+              <button class="btn subtle sm" id="sc-cost" onclick="setScenario('cost')">What if steel and transport cost 12% more?</button>
+            </div>
+            <div id="cashAlert" class="action-banner" style="margin-bottom:10px;" hidden>
+              <div>
+                <strong id="cashAlertTitle">Cash falls below the DKK 2.5 million you want to keep, in weeks 5 and 6</strong>
+                <span id="cashAlertSub">The agent suggests a reminder for two late invoices, DKK 1.1 million in all. A person sends it.</span>
+              </div>
+              <button class="btn sm" onclick="showToast('Drafted AR reminder emails for Finance Controller review.')">See the reminder</button>
+            </div>
+            <div class="cash-buffer-note" aria-hidden="true">Dashed line: the DKK 2.5 million you want to keep</div>
+            <div class="cash-bars" id="cashBars"></div>
+            <p style="font-size:13px;color:var(--color-text-body)">Amber: below DKK 3.0 million. Coral: below the DKK 2.5 million you want to keep.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="panel" style="margin-top:18px;">
+        <div class="panel-head"><h3>Log</h3></div>
+        <ol class="log-list" id="wsLog" aria-live="polite" aria-label="What happened, newest first"></ol>
+      </div>
+
+<div class="next"><p><strong>Would this work in your company?</strong> Tell us about one task, and we will say honestly whether an agent fits.</p><div><a class="btn" href="https://calendly.com/athe/startupxo-intro-call-30-min" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','book_call_click',{location:'finance_reporting_example_end'})">Book a free intro call</a><a class="btn subtle" href="/finance-reporting/">About Finance &amp; Reporting</a></div></div>
+</main>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"><span id="toastText"></span><button type="button">Close</button></div>
+<script src="common.js?v=2e1325fc"></script><script src="motion.js?v=2e1325fc"></script><script src="app.js?v=2e1325fc"></script>
+</body></html>
