@@ -507,15 +507,13 @@ PAGES["xo-eval"] = dict(title=f"XO Eval: test your AI agent before it goes live 
 # Shown on the AI agents service page, just before the managed services band
 PAGES["digital-transformation"]["sections"].insert(-1, dict(t="evalband", h="Already have an agent?", p="Test it on real cases before it meets your customers. XO Eval shows what it gets wrong, and a named person decides."))
 
-# The four XO products, in the order a customer meets them. Shown on /products/, on the home page and at the end of each product page.
+# The three XO products, in the order a customer meets them. Shown on /products/, on the home page and at the end of each product page.
 # (page key, name, the question it answers, what it does, status line)
 XO_PRODUCTS = [
     ("xo-role", "XO Role", "What may the agent do?",
      "A job description for an AI agent. It says what the agent does on its own, when it asks first, and who answers for it.", "New: looking for the first companies"),
     ("xo-eval", "XO Eval", "Is the agent good enough?",
      "A test on real cases before the agent goes live. You see what it gets wrong, and a named person decides.", "Try the example check"),
-    ("xo-watch", "XO Watch", "Is it still doing its job?",
-     "One place to follow your agents every day. You see what waits for a person, which mistakes were made, and you can stop an agent at once.", "New: looking for the first companies"),
     ("xo-proof", "XO Proof", "Can you show your customers?",
      "Answers to a customer's security questionnaire, drawn from your own documents, with the proof behind each one.", "Try the example questionnaire"),
 ]
@@ -526,29 +524,27 @@ XO_PHOTOS = {
                     source="https://unsplash.com/photos/three-professionals-discussing-a-document-together-CqKpj9LqvUM"),
     "xo-eval": dict(alt="Four colleagues look at a computer screen while one of them points at it", credit="Vitaly Gariev",
                     source="https://unsplash.com/photos/team-collaborating-around-a-computer-in-an-office-UikYLDQj9_I"),
-    "xo-watch": dict(alt="Colleagues work together around a wooden table with laptops", credit="Annie Spratt",
-                     source="https://images.unsplash.com/photo-1522071820081-009f0129c71c"),
     "xo-proof": dict(alt="A woman in a grey suit shows a document to a man across the table", credit="Vitaly Gariev",
                      source="https://unsplash.com/photos/woman-in-suit-shows-document-to-man-2AOIg7Qvu8w"),
 }
 def other_products(key):
-    return dict(t="also", h="The other XO products", intro="Each one works on its own. In all four, a named person has the last word.",
+    return dict(t="also", h="The other XO products", intro="Each one works on its own. In all three, a named person has the last word.",
                 items=[(n, d, k) for k, n, q, d, st in XO_PRODUCTS if k != key])
 
 PAGES["products"] = dict(title=f"XO products: control over AI agents and security · {NAME}",
-    desc="Four products from Startupxo: XO Role sets what an AI agent may do, XO Eval tests it, XO Watch follows it every day, and XO Proof answers security questionnaires.",
+    desc="Three products from Startupxo: XO Role sets what an AI agent may do, XO Eval tests it, and XO Proof answers security questionnaires with proof.",
     sections=[
-    dict(t="head", eyebrow="Products", h="Four products that keep people in charge",
-         p="Give an AI agent a clear job, test it before it goes live, follow it every day, and show your customers that you are in control.", button=("Book a free intro call", "book")),
+    dict(t="head", eyebrow="Products", h="Three products that keep people in charge",
+         p="Give an AI agent a clear job, test it before it goes live, and show your customers that you are in control.", button=("Book a free intro call", "book")),
     dict(t="xoproducts"),
     dict(t="journey", h="How we work with you", items=[
-        ("Choose one question", "Start with the product that answers what you need to know now. You do not need all four."),
+        ("Choose one question", "Start with the product that answers what you need to know now. You do not need all three."),
         ("We run it with you", "You bring the agent or the questionnaire. We do the work together with the people who know it."),
         ("A person decides", "AI drafts and grades. A named person in your company approves and signs."),
-        ("You keep the result", "You get something you can use without us: a role sheet, a test report, a monthly record or a filled-in questionnaire.")]),
+        ("You keep the result", "You get a document you can use without us: a role sheet, a test report or a filled-in questionnaire.")]),
 ])
 PAGES["home"]["sections"].insert(-1, dict(t="xoproducts", eyebrow="Our products", h="Keep AI agents and security under control",
-    p="Four products, each built around one question. A named person always has the last word."))
+    p="Three products, each built around one question. A named person always has the last word."))
 
 # XO Proof: answers security questionnaires. The app itself is in xo-proof/, and build2.py puts its made-up example at /xo-proof/example/.
 # The question, answer and quote below come from that example (xo-proof/example.js, question 10). Keep them the same as in the app.
@@ -639,92 +635,3 @@ PAGES["xo-role"] = dict(title=f"XO Role: a job description for your AI agent · 
     other_products("xo-role"),
 ])
 PAGES["xo-eval"]["sections"].append(other_products("xo-eval"))
-
-# ---------------------------------------------------------------- draft, December 2026: XO Watch and "Agents to start with"
-# The decision on the home page is question 1 in xo-watch/example.js. Keep them the same. The figures on /xo-watch/ come from that example too.
-SRC_EY = "https://www.ey.com/en_us/insights/ai/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator"
-PAGES["home"]["sections"].insert(1, dict(t="trywatch", eyebrow="Try it", h="This is what staying in control looks like",
-    p="An AI agent enters customer orders for a machine manufacturer. This one it will not enter alone. What would you do?"))
-PAGES["home"]["sections"].insert(3, dict(t="solteaser", eyebrow="Agents to start with", h="Six jobs an AI agent can take over",
-    p="Pick the job that looks most like yours. See how the agent works, where a person decides, and how many hours it could free."))
-
-PAGES["xo-watch"] = dict(title=f"XO Watch: follow your AI agents every day · {NAME}",
-    desc="XO Watch shows what your AI agents did today, what waits for a person and which mistakes were made. An agent that goes over its limit stops. Try the example.",
-    sections=[
-    dict(t="watchhead", eyebrow="XO Watch", h="Know what your AI agents did today",
-         p="One place for every agent you run, whoever built it. You see what waits for a person, what went wrong, and who answers for it. An agent that passes its limit stops."),
-    dict(t="factband", num="6%", h="Few companies can see an agent fail, stop it and put it right",
-         p="In a survey of 1,754 senior leaders in 25 countries, 6% said they can monitor, detect and recover across most or all of their agents. Almost all of them, 99%, had seen at least one problem or near miss in a year.",
-         src=("EY and Oxford Economics, fieldwork July and August 2026", SRC_EY)),
-    dict(t="cards", h="Three questions, answered every morning", intro="Most dashboards show how much an agent has done. XO Watch starts with what a person has to do.", cols=3, items=[
-        ("01", "What waits for me?", "Each decision comes with what the agent saw, what it suggests and why it stopped. You choose, and the choice is kept with your name.", [], None),
-        ("02", "Is it still good enough?", "Mistakes are counted against a limit you agreed. The agent stops when it passes the limit, and the work goes back to people.", [], None),
-        ("03", "Do we have time to check?", "Every person has a daily number of minutes for checking. You see when the agents ask for more than that.", [], None),
-    ]),
-    dict(t="watchday", dark="glow", eyebrow="From the example", h="A bad day, minute by minute",
-         p="A customer changes the layout of its order form. The agent reads cartons as pieces."),
-    dict(t="split_text", eyebrow="Honest numbers", h="Hours saved, after checking",
-         p=["An agent that saves 100 hours but needs 30 hours of checking has saved 70. The monthly report shows both numbers, so management can see what the agent is really worth.",
-            "The report also lists every mistake, every stop and every change to an agent's limits, with the name of the person who signed."]),
-    dict(t="journey", h="How it works", items=[
-        ("List your agents", "Everything that acts on its own, also the ones built by a supplier or a colleague."),
-        ("Name the people", "One person answers for each agent, with a stand-in and a daily time to check."),
-        ("Set the limits", "What it does alone, when it asks, how many mistakes are too many, and how it is stopped."),
-        ("Follow it daily", "Your people decide and sign. We look after the setup and go through the monthly report with you.")]),
-    dict(t="faq", h="Questions about XO Watch", items=[
-        ("Is XO Watch ready to use?", "It is new, and we are looking for the first companies to build it with. The example shows how it will work."),
-        ("Can it follow agents you did not build?", "That is the idea. We start with a check of what the agent logs today and how it can be stopped. If it logs too little, we tell you before you sign anything."),
-        ("We already use a control tool from Microsoft or another supplier. Do we need this?", "Perhaps not. Those tools show IT which agents exist and what they can reach. XO Watch is for the people who answer for the work. Where you have such a tool, we use its data."),
-        ("What happens when an agent is stopped?", "New work goes to people, as agreed beforehand. The agent starts again only when a named person signs."),
-        ("Does it make us compliant with the EU AI Act?", "Not on its own. It keeps a record of what the agent did and who oversaw it, but it is not legal advice or a certificate."),
-        ("How does it fit with managed services?", "XO Watch is how we would run Managed AI Agents with you: same view, same limits, same monthly report."),
-    ]),
-    other_products("xo-watch"),
-])
-
-# Six agents to start with. Example figures only, so a visitor can put in their own: per week, minutes each, share the agent finishes alone, minutes to check one.
-# check="all": a person checks every case. Hours use 44 working weeks, the same 220 days as the sample report.
-SOLUTIONS = [
-    dict(id="orders", name="Order agent", who="Manufacturing, logistics", line="Enters orders that arrive by email and PDF.",
-         flow=["Order arrives by email", "Reads customer, items and quantity", "Compares with price, stock and past orders", "*Decides when something is unusual", "Order entered in the ERP system"],
-         alone="Orders that match the agreement and the usual quantity.", person="Odd quantities, new addresses and prices that do not match.", never="Give discounts or change a customer's terms.",
-         works="Outlook, SAP, Dynamics 365 or another ERP system", unit="orders", week=300, minutes=6, share=70, check=2, all=False),
-    dict(id="invoices", name="Invoice agent", who="Every industry", line="Matches supplier invoices with orders and deliveries.",
-         flow=["Invoice arrives", "Reads supplier, lines and amounts", "Matches with order and delivery", "*Decides when they do not match", "Invoice booked for payment"],
-         alone="Invoices that match the order within the difference you allow.", person="Differences, missing orders and new suppliers.", never="Change bank details, or pay.",
-         works="Your accounting or ERP system, email and scanned invoices", unit="invoices", week=200, minutes=5, share=60, check=1, all=False),
-    dict(id="manuals", name="Service manual agent", who="Manufacturing, energy", line="Answers technicians from your own manuals.",
-         flow=["Technician asks a question", "Searches your manuals", "Answers and shows the page", "*Answers when the manuals do not", "The answer is kept for next time"],
-         alone="Questions the manuals answer, always with the page it used.", person="Questions with no answer in the manuals, and anything about safety.", never="Guess, or answer without a source.",
-         works="SharePoint, shared folders and PDF manuals", unit="questions", week=150, minutes=5, share=90, check=3, all=False),
-    dict(id="claims", name="Case file agent", who="Finance and insurance", line="Prepares a claim so a person can decide faster.",
-         flow=["Claim arrives", "Collects the documents", "Writes a summary and lists what is missing", "*Decides the claim, every time", "The customer gets an answer"],
-         alone="Collecting documents, sorting and writing the summary.", person="Every decision about the customer's claim.", never="Approve, reject or price a claim.",
-         works="Your case system, email and document archive", unit="claims", week=125, minutes=12, share=80, check=3, all=True),
-    dict(id="suppliers", name="Supplier check agent", who="Companies covered by NIS2, and their suppliers", line="Keeps track of your suppliers' security answers.",
-         flow=["A supplier is due for a check", "Sends the questions and reminders", "Reads the answers and marks the gaps", "*Decides if the risk is acceptable", "The answer and the decision are filed"],
-         alone="Sending questions, reminders and a first reading.", person="Gaps, late answers and which risks you accept.", never="Approve a supplier.",
-         works="Email, Excel and your supplier list", unit="suppliers", week=10, minutes=45, share=70, check=10, all=True),
-    dict(id="numbers", name="Monday numbers", who="Management teams", line="One page with the week's key figures and their sources.",
-         flow=["Monday morning", "Collects figures from your systems", "Writes one page and marks what changed", "*Reads and signs the page", "The page goes to management"],
-         alone="Collecting figures, comparing weeks and writing the draft.", person="The final page, before anyone else sees it.", never="Send a figure it cannot trace to a source.",
-         works="ERP, CRM, finance system and Power BI", unit="reports", week=1, minutes=240, share=80, check=20, all=True),
-]
-PAGES["solutions"] = dict(title=f"Six AI agents to start with · {NAME}",
-    desc="Orders, invoices, service manuals, claims, supplier checks and weekly figures: see how each AI agent works, where a person decides and what it could save.",
-    sections=[
-    dict(t="head", eyebrow="Agents to start with", h="Pick a job. See how an agent would do it.",
-         p="Six jobs with clear rules and high volume, where an agent can do the routine part and a person keeps the decisions."),
-    dict(t="solutions"),
-    dict(t="journey", h="From example to your own agent", items=[
-        ("Choose the job", "A free 30-minute call. We tell you if an agent is the wrong answer."),
-        ("Set its role", "We agree what it does alone, when it asks and what it never does, with XO Role."),
-        ("Pilot on your data", "6 to 8 weeks, fixed price. The agent is tested with XO Eval before it goes live."),
-        ("Follow it every day", "Your people decide and sign in XO Watch. We can run the rest for a fixed monthly fee.")]),
-    dict(t="faq", h="Questions about these agents", items=[
-        ("Are these finished products?", "No. They are starting points. The way of working is set, but each agent is built on your systems, rules and data."),
-        ("Do we have to change our systems?", "Usually not. The agent works with the systems you have. If one of them stands in the way, we say so on the first call."),
-        ("Where do the example hours come from?", "From the numbers in the calculator, multiplied out. They are examples, not results from a customer. Put in your own to see what changes."),
-        ("Our job is not on the list. Can you still help?", "Yes, if the job has clear rules, enough volume and data the agent can reach. The AI Readiness Assessment finds the best place to start."),
-    ]),
-])
