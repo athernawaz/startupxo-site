@@ -1,6 +1,7 @@
 ---
 title: Gefion: Denmark switches on its AI supercomputer
 date: 2024-10-25
+written: 2026-12-12
 pillar: AI
 summary: King Frederik X and NVIDIA's Jensen Huang have inaugurated Gefion, Denmark's first AI supercomputer. It gives Danish researchers and companies sovereign access to serious AI computing power.
 keywords: Gefion, AI supercomputer Denmark, Danish Centre for AI Innovation, Novo Nordisk Foundation, EIFO, sovereign AI

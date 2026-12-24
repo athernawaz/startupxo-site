@@ -2,7 +2,7 @@
 """Startupxo site . Usage: build2.py SITE_DIR PREVIEW_HTML"""
 import os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import PAGES, SERVICES, TESTI, NAME, BOOKING_URL, SCORECARD, REPORT, XO_EVAL, XO_PROOF, XO_ROLE, XO_PRODUCTS, XO_PHOTOS, XO_WORK, XO_CONTROL, XO_ASK, FINANCE
+from content import PAGES, SERVICES, TESTI, NAME, LINE, BOOKING_URL, SCORECARD, REPORT, XO_EVAL, XO_PROOF, XO_ROLE, XO_PRODUCTS, XO_PHOTOS, XO_WORK, XO_CONTROL, XO_ASK, FINANCE
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 DRAFTS = "--drafts" in sys.argv  # include draft posts (for review builds only, never for the live site)
@@ -63,7 +63,7 @@ t.querySelectorAll('.has-sub').forEach(function(l){function o(){l.classList.remo
 def nav(link, cur):
     def here(k): return ' aria-current="page"' if cur == k else ""
     svc_sub = "".join(f'<li><a href="{link(k)}"{here(k)}>{E(v)}</a></li>' for k, v in SERVICES[:3]) + f'<li><a href="{link("services")}"{here("services")}>All services</a></li>'
-    prod_sub = "".join((f'<li class="subh">{"Agents that do the work" if k in XO_WORK else "Keep agents under control"}</li>' if k in ("xo-role", XO_WORK[0]) else "") + f'<li><a class="xoitem" href="{link(k)}"{here(k)}>{xo_logo(k)}{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS) + f'<li><a href="{link("products")}"{here("products")}>All products</a></li>'
+    prod_sub = "".join((f'<li class="subh">{"Agents that do the work" if k in XO_WORK else "Tools for the owner"}</li>' if k in ("xo-role", XO_WORK[0]) else "") + f'<li><a class="xoitem" href="{link(k)}"{here(k)}>{xo_logo(k)}{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS) + f'<li><a href="{link("products")}"{here("products")}>All products</a></li>'
     def ac(k): return here(k) or (' aria-current="true"' if (k == "services" and cur in SVC_KEYS) or (k == "products" and cur in [x[0] for x in XO_PRODUCTS]) else "")
     return f'''<header class="top"><div class="wrap">
 <a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a>
@@ -83,7 +83,7 @@ def footer(link):
     return f'''<section class="fcta"><div class="wrap"><div class="say"><span class="eyebrow">Your next chapter</span><h2>Good change starts with a conversation.</h2><p>Tell us where you are. Let's work out what comes next.</p></div><div class="go"><a class="btn" {book_attrs(link, "footer")}>Book a free intro call</a><p>30 minutes. No slides. No obligation.</p></div></div></section>
 <footer><div class="wrap">
 <div class="cols">
-<div><a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a><p style="margin-top:14px;max-width:32ch">People-first thinking. Technology that moves you forward.<br>Copenhagen, Denmark<br>CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
+<div><a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a><p style="margin-top:14px;max-width:32ch">{LINE}.<br>Copenhagen, Denmark<br>CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
 <div><h2>Products</h2><ul>{"".join(f'<li><a href="{link(k)}">{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS)}<li><a href="{link("products")}">All products</a></li></ul></div>
 <div><h2>Explore</h2><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li><li><a href="{link("sample-report")}">Sample report</a></li>{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
 <div><h2>Company</h2><ul><li><a href="{link("about-us")}">About us</a></li><li><a href="{link("industries")}">Industries</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
@@ -271,6 +271,18 @@ def render(s, link, idx):
         for n, eb, h, d, bl, k, (fact, by, url) in s["items"]:
             out += f'<div class="svcblock"><div class="txt"><span class="eyebrow">{E(eb)}</span><h3>{E(h)}</h3><p>{E(d)}</p>{ticks(bl)}<p class="fact">{E(fact)} <a href="{url}" target="_blank" rel="noopener">{E(by)}</a></p><div class="actions"><a class="btn" href="{link(k)}">Explore this service</a></div></div>{visual("shape", s.get("scenes", {}).get(n))}</div>'
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])} {src}</p></div><div>{out}</div></div></section>'
+    if t == "routines":   # routine work: what the agent does, and what its owner decides
+        by, url = s["src"]
+        rows = "".join(f'<div class="card"><h3>{E(h)}</h3><dl class="who"><dt>The agent</dt><dd>{E(a)}</dd><dt class="own">The owner</dt><dd>{E(o)}</dd></dl><a class="more" href="{link(k)}" aria-label="See how it works: {E(h)}">See how it works</a></div>' for h, a, o, k in s["items"])
+        return (f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])} <a href="{url}" target="_blank" rel="noopener">{E(by)}</a></p></div>'
+                f'<div class="cards two">{rows}</div><div class="actions after"><a class="btn ghost" href="{link(s["more"][1])}">{E(s["more"][0])}</a></div></div></section>')
+    if t == "meaning":   # what the name and the logo mean
+        return f'<section{alt}><div class="wrap split"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2>{"".join(f"<p>{E(p)}</p>" for p in s["p"])}</div><figure class="bigmark">{MARK}</figure></div></section>'
+    if t == "ownagent":   # the agent that prepares the weekly article: our own rule, applied to us
+        return (f'<section{alt}><div class="wrap split top-aligned"><div class="txt"><span class="eyebrow">An agent we run ourselves</span><h2>An agent prepares our weekly article. A person publishes it.</h2>'
+                f'<p>We do not build an agent without an owner, and that goes for our own. From 29 December 2026, no article goes live before a person at {NAME} has read and approved it.</p></div>'
+                f'<dl class="who sheet"><dt>On its own</dt><dd>Finds the week\'s news, opens every source and writes a draft with links.</dd><dt>Asks first</dt><dd>Publishing. The draft waits until a person says yes.</dd>'
+                f'<dt>Not its job</dt><dd>Changing the rules it works by.</dd><dt class="own">The owner</dt><dd>Our editor, who approves, changes or stops each article.</dd></dl></div></section>')
     if t == "statement":
         return f'<section class="statement{tone}"><div class="wrap"><p class="big">{E(s["text"])}</p><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div></section>'
     if t == "highlight":
@@ -397,11 +409,12 @@ def render(s, link, idx):
             return f'<p class="stat try">{new}<a {demo_attrs("card", k)}>{E(words)}</a></p>'
         card = lambda k, n, q, d, st, H: f'<div class="card">{xo_logo(k)}<span class="meta">{E(q)}</span><{H} class="pname">{E(n)}</{H}><p>{E(d)}</p>{stat(k, st)}<a class="more" href="{link(k)}">See {E(n)}</a></div>'
         if head:   # home page: all six, short
-            return f'<section{alt}><div class="wrap">{head}<div class="cards xogrid">{"".join(card(*x, "h3") for x in XO_PRODUCTS)}</div></div></section>'
+            part = lambda h, work: f'<h3 class="xosub">{h}</h3><div class="cards two">{"".join(card(*x, "h4") for x in XO_PRODUCTS if (x[0] in XO_WORK) == work)}</div>'
+            return f'<section{alt}><div class="wrap">{head}{part("Agents that do the work", True)}{part("Tools for the owner", False)}</div></section>'
         photo = lambda k: f'<img class="cphoto" src="/{k}-people.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">'
         def group(h, p, items, cols): return f'<div class="xogroup"><div class="sec-intro"><h2>{E(h)}</h2><p>{E(p)}</p></div><div class="cards {cols}">{"".join(card(*x, "h3").replace('<div class="card">', '<div class="card">' + photo(x[0]), 1) for x in items)}</div></div>'
         return (f'<section{alt}><div class="wrap">' + group("Agents that do the work", "They prepare, and a person decides what goes out.", [x for x in XO_PRODUCTS if x[0] in XO_WORK], "two")
-                + group("Keep agents under control", "Set the limits, test, watch and prove it. In that order, or one at a time.", [x for x in XO_PRODUCTS if x[0] not in XO_WORK], "two") + "</div></section>")
+                + group("Tools for the owner", "Set the limits, test, watch and prove it. In that order, or one at a time.", [x for x in XO_PRODUCTS if x[0] not in XO_WORK], "two") + "</div></section>")
     if t == "report":
         return render_report(link)
     if t == "ecosystem":
@@ -525,7 +538,7 @@ def body(k, link):
     return nav(link, k) + "<main>" + "".join(render(s, link, i) for i, s in enumerate(pg["sections"])) + "</main>" + footer(link)
 
 BING_META = '<meta name="msvalidate.01" content="A771E12865827E8E9B5959E6BC014BC7">'  # Bing Webmaster Tools ownership, keep
-DESC = f"{NAME} helps Danish and Nordic companies put AI agents to work, get their data AI-ready and move to secure, sovereign cloud."
+DESC = f"{NAME}: {LINE}. We build and run AI agents for routine work in Danish and Nordic companies, on data you can trust and in cloud you control."
 def rel_link(frm):
     depth = len([x for x in path_of(frm).split("/") if x])
     pre = "../" * depth

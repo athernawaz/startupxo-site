@@ -1,6 +1,7 @@
 ---
 title: TechBBQ 2026: who is in charge when AI agents act?
 date: 2026-08-28
+written: 2026-12-12
 pillar: Nordic startup pulse
 summary: More than 10,000 people were expected at Bella Center for this year's TechBBQ. The theme, "Emerging from Agency", asked the question every company using AI agents now faces: how much should people stay in control?
 keywords: TechBBQ 2026, agentic AI, Nordic startups, Bella Center Copenhagen, AI agents, defence tech

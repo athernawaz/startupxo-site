@@ -1,6 +1,7 @@
 ---
 title: Denmark names the world's first tech ambassador
 date: 2017-05-30
+written: 2026-12-12
 pillar: Perspective
 summary: Denmark will send an ambassador to Silicon Valley, not to a country but to the tech industry. It is a bold statement about how much power the large technology companies now have.
 keywords: tech ambassador, Casper Klynge, tech diplomacy, Denmark Silicon Valley, big tech

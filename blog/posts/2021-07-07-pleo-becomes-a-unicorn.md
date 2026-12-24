@@ -1,6 +1,7 @@
 ---
 title: Pleo becomes Denmark's newest unicorn
 date: 2021-07-07
+written: 2026-12-12
 pillar: Nordic startup pulse
 summary: Copenhagen-based Pleo has raised USD 150 million at a USD 1.7 billion valuation. Its story shows how a focused product for small businesses can grow into a European leader.
 keywords: Pleo, Danish unicorn, fintech Copenhagen, Series C, expense management, SMB software
