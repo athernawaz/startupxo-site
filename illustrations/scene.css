@@ -1,7 +1,9 @@
 /* Motion illustrations. build2.py inlines this only on pages that show one. No hex colours here: tokens come from style.css.
-   --accent-human (signal cyan) always marks the one thing a person decides: the stamp, ruler, pin, circle or dot. */
-.scene{aspect-ratio:4/3;--paper:var(--color-primary);--ink-primary:var(--color-on-primary);--accent-sovereign:var(--color-on-primary-body);--accent-human:var(--color-tertiary-ai);--stroke-subtle:rgba(255,255,255,.34);background:var(--paper)}
-.scene.obsidian{--paper:var(--color-text-primary);--accent-sovereign:color-mix(in srgb,var(--color-primary) 68%,var(--color-on-primary));--stroke-subtle:rgba(255,255,255,.28)}
+   Solid cut-paper shapes in tones of one blue. --accent-human (signal cyan) always marks the one thing a person decides. */
+.scene{aspect-ratio:4/3;--paper:var(--color-primary);--white:var(--color-on-primary);--accent-human:var(--color-tertiary-ai);
+--wall:color-mix(in srgb,var(--color-primary) 84%,var(--color-obsidian));--deep:color-mix(in srgb,var(--color-primary) 52%,var(--color-obsidian));--night:color-mix(in srgb,var(--color-primary) 16%,var(--color-obsidian));
+--mid:color-mix(in srgb,var(--color-primary) 58%,var(--white));--light:color-mix(in srgb,var(--color-primary) 26%,var(--white));--skin:color-mix(in srgb,var(--color-primary) 17%,var(--white));--skin2:color-mix(in srgb,var(--color-primary) 46%,var(--white));background:var(--paper)}
+.scene.obsidian{--paper:var(--color-obsidian);--wall:color-mix(in srgb,var(--color-primary) 13%,var(--color-obsidian));--deep:color-mix(in srgb,var(--color-primary) 34%,var(--color-obsidian));--night:var(--color-primary)}
 section.head .wrap.with-scene,.band .wrap.with-scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:clamp(32px,5vw,72px);align-items:center}
 .with-scene > div:first-child{display:grid;gap:24px;min-width:0}
 .head .with-scene h1{font-size:clamp(2.6rem,4.9vw,4.4rem)}
@@ -10,18 +12,12 @@ section.head .wrap.with-scene,.band .wrap.with-scene{display:grid;grid-template-
 .sxo-icon svg{width:100%;height:100%;display:block;overflow:hidden;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .sxo-icon svg *{transform-box:view-box}
 .sxo-icon .draw{stroke-dasharray:1;stroke-dashoffset:0}
-/* i ink line + paper fill, ink line only, o outline layer, p paper layer, t tinted fill */
-.sxo-scene :is(.i,.ink,.o,.hair){vector-effect:non-scaling-stroke;stroke:var(--ink-primary);stroke-width:1.9px}
-.sxo-scene .o{stroke-width:3.8px}
-.sxo-scene .hair{stroke:var(--stroke-subtle)}
-.sxo-scene :is(.i,.p){fill:var(--paper)}
-.sxo-scene .t0{fill:var(--stroke-subtle)}
-.sxo-scene .teal{stroke:var(--accent-sovereign);stroke-width:7}
-.sxo-scene .teal-f{fill:var(--accent-sovereign)}
-.sxo-scene .teal-s{fill:var(--accent-sovereign);stroke:var(--accent-sovereign);stroke-width:1.9px;vector-effect:non-scaling-stroke}
-.sxo-scene .amber-f{fill:var(--accent-human)}
-.sxo-scene .amber-l{stroke:var(--accent-human);stroke-width:5}
-.sxo-scene .amber-ring{stroke:var(--accent-human);stroke-width:7}
-.sxo-scene :is(.tick,.tickmark){stroke:var(--paper);stroke-width:4}
-.sxo-scene .tickmark{stroke-width:1.6}
-.sxo-scene .t{fill:color-mix(in srgb,var(--ink-primary) 26%,var(--paper))}
+/* fills: w white, l light, m mid, d deep, n night, x wall, s and s2 skin, p panel, a the person's decision */
+.sxo-scene .c-w{fill:var(--white)}.sxo-scene .c-l{fill:var(--light)}.sxo-scene .c-m{fill:var(--mid)}.sxo-scene .c-d{fill:var(--deep)}.sxo-scene .c-n{fill:var(--night)}.sxo-scene .c-x{fill:var(--wall)}
+.sxo-scene .c-s{fill:var(--skin)}.sxo-scene .c-s2{fill:var(--skin2)}.sxo-scene .c-p{fill:var(--paper)}.sxo-scene .c-a{fill:var(--accent-human)}
+/* o is the thin gap between two shapes; l- classes are lines */
+.sxo-scene .o{stroke:var(--paper);stroke-width:3.4}
+.sxo-scene :is(.l-p,.l-l,.l-m,.l-d,.l-n,.l-w,.l-a){stroke-width:2}
+.sxo-scene .l-p{stroke:var(--paper)}.sxo-scene .l-l{stroke:var(--light)}.sxo-scene .l-m{stroke:var(--mid)}.sxo-scene .l-d{stroke:var(--deep)}.sxo-scene .l-n{stroke:var(--color-obsidian)}.sxo-scene .l-w{stroke:var(--white)}.sxo-scene .l-a{stroke:var(--accent-human)}
+.sxo-scene .b3{stroke-width:3.4}.sxo-scene .b5{stroke-width:5}.sxo-scene .b8{stroke-width:8}
+.sxo-scene .scr{fill:var(--color-obsidian)}
