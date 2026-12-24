@@ -9,7 +9,7 @@ if(get()==='yes')load();
 document.addEventListener('DOMContentLoaded',function(){if(!get())open();});
 return {set:set,open:open};})();</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Example · XO Control · Startupxo</title><meta name="robots" content="noindex"><meta name="description" content="Click through an example of XO Control: decide what waits, change a limit and follow an order.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><meta name="theme-color" content="#FFFFFF"><link rel="stylesheet" href="style.css?v=1031e89e"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><meta name="theme-color" content="#FFFFFF"><link rel="stylesheet" href="style.css?v=fb1b0ebe"></head>
 <body><a class="skip-link" href="#main">Skip to content</a>
 <header class="xtop"><div><a class="brand" href="/xo-control/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64"/><path d="M10 10 54 54M10 54 32 32"/><circle cx="45.7" cy="18.3" r="8.25"/></svg><span>XO Control<small>About this product</small></span></a><a class="btn sm" href="https://calendly.com/athe/startupxo-intro-call-30-min" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','book_call_click',{location:'xo_control_example'})">Book a call</a></div></header>
 <div class="exnote"><div><p><b>Example, case company.</b> A valve manufacturer. All names and numbers are made up, and nothing is saved or sent.</p><div class="me"><span class="avatar" id="meInitials">HL</span><span>Signed in: <b id="meName">Henrik Lind, Operations director</b></span></div></div></div>
@@ -34,27 +34,27 @@ return {set:set,open:open};})();</script><meta name="viewport" content="width=de
 </div>
 
 <section id="tab-agents">
-<div class="panel" style="margin-bottom:16px"><div class="panel-head"><h3>Who did the work in the last 30 days?</h3><div class="legend"><span><i class="i-ok"></i>Agent, on its own</span><span><i class="i-ask"></i>A person was asked</span><span><i class="i-flag"></i>Stopped</span></div></div><div class="chart" id="workChart"></div></div>
+<div class="panel" style="margin-bottom:16px"><div class="panel-head"><h2>Who did the work in the last 30 days?</h2><div class="legend"><span><i class="i-ok"></i>Agent, on its own</span><span><i class="i-ask"></i>A person was asked</span><span><i class="i-flag"></i>Stopped</span></div></div><div class="chart" id="workChart"></div></div>
 <div class="agents-grid" id="agentsGrid"></div>
-<div class="panel" id="agentInspector"><div class="panel-head"><div><h3 id="inspTitle"></h3><div style="font-size:13px;color:var(--color-text-body);margin-top:2px" id="inspSub"></div></div>
+<div class="panel" id="agentInspector"><div class="panel-head"><div><h2 id="inspTitle"></h2><div style="font-size:13px;color:var(--color-text-body);margin-top:2px" id="inspSub"></div></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn subtle sm" id="btnRunEval" onclick="reRunEval()">Test it again</button><button type="button" class="btn flag sm" id="btnPauseAgent" onclick="togglePauseAgent()">Pause agent</button></div></div>
-<div class="panel-body inspector-grid"><div><h4 style="font-size:15px;margin-bottom:6px">What may it do?</h4>
+<div class="panel-body inspector-grid"><div><h3 style="font-size:15px;margin-bottom:6px">What may it do?</h3>
 <p class="dual-note" style="margin:0 0 12px">A change counts at once, and the log shows who made it. Items that already wait are checked again. A looser limit never lets the agent finish a waiting item by itself.</p><div id="inspRules"></div></div>
 <div style="display:grid;gap:12px;align-content:start">
 <div class="doc"><span class="where">Last test with XO Eval</span><div style="font:600 22px/1.2 var(--display)" id="inspEvalScore"></div><p id="inspEvalNote"></p><span class="where" id="inspEvalDate"></span></div>
 <div class="doc"><span class="where">Last 30 days</span><div style="display:grid;gap:4px" id="inspValue"></div></div></div></div></div>
 </section>
 
-<section id="tab-approvals" hidden><div class="panel"><div class="panel-head"><h3>Waiting for a person</h3><span style="font-size:13px;color:var(--color-text-body)">Each decision goes in the log with your name and the time</span></div>
+<section id="tab-approvals" hidden><div class="panel"><div class="panel-head"><h2>Waiting for a person</h2><span style="font-size:13px;color:var(--color-text-body)">Each decision goes in the log with your name and the time</span></div>
 <table class="data-table stack"><thead><tr><th>Item and agent</th><th>What it is about</th><th>Why it stopped</th><th>Owner</th><th>Decision</th></tr></thead><tbody id="approvalsTbody"></tbody></table></div></section>
 
 <section id="tab-audit" hidden><div class="filter-bar"><div style="font-size:14px;color:var(--color-text-body)">Every step, who did it and when.</div>
 <label style="font-size:13.5px">Show <select id="auditAgentFilter"><option value="all">all agents</option><option>Invoice agent</option><option>Order agent</option><option>XO Ask</option><option>Security answers agent</option></select></label></div>
 <div class="panel"><table class="data-table stack"><thead><tr><th>Time</th><th>Agent</th><th>What happened</th><th>Result</th><th>Who</th><th></th></tr></thead><tbody id="auditTbody"></tbody></table></div></section>
 
-<section id="tab-report" hidden><div class="panel"><div class="panel-head"><div><h3>Monthly report, November 2026</h3><div style="font-size:13px;color:var(--color-text-body);margin-top:2px">One page for the management team</div></div><button type="button" class="btn subtle sm" onclick="window.print()">Print</button></div>
-<div class="panel-body report-grid"><div><h4 style="font-size:16px;margin-bottom:4px">Hours saved</h4><div class="chart" id="hoursChart" style="padding:12px 0"></div></div>
-<div><h4 style="font-size:16px;margin-bottom:12px">In control?</h4><ul class="check-list">
+<section id="tab-report" hidden><div class="panel"><div class="panel-head"><div><h2>Monthly report, November 2026</h2><div style="font-size:13px;color:var(--color-text-body);margin-top:2px">One page for the management team</div></div><button type="button" class="btn subtle sm" onclick="window.print()">Print</button></div>
+<div class="panel-body report-grid"><div><h3 style="font-size:16px;margin-bottom:4px">Hours saved</h3><div class="chart" id="hoursChart" style="padding:12px 0"></div></div>
+<div><h3 style="font-size:16px;margin-bottom:12px">In control?</h3><ul class="check-list">
 <li><span>Role sheets signed for all four agents</span><span class="badge ok">Yes</span></li>
 <li><span>Steps taken outside the role sheet</span><span class="badge ok">0</span></li>
 <li><span>Tasks changed by a person</span><span class="badge ok">11 of 1,842</span></li>
@@ -88,5 +88,5 @@ return {set:set,open:open};})();</script><meta name="viewport" content="width=de
 <div class="next"><p><strong>Would this work in your company?</strong> Tell us about one task, and we will say honestly whether an agent fits.</p><div><a class="btn" href="https://calendly.com/athe/startupxo-intro-call-30-min" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','book_call_click',{location:'xo_control_example_end'})">Book a free intro call</a><a class="btn subtle" href="/xo-control/">About XO Control</a></div></div>
 </main>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"><span id="toastText"></span><button type="button">Close</button></div>
-<script src="common.js?v=1031e89e"></script><script src="motion.js?v=1031e89e"></script><script src="app.js?v=1031e89e"></script>
+<script src="common.js?v=fb1b0ebe"></script><script src="motion.js?v=fb1b0ebe"></script><script src="app.js?v=fb1b0ebe"></script>
 </body></html>

@@ -230,7 +230,7 @@ button, input, select, textarea { font-family: inherit; }
   gap: 12px;
   flex-wrap: wrap;
 }
-.panel-head h3 { font-size: 16px; }
+.panel-head :is(h2, h3) { font-size: 16px; }
 .panel-body { padding: 18px; }
 
 /* Segmented XO Role limit switch */
@@ -1084,7 +1084,7 @@ html.mo-reduced .mo-tick { clip-path: none; }
 .legend{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:13px;color:var(--color-text-body)}
 .legend i{display:inline-block;width:11px;height:11px;margin-right:7px;vertical-align:-1px}
 .doc{border:1px solid var(--color-border);background:var(--color-surface);padding:18px;display:grid;gap:12px;font-size:13.5px}
-.doc h4{font-size:16px;font-weight:600}.doc .where{font-size:12.5px;color:var(--color-text-body)}
+.doc h3{font-size:16px;font-weight:600}.doc .where{font-size:12.5px;color:var(--color-text-body)}
 .doc p{margin:0;color:var(--color-text-body)}
 .doc mark{background:var(--color-primary-soft);border-left:3px solid var(--color-primary);color:var(--color-text-primary);padding:8px 10px;display:block}
 .doc-empty{color:var(--color-text-body);font-size:13.5px;margin:0}
