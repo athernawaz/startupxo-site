@@ -5,9 +5,13 @@ description: Startupxo's brand - logo, colours, fonts, voice, photos and motion.
 
 # Startupxo brand
 
-Startupxo helps Danish and Nordic companies put AI agents to work, on data they can trust and in cloud they control. It is based in Copenhagen.
+Startupxo builds and runs AI agents for routine work, such as matching invoices and preparing the month-end close, in Danish and Nordic companies. Trusted data and controlled cloud are what makes it safe. It is a service company in Copenhagen. The buyer is the COO or CFO who owns the routine work.
 
-**The one idea:** agents do the work, a named person decides. The logo says it (the cyan O is the person in charge), the headline says it, and every design should show it.
+**The one idea:** every agent has a named owner. The logo says it: X is any work, O is its owner. Every design should show it.
+
+- Next to the name, wherever a stranger meets it first: "AI agents with a named owner"
+- The public rule: "No owner, no agent"
+- Headline: "AI agents that do real work. Your people stay in control."
 
 **The feel:** a precise, calm, high-contrast editorial page. Nordic and human, never science fiction.
 
@@ -15,7 +19,7 @@ This file is enough for most work. In the `startupxo-site` repository, read the 
 
 ## Logo
 
-A cobalt square with a white X whose upper right arm is a cyan O, then the name in lower case with "xo" in bold. Use the files in `assets/`. If you do not have them, use this exact mark and never draw your own version:
+A cobalt square with a white X whose upper right arm is a cyan O (the owner), then the name in lower case with "xo" in bold. Use the files in `assets/`. If you do not have them, use this exact mark and never draw your own version:
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1B42E0"/><path d="M10 10 54 54M10 54 32 32" stroke="#fff" stroke-width="9" fill="none"/><circle cx="45.7" cy="18.3" r="8.25" stroke="#00D2FF" stroke-width="6.5" fill="none"/></svg>
@@ -34,7 +38,7 @@ The name next to it: Schibsted Grotesk, "startup" at weight 400 and "xo" at weig
 
 Body text `#475467`, borders `#E4E7EC`. On obsidian: text `#F8FAFC`, body `#94A3B8`, cards `#161B26`, borders `#262E3F`.
 
-Cyan marks what a person decides. Never set cyan text on a light background, or small cobalt text on obsidian. Text and buttons need 4.5:1 contrast.
+Cyan marks the owner and what a person decides. Never set cyan text on a light background, or small cobalt text on obsidian. Text and buttons need 4.5:1 contrast.
 
 ## Type
 
@@ -46,9 +50,9 @@ Square corners, 1px borders, no shadows. Left aligned, with a lot of air. Light 
 
 ## Voice
 
-Plain, direct and calm. Short sentences, "we" for the company and "you" for the reader. Say what happens, who decides and what the reader gets. Facts have a source.
+Plain, calm and careful. Short sentences, "we" for the company and "you" for the reader. Say what the agent does, what its owner decides and what the reader gets. Facts have a source.
 
-- Yes: "AI agents that do real work. Your people stay in control."
+- Yes: "Matches each invoice to the order and the delivery. Finance approves the payment."
 - No: "Unlock seamless transformation with next-generation AI."
 
 No hype words, exclamation marks or emoji.
@@ -57,7 +61,8 @@ No hype words, exclamation marks or emoji.
 
 - Purple-to-cyan gradients, neon, robots, glowing brains, sparkles, rounded cards with soft shadows.
 - Prices, invented figures, or customers and results without a source. Label an example company "Example, case company".
-- A founder story, a founder's name or photo, or academic titles.
+- "XO Platform": another company uses that name.
+- A founder story, a founder's name or photo, or academic titles. The person at Startupxo who answers for an agent is named in the proposal, not in public.
 - Stock photo people presented as customers or staff.
 
 ## With other design skills
@@ -76,7 +81,8 @@ Startupxo's rules win over any other skill. Use the other one for its method onl
 ## Before you hand over
 
 1. Is the logo the real file, unchanged, with clear space around it?
-2. Is cyan a detail, and does it mark a person's decision?
+2. Is cyan a detail, and does it mark the owner or a person's decision?
 3. Is all text readable, at 4.5:1 or more, with nothing cut off?
-4. Is every fact sourced, and is there no price or invented customer?
-5. Would it still look like Startupxo with the logo covered?
+4. Is it clear who owns the agent?
+5. Is every fact sourced, and is there no price or invented customer?
+6. Would it still look like Startupxo with the logo covered?

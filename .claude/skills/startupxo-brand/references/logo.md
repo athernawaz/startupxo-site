@@ -1,6 +1,6 @@
 # Logo
 
-The X is the work and the cyan O on its upper right arm is the person in charge.
+X is any work. O is its owner. The X is the work an agent takes over, and the cyan ring on its upper right arm is the person who owns it.
 
 | File in `assets/` | Use |
 |---|---|

@@ -9,7 +9,7 @@
 
 ## Illustrations
 - Flat shapes in cobalt, white and obsidian, with natural human proportions.
-- A person is always there and always does the deciding step. Cyan marks only that step.
+- A person is always there and always does the deciding step: this is the agent's owner. Cyan marks only that step.
 - No purple, no glow, no sparkles, no oversized cartoon limbs.
 
 ## Icons
