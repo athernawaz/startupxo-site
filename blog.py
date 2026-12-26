@@ -142,7 +142,8 @@ def register(PAGES):
     return keys
 
 
-def render_list(posts, link, limit=None, heading=None):
+def render_list(posts, link, limit=None, heading=None, short=False):
+    """short: photo, date and title only (front page)."""
     ps = posts[:limit] if limit else posts
     if not ps:
         return '<p class="muted">The first posts are on their way.</p>'
@@ -150,7 +151,7 @@ def render_list(posts, link, limit=None, heading=None):
         f'<a class="card post-card" href="{link("blog/" + p["slug"])}">'
         + (f'<img class="post-thumb" src="{E(p["image"])}" alt="{E(p.get("image_alt", ""))}" data-credit="{E(p.get("image_credit", ""))}" loading="lazy">' if p.get("image") else "")
         + f'<span class="n">{E(p.get("pillar", ""))} · {label_date(p)}</span>'
-        f'<h3>{E(p["title"])}</h3><p>{E(p.get("summary", ""))}</p><span class="more">Read post</span></a>' for p in ps)
+        f'<h3>{E(p["title"])}</h3>' + ("" if short else f'<p>{E(p.get("summary", ""))}</p><span class="more">Read post</span>') + "</a>" for p in ps)
     return f'<div class="cards">{cards}</div>'
 
 
