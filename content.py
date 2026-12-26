@@ -1,5 +1,5 @@
 # Startupxo site content: one file per page.
-# Section types: hero, head, split, phases, svcblocks, statement, industries_teaser, highlight,
+# Section types: hero, head, split, phases, steps, line, also, statement, industries_teaser, highlight,
 # partners, cards, stat, logos, glance, missionvision, pillars, testimonials, contact,
 # products, bullets_split, journey, routines, meaning, ownagent
 
@@ -24,12 +24,22 @@ SERVICES = [
 
 TESTI = {}
 
-# Sources behind the figures on the home page (checked 22 Dec 2026)
-SRC_AI_VALUE = "https://www.gartner.com/en/newsroom/press-releases/2026-10-19-gartner-survey-finds-only-13-percent-of-cios-say-their-enterprise-has-realized-significant-or-transformational-value-from-ai"
+# Sources behind the figures on the data and cloud pages (checked 22 Dec 2026)
 SRC_CLOUD = "https://www.gartner.com/en/newsroom/press-releases/2025-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2026"
 SRC_AIACT = "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
 SRC_DK_2026 = "https://www.dst.dk/da/Statistik/emner/uddannelse-og-viden/informationssamfundet/it-anvendelse-i-virksomheder"
 SRC_DK_2023 = "https://www.dst.dk/da/Statistik/udgivelser/NytHtml?cid=55352"
+
+# Figures shown under the first text on a service page: (text, [(link text, url)])
+FACTS = {
+    "data-and-ai": [
+        ("The EU AI Act's transparency rules have applied since August 2026. Rules for high-risk uses follow from December 2027.", [("European Commission", SRC_AIACT)]),
+        ("59% of Danish companies with 10 or more employees now use AI, up from 15% in 2023.", [("Statistics Denmark 2026", SRC_DK_2026), ("2023", SRC_DK_2023)]),
+    ],
+    "cloud-computing": [
+        ("By 2030, more than 75% of European and Middle Eastern enterprises will move virtual workloads to reduce geopolitical risk, up from less than 5% in 2025.", [("Gartner forecast, October 2025", SRC_CLOUD)]),
+    ],
+}
 
 PAGES = {}
 
@@ -42,42 +52,44 @@ MANAGED_BAND = {
     "_": dict(h="Want us to run it after launch?", p="Everything we build can be handed to our managed service team for a fixed monthly fee."),
 }
 
+# The front page stays short (Ather, 2026-12-26): one line per point, about 450 words. Detail belongs on the page behind it.
 PAGES["home"] = dict(title=f"{NAME} · {LINE}, for Nordic companies",
     desc="We build and run AI agents for invoices, month-end close and other routine work in Danish and Nordic companies. Every agent has a named owner.",
     sections=[
     dict(t="hero", eyebrow=LINE, place="Copenhagen · Nordics", h="AI agents that do real work.", accent="Your people stay in control.",
-         kicker="For Danish and Nordic companies",
-         p="We build and run AI agents that take over routine work, such as matching invoices and preparing the month-end close. Someone in your company owns what each agent decides.",
-         buttons=[("Book a free intro call", "book", True), ("Take the free AI Readiness Scorecard", "scorecard", False)],
-         pov=("No owner,", "no agent."),
-         strip=[("Invoices and month-end", "finance-reporting"), ("Order handling", "xo-control"), ("Questions and answers", "xo-ask")]),
-    dict(t="routines", eyebrow="Routine work", h="Start with the work that keeps coming back",
-         p="Only 13% of CIOs say AI has given their company significant value so far. We start with work you can count, so you can see whether it helps.",
-         src=("Gartner, October 2026", SRC_AI_VALUE),
-         items=[
-            ("Supplier invoices", "Matches each invoice to the order and the delivery, and prepares it for payment.", "Finance decides on every invoice that does not match, and approves the payment.", "finance-reporting"),
-            ("Month-end close", "Prepares the close, shows what is missing and drafts the report.", "Finance checks the draft, changes it where needed and signs.", "finance-reporting"),
-            ("Order handling", "Follows each order, spots delays and suggests what to do next.", "Operations chooses what happens and what the customer is told.", "xo-control"),
-            ("Questions about your rules", "Finds the answer in your own documents and shows the source next to it.", "Your team decides how to use it. Without a source, the agent says so.", "xo-ask"),
-         ], more=("See how we build AI agents", "digital-transformation")),
-    dict(t="split", eyebrow="Our rule", h="No owner, no agent",
-         p=[f"{OWNERS} You get that person's name in the proposal.",
-            "If nobody in your company can own the agent, we do not build it. The agent that prepares our own weekly article follows the same rule."],
-         button=("See an agent we run ourselves", "blog"), scene="reviewer", flip=True),
-    dict(t="svcblocks", eyebrow="What makes it safe", h="Data you can trust, in cloud you control",
-         p="59% of Danish companies with 10 or more employees now use AI, up from 15% in 2023. An agent is only as reliable as the data it reads and the cloud it runs in.",
-         src=("Source: Statistics Denmark", [("2026", SRC_DK_2026), ("2023", SRC_DK_2023)]),
-         scenes={"03": "keeper obsidian"}, items=[
-        ("02", "AI-ready data & governance", "Get your data and rules ready for AI and the EU AI Act",
-         "AI is only as good as the data behind it. We connect and clean your data, set up governance and help you document AI use the way regulators expect.",
-         ["Data foundations on Microsoft Fabric, Databricks and Snowflake", "AI inventory, risk classification and EU AI Act readiness", "Data quality, access control and GDPR by design"], "data-and-ai",
-         ("The EU AI Act's transparency rules have applied since August 2026. Rules for high-risk uses follow from December 2027.", "European Commission", SRC_AIACT)),
-        ("03", "Sovereign cloud & security", "Secure, European cloud that grows with you",
-         "We design and run cloud platforms with clear data residency, strong security and predictable cost, ready for AI workloads.",
-         ["Cloud strategy with EU data residency and exit plans", "Migration and modernisation on Azure, AWS and Google Cloud", "NIS2 readiness, resilience and control of cloud spend"], "cloud-computing",
-         ("By 2030, more than 75% of European and Middle Eastern enterprises will move virtual workloads to reduce geopolitical risk, up from less than 5% in 2025.", "Gartner forecast, October 2025", SRC_CLOUD)),
+         p="We build and run AI agents that take over routine work, such as matching invoices and preparing the month-end close.",
+         buttons=[("Book a free intro call", "book", True), ("Take the free AI Readiness Scorecard", "scorecard", False)]),
+    # (task, what the agent does, what its owner decides, page)
+    dict(t="routines", eyebrow="Routine work", h="Start with the work that keeps coming back", items=[
+        ("Supplier invoices", "Matches each invoice to the order and the delivery.", "Finance decides on mismatches and approves the payment.", "finance-reporting"),
+        ("Month-end close", "Prepares the close and drafts the report.", "Finance checks the draft and signs.", "finance-reporting"),
+        ("Order handling", "Follows each order and spots delays.", "Operations chooses what happens next.", "xo-control"),
+        ("Questions about your rules", "Answers from your own documents and shows the source.", "Your team decides how to use the answer.", "xo-ask"),
     ]),
-    dict(t="offers", dark="glow", eyebrow="Three ways to start", h="Start small, prove value, then let us run it",
+    dict(t="split", eyebrow="Our rule", h="No owner, no agent", p=[OWNERS], textlink=("See an agent we run ourselves", "blog"), scene="reviewer", flip=True),
+    dict(t="reportteaser", eyebrow="Sample report", h="See what you get before you book",
+         p="A complete example of our AI Readiness Assessment, from ranked use cases to a 90-day plan.",
+         button=("Read the sample report", "sample-report")),
+    dict(t="steps", dark="glow", eyebrow="Three ways to start", h="Start small, prove value, then let us run it", items=[
+        ("AI Readiness Assessment", "2 weeks · fixed price", "A ranked list of where AI is worth using."),
+        ("AI Agent Pilot", "6 to 8 weeks · fixed price", "One agent, tested on your real work."),
+        ("Managed Services", "Fixed monthly fee", "We run, watch and improve your agents."),
+    ], button=("See what each step includes", "services", "ways-to-start")),
+    dict(t="also", eyebrow="What makes it safe", h="Data you can trust, in cloud you control", items=[
+        ("AI-ready data & governance", "Get your data and rules ready for AI and the EU AI Act.", "data-and-ai"),
+        ("Sovereign cloud & security", "Secure European cloud, with your costs under control.", "cloud-computing"),
+    ]),
+    dict(t="line", text="We bring six products: two agents that do the work, and four tools for the person who owns an agent.", button=("See our products", "products")),
+])
+
+PAGES["services"] = dict(title=f"AI, data and cloud services for Nordic companies · {NAME}", desc="AI agents, AI-ready data and governance, and sovereign cloud from Startupxo in Copenhagen, as projects or as a managed service.", sections=[
+    dict(t="head", eyebrow="Services", h="Services that turn AI into results", p="Three core practices: AI agents, data and cloud. We take you from first idea to systems running in production, and we can keep them running for you as a managed service.", button=("Book a free intro call", "book")),
+    dict(t="cards", cols=3, items=[
+        ("01", "AI Agents & Automation", "Agents and automation that take over routine work, with people in control.", ["Agent discovery and design", "Copilot, Agentforce and custom agents", "Monitoring and cost control"], "digital-transformation"),
+        ("02", "AI-Ready Data & Governance", "Trusted data foundations and EU AI Act readiness.", ["Modern data platforms", "AI governance and risk", "Analytics and BI"], "data-and-ai"),
+        ("03", "Sovereign Cloud & Security", "European, secure and cost-efficient cloud, ready for AI.", ["Cloud strategy and migration", "Security and NIS2 readiness", "FinOps"], "cloud-computing"),
+    ]),
+    dict(t="offers", dark=True, id="ways-to-start", eyebrow="Three ways to start", h="Start small, prove value, then let us run it",
          intro="Clear scope, fixed price and a named contact from day one. Begin with an assessment, and move to a managed service once the value is proven.",
          items=[
             ("Step 1", "AI Readiness Assessment", "2 weeks · fixed price",
@@ -90,18 +102,6 @@ PAGES["home"] = dict(title=f"{NAME} · {LINE}, for Nordic companies",
              "We run, monitor and improve your AI agents, data platform and cloud, so your team can focus on the business.",
              ["One fixed monthly fee per plan", "Monitoring, support and monthly reporting", "Continuous improvement and new use cases"], "managed-services"),
          ]),
-    dict(t="reportteaser", eyebrow="Sample report", h="See what you get before you book",
-         p="Read a complete example of our AI Readiness Assessment: ranked use cases, a data and security check, EU AI Act and NIS2 status, and a 90-day plan. The company is made up. The format is what you would receive.",
-         button=("Read the sample report", "sample-report")),
-])
-
-PAGES["services"] = dict(title=f"AI, data and cloud services for Nordic companies · {NAME}", desc="AI agents, AI-ready data and governance, and sovereign cloud from Startupxo in Copenhagen, as projects or as a managed service.", sections=[
-    dict(t="head", eyebrow="Services", h="Services that turn AI into results", p="Three core practices: AI agents, data and cloud. We take you from first idea to systems running in production, and we can keep them running for you as a managed service.", button=("Book a free intro call", "book")),
-    dict(t="cards", cols=3, items=[
-        ("01", "AI Agents & Automation", "Agents and automation that take over routine work, with people in control.", ["Agent discovery and design", "Copilot, Agentforce and custom agents", "Monitoring and cost control"], "digital-transformation"),
-        ("02", "AI-Ready Data & Governance", "Trusted data foundations and EU AI Act readiness.", ["Modern data platforms", "AI governance and risk", "Analytics and BI"], "data-and-ai"),
-        ("03", "Sovereign Cloud & Security", "European, secure and cost-efficient cloud, ready for AI.", ["Cloud strategy and migration", "Security and NIS2 readiness", "FinOps"], "cloud-computing"),
-    ]),
     dict(t="also", h="Also available", intro="When an AI, data or cloud project needs more, we can help with these too.", items=[
         ("Custom Software & Products", "Web, mobile and AI-powered products built around your users.", "custom-development"),
         ("Business Platforms", "CRM, ERP and collaboration platforms with AI built in.", "business-application-services"),
@@ -123,7 +123,7 @@ SVC_SCENES = {"digital-transformation": "reviewer", "data-and-ai": "architect", 
 def svc_page(key, title, intro, s1h, s1p, why_h, why_intro, why, offer_h, offer_intro, offers, stat, j_h, journey, j_close=None, extra=None, desc=None):
     secs = [
         dict(t="head", eyebrow="Service", h=title, p=intro[0], p2=intro[1], scene=SVC_SCENES.get(key)),
-        dict(t="split", h=s1h, p=s1p, visual="shape"),
+        dict(t="split", h=s1h, p=s1p, facts=FACTS.get(key), visual="shape"),
         dict(t="bullets_split", h=why_h, intro=why_intro, bullets=why, button=("Talk to us", "contact")),
     ]
     if extra: secs.append(extra)
@@ -165,7 +165,7 @@ svc_page("data-and-ai", "AI-Ready Data & Governance",
      "Trusted data, clear ownership and documented AI use: the foundation every serious AI initiative needs."],
     "AI is only as good as your data",
     ["Most AI projects stall on data: scattered sources, unclear ownership and quality nobody trusts. We fix the foundation so AI answers are reliable.",
-     "At the same time, the EU AI Act brings new duties. Transparency rules apply from August 2026 and high-risk rules from December 2027. We help you know where you stand."],
+     "At the same time, the EU AI Act brings new duties. We help you know where you stand."],
     "Why it matters now", "A strong data and governance foundation gives you:",
     [("Answers you can trust", "AI and dashboards built on clean, connected data."),
      ("Compliance by design", "EU AI Act and GDPR handled from the start, not bolted on."),
@@ -190,7 +190,7 @@ svc_page("cloud-computing", "Sovereign Cloud & Security",
     ["We design, migrate and run secure cloud platforms that keep your data in Europe and your costs under control.",
      "Cloud built for AI workloads, resilience and the growing demand for digital sovereignty."],
     "Cloud you control",
-    ["Geopolitics, regulation and rising AI costs are changing how European companies think about cloud. Gartner expects most European enterprises to rebalance workloads to reduce geopolitical risk by 2030.",
+    ["Geopolitics, regulation and rising AI costs are changing how European companies think about cloud.",
      "We help you choose the right mix of global and European providers, with clear data residency, exit plans and strong security."],
     "Why it matters", "The right cloud strategy delivers:",
     [("Data residency", "know where your data lives and who can access it."),
@@ -363,7 +363,8 @@ PAGES["about-us"] = dict(title=f"About us: AI consultancy in Copenhagen · {NAME
          p=["Startupxo has been part of Copenhagen's startup scene since 2015, at its events, in its communities and in its conversations, from UX Camp to Global Talent Summit.",
             "Together with trusted delivery partners, we provide full-cycle support: strategy, design, build, run and continuous improvement."], visual="shape"),
     dict(t="meaning", eyebrow="Our name", h="X is any work. O is its owner.",
-         p=["In our logo, one arm of the X is a ring. The X is the work an agent takes over. The ring is the person who owns it.", OWNERS]),
+         p=["In our logo, one arm of the X is a ring. The X is the work an agent takes over. The ring is the person who owns it.",
+            f"{OWNERS} You get that person's name in the proposal. If nobody in your company can own the agent, we do not build it."]),
     dict(t="ecosystem", dark="glow", eyebrow="In the room", h="Where you will find us",
          p="We learn from the community and give back to it. Read what we took away from the events we joined."),
     dict(t="split", eyebrow="Our commitment", h="Long-term partners, not one-off projects",
@@ -522,7 +523,7 @@ PAGES["xo-eval"] = dict(title=f"XO Eval: test your AI agent before it goes live 
 # Shown on the AI agents service page, just before the managed services band
 PAGES["digital-transformation"]["sections"].insert(-1, dict(t="evalband", h="Already have an agent?", p="Test it on real cases before it meets your customers. XO Eval shows what it gets wrong, and a named person decides."))
 
-# Our products, in two groups: agents that do the work (XO_WORK), then the tools for the person who owns an agent, in the order a customer meets them. Shown on /products/, on the home page and at the end of each product page.
+# Our products, in two groups: agents that do the work (XO_WORK), then the tools for the person who owns an agent, in the order a customer meets them. Shown on /products/ and at the end of each product page.
 # (page key, name, the question it answers, what it does, status line)
 XO_PRODUCTS = [
     ("xo-ask", "XO Ask", "Where does it say that?",
@@ -571,8 +572,6 @@ PAGES["products"] = dict(title=f"Products: AI agents, and tools for their owner 
         ("A person decides", "AI drafts and grades. A named person in your company approves and signs."),
         ("You keep the result", "You get a document you can use without us: a role sheet, a test report, a log or a filled-in questionnaire.")]),
 ])
-PAGES["home"]["sections"].insert(-1, dict(t="xoproducts", eyebrow="Our products", h="What we bring to the work",
-    p="Each product answers one question, and a named person always has the last word."))
 
 # XO Proof: answers security questionnaires. The app itself is in xo-proof/, and build2.py puts its made-up example at /xo-proof/example/.
 # The question, answer and quote below come from that example (xo-proof/example.js, question 10). Keep them the same as in the app.

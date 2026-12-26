@@ -146,7 +146,6 @@ HERO_VIDEO = ('''<div class="hero-video"><video muted loop playsinline preload="
               '''function go(){var p=v.play();if(p)p.catch(function(){})}v.addEventListener("play",s);v.addEventListener("pause",s);'''
               '''b.addEventListener("click",function(){v.paused?go():v.pause()});'''
               '''if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(c&&c.saveData))go()})();</script>''')
-STAR = '<li class="star" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2 4.2 19.8"/></svg></li>'
 PRIVACY = '''<section class="head"><div class="wrap"><span class="eyebrow">Privacy</span><h1>Privacy &amp; cookies</h1><p class="lead">Last updated 18 December 2026</p></div></section>
 <section><div class="wrap"><article class="prose">
 <h2>Who we are</h2><p>Startupxo (CVR 39585227), Copenhagen, Denmark, is responsible for the personal data processed on startupxo.dk.</p>
@@ -240,13 +239,10 @@ def render(s, link, idx):
     alt = f' class="{tone}"' if tone else ""; tone = " " + tone if tone else ""
     if t == "hero":
         (l1, k1, _), (l2, k2, _) = s["buttons"]
-        strip = STAR.join(f'<li><a href="{link(k)}">{E(l)}</a></li>' for l, k in s["strip"])
         return (f'<section class="hero"><div class="wrap"><div class="hero-meta"><span>{E(s["eyebrow"])}</span><span>{E(s["place"])}</span></div>'
                 f'<div class="hero-main"><h1>{E(s["h"]).replace(chr(10), "<br>")} <em>{E(s["accent"])}</em></h1>{HERO_VIDEO}</div>'
-                f'<div class="hero-foot"><div class="say"><span class="eyebrow">{E(s["kicker"])}</span><p class="lead">{E(s["p"])}</p></div>'
-                f'<div class="go"><a class="btn" {btn_href(link, k1, "hero")}>{E(l1)}</a><a class="textlink" {btn_href(link, k2, "hero")}>{E(l2)}</a></div>'
-                f'<p class="pov">{E(s["pov"][0])} <b>{E(s["pov"][1])}</b></p></div></div></section>'
-                f'<nav class="strip" aria-label="Main services"><div class="wrap"><ul>{strip}</ul></div></nav>')
+                f'<div class="hero-foot"><p class="lead">{E(s["p"])}</p>'
+                f'<div class="go"><a class="btn" {btn_href(link, k1, "hero")}>{E(l1)}</a><a class="small" {btn_href(link, k2, "hero")}>{E(l2)}</a></div></div></div></section>')
     if t == "head":
         extra = ""
         if s.get("p2"): extra += f'<p class="lead">{E(s["p2"])}</p>'
@@ -261,6 +257,8 @@ def render(s, link, idx):
         ps = "".join(f"<p>{E(x)}</p>" for x in s["p"])
         bl = ticks(s["bullets"]) if s.get("bullets") else ""
         bt = f'<div class="actions"><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div>' if s.get("button") else ""
+        if s.get("textlink"): bt = f'<div class="actions"><a class="textlink" href="{link(s["textlink"][1])}">{E(s["textlink"][0])}</a></div>'
+        ps += "".join(f'<p class="fact">{E(f)} {", ".join(f"""<a href="{u}" target="_blank" rel="noopener">{E(l)}</a>""" for l, u in src)}</p>' for f, src in s.get("facts") or [])
         return f'<section{alt}><div class="wrap split{" flip" if s.get("flip") else ""}"><div class="txt">{eb}<h2>{E(s["h"])}</h2>{ps}{bl}{bt}</div>{visual(s.get("visual"), s.get("scene"))}</div></section>'
     if t == "motion":
         return f'<section{alt}><div class="wrap split motion"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p>{ticks(s["bullets"])}</div>{loop(s["loop"])}</div></section>'
@@ -273,17 +271,17 @@ def render(s, link, idx):
         items = "".join(f'<div class="phase"><h3>{E(h)}</h3>{ticks(l)}</div>' for h, l in s["items"])
         lk = f'<div class="actions" style="margin-top:44px"><a class="btn ghost" href="{link(s["link"][1])}">{E(s["link"][0])}</a></div>' if s.get("link") else ""
         return f'<section class="dark-section"><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"]).replace(chr(10), "<br>")}</h2><p>{E(s["intro"])}</p></div><div class="phases">{items}</div>{lk}</div></section>'
-    if t == "svcblocks":
-        out = ""
-        src = E(s["src"][0]) + " " + ", ".join(f'<a href="{u}" target="_blank" rel="noopener">{E(l)}</a>' for l, u in s["src"][1])
-        for n, eb, h, d, bl, k, (fact, by, url) in s["items"]:
-            out += f'<div class="svcblock"><div class="txt"><span class="eyebrow">{E(eb)}</span><h3>{E(h)}</h3><p>{E(d)}</p>{ticks(bl)}<p class="fact">{E(fact)} <a href="{url}" target="_blank" rel="noopener">{E(by)}</a></p><div class="actions"><a class="btn" href="{link(k)}">Explore this service</a></div></div>{visual("shape", s.get("scenes", {}).get(n))}</div>'
-        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])} {src}</p></div><div>{out}</div></div></section>'
-    if t == "routines":   # routine work: what the agent does, and what its owner decides
-        by, url = s["src"]
-        rows = "".join(f'<div class="card"><h3>{E(h)}</h3><dl class="who"><dt>The agent</dt><dd>{E(a)}</dd><dt class="own">The owner</dt><dd>{E(o)}</dd></dl><a class="more" href="{link(k)}" aria-label="See how it works: {E(h)}">See how it works</a></div>' for h, a, o, k in s["items"])
-        return (f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])} <a href="{url}" target="_blank" rel="noopener">{E(by)}</a></p></div>'
-                f'<div class="cards two">{rows}</div><div class="actions after"><a class="btn ghost" href="{link(s["more"][1])}">{E(s["more"][0])}</a></div></div></section>')
+    if t == "routines":   # routine work: what the agent does, and what its owner decides. On phones each row becomes a block, labelled by data-l.
+        rows = "".join(f'<tr><th scope="row"><a href="{link(k)}">{E(h)}</a></th><td data-l="The agent">{E(a)}</td><td data-l="The owner" class="own">{E(o)}</td></tr>' for h, a, o, k in s["items"])
+        return (f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2></div>'
+                f'<table class="duty"><thead><tr><th scope="col">The work</th><th scope="col">The agent</th><th scope="col" class="own">The owner</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
+    if t == "steps":   # the three ways to start, short. The full version is "offers" on the services page.
+        items = "".join(f'<li><h3>{E(h)}</h3><span class="meta">{E(m)}</span><p>{E(d)}</p></li>' for h, m, d in s["items"])
+        l, k, anchor = s["button"]
+        return (f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2></div>'
+                f'<ol class="steps3">{items}</ol><div class="actions after"><a class="btn ghost" href="{link(k)}#{anchor}">{E(l)}</a></div></div></section>')
+    if t == "line":   # one sentence and a link
+        return f'<section class="line{tone}"><div class="wrap"><p>{E(s["text"])}</p><a class="btn ghost" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div></section>'
     if t == "meaning":   # what the name and the logo mean
         return f'<section{alt}><div class="wrap split"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2>{"".join(f"<p>{E(p)}</p>" for p in s["p"])}</div><figure class="bigmark">{MARK}</figure></div></section>'
     if t == "ownagent":   # the agent that prepares the weekly article: our own rule, applied to us
@@ -356,11 +354,12 @@ def render(s, link, idx):
 </div></section>'''
     if t == "also":
         rows = "".join(f'<li><a href="{link(k)}"{' class="has-logo"' if k in XO_KEYS else ""}>{xo_logo(k) if k in XO_KEYS else ""}<b>{E(h)}</b><span>{E(d)}</span></a></li>' for h, d, k in s["items"])
-        return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2><p>{E(s["intro"])}</p></div><ul class="also">{rows}</ul></div></section>'
-    if t == "reportteaser":
-        rows = "".join(f'<li><b>{E(c[0])}</b><span>{E(c[2])} hours a year</span></li>' for c in REPORT["cases"][:3])
-        fig = f'<div class="excerpt"><span class="flag">Example, case company</span><h3>Where to start with AI</h3><ol>{rows}</ol><p>From section 2, ranked use cases</p></div>'
-        return f'<section{alt}><div class="wrap split"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p><div class="actions"><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div></div>{fig}</div></section>'
+        return f'<section{alt}><div class="wrap"><div class="sec-intro">{f'<span class="eyebrow">{E(s["eyebrow"])}</span>' if s.get("eyebrow") else ""}<h2>{E(s["h"])}</h2>{f'<p>{E(s["intro"])}</p>' if s.get("intro") else ""}</div><ul class="also">{rows}</ul></div></section>'
+    if t == "reportteaser":   # a large picture of the report, drawn from REPORT so it always matches the real page
+        rows = "".join(f'<li><span>{n}</span><b>{E(c[0])}</b><span>{E(c[2])} hours a year</span><em>{E(c[4])}</em></li>' for n, c in enumerate(REPORT["cases"][:4], 1))
+        pic = (f'<a class="reportpic" href="{link(s["button"][1])}" tabindex="-1" aria-hidden="true"><div class="sheet"><div class="top"><b>{E(REPORT["company"])}</b><span class="flag">Example, case company</span></div>'
+               f'<div class="cols"><div><h3>AI readiness, {E(REPORT["level"])}</h3>{score_bars()}</div><div><h3>Ranked use cases</h3><ol>{rows}</ol></div></div></div></a>')
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div>{pic}<div class="actions after"><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div></div></section>'
     if t == "evalhead":
         p, n = XO_EVAL["after"]
         cells = "".join(f'<i class="{"no" if i in XO_EVAL["after_failed"] else ""}"></i>' for i in range(1, n + 1))
@@ -410,15 +409,11 @@ def render(s, link, idx):
     if t == "split_text":
         return f'<section{alt}><div class="wrap split top-aligned"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2></div><div class="txt">{"".join(f"<p>{E(p)}</p>" for p in s["p"])}</div></div></section>'
     if t == "xoproducts":
-        head = f'<div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div>' if s.get("h") else ""
         def stat(k, st):   # "New: try the example": the words about the example open it. XO Role has no example.
             new, words = ("New: ", st[5:]) if st.startswith("New: ") else ("", st)
             if "example" not in words: return f'<p class="stat">{E(st)}</p>'
             return f'<p class="stat try">{new}<a {demo_attrs("card", k)}>{E(words)}</a></p>'
         card = lambda k, n, q, d, st, H: f'<div class="card">{xo_logo(k)}<span class="meta">{E(q)}</span><{H} class="pname">{E(n)}</{H}><p>{E(d)}</p>{stat(k, st)}<a class="more" href="{link(k)}">See {E(n)}</a></div>'
-        if head:   # home page: all six, short
-            part = lambda h, work: f'<h3 class="xosub">{h}</h3><div class="cards two">{"".join(card(*x, "h4") for x in XO_PRODUCTS if (x[0] in XO_WORK) == work)}</div>'
-            return f'<section{alt}><div class="wrap">{head}{part("Agents that do the work", True)}{part("Tools for the owner", False)}</div></section>'
         photo = lambda k: f'<img class="cphoto" src="/{k}-people.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">'
         def group(h, p, items, cols): return f'<div class="xogroup"><div class="sec-intro"><h2>{E(h)}</h2><p>{E(p)}</p></div><div class="cards {cols}">{"".join(card(*x, "h3").replace('<div class="card">', '<div class="card">' + photo(x[0]), 1) for x in items)}</div></div>'
         return (f'<section{alt}><div class="wrap">' + group("Agents that do the work", "They prepare, and a person decides what goes out.", [x for x in XO_PRODUCTS if x[0] in XO_WORK], "two")
@@ -435,7 +430,7 @@ def render(s, link, idx):
         for step, h, meta, d, bl, k in s["items"]:
             lbl = "See managed services" if k == "managed-services" else "Book a free intro call"
             cards += f'<div class="card offer"><span class="n">{E(step)}</span><h3>{E(h)}</h3><span class="meta">{E(meta)}</span><p>{E(d)}</p>{ticks(bl)}<a class="more" {btn_href(link, k, "offer")}>{lbl}</a></div>'
-        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["intro"])}</p></div><div class="cards ladder">{cards}</div></div></section>'
+        return f'<section{alt} id="{s["id"]}"><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["intro"])}</p></div><div class="cards ladder">{cards}</div></div></section>'
     if t == "plans":
         cards = ""
         for name, tag, d, bl, pop in s["items"]:
@@ -480,12 +475,15 @@ def render(s, link, idx):
     if t == "post":
         return blog.render_post(s["post"], link)
     if t == "latest":
-        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">Ideas to move you forward</span><h2>A fresh perspective</h2><p>Nordic startups, AI and product management, every week.</p></div>{blog.render_list(blog.POSTS, link, limit=3)}<div class="actions" style="margin-top:28px"><a class="btn ghost" href="{link("blog")}">All insights</a></div></div></section>'
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">Ideas to move you forward</span><h2>A fresh perspective</h2></div>{blog.render_list(blog.POSTS, link, limit=3, short=True)}<div class="actions" style="margin-top:28px"><a class="btn ghost" href="{link("blog")}">All insights</a></div></div></section>'
     raise ValueError(t)
+
+def score_bars():
+    return "".join(f'<div class="sc-bar"><span>{E(n)}</span><span class="track"><span style="width:{round(100 * a / b)}%"></span></span><b>{a}/{b}</b></div>' for n, a, b in REPORT["scores"])
 
 def render_report(link):
     R = REPORT
-    bars = "".join(f'<div class="sc-bar"><span>{E(n)}</span><span class="track"><span style="width:{round(100 * a / b)}%"></span></span><b>{a}/{b}</b></div>' for n, a, b in R["scores"])
+    bars = score_bars()
     def table(cap, heads, rows, strong):
         """strong = index of the verdict column. On phones each row becomes a block, labelled by data-l."""
         th = "".join(f'<th scope="col">{E(h)}</th>' for h in heads)
@@ -597,7 +595,7 @@ def to_danish(h):
         elif part.startswith("<a class=\"card post-card"):
             part = part.replace("<a ", '<a lang="en" hreflang="en" ', 1).replace(">Read post<", f' lang="da">{danish.T["Read post"]}<')
         elif not part.startswith("<style"):
-            part = re.sub(r'(aria-label|alt)="([^"]*)"', lambda m: f'{m[1]}="{tr(m[2])}"', part)
+            part = re.sub(r'(aria-label|alt|data-l)="([^"]*)"', lambda m: f'{m[1]}="{tr(m[2])}"', part)
             part = re.sub(r">([^<]+)<", lambda m: f">{tr(m[1])}<", part)
         out.append(part)
     return "".join(out)
@@ -611,7 +609,7 @@ for k, p in danish.PATHS.items():
     en_only = {path_of(x) for x in ORDER if x not in danish.PATHS}
     main = to_danish(body(k, da_link) + COOKIE_BAR)
     top, bottom = main.split("</header>", 1)  # marked in the footer only: the menu has no room
-    main = top + "</header>" + re.sub(r'(<li><a href="([^"]+)"[^>]*)>([^<]+)</a>', lambda m: f'{m[1]} hreflang="en">{m[3]} (EN)</a>' if m[2] in en_only else m[0], bottom)
+    main = top + "</header>" + re.sub(r'((?:<li>|<th scope="row">)<a href="([^"]+)"[^>]*)>([^<]+)</a>', lambda m: f'{m[1]} hreflang="en">{m[3]} (EN)</a>' if m[2] in en_only else m[0], bottom)
     out = os.path.join(SITE, p.strip("/")); os.makedirs(out, exist_ok=True)
     head = blog.head_extra(k, PAGES, p).replace(E(PAGES[k]["title"]), E(title)).replace(E(blog.meta_desc(PAGES[k]["desc"])), E(desc))
     head = re.sub(r'<script type="application/ld\+json">.*?</script>', "", head, flags=re.S)
