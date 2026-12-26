@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><title>Startupxo identity board</title>
+<!-- Source of assets/identity-board.jpg: open at 1920 x 1200 and save at double size. -->
+<style>
+@font-face{font-family:S;src:url(../../../../fonts/SchibstedGrotesk.ttf);font-weight:400 900}
+@font-face{font-family:D;src:url(../../../../fonts/DMSans.ttf);font-weight:100 1000}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1200px;background:#E4E7EC;padding:20px;display:grid;gap:20px;grid-template:repeat(3,1fr)/repeat(3,1fr);font:400 19px/1.5 D;color:#0E1117}
+body>div{position:relative;overflow:hidden;background:#FAFAFB;padding:36px}
+.dark{background:#0E1117!important;color:#F8FAFC}.blue{background:#1B42E0!important;color:#fff}
+.grid::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--d) 2px,transparent 2.5px) -31px -31px/62px 62px,linear-gradient(var(--l) 1px,transparent 1px) 0 0/62px 62px,linear-gradient(90deg,var(--l) 1px,transparent 1px) 0 0/62px 62px;-webkit-mask:linear-gradient(115deg,transparent 35%,#000)}
+h2{font:500 58px/1.06 S;letter-spacing:-.035em}h3{font:500 26px/1.2 S;letter-spacing:-.03em}
+.c{display:grid;place-items:center}.b{color:#475467}
+</style>
+<div class="dark grid c" style="--d:#2b3a66;--l:#171d2b"><img src="../assets/logo-on-dark.svg" width="430" style="position:relative"></div>
+
+<div style="display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center">
+<svg width="290" viewBox="-4 -4 72 72" fill="none"><rect width="64" height="64" fill="#1B42E0"/><path d="M10 10 54 54M10 54 32 32" stroke="#fff" stroke-width="9"/><circle cx="45.7" cy="18.3" r="8.25" stroke="#00D2FF" stroke-width="6.5"/>
+<g stroke="#0E1117" stroke-width=".25"><path d="M0-4V68M64-4V68M-4 0H68M-4 64H68"/><path d="M32 0V64M0 32H64" stroke="#fff" stroke-opacity=".55" stroke-dasharray="1 1"/><circle cx="45.7" cy="18.3" r="11.5" stroke="#fff"/></g></svg>
+<div style="display:grid;gap:22px"><div><h3>The X</h3><p class="b">Any work</p></div><div><h3>The O</h3><p class="b">Its owner. Cyan is kept for the owner and what a person decides</p></div></div></div>
+
+<div style="background:url(../../../../static/copenhagen.webp) center/cover"></div>
+
+<div class="blue" style="display:flex;align-items:end"><h2>No owner,<br>no agent.</h2></div>
+
+<div style="padding:0;display:grid;grid-template-rows:6fr 3fr 1fr">
+<div style="display:grid;grid-template-columns:3fr 1fr"><p style="padding:28px 36px"><b style="font:500 26px S">60% neutrals</b><br><span class="b">Canvas #FAFAFB, white</span></p><p class="dark" style="padding:28px 24px">Obsidian<br><span style="color:#94A3B8">#0E1117</span></p></div>
+<p class="blue" style="padding:20px 36px"><b style="font:500 26px S">30% cobalt</b><br>#1B42E0</p>
+<p style="background:#00D2FF;padding:0 36px;display:flex;align-items:center">10% at most, signal cyan #00D2FF</p></div>
+
+<div style="display:flex;flex-direction:column;justify-content:space-between">
+<div style="display:flex;gap:28px;align-items:end"><span style="font:500 180px/.8 S;letter-spacing:-.05em">Aa</span><div><h3>Schibsted Grotesk</h3><p class="b">Medium, for headlines</p></div></div>
+<div style="display:flex;gap:28px;align-items:end;border-top:1px solid #E4E7EC;padding-top:28px"><span style="font:400 96px/.8 D">Aa</span><div><h3 style="font:500 24px D;letter-spacing:0">DM Sans</h3><p class="b">For text, labels and buttons</p></div></div></div>
+
+<div style="padding:36px 0 0 36px;background:#fff"><div style="border:1px solid #E4E7EC;border-right:0;height:100%"><p style="border-bottom:1px solid #E4E7EC;padding:8px 18px;font-size:16px;color:#475467">startupxo.dk</p><img src="../assets/website.jpg" width="800" style="display:block"></div></div>
+
+<div class="c" style="background:#E2E8FF">
+<div style="position:absolute;left:54px;top:52px;width:390px;height:224px;background:#1B42E0;padding:22px"><img src="../assets/mark.svg" width="84" style="display:block"></div>
+<div style="position:absolute;right:46px;bottom:44px;width:390px;height:224px;background:#fff;border:1px solid #E4E7EC;padding:28px;display:flex;flex-direction:column;justify-content:space-between"><img src="../assets/logo.svg" width="170"><p style="font-size:17px;line-height:1.45">AI agents with a named owner<br><span class="b">startupxo.dk<br>info@startupxo.dk</span></p></div></div>
+
+<div class="dark" style="display:flex;flex-direction:column;justify-content:space-between">
+<div id="icons" style="display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:16px 20px"></div>
+<div style="display:flex;gap:20px;align-items:center;border-top:1px solid #262E3F;padding-top:26px"><span style="background:#1B42E0;padding:15px 22px;font-weight:500">Book a free intro call</span><span style="display:flex;gap:12px;align-items:center;color:#94A3B8"><i style="width:18px;height:18px;border:4px solid #00D2FF;border-radius:50%"></i>The owner decides</span></div></div>
+<script>
+for(const[f,n]of[["xo-ask","XO Ask"],["finance-reporting","Finance & Reporting"],["xo-role","XO Role"],["xo-eval","XO Eval"],["xo-control","XO Control"],["xo-proof","XO Proof"]]){const d=document.createElement("div"),i=new Image(48,48);i.src=`../../../../logos/${f}.svg`;i.style.cssText="filter:invert(1);display:block;margin-bottom:6px";d.append(i,n);icons.append(d)}
+</script>
