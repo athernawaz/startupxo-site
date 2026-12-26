@@ -13,6 +13,8 @@ BLOG_KEYS = blog.register(PAGES)
 if blog.POSTS:
     PAGES["home"]["sections"].append({"t": "latest"})
 SVC_KEYS = {k for k, _ in SERVICES}
+import danish
+DA = [False]  # True while a Danish page is rendered
 E = html.escape
 
 def phx(s):
@@ -65,8 +67,14 @@ def nav(link, cur):
     svc_sub = "".join(f'<li><a href="{link(k)}"{here(k)}>{E(v)}</a></li>' for k, v in SERVICES[:3]) + f'<li><a href="{link("services")}"{here("services")}>All services</a></li>'
     prod_sub = "".join((f'<li class="subh">{"Agents that do the work" if k in XO_WORK else "Tools for the owner"}</li>' if k in ("xo-role", XO_WORK[0]) else "") + f'<li><a class="xoitem" href="{link(k)}"{here(k)}>{xo_logo(k)}{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS) + f'<li><a href="{link("products")}"{here("products")}>All products</a></li>'
     def ac(k): return here(k) or (' aria-current="true"' if (k == "services" and cur in SVC_KEYS) or (k == "products" and cur in [x[0] for x in XO_PRODUCTS]) else "")
+    # language switch: always in the header, outside the phone menu. English-only pages lead to the Danish home page and say so.
+    now, only_en = ("da" if DA[0] else "en"), cur not in danish.PATHS
+    def lang(code, short, name, href, note=""):
+        return f'<a href="{href}" lang="{code}" hreflang="{code}" aria-label="{short}, {name}"{note}{" aria-current=" + chr(34) + "true" + chr(34) if code == now else ""}>{short}</a>'
+    langs = '<div class="langs" role="group" aria-label="Language">' + lang("en", "EN", "English", path_of(cur) if cur in PAGES else "/") + lang("da", "DA", "Dansk", danish.PATHS.get(cur, danish.PATHS["home"]), ' title="Denne side findes kun på engelsk. Gå til den danske forside."' if only_en else "") + "</div>"
     return f'''<header class="top"><div class="wrap">
 <a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a>
+{langs}
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.closest('.top').classList.toggle('open'))"><i></i></button>
 <nav class="nav" aria-label="Main"><ul class="menu">
 <li class="has-sub"><a href="{link("services")}"{ac("services")}>Services</a><ul class="sub">{svc_sub}</ul></li>
@@ -545,17 +553,75 @@ def rel_link(frm):
         # clean URLs (/services/), not /services/index.html: Cloudflare 308-redirects those, which wastes crawls
         return (pre + (t + "/" if t else "")) or "./"
     return f
+def hreflang(k):
+    """Tell search engines about the other language version."""
+    if k not in danish.PATHS: return ""
+    en, da = blog.SITE_URL + path_of(k), blog.SITE_URL + danish.PATHS[k]
+    return "".join(f'<link rel="alternate" hreflang="{l}" href="{u}">' for l, u in (("en", en), ("da", da), ("x-default", en)))
 for k in ORDER:
     out = os.path.join(SITE, path_of(k).strip("/"))
     os.makedirs(out, exist_ok=True)
     doc = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">{GA}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{BING_META if k == "home" else ""}<title>{E(PAGES[k]["title"])}</title><meta name="description" content="{E(blog.meta_desc(PAGES[k].get("desc") or DESC))}">{blog.head_extra(k, PAGES, path_of(k))}
+{BING_META if k == "home" else ""}<title>{E(PAGES[k]["title"])}</title><meta name="description" content="{E(blog.meta_desc(PAGES[k].get("desc") or DESC))}">{hreflang(k)}{blog.head_extra(k, PAGES, path_of(k))}
 {FONTS}<link rel="stylesheet" href="{"../" * len([x for x in path_of(k).split("/") if x])}styles.css?v={CSSV}"></head>
 <body>{body(k, rel_link(k))}{COOKIE_BAR}</body></html>
 '''
     open(os.path.join(out, "index.html"), "w").write(doc)
 open(os.path.join(SITE, "styles.css"), "w").write(CSS)
+# Danish pages: the same layout with every text swapped through danish.T
+missing = set()
+def tr(s):
+    """Translate one text, keeping the spaces around it."""
+    raw = html.unescape(s); core = re.sub(r"\s+", " ", raw).strip()
+    if not re.search("[A-Za-z]", core): return s
+    if core not in danish.T: missing.add(core); return s
+    lead, tail = raw[:len(raw) - len(raw.lstrip())], raw[len(raw.rstrip()):]
+    if danish.T[core][0] in ":,": lead = ""
+    return lead + E(danish.T[core]) + tail
+def tr_json(o):
+    if isinstance(o, dict): return {a: (html.unescape(tr(b)) if a in ("name", "text") and isinstance(b, str) and b != NAME else tr_json(b)) for a, b in o.items()}
+    return [tr_json(x) for x in o] if isinstance(o, list) else o
+def to_danish(h):
+    import json
+    out = []
+    # scripts, styles and the (English) post cards are kept as they are, apart from JSON-LD and the video labels
+    for part in re.split(r'(<script.*?</script>|<style.*?</style>|<a class="card post-card".*?</a>)', h, flags=re.S):
+        if part.startswith('<script type="application/ld+json">'):
+            data = json.loads(part[part.index(">") + 1:part.rindex("</script>")])
+            part = '<script type="application/ld+json">' + json.dumps(tr_json(data), ensure_ascii=False).replace("</", "<\\/") + "</script>"
+        elif part.startswith("<script"):
+            for w in ("Play video", "Pause video"): part = part.replace(f'"{w}"', f'"{danish.T[w]}"')
+        elif part.startswith("<a class=\"card post-card"):
+            part = part.replace("<a ", '<a lang="en" hreflang="en" ', 1).replace(">Read post<", f' lang="da">{danish.T["Read post"]}<')
+        elif not part.startswith("<style"):
+            part = re.sub(r'(aria-label|alt|data-l)="([^"]*)"', lambda m: f'{m[1]}="{tr(m[2])}"', part)
+            part = re.sub(r">([^<]+)<", lambda m: f">{tr(m[1])}<", part)
+        out.append(part)
+    return "".join(out)
+def da_link(k): return danish.PATHS.get(k) or path_of(k)
+DA[0] = True
+DA_PAGES = {}
+for k, p in danish.PATHS.items():
+    title, desc = html.unescape(tr(PAGES[k]["title"])), html.unescape(tr(PAGES[k]["desc"]))
+    DA_PAGES[p] = dict(title=title, desc=desc, _path=p)
+    # links to pages that exist in English only say so
+    en_only = {path_of(x) for x in ORDER if x not in danish.PATHS}
+    main = to_danish(body(k, da_link) + COOKIE_BAR)
+    top, bottom = main.split("</header>", 1)  # marked in the footer only: the menu has no room
+    main = top + "</header>" + re.sub(r'((?:<li>|<th scope="row">)<a href="([^"]+)"[^>]*)>([^<]+)</a>', lambda m: f'{m[1]} hreflang="en">{m[3]} (EN)</a>' if m[2] in en_only else m[0], bottom)
+    out = os.path.join(SITE, p.strip("/")); os.makedirs(out, exist_ok=True)
+    head = blog.head_extra(k, PAGES, p).replace(E(PAGES[k]["title"]), E(title)).replace(E(blog.meta_desc(PAGES[k]["desc"])), E(desc))
+    head = re.sub(r'<script type="application/ld\+json">.*?</script>', "", head, flags=re.S)
+    open(os.path.join(out, "index.html"), "w").write(f'''<!doctype html>
+<html lang="da"><head><meta charset="utf-8">{GA}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{E(title)}</title><meta name="description" content="{E(desc)}">{hreflang(k)}{head}
+{FONTS}<link rel="stylesheet" href="/styles.css?v={CSSV}"></head>
+<body>{main}</body></html>
+''')
+DA[0] = False
+if missing:
+    sys.exit("No Danish version in danish.py for:\n" + "\n".join(sorted(missing)))
 # static brand files (favicons, share image), made by make_assets.py
 import shutil
 STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
@@ -613,11 +679,11 @@ nf = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found · {NAME}</title><meta name="robots" content="noindex">
 {FONTS}<link rel="stylesheet" href="/styles.css?v={CSSV}"></head>
-<body>{nav(lambda k: path_of(k), "")}<main><section><div class="wrap"><div class="sec-intro"><h1>Page not found</h1><p>The page you are looking for has moved or does not exist.</p><div class="actions"><a class="btn" href="/">Go to the home page</a> <a class="btn ghost" href="/services/">See our services</a> <a class="btn ghost" href="/blog/">Read the blog</a></div></div></div></section></main>{footer(lambda k: path_of(k))}</body></html>
+<body>{nav(lambda k: path_of(k), "404")}<main><section><div class="wrap"><div class="sec-intro"><h1>Page not found</h1><p>The page you are looking for has moved or does not exist.</p><div class="actions"><a class="btn" href="/">Go to the home page</a> <a class="btn ghost" href="/services/">See our services</a> <a class="btn ghost" href="/blog/">Read the blog</a></div></div></div></section></main>{footer(lambda k: path_of(k))}</body></html>
 '''
 open(os.path.join(SITE, "404.html"), "w").write(nf)
 for k in ORDER: PAGES[k]["_path"] = path_of(k)
-blog.write_feeds(SITE, [path_of(k) for k in ORDER if not (PAGES[k].get("post") and PAGES[k]["post"]["status"] != "published")], PAGES)
+blog.write_feeds(SITE, [path_of(k) for k in ORDER if not (PAGES[k].get("post") and PAGES[k]["post"]["status"] != "published")] + list(DA_PAGES), {**PAGES, **DA_PAGES})
 
 # preview: one file, a view per page, routed by hash
 HK = lambda k: k.replace("/", "--")

@@ -30,6 +30,12 @@ Contact: info@startupxo.dk (general), sales@startupxo.dk (sales). CVR 39585227.
 - [Contact us](https://startupxo.dk/contact/): Talk to Startupxo about AI agents, AI-ready data or sovereign cloud. Book a free 30-minute intro call, email info@startupxo.dk or message us on LinkedIn.
 - [Privacy & cookies](https://startupxo.dk/privacy/): How Startupxo handles personal data and cookies on startupxo.dk.
 - [Blog](https://startupxo.dk/blog/): Weekly insights from Startupxo on Danish and Nordic startups, AI agents, the EU AI Act and product management, plus our archive of Copenhagen tech since 2015.
+- [Startupxo](https://startupxo.dk/da/): Vi bygger og driver AI-agenter til fakturaer, månedsafslutning og andet rutinearbejde i danske og nordiske virksomheder. Hver agent har en navngiven ejer.
+- [AI-agenter og automatisering](https://startupxo.dk/da/ai-agenter/): Startupxo designer og bygger AI-agenter og intelligent automatisering til danske og nordiske virksomheder, hvor mennesker har kontrollen.
+- [AI-klar data og governance](https://startupxo.dk/da/data-og-governance/): Startupxo hjælper virksomheder med at bygge dataplatforme, der er klar til AI, og med at forberede sig på AI-forordningen med praktisk AI-governance.
+- [Suveræn cloud og sikkerhed](https://startupxo.dk/da/cloud-og-sikkerhed/): Startupxo leverer sikker, suveræn cloud og NIS2-klar sikkerhed til danske og nordiske virksomheder.
+- [Managed services til AI, data og cloud](https://startupxo.dk/da/managed-services/): Vi driver AI-agenter, dataplatforme og suveræn cloud for danske og nordiske virksomheder til en fast månedlig pris, med overvågning, support og dokumentation.
+- [Kontakt os](https://startupxo.dk/da/kontakt/): Tal med Startupxo om AI-agenter, AI-klar data eller suveræn cloud. Book et gratis introkald på 30 minutter, eller skriv til info@startupxo.dk.
 
 ## Blog posts
 
