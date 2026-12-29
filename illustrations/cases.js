@@ -1,4 +1,4 @@
-/* Industry picker: turns the list of cases into tabs. Every case has its own address, such as /industries/#energy. */
+/* Industry picker: turns the list of cases into tabs. Every case has its own address, such as /#energy. */
 (function () {
   var box = document.querySelector('.cases'), nav = box.querySelector('.picker');
   var tabs = [].slice.call(nav.children), cases = [].slice.call(box.querySelectorAll('.case'));

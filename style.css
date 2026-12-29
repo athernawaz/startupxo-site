@@ -510,6 +510,8 @@ textarea{min-height:130px;resize:vertical}
 .pic-life-science .go{transform:translateY(14px)}.picker [aria-selected=true] .pic-life-science .go{transform:translateY(-8px)}
 .pic-nis2 .go{transform:translateY(-12px)}.picker [aria-selected=true] .pic-nis2 .go{transform:none}
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"about flow" "facts flow";grid-template-rows:auto 1fr;gap:24px clamp(32px,6vw,88px);padding-block:clamp(36px,4.5vw,64px);scroll-margin-top:320px}
+.case .task{font-size:clamp(1.7rem,2.9vw,2.6rem);line-height:1.12}
+.cases.single .case{padding-top:0}
 .case .about{grid-area:about}.case .flow{grid-area:flow}.case .facts{grid-area:facts;display:grid;gap:18px;align-content:start}
 .case[hidden]{display:none}
 .cases:not(.on) .case + .case{border-top:1px solid var(--color-border)}
