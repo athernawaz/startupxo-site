@@ -1,6 +1,6 @@
 ---
 title: The product leader's 2027 planning checklist
-date: 2026-12-29
+date: 2026-12-30
 pillar: Product management
 summary: Marty Cagan calls 2027 the year of the product model, and other leading product voices agree that AI has moved the hard part from building to deciding. Here is a planning checklist built on their ideas, with a named owner for every decision and every agent.
 keywords: product management 2027, Marty Cagan product model, Teresa Torres, Melissa Perri, Shreyas Doshi, product planning checklist, AI in product management
