@@ -2,8 +2,8 @@
 title: The product leader's 2027 planning checklist
 date: 2026-12-29
 pillar: Product management
-summary: Planning tools are turning into AI agents, product teams use AI almost everywhere, and Denmark now has a law to enforce the AI Act. Here is a short checklist to help product leaders plan 2027 with clear owners, shared numbers and room to learn.
-keywords: product management 2027, product planning checklist, AI in product management, SAP Pigment, AI Act Denmark, product leaders Nordic
+summary: Marty Cagan calls 2027 the year of the product model, and other leading product voices agree that AI has moved the hard part from building to deciding. Here is a planning checklist built on their ideas, with a named owner for every decision and every agent.
+keywords: product management 2027, Marty Cagan product model, Teresa Torres, Melissa Perri, Shreyas Doshi, product planning checklist, AI in product management
 status: published
 image: https://images.unsplash.com/photo-1714976327088-b5615e52594e?auto=format&fit=crop&w=1600&q=80
 image_alt: Four colleagues lean over a table and plan together with drawings, pens and a tablet
@@ -11,66 +11,59 @@ image_credit: Vitaly Gariev
 image_license: unsplash
 image_source: https://unsplash.com/photos/ZEaR7RoXR_o
 ---
-The week between Christmas and New Year is quiet, which makes it a good time to plan. For product leaders, 2027 planning looks different from last year. AI is now part of almost every product team's daily work, the tools we plan with are becoming agents, and the rules for AI in Europe have dates and authorities attached. Here is the checklist we would use, built on what happened in the last few weeks.
+The week between Christmas and New Year is quiet, which makes it a good time to plan. This year, some of the most respected people in product management have used the end of the year to say the same thing in different words: AI has made building cheap, so the hard part is now deciding what is worth building. We read what they wrote and turned it into a checklist for 2027.
 
-## 1. Agree on one set of numbers before you plan
+## 1. Choose outcomes over predictability, out loud
 
-On 22 December, SAP [entered exclusive talks to acquire Pigment](https://tech.eu/2026/12/22/sap-enters-exclusive-talks-to-acquire-french-enterprise-planning-company-pigment/), the Paris-founded planning company, according to Tech.eu. Pigment lets finance, supply chain, HR, procurement and sales plan from the same data, and its AI agents can show, for example, how a cost increase affects margins or how a supplier delay affects inventory. Its annual recurring revenue passed $100 million this year, and the deal is expected to close in the first half of 2027.
+On 26 December, Marty Cagan of SVPG published [2027, the year of the product model](https://www.svpg.com/year-of-the-product-model/). His argument is that AI has exposed a weak belief: that building faster is the key to success. When one person or a small team can produce working software quickly, building is no longer the constraint. Software that AI builds but nobody wants, he notes, is still software nobody wants.
 
-The lesson for product leaders is not about which tool to buy. It is that planning is moving onto shared data, with agents that test assumptions for you. That only works if product, finance and operations agree on the numbers first.
+Cagan says the real trade-off is not outputs against outcomes, since you cannot get outcomes without output. It is predictability against outcomes. A roadmap of fixed features and dates feels safe, but it does not tell you whether customers or the business will be better off. He sees more leaders having that conversation with their leadership teams now, and expects companies that keep the old project model to "produce more output" without the business results following.
 
 **Checklist:**
-- Agree with finance on the three to five figures your roadmap will be judged on in 2027.
-- Write down where each figure comes from and who keeps it up to date.
+- Have the conversation with your leadership team: for each big roadmap item, do we want a fixed date or a business result?
+- Agree with finance on the three to five figures your work will be judged on in 2027.
 - Remove any roadmap item that cannot be linked to one of those figures, or say openly why it stays.
 
-## 2. Decide what AI may decide, and who owns it
+## 2. Move people's time from delivery to discovery
 
-AI is everywhere in product work, but it has not made the hard choices easier. A report by Mixpanel and the Product-Led Alliance, [published earlier this month](https://mixpanel.com/blog/ai-for-product-leaders-report), surveyed 244 product professionals. It found that 93.9% of product teams use AI in their work, but only 11.5% say it made them more confident about what to prioritise. Almost half use AI to summarise customer feedback, while only 14.3% use it to prioritise customer problems. The report's advice is to connect AI to trusted data, define success metrics before shipping, and make one person accountable for each decision.
+In November, Cagan wrote about [AI and the future of the product role](https://www.svpg.com/ai-and-the-future-of-the-product-role/). As delivery becomes more automated, the bottleneck is deciding what to build, which is product discovery. He expects demand for product managers with strong product sense and discovery skills to rise, while roles built mainly on writing tickets and managing backlogs will shrink. He also points to Shreyas Doshi's view that product people should put product success, the outcomes, ahead of execution.
 
-We agree, and we would go one step further: every AI feature and every agent your team runs should have a named owner. That person decides what the agent may do on its own, what needs a human, and when to stop it.
+Melissa Perri of Product Institute makes the same point from the operating model side. In [The bottleneck isn't building, it's deciding](https://productinstitute.kit.com/posts/the-bottleneck-isn-t-building-it-s-deciding), she argues that AI tools are everywhere but operating models have not caught up. Building got faster, deciding did not, and AI amplifies whatever way of working a company already has.
+
+**Checklist:**
+- Look at how your product managers spent their time in 2026. How much was discovery, and how much was coordination and reporting?
+- Let AI take over the administrative work, and give the saved time back to customer conversations and testing ideas.
+- Make sure every team has the data and access it needs to test an idea in days, not months.
+
+## 3. Name the goal of every AI experiment
+
+On 15 December, Teresa Torres and Petra Wille looked back on a year of their own AI experiments in [the All Things Product podcast](https://www.producttalk.org/2026-retro-ai-experiments-all-things-product-podcast-with-teresa-torres-petra-wille/). Their first lesson: learning and playing with new technology is a different experiment from chasing efficiency, and the two give different results. When Torres asked her readers what they most want to learn in 2027, every answer was about AI.
+
+They also found that maintenance becomes the hard part. As Torres ran more than ten live AI products, model upgrades changed APIs and features, not only prompts. And when she built something without a clear spec, the AI had to guess at decisions a spec would have settled, which cost about a week of rework.
+
+**Checklist:**
+- For each AI experiment in 2027, write one line on its goal: learning, or a measurable gain.
+- Write a short spec before asking AI to build, even for small tools.
+- For each AI feature you run, plan who keeps it working when the underlying model changes.
+
+## 4. Give every decision and every agent a named owner
+
+All of these voices end up in the same place: clear decisions need clear owners. Perri asks companies to turn strategy into operating rules that teams can act on, with clear mandates and ownership. Cagan reminds us that a viable solution must work for sales, finance, legal, compliance and privacy too. That matters more as AI agents start to act on a company's behalf.
+
+This is also the core of how we work: no owner, no agent. Every AI feature and every agent should have a named person who decides what it may do on its own, what needs a human, and when to stop it.
+
+The timing is right. On 17 December, the Folketing adopted Denmark's national law to enforce the EU AI Act, [as CASRAI reports](https://casrai.org/news/denmark-parliament-ai-law-enforcement-december-2026). Danish authorities can now request information, inspect premises, order corrective action and set fines for certain breaches. The EU rules for stand-alone high-risk AI systems [apply from 2 December 2027](https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/).
 
 **Checklist:**
 - List the AI features and agents your team will run or ship in 2027.
 - Give each one a named owner and a short written description of what it may and may not decide.
-- Define the success metric for each before it ships, not after.
-
-## 3. Put the AI Act dates in your roadmap
-
-On 17 December, the Folketing adopted Denmark's national law to enforce the EU AI Act, [as CASRAI reports](https://casrai.org/news/denmark-parliament-ai-law-enforcement-december-2026). Danish authorities can now request information, inspect business premises, order corrective action and set fines for certain breaches. The Danish Agency for Digital Government coordinates the work. At EU level, the rules for stand-alone high-risk AI systems [apply from 2 December 2027](https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/).
-
-For product teams, this is roadmap work, not only legal work. If your product uses AI in one of the [high-risk areas listed in Annex III](https://artificialintelligenceact.eu/annex/3/), such as employment, education or access to essential services, you need risk management, logging and human oversight built into the product before that date. We covered the wider picture in [last week's article on AI in 2027](https://startupxo.dk/blog/five-ai-developments-shaping-2027-nordic-business/).
-
-**Checklist:**
-- Check each AI feature against the Annex III areas, together with your legal team.
-- If any feature is in scope, add the compliance work to the roadmap as real items with owners and dates.
-- Plan for logging and human review in the product design, not as a late add-on.
-
-## 4. Budget time for the team to learn
-
-Product people want to learn how to lead with AI. A small survey of 51 agile practitioners, [published by Scrum.org on 21 December](https://www.scrum.org/resources/blog/what-agile-practitioners-want-learn-2027-and-what-worries-them), found that leading AI adoption and building AI assistants without code were the most wanted topics for 2027, each picked by 25 respondents. Career repositioning as AI changes roles came next, with 24. The author notes that the sample is self-selected and not representative, but the signal is clear. Also telling: 34 of the 51 pay for their own development at least some of the time.
-
-If people pay for learning themselves, the company is leaving value on the table. A team that learns together also builds shared rules for how it uses AI.
-
-**Checklist:**
-- Set aside a fixed learning budget and time per person for 2027.
-- Pick one shared AI skill for the whole team each quarter, such as writing clear agent instructions or reviewing AI output.
-- Share what works in a short monthly session, so learning turns into common practice.
-
-## 5. Plan for owning what you build
-
-AI makes it faster to build features and even whole apps. It does not make it cheaper to own them. Every feature you ship in 2027 will need support, security updates and maintenance in 2028.
-
-**Checklist:**
-- Agree on review and testing rules for AI-written code before the year starts.
-- For each big roadmap item, estimate the cost of running it for a year, not only the cost of building it.
-- Plan one or two clean-up periods in the year to remove features nobody uses.
+- Check each one against the [high-risk areas in Annex III](https://artificialintelligenceact.eu/annex/3/) of the AI Act with your legal team, and add any compliance work to the roadmap with owners and dates.
 
 ## What this means for you
 
-- **Start with shared numbers.** Planning tools are turning into agents. They only help if product, finance and operations agree on the data.
-- **Name an owner for every AI feature.** Most teams use AI, but few trust it to set priorities. Clear ownership is how you keep control.
-- **Treat the AI Act as roadmap work.** Denmark now has enforcement in place, and the high-risk deadline is less than a year away.
-- **Invest in learning on purpose.** Your team wants to lead with AI. Give them the time and budget to do it together.
+- **Plan for results, not only dates.** Cagan's question, predictability or outcomes, is the best place to start your 2027 planning.
+- **Spend saved time on discovery.** AI makes delivery cheaper. Use the time it frees to find out what customers actually need.
+- **Be clear about why you experiment.** Torres and Wille show that learning and efficiency are different goals, and that every AI tool needs looking after.
+- **Name an owner for every decision and every agent.** That is how you keep control as AI does more of the work.
 
 If you want help turning this checklist into a plan, our work on [business platforms and delivery](https://startupxo.dk/services/business-application-services/) is a good place to start. We will be back next week with what to watch in the Nordic startup scene in the first quarter of 2027.
