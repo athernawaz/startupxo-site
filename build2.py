@@ -2,7 +2,7 @@
 """Startupxo site . Usage: build2.py SITE_DIR PREVIEW_HTML"""
 import os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import PAGES, SERVICES, TESTI, NAME, LINE, BOOKING_URL, SCORECARD, REPORT, XO_EVAL, XO_PROOF, XO_ROLE, XO_PRODUCTS, XO_PHOTOS, XO_WORK, XO_CONTROL, XO_ASK, FINANCE
+from content import PAGES, SERVICES, TESTI, NAME, LINE, BOOKING_URL, SCORECARD, REPORT, XO_EVAL, XO_PROOF, XO_ROLE, XO_PRODUCTS, XO_PHOTOS, XO_WORK, XO_CONTROL, XO_ASK, FINANCE, INDUSTRY_CASES
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 DRAFTS = "--drafts" in sys.argv  # include draft posts (for review builds only, never for the live site)
@@ -175,6 +175,7 @@ SCENE_ALT = {
 }
 # XO product loops (illustrations/products.py): 8 seconds, they start and end on the finished sheet. One per page, with a pause button.
 import products
+import industries
 LOOPS = {L.key: L for L in (fn() for fn in products.ALL)}
 LOOP_ALT = {
     "role": "Animation: routine tasks pass straight through a role sheet for a support agent. A refund stops at a gate until a person approves it, and that person signs the sheet.",
@@ -265,8 +266,21 @@ def render(s, link, idx):
         return f'<section class="dark-section"><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"]).replace(chr(10), "<br>")}</h2><p>{E(s["intro"])}</p></div><div class="phases">{items}</div>{lk}</div></section>'
     if t == "routines":   # routine work: what the agent does, and what its owner decides. On phones each row becomes a block, labelled by data-l.
         rows = "".join(f'<tr><th scope="row"><a href="{link(k)}">{E(h)}</a></th><td data-l="The agent">{E(a)}</td><td data-l="The owner" class="own">{E(o)}</td></tr>' for h, a, o, k in s["items"])
+        more = f'<div class="actions after"><a class="textlink" href="{link(s["textlink"][1])}">{E(s["textlink"][0])}</a></div>' if s.get("textlink") else ""
         return (f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2></div>'
-                f'<table class="duty"><thead><tr><th scope="col">The work</th><th scope="col">The agent</th><th scope="col" class="own">The owner</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
+                f'<table class="duty"><thead><tr><th scope="col">The work</th><th scope="col">The agent</th><th scope="col" class="own">The owner</th></tr></thead><tbody>{rows}</tbody></table>{more}</div></section>')
+    if t == "cases":   # one example case per industry. Without JavaScript all of them show, one after the other; cases.js turns them into tabs.
+        tabs = "".join(f'<a href="#{c["key"]}" id="tab-{c["key"]}">{industries.svg(c["key"])}<span>{E(c["name"])}</span></a>' for c in INDUSTRY_CASES)
+        who = {"agent": "The agent", "owner": "A person"}
+        def case(c):
+            steps = "".join(f'<li class="{w}"><b>{who[w]}</b><span>{E(x)}</span></li>' for w, x in c["steps"])
+            tr = f'<a class="textlink" href="{link(c["try_"][1])}">{E(c["try_"][0])}</a>' if c.get("try_") else ""
+            return (f'<article class="case" id="{c["key"]}"><div class="about"><span class="eyebrow">Example · {E(c["name"])}</span><h2>{E(c["task"])}</h2><p>{E(c["today"])}</p></div>'
+                    f'<ol class="flow">{steps}</ol>'
+                    f'<div class="facts"><dl><dt class="own">The owner</dt><dd>{E(c["owner"])}</dd><dt>Not the agent\'s job</dt><dd>{E(c["never"])}</dd><dt>Other tasks that fit</dt><dd>{E(", ".join([c["more"][0]] + [m[0].lower() + m[1:] for m in c["more"][1:]]))}</dd></dl>{tr}</div></article>')
+        js = open(os.path.join(ILLU, "cases.js")).read().strip()
+        return (f'<section{alt}><div class="wrap cases"><nav class="picker" aria-label="Choose an industry">{tabs}</nav>{"".join(map(case, INDUSTRY_CASES))}'
+                f'<div class="casefoot"><p>These are examples of what we could build, not work we have done for clients. We agree the owner and the limits with you first.</p><a class="btn" {book_attrs(link, "industry_case")}>Talk about your task</a></div></div></section><script>{js}</script>')
     if t == "steps":   # the three ways to start, short. The full version is "offers" on the services page.
         items = "".join(f'<li><h3>{E(h)}</h3><span class="meta">{E(m)}</span><p>{E(d)}</p></li>' for h, m, d in s["items"])
         l, k, anchor = s["button"]
