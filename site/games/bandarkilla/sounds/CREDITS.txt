@@ -1,7 +1,9 @@
 Sounds in Bandar Killa
 
-aidhar, chuk, gaee, kutta: computer-made speech with the Piper voice "Urdu Male Voice (medium)" by Ihor Shevchuk, MIT licence, pitched up.
+pa-*.mp3 (Punjabi) and ur-*.mp3 (Urdu): computer-made speech with the Piper voice "Urdu Male Voice (medium)" by Ihor Shevchuk, MIT licence, pitched up.
   https://huggingface.co/IhorShevchuk/piper-voice-ur-fasih
+en-*.mp3 (English): computer-made speech with the Piper voice "ljspeech (medium)", trained on the public domain LJ Speech dataset, pitched up.
 cow, dog1, dog2, cat1, cat2: recordings from OpenGameArt authors, CC0 1.0 (public domain), from the npm package game-sound-effects 0.2.6.
 
+Each language has four shouts: look (look over here), got (I have the shoe), cow and dog.
 To use your own voice, replace any of the mp3 files with a recording of the same name.
