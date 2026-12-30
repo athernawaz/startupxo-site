@@ -73,7 +73,6 @@ def nav(link, cur):
 <li class="has-sub"><a href="{link("products")}"{ac("products")}>Products</a><ul class="sub">{prod_sub}</ul></li>
 <li><a href="{link("managed-services")}"{ac("managed-services")}>Managed services</a></li>
 <li><a href="{link("scorecard")}"{ac("scorecard")}>AI scorecard</a></li>
-<li><a href="{link("industries")}"{ac("industries")}>Industries</a></li>
 <li><a href="{link("about-us")}"{ac("about-us")}>About us</a></li>
 {f'<li><a href="{link("blog")}"' + (' aria-current="page"' if cur.startswith("blog") else "") + '>Insights</a></li>' if blog.POSTS else ""}
 <li><a class="btn" {book_attrs(link, "nav")}>Let's talk</a></li>
@@ -86,7 +85,7 @@ def footer(link):
 <div><a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a><p style="margin-top:14px;max-width:32ch">{LINE}.<br>Copenhagen, Denmark<br>CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
 <div><h2>Products</h2><ul>{"".join(f'<li><a href="{link(k)}">{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS)}<li><a href="{link("products")}">All products</a></li></ul></div>
 <div><h2>Explore</h2><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li><li><a href="{link("sample-report")}">Sample report</a></li>{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
-<div><h2>Company</h2><ul><li><a href="{link("about-us")}">About us</a></li><li><a href="{link("industries")}">Industries</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="{link("about-us")}">About us</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
 <div><h2>General</h2><ul><li><a href="{link("privacy")}">Privacy &amp; cookies</a></li><li><a href="#" onclick="sxoConsent.open();return false">Cookie settings</a></li><li><a href="{link("contact")}">Contact us</a></li></ul></div>
 </div>
 <div class="base"><span>© 2026 {NAME}</span><span class="social"><a href="https://x.com/StartupXo" target="_blank" rel="noopener" aria-label="Startupxo on X">X</a> <a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></span></div>
@@ -112,7 +111,7 @@ PAGE_IMGS = {
  "home": [8, 1, 3, 4, 5, 9],
  "digital-transformation": [2, 7], "data-and-ai": [4, 12], "cloud-computing": [5, 11],
  "business-application-services": [9, 1], "it-outsourcing-consulting": [11, 9, 6],
- "custom-development": [3, 12], "industries": [8], "managed-services": [5, 11], "software-and-systems": [4, 2], "about-us": [1, 6],
+ "custom-development": [3, 12], "managed-services": [5, 11], "software-and-systems": [4, 2], "about-us": [1, 6],
 }
 def visual(kind, scene_spec=None):
     FIG[0] += 1
@@ -541,7 +540,7 @@ FORM_JS = '''<script>
 (function(){var f=document.getElementById("contact-form");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var s=document.getElementById("form-status");if(!f.elements.name.value||!f.elements.email.value){s.textContent="Add your name and email so we can reply.";return;}s.textContent="Thanks. The form is not connected yet, so please email info@startupxo.dk for now.";});})();
 </script>'''
 
-ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "sample-report", "products", *[x[0] for x in XO_PRODUCTS], "industries", "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
+ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "sample-report", "products", *[x[0] for x in XO_PRODUCTS], "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
 
 def path_of(k):
     if k == "home": return "/"
@@ -651,7 +650,7 @@ window.addEventListener("hashchange",show);show();})();
 prev = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Startupxo Site Preview</title>
-<meta name="claude:search" content="A clickable preview of the Startupxo company website: home, services, industries, products, about, contact and blog pages. Switch pages with the top menu. Clean corporate layout on off-white, with one strong blue, large headlines and joined card grids.">
+<meta name="claude:search" content="A clickable preview of the Startupxo company website: home, services, products, about, contact and blog pages. Switch pages with the top menu. Clean corporate layout on off-white, with one strong blue, large headlines and joined card grids.">
 <meta name="claude:viewport-fit-sides" content="cover">
 {FONTS}
 <style>{CSS}</style>
