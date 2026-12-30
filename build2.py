@@ -477,9 +477,11 @@ def render(s, link, idx):
 <script type="application/json" id="sc-data">{data}</script>
 <script>{js}</script>'''
     if t == "games":
-        cards = "".join(f'''<article class="game"><a class="pic" href="/games/{g["key"]}/" tabindex="-1" aria-hidden="true"><img src="/games/{g["key"]}/cover.webp" width="1200" height="630" alt="{E(g["alt"])}"></a>
-<div class="say"><h2>{E(g["name"])}</h2><p>{E(g["p"])}</p>{ticks(g["facts"])}<div class="actions"><a class="btn plain" href="/games/{g["key"]}/">Play {E(g["name"])}</a></div></div></article>''' for g in GAMES)
-        return f'<section><div class="wrap">{cards}<p class="game-note">The name you type and your best score are saved only in your own browser.</p></div></section>'
+        def card(g):
+            to = f'href="{g["url"]}" target="_blank" rel="noopener"' if g.get("url") else f'href="/games/{g["key"]}/"'
+            return f'''<article class="game"><a class="pic" {to} tabindex="-1" aria-hidden="true"><img src="/games/{g["key"]}/cover.webp" width="1200" height="630" alt="{E(g["alt"])}"></a>
+<div class="say"><h2>{E(g["name"])}</h2><p>{E(g["p"])}</p>{ticks(g["facts"])}<div class="actions"><a class="btn plain" {to}>Play {E(g["name"])}</a></div></div></article>'''
+        return f'<section><div class="wrap">{"".join(map(card, GAMES))}<p class="game-note">In Bandar Killa, the name you type and your best score are saved only in your own browser.</p></div></section>'
     if t == "privacy":
         if BOOKING_URL:
             return PRIVACY.replace("we use your details only to answer you.</p>", "we use your details only to answer you.</p><p>If you book a call, the booking is handled by Calendly (Calendly LLC, USA), which processes your name, email and any notes you add under its own privacy policy. We use these details only to prepare for and hold the call.</p>")
@@ -642,7 +644,7 @@ nf = f'''<!doctype html>
 '''
 open(os.path.join(SITE, "404.html"), "w").write(nf)
 for k in ORDER: PAGES[k]["_path"] = path_of(k)
-blog.write_feeds(SITE, [path_of(k) for k in ORDER if not (PAGES[k].get("post") and PAGES[k]["post"]["status"] != "published")] + [f"/games/{g['key']}/" for g in GAMES], PAGES)
+blog.write_feeds(SITE, [path_of(k) for k in ORDER if not (PAGES[k].get("post") and PAGES[k]["post"]["status"] != "published")] + [f"/games/{g['key']}/" for g in GAMES if not g.get("url")], PAGES)
 
 # preview: one file, a view per page, routed by hash
 HK = lambda k: k.replace("/", "--")
