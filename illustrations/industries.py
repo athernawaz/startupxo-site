@@ -1,4 +1,4 @@
-"""Small cut-paper pictures for the industry picker on /industries/ (160 x 120).
+"""Small cut-paper pictures for the industry picker on the front page (160 x 120).
 
 The cyan ring is the person who decides, and it shows only in the chosen picture. When it arrives, the work moves:
 the class "go" marks the part that moves, and style.css (.picker) says how. Colours: p1 main, p2 mid, p3 light, gap = background.

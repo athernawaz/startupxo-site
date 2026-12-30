@@ -362,21 +362,6 @@ PAGES["digital-transformation"]["sections"].insert(2, dict(t="routines", eyebrow
 PAGES["data-and-ai"]["sections"].insert(2, dict(t="cases", only="life-science"))
 PAGES["cloud-computing"]["sections"].insert(2, dict(t="cases", only="nis2"))
 
-PAGES["industries"] = dict(title=f"Industries we serve: AI, data and cloud · {NAME}", desc="AI agents, data and secure cloud for finance and insurance, energy, logistics, manufacturing, life science and NIS2 suppliers in Denmark and the Nordics.", sections=[
-    dict(t="head", eyebrow="Industries", h="AI for regulated and operations-heavy industries", p="Every industry has its own rules, risks and opportunities for AI. We start with yours, then choose the technology.", button=("Book a free intro call", "book")),
-    dict(t="cards", cols=3, items=[
-        ("01", "Finance & Insurance", "Agents that prepare claims, onboarding and compliance cases, with a person making the decision.", [], None),
-        ("02", "Energy", "Data platforms for assets and projects, and AI that supports planners and field teams.", [], None),
-        ("03", "Logistics", "Forecasting, capacity planning and automated handling of orders and freight documents.", [], None),
-        ("04", "Manufacturing", "Agents for orders, quotes and supplier invoices, and quick answers from technical documents.", [], None),
-        ("05", "Life Science", "Controlled data, documented AI use and less manual work in quality and documentation.", [], None),
-        ("06", "NIS2 Suppliers", "Security evidence, monitoring and clear records when customers covered by NIS2 ask for proof.", [], None),
-    ]),
-    dict(t="split", dark="glow", eyebrow="Where to start", h="Find the work worth automating first",
-         p=["In two weeks, our AI Readiness Assessment maps your processes, data and risks and gives you a ranked list of use cases.",
-            "The sample report shows what that looks like for an example case company in manufacturing."], visual="shape", button=("Read the sample report", "sample-report")),
-])
-
 PAGES["software-and-systems"] = dict(title=f"Platforms we work with · {NAME}", desc="The platforms Startupxo works with: Microsoft, Salesforce, SAP, ServiceNow, Databricks, AWS and Google Cloud.", sections=[
     dict(t="head", eyebrow="Platforms", h="Platforms we work with", p="We are vendor-neutral and choose the platform that fits your business, your data and your budget."),
     dict(t="split", h="The right platform for each job",
