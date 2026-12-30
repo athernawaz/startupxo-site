@@ -409,6 +409,17 @@ PAGES["about-us"] = dict(title=f"About us: AI consultancy in Copenhagen · {NAME
          ]),
 ])
 
+# Games: one folder per game in games/ (index.html, cover.webp, cover.jpg). Add a game here and it gets a card on /games/ and an address at /games/<folder>/.
+GAMES = [
+    dict(key="bandarkilla", name="Bandar Killa", alt="Children in a sunlit old-city alley run around a wooden pole. One is tied to it with a rope, and another carries off a pair of golden shoes.",
+         p="A street game from South Asia. One child is tied to the pole and guards a pile of shoes. The others try to steal them. If you are tagged, it is your turn on the rope.",
+         facts=["One player against five computer players", "Each match takes under two minutes", "Phone and computer, nothing to install"]),
+]
+PAGES["games"] = dict(title=f"Games · {NAME}", desc="Small games from Startupxo that you can play in your browser, on a phone or a computer. Start with Bandar Killa, a street game from South Asia.", sections=[
+    dict(t="head", eyebrow="Games", h="Small games to play in your browser", p="We make these for fun. They are free, and you do not need an account."),
+    dict(t="games"),
+])
+
 PAGES["privacy"] = dict(title=f"Privacy & cookies · {NAME}", desc="How Startupxo handles personal data and cookies on startupxo.dk.", sections=[
     dict(t="privacy"),
 ])
