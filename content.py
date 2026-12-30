@@ -413,6 +413,18 @@ PAGES["privacy"] = dict(title=f"Privacy & cookies · {NAME}", desc="How Startupx
     dict(t="privacy"),
 ])
 
+# Press page. No named person here (Ather, 2026-12-22): the spokesperson is given to reporters by email. No client claims.
+PAGES["press"] = dict(title=f"Press: facts, logos and contact · {NAME}", desc="For journalists: who Startupxo is, what we can comment on, logos to download and how to reach us.", sections=[
+    dict(t="head", eyebrow="Press", h="For journalists", p="Facts about Startupxo, topics we can comment on, and logos you can use."),
+    dict(t="press"),
+    dict(t="cards", h="What we can comment on", intro="Building and running AI agents is our business, so we have a commercial interest in these topics.", items=[
+        ("01", "Who owns an AI agent", "Why each agent needs one named person who decides what it may do, and when to stop it.", None, None),
+        ("02", "AI in routine work", "What agents can take over in finance and operations, and what a person should still decide.", None, None),
+        ("03", "Getting ready for the AI Act", "What companies can put in order now: a list of their agents, an owner for each, and written limits.", None, None),
+    ]),
+    dict(t="line", text="Our sample report and product examples show a case company. They are examples and not customer work.", button=("Read the sample report", "sample-report")),
+])
+
 PAGES["contact"] = dict(title=f"Contact us: book an AI intro call · {NAME}", desc="Talk to Startupxo about AI agents, AI-ready data or sovereign cloud. Book a free 30-minute intro call, email info@startupxo.dk or message us on LinkedIn.", footer_cta=True, sections=[
     dict(t="contact"),
 ])

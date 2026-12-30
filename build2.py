@@ -85,7 +85,7 @@ def footer(link):
 <div><a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a><p style="margin-top:14px;max-width:32ch">{LINE}.<br>Copenhagen, Denmark<br>CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
 <div><h2>Products</h2><ul>{"".join(f'<li><a href="{link(k)}">{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS)}<li><a href="{link("products")}">All products</a></li></ul></div>
 <div><h2>Explore</h2><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li><li><a href="{link("sample-report")}">Sample report</a></li>{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
-<div><h2>Company</h2><ul><li><a href="{link("about-us")}">About us</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="{link("about-us")}">About us</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li><li><a href="{link("press")}">Press</a></li></ul></div>
 <div><h2>General</h2><ul><li><a href="{link("privacy")}">Privacy &amp; cookies</a></li><li><a href="#" onclick="sxoConsent.open();return false">Cookie settings</a></li><li><a href="{link("contact")}">Contact us</a></li></ul></div>
 </div>
 <div class="base"><span>© 2026 {NAME}</span><span class="social"><a href="https://x.com/StartupXo" target="_blank" rel="noopener" aria-label="Startupxo on X">X</a> <a href="https://www.linkedin.com/company/9352452/" target="_blank" rel="noopener">LinkedIn</a></span></div>
@@ -362,6 +362,18 @@ def render(s, link, idx):
 <div class="contact-cta"><h2>What happens next</h2><ol class="steps">{book}</ol>
 <div class="actions">{acts}</div></div>
 </div></section>'''
+    if t == "press":   # facts, logo files (static/startupxo-logo*, startupxo-mark*) and the press contact
+        logos = "".join(f'<li><a href="/{f}" download>{E(n)}</a></li>' for n, f in [("Logo, for light backgrounds (SVG)", "startupxo-logo.svg"), ("Logo, for light backgrounds (PNG)", "startupxo-logo.png"), ("Logo, for dark backgrounds (SVG)", "startupxo-logo-on-dark.svg"), ("Logo, for dark backgrounds (PNG)", "startupxo-logo-on-dark.png"), ("Symbol only (SVG)", "startupxo-mark.svg")])
+        return f'''<section><div class="wrap contact-grid">
+<div class="info"><h2>Facts</h2><dl>
+<div><dt>Name</dt><dd>{NAME}, written with a capital S and the rest in small letters</dd></div>
+<div><dt>What we do</dt><dd>We build and run AI agents for routine work, such as matching invoices and preparing the month-end close. Our focus is Danish and Nordic companies.</dd></div>
+<div><dt>Our rule</dt><dd>No owner, no agent. If nobody in a company can own an agent, we do not build it.</dd></div>
+<div><dt>Location</dt><dd>Copenhagen, Denmark</dd></div>
+<div><dt>CVR</dt><dd>39585227</dd></div></dl></div>
+<div class="contact-cta"><h2>Press contact</h2><p>Email <a href="mailto:info@startupxo.dk?subject=Press">info@startupxo.dk</a> with &ldquo;Press&rdquo; in the subject line. Tell us your deadline, and we will put you in touch with a named person.</p>
+<h2>Logos</h2><ul>{logos}</ul></div>
+</div></section>'''
     if t == "also":
         rows = "".join(f'<li><a href="{link(k)}"{' class="has-logo"' if k in XO_KEYS else ""}>{xo_logo(k) if k in XO_KEYS else ""}<b>{E(h)}</b><span>{E(d)}</span></a></li>' for h, d, k in s["items"])
         return f'<section{alt}><div class="wrap"><div class="sec-intro">{f'<span class="eyebrow">{E(s["eyebrow"])}</span>' if s.get("eyebrow") else ""}<h2>{E(s["h"])}</h2>{f'<p>{E(s["intro"])}</p>' if s.get("intro") else ""}</div><ul class="also">{rows}</ul></div></section>'
@@ -540,7 +552,7 @@ FORM_JS = '''<script>
 (function(){var f=document.getElementById("contact-form");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var s=document.getElementById("form-status");if(!f.elements.name.value||!f.elements.email.value){s.textContent="Add your name and email so we can reply.";return;}s.textContent="Thanks. The form is not connected yet, so please email info@startupxo.dk for now.";});})();
 </script>'''
 
-ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "sample-report", "products", *[x[0] for x in XO_PRODUCTS], "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
+ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "sample-report", "products", *[x[0] for x in XO_PRODUCTS], "software-and-systems", "about-us", "press", "contact", "privacy"] + BLOG_KEYS
 
 def path_of(k):
     if k == "home": return "/"
