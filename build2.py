@@ -2,7 +2,7 @@
 """Startupxo site . Usage: build2.py SITE_DIR PREVIEW_HTML"""
 import os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import PAGES, SERVICES, TESTI, NAME, LINE, BOOKING_URL, SCORECARD, REPORT, XO_EVAL, XO_PROOF, XO_ROLE, XO_PRODUCTS, XO_PHOTOS, XO_WORK, XO_CONTROL, XO_ASK, FINANCE, INDUSTRY_CASES
+from content import PAGES, SERVICES, TESTI, NAME, LINE, BOOKING_URL, SCORECARD, REPORT, XO_EVAL, XO_PROOF, XO_ROLE, XO_PRODUCTS, XO_PHOTOS, XO_WORK, XO_CONTROL, XO_ASK, FINANCE, INDUSTRY_CASES, GAMES
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 DRAFTS = "--drafts" in sys.argv  # include draft posts (for review builds only, never for the live site)
@@ -484,6 +484,10 @@ def render(s, link, idx):
 </div></section>
 <script type="application/json" id="sc-data">{data}</script>
 <script>{js}</script>'''
+    if t == "games":
+        cards = "".join(f'''<article class="game"><a class="pic" href="/games/{g["key"]}/" tabindex="-1" aria-hidden="true"><img src="/games/{g["key"]}/cover.webp" width="1200" height="630" alt="{E(g["alt"])}"></a>
+<div class="say"><h2>{E(g["name"])}</h2><p>{E(g["p"])}</p>{ticks(g["facts"])}<div class="actions"><a class="btn plain" href="/games/{g["key"]}/">Play {E(g["name"])}</a></div></div></article>''' for g in GAMES)
+        return f'<section><div class="wrap">{cards}<p class="game-note">The name you type and your best score are saved only in your own browser.</p></div></section>'
     if t == "privacy":
         if BOOKING_URL:
             return PRIVACY.replace("we use your details only to answer you.</p>", "we use your details only to answer you.</p><p>If you book a call, the booking is handled by Calendly (Calendly LLC, USA), which processes your name, email and any notes you add under its own privacy policy. We use these details only to prepare for and hold the call.</p>")
@@ -548,7 +552,7 @@ FORM_JS = '''<script>
 (function(){var f=document.getElementById("contact-form");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var s=document.getElementById("form-status");if(!f.elements.name.value||!f.elements.email.value){s.textContent="Add your name and email so we can reply.";return;}s.textContent="Thanks. The form is not connected yet, so please email info@startupxo.dk for now.";});})();
 </script>'''
 
-ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "sample-report", "products", *[x[0] for x in XO_PRODUCTS], "software-and-systems", "about-us", "contact", "privacy"] + BLOG_KEYS
+ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "sample-report", "products", *[x[0] for x in XO_PRODUCTS], "software-and-systems", "about-us", "contact", "games", "privacy"] + BLOG_KEYS
 
 def path_of(k):
     if k == "home": return "/"
@@ -692,6 +696,9 @@ def write_workspace(app, name, title, desc, who, role):
 write_workspace("xo-control", "XO Control", "Example", "Click through an example of XO Control: decide what waits, change a limit and follow an order.", "Henrik Lind", "Operations director")
 write_workspace("xo-ask", "XO Ask", "Example", "Click through an example of XO Ask: ask a question, open the source and switch person.", "Mette Krogh", "Finance")
 write_workspace("finance-reporting", "Finance & Reporting", "Example", "Click through an example: check invoices, sign the month-end close and test the cash forecast.", "Mette Krogh", "Finance")
+# Games: each folder in games/ is a finished game with all its own files (no outside requests), copied as it is.
+for g in GAMES:
+    shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), "games", g["key"]), os.path.join(SITE, "games", g["key"]), dirs_exist_ok=True)
 # real 404 page: Cloudflare Pages serves it with status 404. Without it, every unknown URL returned the home page with 200 (soft 404).
 nf = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -701,7 +708,7 @@ nf = f'''<!doctype html>
 '''
 open(os.path.join(SITE, "404.html"), "w").write(nf)
 for k in ORDER: PAGES[k]["_path"] = path_of(k)
-blog.write_feeds(SITE, [path_of(k) for k in ORDER if not (PAGES[k].get("post") and PAGES[k]["post"]["status"] != "published")] + list(DA_PAGES), {**PAGES, **DA_PAGES})
+blog.write_feeds(SITE, [path_of(k) for k in ORDER if not (PAGES[k].get("post") and PAGES[k]["post"]["status"] != "published")] + [f"/games/{g['key']}/" for g in GAMES] + list(DA_PAGES), {**PAGES, **DA_PAGES})
 
 # preview: one file, a view per page, routed by hash
 HK = lambda k: k.replace("/", "--")
