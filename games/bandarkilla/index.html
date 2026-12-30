@@ -69,15 +69,17 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:b
 .nl{font-weight:700;font-size:15px}.nm{display:grid;grid-template-columns:1fr auto;gap:8px;margin:2px 0 10px}.nm input{font:700 18px/1.2 'Baloo 2',system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;height:48px;padding:0 12px;width:100%;-webkit-user-select:text;user-select:text}.nm input:focus{outline:3px solid #0a7570}.nm button{display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:12px;background:#f3dfae;font-weight:700}
 .lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
 #lvt{margin:-2px 0 10px;font-size:15px;line-height:1.25;text-align:center}
+.tg{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-bottom:10px;font-weight:700;font-size:15px}.tg select{font:700 16px/1.2 'Baloo 2',system-ui,sans-serif;color:var(--ink);background:#f3dfae;border:0;border-radius:12px;height:44px;padding:0 12px;width:100%}.tg select:focus-visible{outline:3px solid #0a7570}
 .lv button{min-height:46px;border-radius:12px;background:#f3dfae;font-weight:700}
 .lv button[aria-pressed=true]{background:#0a7570;color:#fff}
 .go{width:100%;min-height:56px;border-radius:14px;background:var(--pink);color:#fff;font:400 28px/1.2 Lalezar,sans-serif}
 .go+.alt{margin-top:8px}.alt{width:100%;min-height:46px;border-radius:12px;background:#f3dfae;font-weight:700}
+@media(max-width:600px) and (max-height:620px){#lvt,.sign p{display:none}.nm,.lv,.tg{margin-bottom:6px!important}}
 @media(max-width:600px) and (max-height:700px){.scr{padding-top:calc(16px + env(safe-area-inset-top));gap:10px}.sign{padding:4px 24px}.sign h1{font-size:40px}.sign p{font-size:18px;line-height:1.7}.card{padding:12px 16px}.how{font-size:15px;gap:4px;margin-bottom:8px}.how li{grid-template-columns:30px 1fr}.how svg{width:30px;height:30px}.go{min-height:50px}}
 #rank{list-style:none;margin:0 0 14px;padding:0}
 #rank li{display:grid;grid-template-columns:28px 24px 1fr auto;gap:8px;align-items:center;padding:5px 8px;border-radius:10px;font-weight:700}
 #rank li.me{background:var(--sun)}#rank i{width:22px;height:22px;border-radius:50%}
-@media(max-height:560px) and (min-width:640px){#start{flex-direction:row;justify-content:center;align-items:safe center;padding-top:10px;padding-bottom:10px}.how{font-size:14px;gap:3px;margin-bottom:6px}.how li{grid-template-columns:26px 1fr}.how svg{width:26px;height:26px}.nl{position:absolute;clip-path:inset(50%)}.nm{margin-bottom:6px}.nm input{height:44px}.lv{margin-bottom:6px}#lvt{display:none}.lv button{min-height:44px}.card{padding:10px 16px}.go{min-height:44px;font-size:24px}.sign h1{font-size:46px}.sign{padding:8px 18px}#over .card{width:min(100%,620px);padding:12px 18px}#over h2{font-size:28px;margin:0}#rank{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;margin-bottom:8px}}
+@media(max-height:560px) and (min-width:640px){#start{flex-direction:row;justify-content:center;align-items:safe center;padding-top:10px;padding-bottom:10px}.how{font-size:14px;gap:3px;margin-bottom:6px}.how li{grid-template-columns:26px 1fr}.how svg{width:26px;height:26px}.nl{position:absolute;clip-path:inset(50%)}.nm{margin-bottom:6px}.nm input{height:44px}.lv{margin-bottom:6px}#lvt{display:none}.tg{margin-bottom:6px}.how li:nth-child(3){display:none}.lv button{min-height:44px}.card{padding:10px 16px}.go{min-height:44px;font-size:24px}.sign h1{font-size:46px}.sign{padding:8px 18px}#over .card{width:min(100%,620px);padding:12px 18px}#over h2{font-size:28px;margin:0}#rank{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;margin-bottom:8px}}
 </style>
 <main id="start" class="scr"><div class="sign"><h1>Bandar Killa</h1><p lang="ur" dir="rtl">بندر کِلّا</p></div>
 <div class="card"><ul class="how">
@@ -87,6 +89,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:b
 <label class="nl" for="name">Your name</label><div class="nm"><input id="name" maxlength="12" dir="auto" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button id="roll" type="button" aria-label="Pick a random name"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="3" y="3" width="20" height="20" rx="5" fill="#d3165f"/><g fill="#fff"><circle cx="8.5" cy="8.5" r="2"/><circle cx="17.5" cy="8.5" r="2"/><circle cx="13" cy="13" r="2"/><circle cx="8.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></g></svg>Random</button></div>
 <div class="lv" role="group" aria-label="Difficulty"><button data-l="0" aria-pressed="false">Easy</button><button data-l="1" aria-pressed="true">Normal</button><button data-l="2" aria-pressed="false">Hard</button></div>
 <p id="lvt"></p>
+<label class="tg" for="tongue"><span>Shouts in</span><select id="tongue"><option value="mix">All three languages</option><option value="pa">Punjabi</option><option value="ur">Urdu</option><option value="en">English</option></select></label>
 <button class="go" id="go">Play</button><p id="oops" hidden style="margin:8px 0 0">This game needs 3D graphics. Check your connection, reload the page, or try another browser.</p><a href="/games/" style="display:block;text-align:center;padding:10px 0 0;color:inherit;font-weight:700;font-size:15px">More games from Startupxo</a></div></main>
 <div id="paused" class="scr mid" hidden><div class="card"><h2>Paused</h2><button class="go" id="resume">Keep playing</button><button class="alt" id="quit">Quit match</button></div></div>
 <div id="over" class="scr mid" hidden><div class="card"><h2 id="win" tabindex="-1" style="outline:0"></h2><p id="why" style="margin:0 0 10px"></p><ol id="rank"></ol><button class="go" id="again">Play again</button><button class="alt" id="menu">Change difficulty</button></div></div>
@@ -119,7 +122,9 @@ let ac=null,mute=false;try{mute=localStorage.bkMute==='1'}catch{}
 const beep=(f,f2,d,type='triangle',v=.16,at=0)=>{if(!ac||mute||G.mode==='attract')return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
 let nb=null;const hiss=(f,q,d,v,at=0)=>{if(!ac||mute||G.mode==='attract')return;if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+at;s.buffer=nb;b.type='bandpass';b.frequency.value=f;b.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(b).connect(g).connect(ac.destination);s.start(t);s.stop(t+d)};
 /* recorded sounds: any of these can be swapped for your own recording with the same file name */
-const CLIPS=['aidhar','chuk','gaee','kutta','cow','dog1','dog2','cat1','cat2'],raw={},buf={};
+const SAY={pa:{look:'Oye, aidhar waikh!',got:'Aa chuk lae!',cow:'Oye! Gaee!',dog:'Oye! Kutta!'},ur:{look:'Oye, idhar dekho!',got:'Joota utha liya!',cow:'Are! Gaye aa gayi!',dog:'Are! Kutta aa gaya!'},en:{look:'Hey, look over here!',got:'I got the shoe!',cow:"Look! There's a cow!",dog:'Look out, a dog!'}};
+let tongue='mix'; // which language the children shout in: mix, pa, ur or en
+const CLIPS=[...Object.keys(SAY).flatMap(l=>Object.keys(SAY[l]).map(k=>l+'-'+k)),'cow','dog1','dog2','cat1','cat2'],raw={},buf={};
 for(const n of CLIPS)raw[n]=fetch('sounds/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
 const decode=()=>{for(const n of CLIPS)if(!buf[n]){buf[n]=1;raw[n].then(d=>d&&ac.decodeAudioData(d,b=>{buf[n]=b},()=>{}))}};
 let voiceT=0; // so that two children do not talk over each other
@@ -149,9 +154,9 @@ const pop=(x,y,txt,col='#fff')=>G.fx.push({x,y,txt,col,t:0});
 
 /* ---- Actions ---- */
 function dash(a,ang){if(a.cdA>0||a.fall>0)return;a.face=ang;a.dash=.19;a.cdA=a===G.bandar?1.1:1.3;if(a.human)snd.dash()}
-const SAY={aidhar:'Oye, aidhar waikh!',chuk:'Aa chuk lae!',gaee:'Oye! Gaee!',kutta:'Oye! Kutta!'},PITCH=[1,.94,1.2,1.06,1.26,.9];
-function shout(a,k){a.say={k,t:1.5};if(G.t-voiceT>.7||a.human){voiceT=G.t;if(!play(k,a.x,a.human?1:.7,PITCH[a.i])&&a.human)snd.clap()}}
-function clap(a){if(a.cdB>0||a.fall>0)return;a.cdB=4;a.clap=.9;if(a.human)used.clap=1;const q=Math.random();shout(a,q<.55?'aidhar':q<.75?'chuk':q<.88?'kutta':'gaee');
+const PITCH=[1,.94,1.2,1.06,1.26,.9];
+function shout(a,k){const l=tongue==='mix'?any(['pa','ur','en']):tongue;a.say={txt:SAY[l][k],t:1.6};if(G.t-voiceT>.7||a.human){voiceT=G.t;if(!play(l+'-'+k,a.x,a.human?1:.7,l==='en'?.94+PITCH[a.i]*.08:PITCH[a.i])&&a.human)snd.clap()}}
+function clap(a){if(a.cdB>0||a.fall>0)return;a.cdB=4;a.clap=.9;if(a.human)used.clap=1;const q=Math.random();shout(a,q<.55?'look':q<.75?'got':q<.88?'dog':'cow');
  const b=G.bandar;if(!b.human&&pole(a)<330&&Math.random()<LEVEL[G.level].fool)b.ai.lure={a,t:1.1}}
 function whip(a){if(a.cdB>0||a.fall>0)return;a.cdB=7;a.whip=.35;if(a.human)used.whip=1;if(a.human)snd.dash()}
 function toss(a){if(a.cdA>0)return;a.cdA=a.human?.45:rnd(.7,1.3);const b=G.bandar,d=H(b.x-a.x,b.y-a.y),v=340;let an=a.face;
@@ -196,7 +201,7 @@ function visit(){const k=G.line.pop();if(!G.line.length)G.line=herd();const s=Ma
  G.beast={k,x:s*258,y:-600,vx:0,vy:0,face:Math.PI/2,step:0,w,i:0,stop:0,n:0,call:0,seen:0}}
 function call(o){o.call=.8;const k=o.k;play(k==='cow'?'cow':k==='dog'?any(['dog1','dog2']):any(['cat1','cat2']),o.x,k==='cat'?.75:.9,rnd(.95,1.06));
  if(!o.seen){o.seen=1;G.eye=2;const b=G.bandar;if(!b.human&&Math.random()<LEVEL[G.level].fool*.85){b.ai.lure={a:o,t:1.7};if(!G.actors[0].shoe)G.tip=2}
-  if(k!=='cat'){const c=any(G.actors.filter(a=>!a.human&&a!==b));G.cry={a:c,k:k==='cow'?'gaee':'kutta',t:.7}}}}
+  if(k!=='cat'){const c=any(G.actors.filter(a=>!a.human&&a!==b));G.cry={a:c,k,t:.7}}}}
 function animals(dt){G.eye-=dt;G.tip-=dt;if(G.cry&&(G.cry.t-=dt)<=0){shout(G.cry.a,G.cry.k);G.cry=null}
  const o=G.beast;if(!o){if((G.next-=dt)<=0&&G.phase==='snatch'&&G.time>7)visit();return}
  o.call-=dt;if(o.stop>0){o.stop-=dt;o.vx=o.vy=0;o.step=0;let f=Math.atan2(-o.y,-o.x)-o.face;f-=Math.round(f/TAU)*TAU;o.face+=f*Math.min(1,dt*9);
@@ -252,7 +257,7 @@ function step(dt){G.t+=dt;shake*=.88;
    if(a===b)v[2]*=1+Math.min(.3,.1*Math.abs(G.winds));
    go(a,v[0],v[1],v[2],dt);if(a===b)tie(b,dt)}bump();slippery(dt);animals(dt);
   for(const a of G.actors){if(a===b)continue;
-   if(!a.shoe&&a.fall<=0)for(const s of G.shoes)if(!s.by&&!s.done&&H(s.x-a.x,s.y-a.y)<(a.dash>0?26:19)){s.by=a;a.shoe=s;if(a.human||Math.random()<.45)shout(a,'chuk');if(a.human){snd.grab();pop(a.x,a.y-40,SHOES[s.k].name+', '+SHOES[s.k].pts+(SHOES[s.k].pts>1?' points!':' point!'))}if(s.k==='jutti'&&!b.human){b.ai.tg=a;b.ai.t=.6;b.ai.lure=null}break}
+   if(!a.shoe&&a.fall<=0)for(const s of G.shoes)if(!s.by&&!s.done&&H(s.x-a.x,s.y-a.y)<(a.dash>0?26:19)){s.by=a;a.shoe=s;if(a.human||Math.random()<.45)shout(a,'got');if(a.human){snd.grab();pop(a.x,a.y-40,SHOES[s.k].name+', '+SHOES[s.k].pts+(SHOES[s.k].pts>1?' points!':' point!'))}if(s.k==='jutti'&&!b.human){b.ai.tg=a;b.ai.t=.6;b.ai.lure=null}break}
    const d=H(a.x-b.x,a.y-b.y),p=pole(a),lim=b.dash>0?R*1.1+8:R+6;
    if((d<25||(b.whip>0&&d<60))&&p<lim&&G.grace<=0&&a.safe<=0&&b.fall<=0){tag(a);return}
    if(a.shoe&&p>SAFE){bank(a);if(G.phase!=='snatch')return}}
@@ -492,7 +497,7 @@ function draw(){const now=performance.now(),dt=Math.min(.05,(now-lt)/1000||.016)
  const txt=(t,x,y,f,c,w)=>{g.font=f;g.lineWidth=w;g.strokeStyle='rgba(40,8,30,.9)';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)};
  if(play&&G.phase==='snatch'&&b!==me&&!me.shoe)for(const h of G.shoes)if(!h.by&&!h.done){const n=SHOES[h.k].pts,q=H(h.x,h.y)||1,[x,y]=view.at((h.x+h.x/q*22)/M,.12,(h.y+h.y/q*22)/M);g.fillStyle='#3b0a2e';g.beginPath();g.arc(x,y,W<500?8:9.5,0,TAU);g.fill();g.fillStyle=n>1?'#ffd23f':'#fff';g.font='800 '+(W<500?12:14)+'px "Baloo 2",sans-serif';g.fillText(n,x,y+(W<500?4:5))}
  if(play)for(const a of G.actors){const[x,y]=view.at(a.x/M,2.0,a.y/M);txt(a===b&&!a.human?a.name+', Bandar':a.name,x,y,'700 '+(a.human?16:14)+'px "Baloo 2",sans-serif',a===b?'#ffd23f':'#fff',4)}
- if(play)for(const a of G.actors)if(a.say){const[px,py]=view.at(a.x/M,2.0,a.y/M),t=SAY[a.say.k];g.font='700 '+(a.human?17:15)+'px "Baloo 2",sans-serif';const w=g.measureText(t).width+20,x=clamp(px,w/2+6,W-w/2-6),y=Math.max(130,py-40);g.globalAlpha=Math.min(1,a.say.t*4);g.fillStyle='#fffbe8';g.beginPath();g.roundRect(x-w/2,y-17,w,28,12);g.moveTo(px-7,y+10);g.lineTo(px,y+20);g.lineTo(px+7,y+10);g.fill();g.fillStyle='#3b0a2e';g.fillText(t,x,y+3);g.globalAlpha=1}
+ if(play)for(const a of G.actors)if(a.say){const[px,py]=view.at(a.x/M,2.0,a.y/M),t=a.say.txt;g.font='700 '+(a.human?17:15)+'px "Baloo 2",sans-serif';const w=g.measureText(t).width+20,x=clamp(px,w/2+6,W-w/2-6),y=Math.max(130,py-40);g.globalAlpha=Math.min(1,a.say.t*4);g.fillStyle='#fffbe8';g.beginPath();g.roundRect(x-w/2,y-17,w,28,12);g.moveTo(px-7,y+10);g.lineTo(px,y+20);g.lineTo(px+7,y+10);g.fill();g.fillStyle='#3b0a2e';g.fillText(t,x,y+3);g.globalAlpha=1}
  if(play)for(const f of G.fx){const[x,y]=view.at(f.x/M,1.5,(f.y+40)/M);g.globalAlpha=1-f.t*f.t;txt(f.txt,x,y-f.t*34-12,'27px Lalezar,sans-serif',f.col,6);g.globalAlpha=1}
  if(joy&&play){g.fillStyle='rgba(59,10,46,.35)';g.beginPath();g.arc(joy.x,joy.y,54,0,TAU);g.fill();g.fillStyle='#fff6dc';g.beginPath();g.arc(joy.x+inp.x*40,joy.y+inp.y*40,25,0,TAU);g.fill()}
  else if(play&&touch&&!moved){g.strokeStyle='#fff6dc';g.lineWidth=4;g.beginPath();g.arc(84,HH-110,46,0,TAU);g.stroke();txt('Drag',84,HH-105,'800 15px "Baloo 2",sans-serif','#fff6dc',3)}}
@@ -547,6 +552,9 @@ const keep=()=>{try{localStorage.bkName=$('name').value.trim()}catch{}},live=()=
 $('name').value=any(NAMES.flat());try{if(localStorage.bkName)$('name').value=localStorage.bkName.slice(0,12)}catch{}
 $('name').oninput=()=>{keep();live()};$('name').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)start()};
 $('roll').onclick=()=>{const o=$('name').value;$('name').value=any(NAMES.flat().filter(n=>n!==o));keep();live()};
+
+try{const t=localStorage.bkTongue;if(t in SAY)tongue=t}catch{}
+$('tongue').value=tongue;$('tongue').onchange=e=>{tongue=e.target.value;try{localStorage.bkTongue=tongue}catch{}};
 
 /* ---- Go ---- */
 let prev=0,acc=0;
