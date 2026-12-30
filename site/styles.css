@@ -612,8 +612,8 @@ section.dark-section{--fade:linear-gradient(to bottom, black, transparent 78%)}
 
 /* Games page: one wide card per game */
 .game{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--color-surface);border:1px solid var(--color-border)}
-.game + .game{margin-top:-1px}
-.game .pic{display:block;min-height:100%}
+.game + .game{margin-top:clamp(32px, 4vw, 56px)}
+.game .pic{display:block;min-height:100%;padding:clamp(12px, 1.4vw, 20px)}
 .game .pic img{display:block;width:100%;height:100%;object-fit:cover}
 .game .say{padding:clamp(24px, 3vw, 44px);display:flex;flex-direction:column;gap:16px;justify-content:center}
 .game .say p{color:var(--color-text-body)}
