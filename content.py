@@ -1,7 +1,7 @@
 # Startupxo site content: one file per page.
 # Section types: hero, head, split, phases, steps, line, also, statement, industries_teaser, highlight,
 # partners, cards, stat, logos, glance, missionvision, pillars, testimonials, contact,
-# products, bullets_split, journey, routines, meaning, ownagent
+# products, cases, bullets_split, journey, routines, meaning, ownagent
 
 NAME = "Startupxo"
 # The line that stands next to the name wherever a stranger meets it first (Ather, 2026-12-24)
@@ -59,13 +59,7 @@ PAGES["home"] = dict(title=f"{NAME} · {LINE}, for Nordic companies",
     dict(t="hero", eyebrow=LINE, place="Copenhagen · Nordics", h="AI agents that do real work.", accent="Your people stay in control.",
          p="We build and run AI agents that take over routine work, such as matching invoices and preparing the month-end close.",
          buttons=[("Book a free intro call", "book", True), ("Take the free AI Readiness Scorecard", "scorecard", False)]),
-    # (task, what the agent does, what its owner decides, page)
-    dict(t="routines", eyebrow="Routine work", h="Start with the work that keeps coming back", items=[
-        ("Supplier invoices", "Matches each invoice to the order and the delivery.", "Finance decides on mismatches and approves the payment.", "finance-reporting"),
-        ("Month-end close", "Prepares the close and drafts the report.", "Finance checks the draft and signs.", "finance-reporting"),
-        ("Order handling", "Follows each order and spots delays.", "Operations chooses what happens next.", "xo-control"),
-        ("Questions about your rules", "Answers from your own documents and shows the source.", "Your team decides how to use the answer.", "xo-ask"),
-    ]),
+    dict(t="cases", eyebrow="Routine work", h="Start with the work that keeps coming back", intro="Pick your industry and see who does what."),
     dict(t="split", eyebrow="Our rule", h="No owner, no agent", p=[OWNERS], textlink=("See an agent we run ourselves", "blog"), scene="reviewer", flip=True),
     dict(t="reportteaser", eyebrow="Sample report", h="See what you get before you book",
          p="A complete example of our AI Readiness Assessment, from ranked use cases to a 90-day plan.",
@@ -323,6 +317,50 @@ PAGES["managed-services"] = dict(title=f"Managed AI, data and cloud services · 
         ("How do we get started?", "Book a free intro call, or email sales@startupxo.dk with a few lines about the systems you want looked after. We reply within two working days."),
     ]),
 ])
+
+# One example case per industry, all six on the front page, and one each on the data and cloud pages (Ather, 2026-12-29). They are examples of what we could build, not client work: keep the label, no figures, no company names.
+# key: the picture in illustrations/industries.py and the address of the case (/#energy). steps: ("agent" or "owner", text). try_: a page where the reader can test something like it.
+INDUSTRY_CASES = [
+    dict(key="finance", name="Finance & Insurance", task="Getting a claim ready to decide",
+         today="A claim arrives as photos, receipts and long emails. A claims handler has to read it all before the real work can start.",
+         steps=[("agent", "Sorts the papers and finds the terms that apply"), ("agent", "Lists what is missing and drafts the question to the customer"),
+                ("owner", "Decides what is covered and what to pay"), ("agent", "Drafts the letter and files the case")],
+         owner="Head of claims", never="Turn down a claim", more=["Checks on new customers", "Month-end close"]),
+    dict(key="energy", name="Energy", task="Planning repairs from inspection reports",
+         today="Notes and photos come in from every site. A planner reads them one by one to find out what is urgent.",
+         steps=[("agent", "Reads the reports and groups them by fault"), ("agent", "Checks earlier repairs and spare parts"),
+                ("owner", "Decides what to repair first"), ("agent", "Drafts the work orders and updates the plan")],
+         owner="Maintenance manager", never="Switch equipment on or off", more=["Project invoices", "Answers from technical manuals"]),
+    dict(key="logistics", name="Logistics", task="Handling a delayed shipment",
+         today="The delay arrives in an email from the carrier. Someone looks up the orders and starts calling round.",
+         steps=[("agent", "Reads the message and finds the orders it affects"), ("agent", "Lists the options, with time and cost for each"),
+                ("owner", "Chooses a new route or a new date"), ("agent", "Updates the order and tells the customer")],
+         owner="Operations manager", never="Book extra freight", more=["Freight documents", "Checks of freight invoices"]),
+    dict(key="manufacturing", name="Manufacturing", task="Turning an email into an order",
+         today="Customers order in their own words. Someone finds the item numbers and types it all into the ERP system.",
+         steps=[("agent", "Reads the email and finds the items"), ("agent", "Checks price, stock and delivery date"),
+                ("owner", "Picks the right item when two fit, and approves"), ("agent", "Enters the order and sends the confirmation")],
+         owner="Customer service manager", never="Change a price", more=["Quotes", "Supplier invoices"], try_=("See how an order is followed", "xo-control")),
+    dict(key="life-science", name="Life Science", task="Preparing a deviation report",
+         today="Something in production did not go to plan. The facts are spread over logs, forms and emails, and quality has to piece them together.",
+         steps=[("agent", "Collects the facts and puts them in order of time"), ("agent", "Finds similar cases and the procedures that apply"),
+                ("owner", "Decides the cause and what must change"), ("agent", "Fills in the report and shows the source of each fact")],
+         owner="Head of quality", never="Close a case", more=["Updates of procedures", "Preparation for audits"]),
+    dict(key="nis2", name="NIS2 Suppliers", task="Answering a security questionnaire",
+         today="A large customer asks how you protect their data. Someone searches through policies and old answers to find out.",
+         steps=[("agent", "Finds the right words in your own documents"), ("agent", "Drafts each answer and marks those without proof"),
+                ("owner", "Approves the answers and decides what to do about the gaps"), ("agent", "Fills in the customer's file")],
+         owner="Head of IT security", never="Send an answer nobody has approved", more=["Reviews of your own suppliers", "Records of incidents"], try_=("See how XO Proof does it", "xo-proof")),
+]
+# The cases also show where they fit best: the routine work table on the AI agents page, one case each on the data and cloud pages
+PAGES["digital-transformation"]["sections"].insert(2, dict(t="routines", eyebrow="Routine work", h="What the agent does, and what its owner decides", items=[
+        ("Supplier invoices", "Matches each invoice to the order and the delivery.", "Finance decides on mismatches and approves the payment.", "finance-reporting"),
+        ("Month-end close", "Prepares the close and drafts the report.", "Finance checks the draft and signs.", "finance-reporting"),
+        ("Order handling", "Follows each order and spots delays.", "Operations chooses what happens next.", "xo-control"),
+        ("Questions about your rules", "Answers from your own documents and shows the source.", "Your team decides how to use the answer.", "xo-ask"),
+    ], textlink=("See an example from your industry", "home", "industry-cases")))
+PAGES["data-and-ai"]["sections"].insert(2, dict(t="cases", only="life-science"))
+PAGES["cloud-computing"]["sections"].insert(2, dict(t="cases", only="nis2"))
 
 PAGES["industries"] = dict(title=f"Industries we serve: AI, data and cloud · {NAME}", desc="AI agents, data and secure cloud for finance and insurance, energy, logistics, manufacturing, life science and NIS2 suppliers in Denmark and the Nordics.", sections=[
     dict(t="head", eyebrow="Industries", h="AI for regulated and operations-heavy industries", p="Every industry has its own rules, risks and opportunities for AI. We start with yours, then choose the technology.", button=("Book a free intro call", "book")),
