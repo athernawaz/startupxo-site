@@ -60,11 +60,14 @@ MENU_JS = """<script>(function(){var t=document.querySelector('.top'),b=t.queryS
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;
 if(t.classList.contains('open')){t.classList.remove('open');b.setAttribute('aria-expanded',false);b.focus();return}
 t.querySelectorAll('.has-sub').forEach(function(l){if(!l.matches(':hover,:focus-within'))return;var a=l.firstElementChild;if(l.contains(document.activeElement)&&document.activeElement!==a)a.focus();l.classList.add('shut')})});
+t.querySelectorAll('.sub a[href*="#"]').forEach(function(a){a.addEventListener('click',function(){t.classList.remove('open');b.setAttribute('aria-expanded',false);setTimeout(function(){a.blur();a.closest('.has-sub').classList.add('shut')},50)})});
 t.querySelectorAll('.has-sub').forEach(function(l){function o(){l.classList.remove('shut')}l.addEventListener('mouseenter',o);l.addEventListener('focusout',function(e){if(!l.contains(e.relatedTarget))o()})})})();</script>"""
+
+def managed(link): return link("services") + "#managed-services"   # a section of the services page
 
 def nav(link, cur):
     def here(k): return ' aria-current="page"' if cur == k else ""
-    svc_sub = "".join(f'<li><a href="{link(k)}"{here(k)}>{E(v)}</a></li>' for k, v in SERVICES[:3]) + f'<li><a href="{link("services")}"{here("services")}>All services</a></li>'
+    svc_sub = "".join(f'<li><a href="{link(k)}"{here(k)}>{E(v)}</a></li>' for k, v in SERVICES[:3]) + f'<li><a href="{managed(link)}">Managed services</a></li><li><a href="{link("services")}"{here("services")}>All services</a></li>'
     prod_sub = "".join((f'<li class="subh">{"Agents that do the work" if k in XO_WORK else "Tools for the owner"}</li>' if k in ("xo-role", XO_WORK[0]) else "") + f'<li><a class="xoitem" href="{link(k)}"{here(k)}>{xo_logo(k)}{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS) + f'<li><a href="{link("products")}"{here("products")}>All products</a></li>'
     def ac(k): return here(k) or (' aria-current="true"' if (k == "services" and cur in SVC_KEYS) or (k == "products" and cur in [x[0] for x in XO_PRODUCTS]) else "")
     # language switch: always in the header, outside the phone menu. English-only pages lead to the Danish home page and say so.
@@ -79,8 +82,6 @@ def nav(link, cur):
 <nav class="nav" aria-label="Main"><ul class="menu">
 <li class="has-sub"><a href="{link("services")}"{ac("services")}>Services</a><ul class="sub">{svc_sub}</ul></li>
 <li class="has-sub"><a href="{link("products")}"{ac("products")}>Products</a><ul class="sub">{prod_sub}</ul></li>
-<li><a href="{link("managed-services")}"{ac("managed-services")}>Managed services</a></li>
-<li><a href="{link("scorecard")}"{ac("scorecard")}>AI scorecard</a></li>
 <li><a href="{link("about-us")}"{ac("about-us")}>About us</a></li>
 {f'<li><a href="{link("blog")}"' + (' aria-current="page"' if cur.startswith("blog") else "") + '>Insights</a></li>' if blog.POSTS else ""}
 <li><a class="btn" {book_attrs(link, "nav")}>Let's talk</a></li>
@@ -92,7 +93,7 @@ def footer(link):
 <div class="cols">
 <div><a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a><p style="margin-top:14px;max-width:32ch">{LINE}.<br>Copenhagen, Denmark<br>CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
 <div><h2>Products</h2><ul>{"".join(f'<li><a href="{link(k)}">{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS)}<li><a href="{link("products")}">All products</a></li></ul></div>
-<div><h2>Explore</h2><ul><li><a href="{link("services")}">Services</a></li><li><a href="{link("managed-services")}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li><li><a href="{link("sample-report")}">Sample report</a></li>{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
+<div><h2>Explore</h2><ul><li><a href="{link("services")}">Services</a></li><li><a href="{managed(link)}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li><li><a href="{link("sample-report")}">Sample report</a></li>{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
 <div><h2>Company</h2><ul><li><a href="{link("about-us")}">About us</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
 <div><h2>General</h2><ul><li><a href="{link("privacy")}">Privacy &amp; cookies</a></li><li><a href="#" onclick="sxoConsent.open();return false">Cookie settings</a></li><li><a href="{link("contact")}">Contact us</a></li></ul></div>
 </div>
@@ -119,7 +120,7 @@ PAGE_IMGS = {
  "home": [8, 1, 3, 4, 5, 9],
  "digital-transformation": [2, 7], "data-and-ai": [4, 12], "cloud-computing": [5, 11],
  "business-application-services": [9, 1], "it-outsourcing-consulting": [11, 9, 6],
- "custom-development": [3, 12], "managed-services": [5, 11], "software-and-systems": [4, 2], "about-us": [1, 6],
+ "custom-development": [3, 12], "software-and-systems": [4, 2], "about-us": [1, 6],
 }
 def visual(kind, scene_spec=None):
     FIG[0] += 1
@@ -260,7 +261,8 @@ def render(s, link, idx):
         bt = f'<div class="actions"><a class="btn" href="{link(s["button"][1])}">{E(s["button"][0])}</a></div>' if s.get("button") else ""
         if s.get("textlink"): bt = f'<div class="actions"><a class="textlink" href="{link(s["textlink"][1])}">{E(s["textlink"][0])}</a></div>'
         ps += "".join(f'<p class="fact">{E(f)} {", ".join(f"""<a href="{u}" target="_blank" rel="noopener">{E(l)}</a>""" for l, u in src)}</p>' for f, src in s.get("facts") or [])
-        return f'<section{alt}><div class="wrap split{" flip" if s.get("flip") else ""}"><div class="txt">{eb}<h2>{E(s["h"])}</h2>{ps}{bl}{bt}</div>{visual(s.get("visual"), s.get("scene"))}</div></section>'
+        sid = f' id="{s["id"]}"' if s.get("id") else ""
+        return f'<section{alt}{sid}><div class="wrap split{" flip" if s.get("flip") else ""}"><div class="txt">{eb}<h2>{E(s["h"])}</h2>{ps}{bl}{bt}</div>{visual(s.get("visual"), s.get("scene"))}</div></section>'
     if t == "motion":
         return f'<section{alt}><div class="wrap split motion"><div class="txt"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p>{ticks(s["bullets"])}</div>{loop(s["loop"])}</div></section>'
     if t == "bullets_split":
@@ -326,6 +328,9 @@ def render(s, link, idx):
             dd = f"<p>{E(d)}</p>" if d else ""
             cards += f'<div class="card"><span class="n">{n}</span><{H[0]}>{E(h)}</{H[1]}>{dd}{ticks(bl) if bl else ""}{more}</div>'
         return f'<section{alt}><div class="wrap">{head}<div class="cards{" two" if s.get("cols") == 2 else ""}">{cards}</div></div></section>'
+    if t == "practices":   # the three core practices: what we build, and what we run after launch
+        cards = "".join(f'<div class="card"><span class="n">{n}</span><h2 class="h3">{E(h)}</h2><p>{E(d)}</p><div><h3 class="meta">We build</h3>{ticks(bl)}</div><div><h3 class="meta">We run</h3>{ticks(rl)}</div><a class="more" href="{link(k)}">Read more</a></div>' for n, h, d, bl, rl, k in s["items"])
+        return f'<section{alt}><div class="wrap"><div class="cards">{cards}</div></div></section>'
     if t == "stat":
         return f'<section class="stat-band"><div class="wrap"><span class="big">{E(s["num"])}</span><span class="lbl">{E(s["label"])}</span></div></section>'
     if t == "logos":
@@ -446,10 +451,12 @@ def render(s, link, idx):
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><div class="ecogrid">{tiles}</div></div></section>'
     if t == "offers":
         cards = ""
+        fm, fh, fd, fl, fk = s["free"]
+        free = f'<div class="card freestep"><div><span class="meta">{E(fm)}</span><h3>{E(fh)}</h3><p>{E(fd)}</p></div><a class="btn ghost" href="{link(fk)}" onclick="if(window.gtag)gtag(\'event\',\'scorecard_cta_click\',{{location:\'services\'}})">{E(fl)}</a></div>'
         for step, h, meta, d, bl, k in s["items"]:
-            lbl = "See managed services" if k == "managed-services" else "Book a free intro call"
-            cards += f'<div class="card offer"><span class="n">{E(step)}</span><h3>{E(h)}</h3><span class="meta">{E(meta)}</span><p>{E(d)}</p>{ticks(bl)}<a class="more" {btn_href(link, k, "offer")}>{lbl}</a></div>'
-        return f'<section{alt} id="{s["id"]}"><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["intro"])}</p></div><div class="cards ladder">{cards}</div></div></section>'
+            lbl, go = ("See the three plans", f'href="{managed(link)}"') if k == "managed-services" else ("Book a free intro call", btn_href(link, k, "offer"))
+            cards += f'<div class="card offer"><span class="n">{E(step)}</span><h3>{E(h)}</h3><span class="meta">{E(meta)}</span><p>{E(d)}</p>{ticks(bl)}<a class="more" {go}>{lbl}</a></div>'
+        return f'<section{alt} id="{s["id"]}"><div class="wrap"><div class="sec-intro"><span class="eyebrow">{E(s["eyebrow"])}</span><h2>{E(s["h"])}</h2><p>{E(s["intro"])}</p></div>{free}<div class="cards ladder">{cards}</div></div></section>'
     if t == "plans":
         cards = ""
         for name, tag, d, bl, pop in s["items"]:
@@ -462,8 +469,8 @@ def render(s, link, idx):
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="faq">{qs}</div></div><script type="application/ld+json">{ld}</script></section>'
     if t == "managedband":
         if s.get("scene"):
-            return f'<section class="band managed{tone}"><div class="wrap with-scene"><div><span class="eyebrow">Managed Services</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p><div class="actions"><a class="btn ghost" href="{link("managed-services")}">See managed services</a></div></div>{scene(s["scene"])}</div></section>'
-        return f'<section class="band managed{tone}"><div class="wrap"><div><span class="eyebrow">Managed Services</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><a class="btn ghost" href="{link("managed-services")}">See managed services</a></div></section>'
+            return f'<section class="band managed{tone}"><div class="wrap with-scene"><div><span class="eyebrow">Managed Services</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p><div class="actions"><a class="btn ghost" href="{managed(link)}">See managed services</a></div></div>{scene(s["scene"])}</div></section>'
+        return f'<section class="band managed{tone}"><div class="wrap"><div><span class="eyebrow">Managed Services</span><h2>{E(s["h"])}</h2><p>{E(s["p"])}</p></div><a class="btn ghost" href="{managed(link)}">See managed services</a></div></section>'
     if t == "scorecard":
         import json
         qs = ""
@@ -560,7 +567,7 @@ FORM_JS = '''<script>
 (function(){var f=document.getElementById("contact-form");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var s=document.getElementById("form-status");if(!f.elements.name.value||!f.elements.email.value){s.textContent="Add your name and email so we can reply.";return;}s.textContent="Thanks. The form is not connected yet, so please email info@startupxo.dk for now.";});})();
 </script>'''
 
-ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["managed-services", "scorecard", "sample-report", "products", *[x[0] for x in XO_PRODUCTS], "software-and-systems", "about-us", "contact", "games", "privacy"] + BLOG_KEYS
+ORDER = ["home", "services"] + [k for k, _ in SERVICES] + ["scorecard", "sample-report", "products", *[x[0] for x in XO_PRODUCTS], "software-and-systems", "about-us", "contact", "games", "privacy"] + BLOG_KEYS
 
 def path_of(k):
     if k == "home": return "/"

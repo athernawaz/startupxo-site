@@ -7,14 +7,13 @@ Contact: info@startupxo.dk (general), sales@startupxo.dk (sales). CVR 39585227.
 ## Pages
 
 - [Startupxo](https://startupxo.dk/): We build and run AI agents for invoices, month-end close and other routine work in Danish and Nordic companies. Every agent has a named owner.
-- [AI, data and cloud services for Nordic companies](https://startupxo.dk/services/): AI agents, AI-ready data and governance, and sovereign cloud from Startupxo in Copenhagen, as projects or as a managed service.
+- [AI, data and cloud services, built and managed](https://startupxo.dk/services/): AI agents, AI-ready data and sovereign cloud for Danish and Nordic companies. We build it, and we can run it as a managed service for a fixed monthly fee.
 - [AI Agents & Automation](https://startupxo.dk/services/digital-transformation/): Startupxo designs and builds AI agents and intelligent automation for Danish and Nordic companies, with people in control.
 - [AI-Ready Data & Governance](https://startupxo.dk/services/data-and-ai/): Startupxo helps companies build AI-ready data platforms and prepare for the EU AI Act with practical AI governance.
 - [Sovereign Cloud & Security](https://startupxo.dk/services/cloud-computing/): Startupxo delivers secure, sovereign cloud and NIS2-ready security for Danish and Nordic companies.
 - [Custom Software & Products](https://startupxo.dk/services/custom-development/): Startupxo designs and builds web, mobile and AI-powered products for Nordic companies.
 - [Business Platforms](https://startupxo.dk/services/business-application-services/): Startupxo implements Salesforce, Dynamics 365, SAP, Oracle and Microsoft 365, with Copilot and Agentforce where they add value.
 - [Team Extension & Advisory](https://startupxo.dk/services/it-outsourcing-consulting/): Startupxo provides AI, data, cloud and software specialists and technology advisory to Danish and Nordic companies.
-- [Managed AI, data and cloud services](https://startupxo.dk/managed-services/): Managed AI agents, data platforms and sovereign cloud for Danish and Nordic companies, for a fixed monthly fee. Monitoring, support, EU AI Act and NIS2 evidence and continuous improvement.
 - [Free AI Readiness Scorecard](https://startupxo.dk/scorecard/): How ready is your company for AI? Answer 10 questions in about 5 minutes and get your score, your weakest area and three next steps. Free, from Startupxo.
 - [Sample AI Readiness Assessment report](https://startupxo.dk/sample-report/): Read a full example of our two-week AI Readiness Assessment: ranked AI use cases, data and security check, EU AI Act and NIS2 status, and a 90-day plan.
 - [Products](https://startupxo.dk/products/): Two agents that do routine work, and four tools for the person who owns an agent: XO Role, XO Eval, XO Control and XO Proof.
@@ -34,7 +33,7 @@ Contact: info@startupxo.dk (general), sales@startupxo.dk (sales). CVR 39585227.
 - [AI-agenter og automatisering](https://startupxo.dk/da/ai-agenter/): Startupxo designer og bygger AI-agenter og intelligent automatisering til danske og nordiske virksomheder, hvor mennesker har kontrollen.
 - [AI-klar data og governance](https://startupxo.dk/da/data-og-governance/): Startupxo hjælper virksomheder med at bygge dataplatforme, der er klar til AI, og med at forberede sig på AI-forordningen med praktisk AI-governance.
 - [Suveræn cloud og sikkerhed](https://startupxo.dk/da/cloud-og-sikkerhed/): Startupxo leverer sikker, suveræn cloud og NIS2-klar sikkerhed til danske og nordiske virksomheder.
-- [Managed services til AI, data og cloud](https://startupxo.dk/da/managed-services/): Vi driver AI-agenter, dataplatforme og suveræn cloud for danske og nordiske virksomheder til en fast månedlig pris, med overvågning, support og dokumentation.
+- [AI, data og cloud, bygget og drevet for jer](https://startupxo.dk/da/ydelser/): AI-agenter, AI-klar data og suveræn cloud til danske og nordiske virksomheder. Vi bygger løsningen og kan drive den som managed service til en fast månedlig pris.
 - [Kontakt os](https://startupxo.dk/da/kontakt/): Tal med Startupxo om AI-agenter, AI-klar data eller suveræn cloud. Book et gratis introkald på 30 minutter, eller skriv til info@startupxo.dk.
 
 ## Blog posts
