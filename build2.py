@@ -488,9 +488,14 @@ def render(s, link, idx):
     if t == "games":
         def card(g):
             to = f'href="{g["url"]}" target="_blank" rel="noopener"' if g.get("url") else f'href="/games/{g["key"]}/"'
-            return f'''<article class="game"><a class="pic" {to} tabindex="-1" aria-hidden="true"><img src="/games/{g["key"]}/cover.webp" width="1200" height="630" alt="{E(g["alt"])}"></a>
-<div class="say"><h2>{E(g["name"])}</h2><p>{E(g["p"])}</p>{ticks(g["facts"])}<div class="actions"><a class="btn plain" {to}>Play {E(g["name"])}</a></div></div></article>'''
-        return f'<section><div class="wrap">{"".join(map(card, GAMES))}<p class="game-note">In Bandar Killa, the name you type and your best score are saved only in your own browser.</p></div></section>'
+            return f'''<article class="game" id="{g["key"]}"><a class="pic" {to} tabindex="-1" aria-hidden="true"><img src="/games/{g["key"]}/cover.webp" width="1200" height="630" alt="{E(g["alt"])}"></a>
+<div class="say"><span class="lvl">Game {GAMES.index(g) + 1}</span><h2>{E(g["name"])}</h2><p>{E(g["p"])}</p><ul class="perks">{"".join(f"<li>{E(x)}</li>" for x in g["facts"])}</ul><div class="actions"><a class="key" {to}>Play {E(g["name"])}</a></div></div></article>'''
+        tiles = "".join('<button type="button" class="xo-tile"></button>' for _ in range(9))
+        board = f'''<div class="xo-board" role="group" aria-label="Three in a row" hidden><div class="xo-score"><span>You <b class="xo-n-o">0</b></span><span>X <b class="xo-n-x">0</b></span></div>
+<div class="xo-grid">{tiles}</div><div class="xo-foot"><p class="xo-say" role="status"></p><button type="button" class="key sun xo-again">Start over</button></div></div>'''
+        js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "games", "board.js")).read()
+        return f'''<section class="arcade"><div class="wrap"><div class="intro"><h1>{E(s["h"])}</h1><p>{E(s["p"])}</p><div class="actions">{"".join(f'<a class="key sun" href="#{g["key"]}">{E(g["name"])}</a>' for g in GAMES)}</div></div>{board}</div></section>
+<section class="shelf"><div class="wrap">{"".join(map(card, GAMES))}<p class="game-note">In Bandar Killa, the name you type and your best score are saved only in your own browser.</p></div></section><script>{js}</script>'''
     if t == "privacy":
         if BOOKING_URL:
             return PRIVACY.replace("we use your details only to answer you.</p>", "we use your details only to answer you.</p><p>If you book a call, the booking is handled by Calendly (Calendly LLC, USA), which processes your name, email and any notes you add under its own privacy policy. We use these details only to prepare for and hold the call.</p>")

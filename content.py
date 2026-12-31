@@ -420,8 +420,7 @@ GAMES = [
          facts=["New shapes, colours and sounds to unlock", "Play without logging in", "Opens on its own website, squishymaker.dk"]),
 ]
 PAGES["games"] = dict(title=f"Games · {NAME}", desc="Small games from Startupxo that you can play in your browser, on a phone or a computer. Play Bandar Killa, a street game from South Asia, or run a shop in Squishy Maker.", sections=[
-    dict(t="head", eyebrow="Games", h="Small games to play in your browser", p="We make these for fun. They are free, and you do not need an account."),
-    dict(t="games"),
+    dict(t="games", h="Pick a game. Press play.", p="We make these for fun. They are free, they run in your browser, and you do not need an account."),
 ])
 
 PAGES["privacy"] = dict(title=f"Privacy & cookies · {NAME}", desc="How Startupxo handles personal data and cookies on startupxo.dk.", sections=[
