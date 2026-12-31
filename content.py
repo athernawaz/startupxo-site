@@ -405,8 +405,11 @@ GAMES = [
     dict(key="garamjalebi", name="Garam Jalebi", alt="A rider in a red helmet on a red motorbike passes a donkey cart on a country road at sunset, with yellow mustard fields and palm trees behind.",
          p="A motorbike ride through Punjab. You have twelve hot jalebi on the back and they are getting cold. Steer past trucks, goats and potholes, and bring home as many as you can.",
          facts=["Three trips: late afternoon, red sunset and foggy dawn", "Bumps and falls cost you jalebi, a slow ride costs you stars", "Phone and computer, nothing to install"]),
+    dict(key="pithugaram", name="Pithu Garam", alt="Children in a sunlit alley watch flat stones fly out of a chalk circle after a green tape ball has hit the tower.",
+         p="The street game with seven stones. Knock down the tower with a tape ball, then stack it again while the other team throws at your legs. Draw three rings around it and shout before time runs out.",
+         facts=["Four against four, and you play both sides", "Four house rules you can switch on or off", "Phone and computer, nothing to install"]),
 ]
-PAGES["games"] = dict(title=f"Games · {NAME}", desc="Small games from Startupxo that you can play in your browser, on a phone or a computer. Play Bandar Killa, a street game from South Asia, run a shop in Squishy Maker, or ride through Punjab in Garam Jalebi.", sections=[
+PAGES["games"] = dict(title=f"Games · {NAME}", desc="Small games from Startupxo that you can play in your browser, on a phone or a computer. Play Bandar Killa, a street game from South Asia, run a shop in Squishy Maker, ride through Punjab in Garam Jalebi, or rebuild the tower in Pithu Garam.", sections=[
     dict(t="games", h="Pick a game. Press play.", p="We make these for fun. They are free, they run in your browser, and you do not need an account."),
 ])
 
