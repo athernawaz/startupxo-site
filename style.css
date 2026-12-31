@@ -22,6 +22,9 @@
   --color-state-ok:#178A5B;
   --color-state-ask:#F0A020;
   --color-state-flag:#E5543B;
+  /* Play colours, only on the games page (Ather, 2026-12-31): always with obsidian text on top */
+  --color-play-sun:#FFC93C;
+  --color-play-coral:#FF6B4A;
   /* Effects */
   --ai-glow:radial-gradient(circle at 50% 0%, rgba(27, 66, 224, 0.25), rgba(0, 210, 255, 0.08) 45%, transparent 75%);
   --ai-border:linear-gradient(135deg, #1B42E0 0%, #00D2FF 100%);
@@ -223,6 +226,10 @@ ul.ticks b{font-weight:600}
 .card .stat + .more{margin-top:0;padding-top:4px}
 .card .meta{font-size:.95rem;font-weight:500;color:var(--color-primary)}
 .ladder .card h3,.plans .card h3{font-size:1.65rem}
+.freestep{flex-direction:row;align-items:center;justify-content:space-between;gap:20px 48px;margin:0 0 24px}
+.freestep > div{display:grid;gap:10px}
+.freestep .btn{flex:none}
+@media (max-width:760px){.freestep{flex-direction:column;align-items:flex-start}}
 .card.plan .price{margin-top:auto;padding-top:12px;font:500 1.15rem/1.3 var(--display);letter-spacing:-.02em;color:inherit}
 /* service blocks */
 .split .txt .fact{border-left:2px solid var(--color-primary);padding-left:16px;font-size:.97rem}
@@ -610,12 +617,58 @@ section.dark-section{--fade:linear-gradient(to bottom, black, transparent 78%)}
 .cookie-bar a{color:var(--color-primary)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 
-/* Games page: one wide card per game */
-.game{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--color-surface);border:1px solid var(--color-border)}
-.game + .game{margin-top:clamp(32px, 4vw, 56px)}
-.game .pic{display:block;min-height:100%;padding:clamp(12px, 1.4vw, 20px)}
-.game .pic img{display:block;width:100%;height:100%;object-fit:cover}
-.game .say{padding:clamp(24px, 3vw, 44px);display:flex;flex-direction:column;gap:16px;justify-content:center}
-.game .say p{color:var(--color-text-body)}
-.game-note{margin-top:20px;color:var(--color-text-muted);font-size:.95rem}
-@media (max-width:860px){.game{grid-template-columns:1fr}.game .pic{min-height:0}.game .pic img{height:auto}}
+/* Games page: an arcade look for this page only. Thick outlines, solid blocks behind, keys that press down. */
+.key{display:inline-flex;align-items:center;min-height:52px;padding:.7em 1.3em;border:3px solid var(--color-obsidian);background:var(--color-primary);color:var(--color-on-primary);font:700 1.05rem/1.2 var(--display);text-decoration:none;cursor:pointer;box-shadow:0 6px 0 var(--color-obsidian);transition:transform .1s ease,box-shadow .1s ease}
+.key.sun{background:var(--color-play-sun);color:var(--color-obsidian)}
+.key:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--color-obsidian)}
+.key:active{transform:translateY(6px);box-shadow:0 0 0 var(--color-obsidian)}
+.arcade{position:relative;background:var(--color-primary);color:var(--color-on-primary);padding-block:clamp(44px, 6vw, 84px) clamp(84px, 9vw, 128px)}
+/* the edge breaks up into squares, like the ground in an old platform game */
+.arcade::after{content:"";--s:24px;position:absolute;left:0;right:0;bottom:0;height:calc(2 * var(--s));background:repeating-conic-gradient(var(--color-canvas) 0 25%, transparent 0 50%) 0 0/calc(2 * var(--s)) calc(2 * var(--s))}
+.arcade .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(36px, 6vw, 96px);align-items:center}
+.arcade .intro{display:grid;gap:24px}
+.arcade h1{font-weight:800;font-size:clamp(3rem, 7.4vw, 6.4rem);line-height:.98;max-width:12ch}
+.arcade .intro p{font-size:1.2rem;color:var(--color-on-primary-body);max-width:42ch}
+.arcade .actions{gap:16px;padding-bottom:6px}
+.arcade :focus-visible{outline:3px solid var(--color-on-primary);outline-offset:4px}
+.xo-board{width:100%;max-width:400px;display:grid;gap:16px;padding:20px;background:var(--color-obsidian)}
+.xo-board[hidden]{display:none}
+.xo-score{display:flex;justify-content:space-between;font:700 1.05rem/1.2 var(--display)}
+.xo-score b{color:var(--color-play-sun);margin-left:.3em}
+.xo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.xo-tile{position:relative;aspect-ratio:1;padding:0;border:0;background:var(--color-primary);cursor:pointer;transition:background .12s ease}
+.xo-tile:not([aria-disabled]):hover{background:var(--color-play-sun)}
+.xo-tile[aria-disabled]{cursor:default}
+.xo-tile svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--color-on-primary);stroke-width:7;animation:xo-pop .22s cubic-bezier(.2,1.6,.4,1)}
+.xo-tile.is-o svg{stroke:var(--color-tertiary-ai)}
+.xo-tile.is-win{background:var(--color-play-sun)}
+.xo-tile.is-win svg{stroke:var(--color-obsidian)}
+.xo-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:58px}
+.xo-foot .key{flex:none;min-height:46px;padding:.5em .9em;font-size:.95rem;border-width:0;box-shadow:none}
+.xo-foot .key:hover{transform:none;background:var(--color-on-primary)}
+.xo-say{font:600 1.05rem/1.3 var(--display)}
+@keyframes xo-pop{from{transform:scale(.3)}}
+.shelf{padding-block:clamp(40px, 5vw, 72px) clamp(72px, 8vw, 112px)}
+.game{--play:var(--color-play-sun);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--play);color:var(--color-obsidian);border:3px solid var(--color-obsidian);box-shadow:10px 10px 0 var(--color-obsidian);margin-right:10px;scroll-margin-top:20px}
+.game:nth-of-type(even){--play:var(--color-play-coral);grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.game:nth-of-type(even) .pic{order:1;border-width:0 0 0 3px}
+.game + .game{margin-top:clamp(48px, 6vw, 80px)}
+.game .pic{display:block;overflow:hidden;border:0 solid var(--color-obsidian);border-right-width:3px}
+.game .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.game:hover .pic img{transform:scale(1.04)}
+.game .say{padding:clamp(22px, 3vw, 44px);display:flex;flex-direction:column;align-items:flex-start;gap:18px;justify-content:center}
+.game h2{font-weight:800;font-size:clamp(2.3rem, 4.4vw, 3.6rem);line-height:1}
+.lvl{padding:.35em .7em;background:var(--color-obsidian);color:var(--play);font:700 .95rem/1.2 var(--display)}
+.perks{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-weight:500;line-height:1.4}
+.perks li{display:grid;grid-template-columns:12px 1fr;gap:12px}
+.perks li::before{content:"";width:12px;height:12px;margin-top:.35em;background:var(--color-obsidian)}
+.game .actions{padding-bottom:6px}
+.game :focus-visible{outline-color:var(--color-obsidian)}
+.game-note{margin-top:36px;color:var(--color-text-muted);font-size:.95rem}
+@media (max-width:760px){.arcade .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1000px){
+  .game,.game:nth-of-type(even){grid-template-columns:minmax(0,1fr);box-shadow:6px 6px 0 var(--color-obsidian);margin-right:6px}
+  .game .pic,.game:nth-of-type(even) .pic{order:0;border-width:0 0 3px}
+  .game .pic img{height:auto}
+}
+@media (prefers-reduced-motion:reduce){.xo-tile svg{animation:none}.game:hover .pic img{transform:none}}

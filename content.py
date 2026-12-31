@@ -76,15 +76,24 @@ PAGES["home"] = dict(title=f"{NAME} · {LINE}, for Nordic companies",
     dict(t="line", text="We bring six products: two agents that do the work, and four tools for the person who owns an agent.", button=("See our products", "products")),
 ])
 
-PAGES["services"] = dict(title=f"AI, data and cloud services for Nordic companies · {NAME}", desc="AI agents, AI-ready data and governance, and sovereign cloud from Startupxo in Copenhagen, as projects or as a managed service.", sections=[
-    dict(t="head", eyebrow="Services", h="Services that turn AI into results", p="Three core practices: AI agents, data and cloud. We take you from first idea to systems running in production, and we can keep them running for you as a managed service.", button=("Book a free intro call", "book")),
-    dict(t="cards", cols=3, items=[
-        ("01", "AI Agents & Automation", "Agents and automation that take over routine work, with people in control.", ["Agent discovery and design", "Copilot, Agentforce and custom agents", "Monitoring and cost control"], "digital-transformation"),
-        ("02", "AI-Ready Data & Governance", "Trusted data foundations and EU AI Act readiness.", ["Modern data platforms", "AI governance and risk", "Analytics and BI"], "data-and-ai"),
-        ("03", "Sovereign Cloud & Security", "European, secure and cost-efficient cloud, ready for AI.", ["Cloud strategy and migration", "Security and NIS2 readiness", "FinOps"], "cloud-computing"),
+# One page for everything we build and run (Ather, 2026-12-31). It took over the old /managed-services/ page, which now redirects to #managed-services.
+PAGES["services"] = dict(title=f"AI, data and cloud services, built and managed · {NAME}", desc="AI agents, AI-ready data and sovereign cloud for Danish and Nordic companies. We build it, and we can run it as a managed service for a fixed monthly fee.", sections=[
+    dict(t="head", eyebrow="Services", h="Services that turn AI into results", p="AI agents, data and cloud. We build it, and when it is live we can run it for you for a fixed monthly fee.", button=("Book a free intro call", "book")),
+    # (number, name, line, what we build, what we run, page)
+    dict(t="practices", items=[
+        ("01", "AI Agents & Automation", "Agents and automation that take over routine work, with people in control.",
+         ["Agent discovery and design", "Copilot, Agentforce and custom agents", "Connections to the systems you use"],
+         ["Quality, accuracy and cost monitoring", "Tuning and incident handling", "New use cases from a shared backlog"], "digital-transformation"),
+        ("02", "AI-Ready Data & Governance", "Trusted data foundations and EU AI Act readiness.",
+         ["Modern data platforms", "AI governance and risk", "Analytics and BI"],
+         ["Pipeline and data quality monitoring", "EU AI Act records kept current", "Access reviews and GDPR housekeeping"], "data-and-ai"),
+        ("03", "Sovereign Cloud & Security", "European, secure and cost-efficient cloud, ready for AI.",
+         ["Cloud strategy and migration", "Security and NIS2 readiness", "Cost control (FinOps)"],
+         ["Monitoring, alerting and patching", "Backup and restore tests", "NIS2 evidence and a monthly cost review"], "cloud-computing"),
     ]),
     dict(t="offers", dark=True, id="ways-to-start", eyebrow="Three ways to start", h="Start small, prove value, then let us run it",
          intro="Clear scope, fixed price and a named contact from day one. Begin with an assessment, and move to a managed service once the value is proven.",
+         free=("Free first step · about 5 minutes", "AI Readiness Scorecard", "Not ready for a call? Answer 10 questions and get your score, your weakest area and three next steps.", "Take the free scorecard", "scorecard"),
          items=[
             ("Step 1", "AI Readiness Assessment", "2 weeks · fixed price",
              "We map your processes, data and risks and hand you a ranked list of AI use cases with expected value.",
@@ -96,6 +105,27 @@ PAGES["services"] = dict(title=f"AI, data and cloud services for Nordic companie
              "We run, monitor and improve your AI agents, data platform and cloud, so your team can focus on the business.",
              ["One fixed monthly fee per plan", "Monitoring, support and monthly reporting", "Continuous improvement and new use cases"], "managed-services"),
          ]),
+    dict(t="split", id="managed-services", eyebrow="Managed Services", h="After launch, we run it for you", scene="watch", flip=True,
+         p=["Go-live is where the real work starts. Agents drift, data breaks, cloud bills grow and regulators ask for evidence. We keep it all running, safe and improving.",
+            "We can look after systems we built, or systems built by you or another partner. You own your data, code and accounts, always."]),
+    dict(t="plans", eyebrow="Plans", h="Three levels of service",
+         intro="Every plan has one fixed monthly fee, set after a free review of your systems. No surprise hourly bills.",
+         items=[
+            ("Run", "Keep it stable", "For systems that work and need to stay that way.",
+             ["Monitoring and alerting", "Fixes and support in business hours", "Security and platform updates", "Monthly status report"], False),
+            ("Improve", "Keep it getting better", "For teams that want more value every month.",
+             ["Everything in Run", "Monthly improvement hours", "Quarterly review with clear KPIs", "Cost and quality tuning", "EU AI Act and NIS2 evidence pack"], True),
+            ("Partner", "Grow with AI", "For companies scaling AI across the business.",
+             ["Everything in Improve", "Named service lead", "New use cases delivered each quarter", "Roadmap and architecture advice", "Agreed response times for critical issues"], False),
+         ]),
+    dict(t="faq", h="Questions about the managed service", items=[
+        ("What does it cost?", "Each plan has a fixed monthly fee based on the number and size of the systems we look after. We agree the fee after a free review of your systems, so you know the cost before you sign."),
+        ("How do we get started?", "Book a free intro call, or email sales@startupxo.dk with a few lines about your systems. After a short review you get a plan, a fixed fee and service levels in writing. Then we document, set up monitoring and agree who does what. You do not have to start with a project."),
+        ("Can you take over systems you did not build?", "Yes. We start with a handover check of the documentation, access and current state, and tell you openly if something needs fixing first."),
+        ("Who owns the data, code and accounts?", "You do. We work in your accounts and tenants, and everything we build or change belongs to you."),
+        ("Can you work alongside our own IT team?", "Yes. We agree clearly who does what, and can cover skills your team does not have in-house."),
+        ("Where is our data handled?", "We prefer EU regions and European providers, and we document where your data lives as part of the service."),
+    ]),
     dict(t="also", h="Also available", intro="When an AI, data or cloud project needs more, we can help with these too.", items=[
         ("Custom Software & Products", "Web, mobile and AI-powered products built around your users.", "custom-development"),
         ("Business Platforms", "CRM, ERP and collaboration platforms with AI built in.", "business-application-services"),
@@ -108,7 +138,6 @@ PAGES["services"] = dict(title=f"AI, data and cloud services for Nordic companie
              ("Cloud and business platforms", [("Microsoft Azure", "azure"), ("Microsoft 365 Copilot", "copilot"), ("Salesforce", "salesforce"), ("SAP", "sap"), ("AWS", "aws"), ("Google Cloud", "google-cloud")]),
              ("AI platforms and models", [("OpenAI", "openai"), ("Anthropic Claude", "claude"), ("Google Gemini", "gemini"), ("Mistral AI", "mistral"), ("Meta Llama", "meta"), ("Hugging Face", "hugging-face")]),
          ]),
-    dict(t="managedband", dark="glow", scene="watch", h="Want us to run it for you?", p="Every practice is also available as a managed service with a fixed monthly fee."),
 ])
 
 # Motion illustration in the page header (see scene() in build2.py)
@@ -272,52 +301,6 @@ svc_page("custom-development", "Custom Software & Products",
      ("Launch & grow", "Release, measure and improve continuously.")],
     desc="Startupxo designs and builds web, mobile and AI-powered products for Nordic companies.")
 
-PAGES["managed-services"] = dict(title=f"Managed AI, data and cloud services · {NAME}",
-    desc="Managed AI agents, data platforms and sovereign cloud for Danish and Nordic companies, for a fixed monthly fee. Monitoring, support, EU AI Act and NIS2 evidence and continuous improvement.",
-    sections=[
-    dict(t="head", scene="watch", eyebrow="Managed Services", h="We run your AI, data and cloud, so your team doesn't have to",
-         p="Go-live is where the real work starts. Agents drift, data breaks, cloud bills grow and regulators ask for evidence. Our managed services keep everything running, safe and improving, for one fixed monthly fee.",
-         button=("Book a free intro call", "book")),
-    dict(t="cards", h="What we can manage for you", intro="Pick one area or combine them. We can take over systems we built, or systems built by you or another partner after a handover check.", cols=3, items=[
-        ("01", "Managed AI Agents", "Your AI agents and automations, monitored and improved every month.",
-         ["Quality, accuracy and cost monitoring", "Prompt, model and workflow tuning", "Human-in-the-loop reviews and incident handling", "New use cases added from a shared backlog"], "digital-transformation"),
-        ("02", "Managed Data & AI Governance", "A data platform and AI records you can trust, kept in order.",
-         ["Pipeline and data quality monitoring", "Power BI and analytics support", "AI inventory and EU AI Act documentation kept current", "Access reviews and GDPR housekeeping"], "data-and-ai"),
-        ("03", "Managed Cloud & Security", "Secure, European cloud with predictable cost.",
-         ["Monitoring, alerting and patching", "Backup and restore tests", "NIS2 security evidence and reporting", "Monthly FinOps review of cloud and AI spend"], "cloud-computing"),
-    ]),
-    dict(t="plans", dark="glow", eyebrow="Plans", h="Three levels of service",
-         intro="Every plan has one fixed monthly fee, set after a free assessment of your systems. No surprise hourly bills.",
-         items=[
-            ("Run", "Keep it stable", "For systems that work and need to stay that way.",
-             ["Monitoring and alerting", "Fixes and support in business hours", "Security and platform updates", "Monthly status report"], False),
-            ("Improve", "Keep it getting better", "For teams that want more value every month.",
-             ["Everything in Run", "Monthly improvement hours", "Quarterly review with clear KPIs", "Cost and quality tuning", "EU AI Act and NIS2 evidence pack"], True),
-            ("Partner", "Grow with AI", "For companies scaling AI across the business.",
-             ["Everything in Improve", "Named service lead", "New use cases delivered each quarter", "Roadmap and architecture advice", "Agreed response times for critical issues"], False),
-         ]),
-    dict(t="journey", h="How onboarding works", items=[
-        ("Free assessment", "A 30-minute call, then a short review of your systems, risks and goals."),
-        ("Proposal", "A plan, a fixed monthly fee and clear service levels in writing."),
-        ("Handover", "We document, set up monitoring and agree who does what."),
-        ("Run & improve", "Monthly reports, quarterly reviews and steady improvements.")]),
-    dict(t="bullets_split", h="Why a managed service?", intro="Compared with hiring or ad-hoc consulting, you get:", bullets=[
-        ("Predictable cost", "one monthly fee instead of open-ended hours."),
-        ("Specialists on call", "AI, data, cloud and security skills that are hard to hire in Denmark."),
-        ("Evidence for regulators", "documentation for the EU AI Act and NIS2 kept up to date."),
-        ("Continuous value", "systems that improve after go-live instead of slowly decaying."),
-        ("You stay in control", "you own your data, code and accounts, always.")], button=("Book a free intro call", "book")),
-    dict(t="faq", h="Questions we often get", items=[
-        ("What does it cost?", "Each plan has a fixed monthly fee based on the number and size of the systems we look after. We agree the fee after a free assessment, so you know the cost before you sign."),
-        ("Can you take over systems you did not build?", "Yes. We start with a handover check of the documentation, access and current state, and tell you openly if something needs fixing first."),
-        ("Who owns the data, code and accounts?", "You do. We work in your accounts and tenants, and everything we build or change belongs to you."),
-        ("Do we have to start with a project?", "No. You can start directly with a managed service, or with a short assessment or pilot first."),
-        ("Can you work alongside our own IT team?", "Yes. We agree clearly who does what, and can cover skills your team does not have in-house."),
-        ("Where is our data handled?", "We prefer EU regions and European providers, and we document where your data lives as part of the service."),
-        ("How do we get started?", "Book a free intro call, or email sales@startupxo.dk with a few lines about the systems you want looked after. We reply within two working days."),
-    ]),
-])
-
 # One example case per industry, all six on the front page, and one each on the data and cloud pages (Ather, 2026-12-29). They are examples of what we could build, not client work: keep the label, no figures, no company names.
 # key: the picture in illustrations/industries.py and the address of the case (/#energy). steps: ("agent" or "owner", text). try_: a page where the reader can test something like it.
 INDUSTRY_CASES = [
@@ -420,8 +403,7 @@ GAMES = [
          facts=["New shapes, colours and sounds to unlock", "Play without logging in", "Opens on its own website, squishymaker.dk"]),
 ]
 PAGES["games"] = dict(title=f"Games · {NAME}", desc="Small games from Startupxo that you can play in your browser, on a phone or a computer. Play Bandar Killa, a street game from South Asia, or run a shop in Squishy Maker.", sections=[
-    dict(t="head", eyebrow="Games", h="Small games to play in your browser", p="We make these for fun. They are free, and you do not need an account."),
-    dict(t="games"),
+    dict(t="games", h="Pick a game. Press play.", p="We make these for fun. They are free, they run in your browser, and you do not need an account."),
 ])
 
 PAGES["privacy"] = dict(title=f"Privacy & cookies · {NAME}", desc="How Startupxo handles personal data and cookies on startupxo.dk.", sections=[
