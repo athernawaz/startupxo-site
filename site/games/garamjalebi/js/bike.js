@@ -10,7 +10,19 @@ export function wheel(r = WR, { spokes = 32, w = .042, hub = .062, rim = CHROME,
   for (let i = 0; i < spokes; i++) { const a = i / spokes * 6.283, b = a + (i % 4 < 2 ? .42 : -.42), x = i % 2 ? .045 : -.045; k.tube([[x, Math.cos(a) * hub, Math.sin(a) * hub], [0, Math.cos(b) * (r - w * 2), Math.sin(b) * (r - w * 2)]], .0028, CHROME, S.metal, 4, [1, 0, 0], false) }
   return k.build()
 }
-export function frame(paint = RED, { cans = false, lite = false } = {}) {
+// used by every motorbike: the back with lamp, plate and carrier (the tray stands on it), and the bar with mirrors and tassels
+export function rear(k, { guard = CHROME, gk = S.metal, z = BACK, r = .375, y = .305, w = .068, lamp = true } = {}) {
+  const L = [-1, 1]
+  const arc = (z, r, a0, a1, w, c, m) => { const p = []; for (let i = 0; i <= 14; i++) { const a = a0 + (a1 - a0) * i / 14; p.push([0, y + Math.cos(a) * r, z + Math.sin(a) * r]) } k.tube(p, p.map(() => [w, .008]), c, m, 12) }
+  if (r) arc(z, r, .3, -1.75, w, guard, gk); if (lamp) k.loft([[0, .665, -.87, .05, .035, 3], [0, .66, -.93, .048, .034, 3], [0, .66, -.95, .03, .02, 3]], '#c4120c', S.glow, 16, 3); k.box(0, .47, -.965, .2, .13, .006, '#e8c42a', S.white, 0, -.15); k.box(0, .5, -.97, .15, .06, .004, '#1a1a1a', S.plain, 0, -.15)
+  for (const s of L) { k.tube([[0, .7, -.82], [s * .15, .7, -.84]], .007, CHROME, S.metal, 6); k.ball(s * .165, .7, -.845, .026, '#ff8a1a', S.glow, 1, 10); k.tube([[s * .1, .83, -.45], [s * .13, .86, -.62], [s * .13, .865, -.98]], .009, CHROME, S.metal, 6) } for (let i = 0; i < 4; i++) k.tube([[-.13, .865, -.68 - i * .1], [.13, .865, -.68 - i * .1]], .007, CHROME, S.metal, 6)
+}
+export function bar(k, { blink = true } = {}) {
+  const L = [-1, 1];k.tube([[-.35, .99, .3], [-.24, 1.0, .36], [-.11, .93, .43], [.11, .93, .43], [.24, 1.0, .36], [.35, .99, .3]], .0115, CHROME, S.metal, 10); for (const s of L) { k.tube([[s * .25, 1.0, .355], [s * .37, .988, .29]], .018, '#151413', S.rubber, 10); k.tube([[s * .22, .99, .39], [s * .35, .98, .34]], .006, CHROME, S.metal, 6); k.tube([[s * .2, 1.0, .38], [s * .26, 1.12, .38], [s * .3, 1.17, .36]], .006, CHROME, S.metal, 6); k.at(s * .32, 1.19, .355, s * -.15); k.geo(new THREE.SphereGeometry(.056, 18, 12).scale(1.15, .8, .3), DARK, S.paint); k.geo(new THREE.CircleGeometry(.05, 18).scale(1.12, .78, 1).rotateY(Math.PI), '#cfe0ea', S.metal, 0, 0, -.018); k.end(); if (blink) k.ball(s * .17, .8, .52, .026, '#ff8a1a', S.glow, 1, 10)
+    for (let i = 0; i < 3; i++) { const c = ['#e0a31c', '#c8263f', '#1d8a7a'][i], x = s * (.35 + i * .008), z = .29 - i * .012; k.tube([[x, .985, z], [x + s * .01, .9, z - .01], [x + s * .012, .83, z - .03]], [.004, .011, .015], c, S.cloth, 6) } }
+  k.tube([[.1, .95, .42], [.12, .8, .5], [.05, .6, .42], [.02, .55, .2]], .005, '#111', S.rubber, 5); k.tube([[-.1, .95, .42], [-.12, .78, .52], [-.09, .4, .62]], .005, '#111', S.rubber, 5);
+}
+export function frame(paint = RED, { cans = false, lite = false, ride = false } = {}) {
   const k = new Kit(), L = [-1, 1]
   // tank with a chrome side and a cap, long seat, side covers
   k.loft([[0, .80, -.1, .07, .055, 2.6], [0, .83, 0, .105, .09, 2.6], [0, .855, .16, .135, .115, 2.5], [0, .86, .3, .125, .11, 2.4], [0, .85, .4, .075, .075, 2.2], [0, .84, .43, .03, .035]], paint, S.paint, 28, 6)
@@ -23,11 +35,9 @@ export function frame(paint = RED, { cans = false, lite = false } = {}) {
   k.loft([[-.11, .33, .06, .001, .001], [-.105, .33, .06, .09, .09], [-.05, .33, .05, .125, .115], [.05, .33, .05, .125, .115], [.105, .33, .06, .09, .09], [.11, .33, .06, .001, .001]], ALU, S.metal, 22, 3, [0, 0, 1]); k.loft([[-.075, .36, -.12, .05, .06], [0, .36, -.12, .085, .085], [.075, .36, -.12, .05, .06]], ALU, S.metal, 16, 3, [0, 0, 1])
   k.at(0, .43, .15, 0, .32); for (let i = 0; i < 9; i++) k.box(0, .0 + i * .02, 0, .155 - (i % 2) * .025, .011, .15 - (i % 2) * .025, '#8f8d88', S.metal); k.box(0, .19, 0, .12, .06, .13, ALU, S.metal); k.end(); k.tube([[0, .56, .02], [0, .58, -.08]], .028, DARK, S.rubber, 8)
   k.tube([[-.03, .55, .27], [-.05, .45, .38], [-.09, .28, .31], [-.12, .22, .1], [-.125, .235, -.2], [-.13, .27, -.4]], .018, CHROME, S.metal, 10); k.loft([[-.13, .25, -.3, .02, .02], [-.135, .27, -.4, .036, .036], [-.14, .31, -.72, .04, .04], [-.14, .325, -.86, .034, .034], [-.14, .326, -.87, .012, .012]], CHROME, S.metal, 16, 4)
-  k.loft([[.095, .4, .02, .012, .02, 3], [.1, .38, -.1, .014, .05, 3], [.1, .33, -.5, .014, .05, 3], [.1, .32, -.68, .012, .05, 3]], paint, S.paint, 14, 4); for (const s of L) { k.tube([[s * .06, .29, -.02], [s * .23, .29, -.02]], .014, DARK, S.rubber, 8); k.tube([[s * .1, .36, -.42], [s * .22, .36, -.42]], .013, DARK, S.rubber, 8) } k.tube([[.13, .26, -.1], [.2, .02, -.2]], .009, DARK, S.metal, 6)
+  k.loft([[.095, .4, .02, .012, .02, 3], [.1, .38, -.1, .014, .05, 3], [.1, .33, -.5, .014, .05, 3], [.1, .32, -.68, .012, .05, 3]], paint, S.paint, 14, 4); for (const s of L) { k.tube([[s * .06, .29, -.02], [s * .23, .29, -.02]], .014, DARK, S.rubber, 8); k.tube([[s * .1, .36, -.42], [s * .22, .36, -.42]], .013, DARK, S.rubber, 8) } k.tube([[.13, .26, -.1], ride ? [.15, .22, -.42] : [.2, .02, -.2]], .009, DARK, S.metal, 6)
   // back: chrome mudguard, lamp, plate, blinkers, carrier
-  const arc = (z, r, a0, a1, w, c, m) => { const p = []; for (let i = 0; i <= 14; i++) { const a = a0 + (a1 - a0) * i / 14; p.push([0, .305 + Math.cos(a) * r, z + Math.sin(a) * r]) } k.tube(p, p.map(() => [w, .008]), c, m, 12) }
-  arc(BACK, .375, .3, -1.75, .068, CHROME, S.metal); k.loft([[0, .665, -.87, .05, .035, 3], [0, .66, -.93, .048, .034, 3], [0, .66, -.95, .03, .02, 3]], '#c4120c', S.glow, 16, 3); k.box(0, .47, -.965, .2, .13, .006, '#e8c42a', S.white, 0, -.15); k.box(0, .5, -.97, .15, .06, .004, '#1a1a1a', S.plain, 0, -.15)
-  for (const s of L) { k.tube([[0, .7, -.82], [s * .15, .7, -.84]], .007, CHROME, S.metal, 6); k.ball(s * .165, .7, -.845, .026, '#ff8a1a', S.glow, 1, 10); k.tube([[s * .1, .83, -.45], [s * .13, .86, -.62], [s * .13, .865, -.98]], .009, CHROME, S.metal, 6) } for (let i = 0; i < 4; i++) k.tube([[-.13, .865, -.68 - i * .1], [.13, .865, -.68 - i * .1]], .007, CHROME, S.metal, 6)
+  rear(k)
   if (cans) for (const s of L) for (const z of [-.42, -.78]) { k.loft([[s * .3, .3, z, .13, .13], [s * .3, .34, z, .15, .15], [s * .3, .72, z, .15, .15], [s * .3, .8, z, .08, .08], [s * .3, .86, z, .085, .085]], '#c9c6bd', S.metal, 18, 3); k.cyl(s * .3, .86, z, .095, .03, '#aaa79f', S.metal); k.tube([[s * .1, .86, z], [s * .3, .9, z]], .01, DARK, S.metal, 5) }
   return k.build()
 }
@@ -36,9 +46,7 @@ export function front(paint = RED) {
   const k = new Kit(), L = [-1, 1]; for (const s of L) { k.tube([[s * .075, .305, FRONT + .01], [s * .075, .6, .545], [s * .075, .88, .45]], [.022, .02, .017], CHROME, S.metal, 10); k.tube([[s * .075, .56, .56], [s * .075, .84, .463]], .027, paint, S.paint, 10) }
   const p = []; for (let i = 0; i <= 14; i++) { const a = 1.05 - 1.95 * i / 14; p.push([0, .305 + Math.cos(a) * .37, FRONT + Math.sin(a) * .37]) } k.tube(p, p.map(() => [.058, .008]), CHROME, S.metal, 12)
   k.loft([[0, .8, .46, .03, .03], [0, .8, .5, .075, .075], [0, .8, .57, .09, .09], [0, .8, .6, .092, .092]], paint, S.paint, 22, 4); k.ring(0, .8, .6, .088, .009, CHROME, S.metal); k.ball(0, .8, .585, .08, '#fff1cf', S.glow, 1, 14); k.cyl(0, .89, .46, .042, .05, DARK, S.paint); k.cyl(0, .94, .46, .038, .003, '#e8e4da')
-  k.tube([[-.35, .99, .3], [-.24, 1.0, .36], [-.11, .93, .43], [.11, .93, .43], [.24, 1.0, .36], [.35, .99, .3]], .0115, CHROME, S.metal, 10); for (const s of L) { k.tube([[s * .25, 1.0, .355], [s * .37, .988, .29]], .018, '#151413', S.rubber, 10); k.tube([[s * .22, .99, .39], [s * .35, .98, .34]], .006, CHROME, S.metal, 6); k.tube([[s * .2, 1.0, .38], [s * .26, 1.12, .38], [s * .3, 1.17, .36]], .006, CHROME, S.metal, 6); k.at(s * .32, 1.19, .355, s * -.15); k.geo(new THREE.SphereGeometry(.056, 18, 12).scale(1.15, .8, .3), DARK, S.paint); k.geo(new THREE.CircleGeometry(.05, 18).scale(1.12, .78, 1).rotateY(Math.PI), '#cfe0ea', S.metal, 0, 0, -.018); k.end(); k.ball(s * .17, .8, .52, .026, '#ff8a1a', S.glow, 1, 10)
-    for (let i = 0; i < 3; i++) { const c = ['#e0a31c', '#c8263f', '#1d8a7a'][i], x = s * (.35 + i * .008), z = .29 - i * .012; k.tube([[x, .985, z], [x + s * .01, .9, z - .01], [x + s * .012, .83, z - .03]], [.004, .011, .015], c, S.cloth, 6) } }
-  k.tube([[.1, .95, .42], [.12, .8, .5], [.05, .6, .42], [.02, .55, .2]], .005, '#111', S.rubber, 5); k.tube([[-.1, .95, .42], [-.12, .78, .52], [-.09, .4, .62]], .005, '#111', S.rubber, 5); return k.build()
+  bar(k); return k.build()
 }
 // the person: sitting, hands on the bar, feet on the pegs
 export function rider({ kurta = '#d9cfb8', pants = '#e6dfcf', vest = '#4a3423', helmet = '#8c1a14', cloth, shawl } = {}) {

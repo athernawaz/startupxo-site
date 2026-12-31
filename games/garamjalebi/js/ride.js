@@ -3,10 +3,13 @@ import * as K from './route.js'
 import { Traffic, TRIPS, BUMPS, holes, mud } from './traffic.js'
 const { clamp, smooth, mix } = K, ease = (rate, dt) => 1 - Math.exp(-rate * dt), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a))
 export const T = { step: 1 / 240, g: 9.81, pull: 5.4, top: 29, brake: 8.6, drag: .0022, roll: .3, grip: 10.4, lean: .84, key: 21, flip: 28, hard: 13 }, SWEETS = 12
+// how the village takes it: 2 dances, 1 waves, 0 is angry
+export const mood = (n) => n >= 9 ? 2 : n >= 4 ? 1 : 0
 export const GOAL = { 1: [6, .78], 2: [9, .62] } // jalebi and share of the warm time for one star more
 
 export class Ride {
-  constructor(event = () => {}) { this.event = event; this.keys = { gas: 0, brake: 0, steer: 0, horn: 0 }; this.r = { x: 0, y: 0, z: 0, h: 0, pitch: 0, lean: 0, v: 0, vx: 0, vy: 0, vz: 0, s: 0, t: 0, air: 0, airT: 0, dive: 0, wheel: 0, down: 0, slip: 0, side: 1 }; this.start(0) }
+  constructor(event = () => {}) { this.event = event; this.keys = { gas: 0, brake: 0, steer: 0, horn: 0 }; this.r = { x: 0, y: 0, z: 0, h: 0, pitch: 0, lean: 0, v: 0, vx: 0, vy: 0, vz: 0, s: 0, t: 0, air: 0, airT: 0, dive: 0, wheel: 0, down: 0, slip: 0, side: 1 }; this.ride({}) ; this.start(0) }
+  ride(bike) { this.b = { ...T, soft: 0, ...bike } } // what is different on each motorbike
   start(trip) {
     this.trip = trip; this.rule = TRIPS[trip]; this.traffic = new Traffic(trip); this.holes = holes(trip).map(([s, t, r]) => ({ s, t, r })); this.bumps = BUMPS.map((s) => ({ s })); this.mud = mud(trip)
     this.time = 0; this.falls = 0; this.close = 0; this.sweets = SWEETS; this.done = false; this.safe = 0; this.sore = 0; this.reset(K.START, 0)
@@ -27,13 +30,13 @@ export class Ride {
     this.safe = Math.max(0, this.safe - dt); this.sore = Math.max(0, this.sore - dt)
     if (r.down) { r.down -= dt; const f = ease(this.why === 'splash' ? 3 : 2.1, dt); r.v -= r.v * f; r.x += Math.sin(r.h) * r.v * dt; r.z -= Math.cos(r.h) * r.v * dt; this.place(); const m = K.room(r.s) - .3; if (Math.abs(r.t) > m) { const p = K.at(r.s, clamp(r.t, -m, m)); r.x = p.x; r.z = p.z } const fl = this.why === 'splash' ? K.WATER - .5 : this.floor(); r.vy -= T.g * dt; r.y = Math.max(fl, r.y + r.vy * dt); if (r.y === fl) r.vy = 0; if (r.down <= 0) { r.down = 0; this.up() } return }
     // a key is 0 or 1, a hand is not: a damped spring in between
-    const want = this.done ? 0 : clamp(k.steer, -1, 1), w = !want || Math.sign(want) === Math.sign(this.stick) ? T.key : T.flip
+    const want = this.done ? 0 : clamp(k.steer, -1, 1), w = !want || Math.sign(want) === Math.sign(this.stick) ? this.b.key : this.b.flip
     this.stickV += (w * w * (want - this.stick) - 2 * w * this.stickV) * dt; this.stick = clamp(this.stick + this.stickV * dt, -1, 1)
     if (!r.air) {
       const th = Math.atan(this.grade()), off = Math.max(0, Math.abs(r.t) - K.half(r.s)); r.pitch += (th - r.pitch) * ease(20, dt)
       const slick = this.mud.some(([a, b, t, h]) => r.s > a && r.s < b && Math.abs(r.t - t) < h); r.slip += ((slick ? 1 : 0) - r.slip) * ease(slick ? 9 : 3, dt)
       let a = -T.g * Math.sin(th) - T.drag * r.v * r.v - Math.min(r.v * 4, T.roll + smooth(0, 1.4, off) * 4.6)
-      if (k.gas && !this.done) a += T.pull * clamp(1.06 - (r.v / T.top) ** 1.6, 0, 1)
+      if (k.gas && !this.done) a += this.b.pull * clamp(1.06 - (r.v / this.b.top) ** 1.6, 0, 1)
       if (k.brake || this.done) a -= Math.min(T.brake * (this.done ? .7 : 1 - .45 * r.slip), r.v / dt)
       if (!k.gas && !k.brake) a -= Math.min(1.1, r.v * 2)
       r.dive += (clamp(-a / T.brake, -.5, 1) - r.dive) * ease(7, dt); r.v = Math.max(0, r.v + a * dt)
@@ -46,8 +49,8 @@ export class Ride {
       const s0 = r.s; r.x += r.vx * dt; r.z += r.vz * dt; this.place(); this.edge()
       const floor = this.floor(), free_ = r.y + (vy - T.g * dt) * dt
       if (free_ > floor + .04 && r.v > 4) { r.vy = vy; this.lift() } else { r.y = r.v < 4 ? Math.max(floor, r.y - 6 * dt) : floor; r.vy = vy }
-      for (const h of this.holes) if (!h.hit && s0 < h.s && r.s >= h.s && Math.abs(r.t - h.t) < h.r + .12) { h.hit = true; r.dive = .9; if (r.v > 8) this.lose(1, 'hole'); this.event('jolt', 1) }
-      for (const b of this.bumps) if (!b.hit && s0 < b.s && r.s >= b.s) { b.hit = true; if (r.v > 9.5) { r.vy = Math.max(r.vy, 1.1 + r.v * .07); this.lift(); this.lose(1, 'bump') } this.event('jolt', r.v / 15) }
+      for (const h of this.holes) if (!h.hit && s0 < h.s && r.s >= h.s && Math.abs(r.t - h.t) < h.r + .12) { h.hit = true; r.dive = .9; if (r.v > 8 + this.b.soft) this.lose(1, 'hole'); this.event('jolt', 1) }
+      for (const b of this.bumps) if (!b.hit && s0 < b.s && r.s >= b.s) { b.hit = true; if (r.v > 9.5 + this.b.soft * .4) { r.vy = Math.max(r.vy, 1.1 + r.v * .07); this.lift(); this.lose(1, 'bump') } this.event('jolt', r.v / 15) }
     } else {
       r.airT += dt; r.vy -= T.g * dt
       const p = K.at(r.s), side = this.stick * 3.4, help = Math.abs(this.stick) < .3 ? -(r.vx * Math.cos(p.h) + r.vz * Math.sin(p.h)) * 1.1 : 0

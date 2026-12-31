@@ -1,7 +1,7 @@
 // GARAM JALEBI. Picture, camera, controls and screens. The rules live in ride.js, the way in route.js
 import * as THREE from 'three'
 import * as K from './route.js'
-import { Ride, SWEETS, GOAL } from './ride.js'
+import { Ride, SWEETS, GOAL, mood } from './ride.js'
 import { pilot } from './pilot.js'
 import { TRIPS } from './traffic.js'
 import { Kit, S, U, photos, solid, air } from './kit.js'
@@ -9,7 +9,9 @@ import { sky, land, LOOK } from './land.js'
 import { plants, amb } from './plants.js'
 import { places, board, PINDS } from './places.js'
 import { bodies, rideman, Movers, shade } from './movers.js'
-import { wheel, frame, front, tray, WR, BACK, FRONT } from './bike.js'
+import { wheel, frame, front, tray, WR } from './bike.js'
+import { BIKES } from './bikes.js'
+import { Crowd } from './crowd.js'
 import { Fx } from './fx.js'
 import { Sound } from './sound.js'
 import { Picture } from './picture.js'
@@ -17,7 +19,7 @@ import { Picture } from './picture.js'
 const $ = (q) => document.querySelector(q), Q = new URLSearchParams(location.search), BOT = Q.has('bot'), MAN = Q.has('man'); let TOUCH = matchMedia('(pointer: coarse)').matches || Q.has('touch') // changes with what the player uses, see hand()
 let steps = 0; const tick = () => { steps++; $('#load i').style.width = Math.min(100, steps / 17 * 100) + '%' }
 const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.2l1.5-7L2 9.4l7-.8z"/></svg>'
-const save = (() => { try { return JSON.parse(localStorage.getItem('garam-jalebi')) || {} } catch { return {} } })(); save.stars ||= [0, 0, 0]; save.did ||= {}
+const save = (() => { try { return JSON.parse(localStorage.getItem('garam-jalebi')) || {} } catch { return {} } })(); save.stars ||= [0, 0, 0]; save.did ||= {}; if (!BIKES[save.bike]) save.bike = 2
 const keep = () => { try { localStorage.setItem('garam-jalebi', JSON.stringify(save)) } catch { } }
 
 const renderer = new THREE.WebGLRenderer({ canvas: $('#c'), antialias: false, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap
@@ -28,15 +30,16 @@ try { await main() } catch (e) { console.error(e); $('#say').textContent = 'The 
 async function main() {
   const keepG = {}, keepF = {}, big = !TOUCH && renderer.capabilities.maxTextureSize >= 8192, font = document.fonts.load('40px Rakkas', 'گرم Aa').catch(() => {}); await Promise.all([photos(big, tick), font]); tick()
   const sk = await sky(scene, renderer, tick), ld = land(scene, renderer); tick(); await 0; const pl = await plants(scene, tick), B = await bodies(); tick(); Kit.q = .32; for (const c of ['#a5120f', '#1c1b1a', '#1d3f8f']) { keepG[c] = frame(c, { lite: true }); keepF[c] = front(c) } const pw = wheel(WR, { spokes: 12, lugs: 0 }); Kit.q = .62; const town = places(scene, board(), [(c) => keepG[c], (c) => keepF[c], pw]); Kit.q = 1; tick()
-  const movers = new Movers(scene, B, town.pm), fx = new Fx(scene)
+  const movers = new Movers(scene, B, town.pm), fx = new Fx(scene), crowd = new Crowd(scene)
   // ---- the bike and the rider
   const bike = new THREE.Group(), man = new THREE.Group(), body = new THREE.Group(), fork = new THREE.Group(); bike.rotation.order = man.rotation.order = 'YXZ'; const part = (g, to) => { const m = new THREE.Mesh(g, solid); m.castShadow = m.receiveShadow = true; to.add(m); return m }
-  part(frame(), body); part(front(), fork); const tr = new THREE.Group(); part(tray(), tr); body.add(tr); bike.add(body, fork); const w0 = part(wheel(), bike), w1 = part(wheel(), bike); w0.position.set(0, WR, FRONT); w1.position.set(0, WR, BACK); const mk = new Kit(); rideman(mk, B, { kurta: '#8c9ea6', pants: '#8c9ea6', vest: '#33241a', helmet: '#8c1a14' }); const inner = new THREE.Group(); part(mk.build(), inner); man.add(inner); scene.add(bike, man); const under = shade(.42, 1.15); scene.add(under)
+  const bf = part(new THREE.BufferGeometry(), body), ff = part(new THREE.BufferGeometry(), fork); const tr = new THREE.Group(); part(tray(), tr); body.add(tr); bike.add(body, fork); const w0 = part(new THREE.BufferGeometry(), bike), w1 = part(new THREE.BufferGeometry(), bike), built = []; let my = BIKES[save.bike]
+  const mount = (i) => { my = BIKES[i]; const g = built[i] ||= my.make(); bf.geometry = g[0]; ff.geometry = g[1]; w0.geometry = w1.geometry = g[2]; w0.position.set(0, my.r, my.z[1]); w1.position.set(0, my.r, my.z[0]); sound.bike = my.snd }; mount(save.bike); const mk = new Kit(); rideman(mk, B, { kurta: '#8c9ea6', pants: '#8c9ea6', vest: '#33241a', helmet: '#8c1a14' }); const inner = new THREE.Group(); part(mk.build(), inner); man.add(inner); scene.add(bike, man); const under = shade(.42, 1.15); scene.add(under)
   const lamp = new THREE.SpotLight(0xffe2b0, 0, 60, .5, .7, 1.2); scene.add(lamp, lamp.target)
   // the scarf in the wind
   const SC = 11, sg = new THREE.PlaneGeometry(1, 1, SC, 2), sm = air(new THREE.MeshStandardMaterial({ color: 0xc0541a, roughness: .95, side: THREE.DoubleSide })); sm.name = 'scarf'; const scarf = new THREE.Mesh(sg, sm); scarf.castShadow = true; scarf.frustumCulled = false; scene.add(scarf); const joint = Array.from({ length: SC + 1 }, () => new THREE.Vector3())
 
-  let mode = 'menu', trip = 0, time = 0, shake = 0, note = 0, snap = true, camH = 0, camY = 0, fov = 60, lastSweets = SWEETS, seen = 0, tour = 0
+  let mode = 'menu', trip = 0, time = 0, shake = 0, note = 0, snap = true, camH = 0, camY = 0, fov = 60, lastSweets = SWEETS, seen = 0, tour = 0, met = 0
   const R = new Ride(event), r = R.r, eye = new THREE.Vector3(), aim = new THREE.Vector3(), tmp = new THREE.Vector3(), fwd = new THREE.Vector3(), tum = { p: new THREE.Vector3(), v: new THREE.Vector3(), a: 0, w: 0 }
   const say = (t) => { const n = $('#note'); n.textContent = t; n.classList.add('on'); note = 1.7 }
   const WHY = { hole: 'Pothole', bump: 'Slow down for the speed breaker', land: 'Hard landing', brush: 'Too close', wall: 'Scraped', traffic: 'Ouch', splash: 'Into the canal' }
@@ -51,10 +54,10 @@ async function main() {
     if (k === 'scrape') fx.burst(8, r.x, r.y + .6, r.z, 1.6, { c: [.6, .5, .4], a: .3, r0: .1, r1: .5, life: .7 })
     if (k === 'close' && ++seen % 2) say('Close one')
     if (k === 'up') snap = true
-    if (k === 'finish') { say('Home'); setTimeout(end, MAN ? 0 : 2600) }
+    if (k === 'finish') { crowd.gather(r); sound.crowd(mood(R.sweets)); say(['The village is angry', 'Home', 'The whole village is dancing'][mood(R.sweets)]); setTimeout(end, MAN ? 0 : 2600) }
   }
   function tumble() { man.getWorldPosition(tum.p); tum.v.set(r.vx * .75, 2.4, r.vz * .75); tum.a = 0; tum.w = 5.5 }
-  function begin(n) { if (resume) { resume = null; sound.hold(false) } trip = n; R.start(n); movers.prepare(R.traffic); fx.fill(tr, SWEETS); set(n); mode = 'play'; snap = true; lastSweets = SWEETS; document.body.className = 'play'; $('#hud').hidden = false; $('#touch').hidden = !TOUCH || BOT; $('#menu').hidden = true; $('#sweets').innerHTML = `<svg viewBox="-12 -12 24 24"><path d="M0 0c2-2 4 0 3 3s-6 3-7-1 3-8 7-7 7 5 6 9-6 7-10 5"/></svg><b>${SWEETS}</b>`; sound.start(); note = 0; tip = null }
+  function begin(n) { if (resume) { resume = null; sound.hold(false) } trip = n; R.ride(my.rule); R.start(n); crowd.start(); met = 0; movers.prepare(R.traffic); fx.fill(tr, SWEETS); set(n); mode = 'play'; snap = true; lastSweets = SWEETS; document.body.className = 'play'; $('#hud').hidden = false; $('#touch').hidden = !TOUCH || BOT; $('#menu').hidden = true; $('#sweets').innerHTML = `<svg viewBox="-12 -12 24 24"><path d="M0 0c2-2 4 0 3 3s-6 3-7-1 3-8 7-7 7 5 6 9-6 7-10 5"/></svg><b>${SWEETS}</b>`; sound.start(); note = 0; tip = null }
   function set(n) { sk.set(n); ld.set(n, sk); town.set(n); const l = LOOK[n]; amb.value.set([0x34301f, 0x382a20, 0x3a3630][n]).multiplyScalar([.55, .6, .8][n]); picture.mat.uniforms.uLight.value = l.expo; lamp.power = 1; lamp.intensity = [0, 30, 60][n]; fx.light.value.copy(sk.sun.color).multiplyScalar([1.7, 1.15, .95][n]) }
   // ---- screens
   const how = () => { $('#how').textContent = TOUCH ? 'The bike rides by itself. Slide a thumb to steer. The buttons are for the brake and the horn. Keep left.' : 'Arrow keys or WASD to ride, space for the horn, P for a break. Or touch the screen. Keep left.'; const b = $('#side'); b.hidden = !TOUCH; b.textContent = save.left ? 'Move the brake to the right' : 'Move the brake to the left'; document.documentElement.classList.toggle('lefty', !!save.left) }
@@ -67,12 +70,13 @@ async function main() {
     if (what === 'end' && trip < 2 && open(trip + 1)) go('go', `Next trip: ${TRIPS[trip + 1].name}`, () => begin(trip + 1))
     if (what !== 'start') { go(what === 'end' && trip === 2 ? 'go' : 'alt', what === 'end' ? 'Ride again' : 'Start again', () => begin(trip)); go('alt', 'All trips', () => menu('start', 'Bring twelve hot jalebi home from the bazaar before they go cold.')) }
     else TRIPS.forEach((q, i) => { const b = go('', `<strong>${q.name}</strong><span>${open(i) ? q.sub + '. ' + q.about : `Finish ${TRIPS[i - 1].name} first.`}</span><em aria-label="${save.stars[i]} of 3 stars">${stars(save.stars[i])}</em>`, () => begin(i)); b.disabled = !open(i) })
-    how(); $('#how').hidden = false; $('#more').hidden = !/(^|\.)startupxo(\.dk|-site\.pages\.dev)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname); $('#menu').scrollTop = 0; (t.querySelector('.go') || [...t.querySelectorAll('button:not(:disabled)')].pop())?.focus({ preventScroll: true })
+    if (what === 'start' && !resume) { const f = document.createElement('div'); f.id = 'bikes'; f.setAttribute('role', 'group'); f.setAttribute('aria-label', 'Your motorbike'); const p = document.createElement('p'); p.setAttribute('aria-live', 'polite'); const pick = (i) => { save.bike = i; keep(); mount(i); [...f.children].forEach((b, j) => b.setAttribute?.('aria-pressed', j === i)); p.removeAttribute('aria-pressed'); p.textContent = BIKES[i].about }; BIKES.forEach((q, i) => { const b = document.createElement('button'); b.textContent = q.name; if (/\d/.test(q.name)) b.setAttribute('aria-label', q.name + ' motorbike'); b.onclick = () => pick(i); f.append(b) }); f.append(p); t.prepend(f); pick(save.bike) }
+    how(); $('#how').hidden = false; $('#more').hidden = !/(^|\.)startupxo(\.dk|-site\.pages\.dev)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname); $('#menu').scrollTop = 0; (t.querySelector('.go') || [...t.querySelectorAll(':scope > button:not(:disabled)')].pop())?.focus({ preventScroll: true })
   }
   const stars = (n) => [0, 1, 2].map((s) => STAR.replace('<svg', `<svg class="${s < n ? 'y' : ''}"`)).join('')
   function end() {
     const s = R.stars, sec = Math.round(R.time), w = R.warm; save.stars[trip] = Math.max(save.stars[trip], s); keep(); mode = 'menu'; resume = null; $('#won').innerHTML = stars(s); $('#won').setAttribute('aria-label', `${s} of 3 stars`)
-    const got = R.sweets ? `Home in ${sec} seconds with ${R.sweets} of ${SWEETS} jalebi, ${w > .38 ? 'still hot' : w > .15 ? 'still warm' : 'but cold'}.` : `Home in ${sec} seconds, and not one jalebi left.`, [n, f] = GOAL[s] || []; menu('end', got + (n ? ` For ${s + 1} stars, bring ${n} home within ${Math.floor(R.rule.warm * f)} seconds.` : ''))
+    const got = R.sweets ? `Home in ${sec} seconds with ${R.sweets} of ${SWEETS} jalebi, ${w > .38 ? 'still hot' : w > .15 ? 'still warm' : 'but cold'}.` : `Home in ${sec} seconds.`, [n, f] = GOAL[s] || []; menu('end', [R.sweets ? 'The village is angry. ' : 'An empty tray! The village is angry. ', '', 'The whole village is dancing! '][mood(R.sweets)] + got + (n ? ` For ${s + 1} stars, bring ${n} home within ${Math.floor(R.rule.warm * f)} seconds.` : ''))
   }
   function pause() { if (mode !== 'play' || R.done) return; mode = 'pause'; sound.hold(true); resume = () => { resume = null; mode = 'play'; sound.hold(false); document.body.className = 'play'; $('#menu').hidden = true; $('#hud').hidden = false; $('#touch').hidden = !TOUCH }; menu('pause', 'A short break. Your jalebi stay as warm as they are.') }
   // touch or keys: the last one used decides, so a laptop with a touchscreen has both
@@ -95,9 +99,10 @@ async function main() {
   // ---- one picture
   function pose(dt) {
     const bob = r.air ? 0 : Math.sin(time * 41) * .0022 * Math.min(1, r.v / 5) + Math.sin(r.s * 1.9) * .006 * Math.min(1, r.v / 12), dn = r.down ? 1 : 0; tum.k = K.mix(tum.k || 0, dn, 1 - Math.exp(-dt * 9)); if (!dn) tum.k = 0
-    bike.position.set(r.x, r.y + bob, r.z); bike.rotation.set(-r.pitch, Math.PI - r.h, r.lean + tum.k * 1.32 * r.side); body.rotation.x = r.dive * .035; body.position.y = -Math.abs(r.dive) * .018; fork.position.copy(body.position); w0.rotation.x = w1.rotation.x = r.wheel; fork.rotation.y = -R.keys.steer * .05 * (1 - Math.min(1, r.v / 25))
+    bike.position.set(r.x, r.y + bob, r.z); bike.rotation.set(-r.pitch, Math.PI - r.h, r.lean + tum.k * 1.32 * r.side); body.rotation.x = r.dive * .035; body.position.y = -Math.abs(r.dive) * .018; fork.position.copy(body.position); w0.rotation.x = w1.rotation.x = r.wheel * .31 / my.r; fork.rotation.y = -R.keys.steer * .05 * (1 - Math.min(1, r.v / 25))
     if (dn) { tum.v.y -= 9.81 * dt; tum.p.addScaledVector(tum.v, dt); const fl = R.why === 'splash' ? K.WATER - .9 : K.ground(tum.p.x, tum.p.z) + .12; if (tum.p.y < fl) { tum.p.y = fl; tum.v.y *= -.2; tum.v.x *= .93; tum.v.z *= .93; tum.w *= .94 } tum.a += tum.w * dt; man.position.copy(tum.p); man.rotation.set(0, Math.PI - r.h, 0); inner.position.set(0, .3, .2); inner.rotation.set(tum.a, 0, .5); inner.children[0].position.set(0, -1, .2) }
     else { man.position.copy(bike.position); man.rotation.copy(bike.rotation); inner.position.set(-r.lean * .06, -Math.abs(r.dive) * .02 - .01 + (r.air ? .05 : 0), 0); inner.rotation.set(r.dive * .05 + (r.v / 29) * .05, 0, r.lean * .1); inner.children[0].position.set(0, 0, 0) }
+    if (my.smoke && mode === 'play' && !r.down && Math.random() < dt * (R.keys.gas ? 26 : 7)) { tmp.set(-.145, .335, -1.0).applyMatrix4(bike.matrixWorld); fx.puff(tmp.x, tmp.y, tmp.z, { vx: r.vx * .6, vz: r.vz * .6, vy: .3, c: [.6, .64, .72], a: .2, r0: .03, r1: .4, life: .9, drag: 1.4 }) }
     // scarf: a chain that is pulled along
     const wind = 6 + r.v; man.updateWorldMatrix(true, true); tmp.set(.04, dn ? .5 : 1.46, dn ? -.2 : -.15).applyMatrix4(dn ? inner.matrixWorld : man.matrixWorld); joint[0].copy(tmp); for (let i = 1; i <= SC; i++) { const j = joint[i], a = joint[i - 1]; if (snap) j.copy(a).addScaledVector(fwd, -.07 * i); j.x += (-fwd.x * r.v * .22 + Math.sin(time * 9 - i * .7) * .45 * Math.min(1, r.v / 8)) * dt * 3; j.z += (-fwd.z * r.v * .22 + Math.cos(time * 7.4 - i * .8) * .3 * Math.min(1, r.v / 8)) * dt * 3; j.y -= dt * (1.9 - wind * .055 + Math.sin(time * 11 - i * .9) * .9 * Math.min(1, r.v / 9)); tmp.copy(j).sub(a); const L = tmp.length() || 1; j.copy(a).addScaledVector(tmp, .05 / L) }
     const p = sg.attributes.position, rx = Math.cos(r.h), rz = Math.sin(r.h); for (let i = 0; i <= SC; i++) for (let j = 0; j < 3; j++) { const w = (j - 1) * (.03 + .02 * i / SC), q = joint[i], f = Math.sin(time * 8 - i * .6) * .6; p.setXYZ(j * (SC + 1) + i, q.x + rx * w * .5, q.y + w * (.8 + .2 * f) + (j === 1 ? .012 : 0), q.z + rz * w * .5) } p.needsUpdate = true; sg.computeVertexNormals()
@@ -116,10 +121,10 @@ async function main() {
     camera.position.copy(eye); camera.position.y += Math.sin(time * 47) * shake * .05; camera.position.x += Math.sin(time * 39) * shake * .04; camera.lookAt(aim); camera.rotateZ(-r.lean * .16); if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix() }
   }
   function show(dt) { // behind the menu: the camera stands in the canal road or next to the bike
-    const a = Math.sin(tour * .07) * .35 + (R.done ? -1.85 : 0); const far = R.done ? 5 : 3.4; eye.set(r.x + Math.sin(r.h + 2.35 + a) * far, r.y + (R.done ? 1.5 : 1.15), r.z - Math.cos(r.h + 2.35 + a) * far); camera.position.copy(eye); aim.set(r.x, r.y + (camera.aspect < 1 ? .1 : .85), r.z); camera.lookAt(aim); if (camera.aspect > 1) { camera.rotateY(.3) } camera.fov = camera.aspect < 1 ? 62 : 46; camera.updateProjectionMatrix(); tour += dt }
+    const a = Math.sin(tour * .07) * .35 + (R.done ? -1.85 : 0); const tall = camera.aspect < 1, far = tall ? R.done ? 7 : 8.4 : R.done ? 5 : 3.4; eye.set(r.x + Math.sin(r.h + 2.35 + a) * far, r.y + (R.done ? 1.5 : 1.15), r.z - Math.cos(r.h + 2.35 + a) * far); camera.position.copy(eye); aim.set(r.x, r.y + (tall ? R.done ? -1.6 : -3 : .85), r.z); camera.lookAt(aim); if (camera.aspect > 1) { camera.rotateY(.3) } camera.fov = camera.aspect < 1 ? 62 : 46; camera.updateProjectionMatrix(); tour += dt }
   function step(dt) {
     time += dt; U.time.value = time; fwd.set(Math.sin(r.h), 0, -Math.cos(r.h)); if (mode === 'play') { input(); R.update(dt) } else if (mode === 'menu' && R.done) { R.keys.steer = 0; R.update(dt) }
-    if (mode !== 'pause') { pose(dt); movers.eyeS = r.s; movers.update(dt, time, trip === 2 ? 190 : 300); if (mode === 'play') look(dt); else show(dt); snap = false } pl.update(camera.position); sk.follow(bike.position, mode === 'play' ? fwd : tmp.set(0, 0, 0)); fx.update(mode === 'pause' ? 0 : dt, time, camera.position)
+    if (mode !== 'pause') { if (mode === 'play' || R.done) { if (r.s > K.FINISH - 170) crowd.set(mood(R.sweets)); if (mode === 'play' && !met && !R.done && r.s > K.FINISH - 75) { met = 1; say(!R.sweets ? 'They have seen the empty tray' : ['They are counting your jalebi', 'Your village is waiting', 'They can smell the jalebi'][mood(R.sweets)]) } } crowd.update(mode === 'menu' && !R.done ? 0 : dt, r, fx); pose(dt); movers.eyeS = r.s; movers.update(dt, time, trip === 2 ? 190 : 300); if (mode === 'play') look(dt); else show(dt); snap = false } pl.update(camera.position); sk.follow(bike.position, mode === 'play' ? fwd : tmp.set(0, 0, 0)); fx.update(mode === 'pause' ? 0 : dt, time, camera.position)
     let near = 0, moo = null; for (const o of R.traffic.items) if (o.on && !o.gone) { const d = Math.hypot(o.s - r.s, o.t - r.t); if (!KINDQUIET.has(o.kind)) near = Math.max(near, 1 - d / 28); if (d < 16 && !o.told) { o.told = true; if (o.kind === 'goat' && o.id % 2) moo = 'goat'; if (o.kind === 'buffalo') moo = 'moo' } } if (moo && mode === 'play') sound.event(moo); sound.update(dt, r, R.keys, { quiet: mode !== 'play', near: mode === 'play' ? Math.max(0, near) : 0, off: Math.abs(r.t) > K.half(r.s), fry: Math.max(0, 1 - r.s / 45), birds: r.s > 190 })
     if (mode === 'play') hud(dt); picture.draw()
   }

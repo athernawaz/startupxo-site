@@ -8,3 +8,4 @@ Surfaces: Poly Haven, CC0 (asphalt_02, brown_mud_dry, dirt_floor, leafy_grass, f
 Leaves: ambientCG, CC0 (LeafSet001, 004, 007, 013, 020, 024, Foliage001, 002, 005, 008).
 Vehicles, animals, people, houses, sounds: made for this game. The shops and vehicle makes are invented.
 Place names: real places around Depalpur and Hujra Shah Muqeem, Okara district. The ride between them is invented.
+Motorbikes to choose: our own drawings of well-known shapes. No maker's name or badge is used, and no maker is connected with this game.
