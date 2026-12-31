@@ -226,6 +226,10 @@ ul.ticks b{font-weight:600}
 .card .stat + .more{margin-top:0;padding-top:4px}
 .card .meta{font-size:.95rem;font-weight:500;color:var(--color-primary)}
 .ladder .card h3,.plans .card h3{font-size:1.65rem}
+.freestep{flex-direction:row;align-items:center;justify-content:space-between;gap:20px 48px;margin:0 0 24px}
+.freestep > div{display:grid;gap:10px}
+.freestep .btn{flex:none}
+@media (max-width:760px){.freestep{flex-direction:column;align-items:flex-start}}
 .card.plan .price{margin-top:auto;padding-top:12px;font:500 1.15rem/1.3 var(--display);letter-spacing:-.02em;color:inherit}
 /* service blocks */
 .split .txt .fact{border-left:2px solid var(--color-primary);padding-left:16px;font-size:.97rem}
