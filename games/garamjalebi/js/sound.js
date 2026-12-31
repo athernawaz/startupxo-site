@@ -1,0 +1,31 @@
+// THE SOUND: all of it is made here, no files. The engine is a small four-stroke: one thump for two turns of the crank
+export class Sound {
+  constructor() { this.off = localStorage.getItem('jalebi-mute') === '1'; this.ctx = null }
+  start() {
+    if (this.ctx) { this.ctx.resume(); return } const C = this.ctx = new (window.AudioContext || window.webkitAudioContext)(), sr = C.sampleRate
+    this.out = C.createGain(); this.out.gain.value = this.off ? 0 : .8; const lim = C.createDynamicsCompressor(); lim.threshold.value = -14; lim.ratio.value = 6; this.out.connect(lim).connect(C.destination)
+    const n = this.noise = C.createBuffer(1, sr * 2, sr), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
+    // 8 thumps in one second, each a bit different; played faster it is the engine
+    const e = C.createBuffer(1, sr, sr), q = e.getChannelData(0); for (let k = 0; k < 8; k++) { const o = k * sr / 8 | 0, A = .85 + .3 * Math.random(); for (let i = 0; i < sr / 2; i++) { const t = i / sr, j = (o + i) % sr; q[j] += A * (Math.sin(6.283 * 31 * t) * Math.exp(-t * 26) + .55 * Math.sin(6.283 * 74 * t + .5) * Math.exp(-t * 38) + .28 * Math.sin(6.283 * 163 * t) * Math.exp(-t * 60) + (Math.random() - .5) * .5 * Math.exp(-t * 70)) * Math.min(1, t * 900) } }
+    this.eng = C.createBufferSource(); this.eng.buffer = e; this.eng.loop = true; this.engF = C.createBiquadFilter(); this.engF.type = 'lowpass'; this.engF.frequency.value = 700; this.engG = C.createGain(); this.engG.gain.value = 0; this.eng.connect(this.engF).connect(this.engG).connect(this.out); this.eng.start()
+    const loop = (type, f, Q) => { const s = C.createBufferSource(), b = C.createBiquadFilter(), g = C.createGain(); s.buffer = n; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = Q; g.gain.value = 0; s.connect(b).connect(g).connect(this.out); s.start(0, Math.random()); return [b, g] }
+    ;[this.windF, this.wind] = loop('bandpass', 500, .5);[this.gritF, this.grit] = loop('bandpass', 1400, .7);[, this.pass] = loop('lowpass', 260, 1);[, this.fry] = loop('highpass', 4200, .4)
+    this.hornG = C.createGain(); this.hornG.gain.value = 0; const hf = C.createBiquadFilter(); hf.type = 'bandpass'; hf.frequency.value = 1500; hf.Q.value = .8; for (const f of [392, 494]) { const o = C.createOscillator(); o.type = 'square'; o.frequency.value = f; o.connect(hf); o.start() } hf.connect(this.hornG).connect(this.out); this.rev = 900; this.beat = 0
+  }
+  mute(v) { this.off = v; try { localStorage.setItem('jalebi-mute', v ? '1' : '0') } catch { } if (this.out) this.out.gain.setTargetAtTime(v ? 0 : .8, this.ctx.currentTime, .03) }
+  hit(f, len, vol, type = 'lowpass', to = f * .3) { if (!this.ctx) return; const C = this.ctx, s = C.createBufferSource(), b = C.createBiquadFilter(), g = C.createGain(), t = C.currentTime; s.buffer = this.noise; b.type = type; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(Math.max(30, to), t + len); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0005, t + len); s.connect(b).connect(g).connect(this.out); s.start(t, Math.random()); s.stop(t + len) }
+  tone(f, to, len, vol, type = 'sine', wait = 0) { if (!this.ctx) return; const C = this.ctx, o = C.createOscillator(), g = C.createGain(), t = C.currentTime + wait; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0004, t + len); o.connect(g).connect(this.out); o.start(t); o.stop(t + len + .02) }
+  event(k, a) {
+    if (k === 'jolt') { this.hit(500, .16, .5 * Math.min(1, a + .3)); this.tone(120, 50, .14, .4) } else if (k === 'land') { this.hit(420, .25, .7); this.tone(95, 38, .22, .7) } else if (k === 'crash') { this.hit(2600, .5, .8); this.tone(140, 40, .3, .8); for (let i = 0; i < 6; i++) this.tone(900 + 1700 * Math.random(), 700, .22, .1, 'triangle', .05 + i * .09); this.hit(1800, 1, .3, 'bandpass', 700) } else if (k === 'splash') { this.hit(1800, .9, .9, 'lowpass', 300); this.tone(180, 60, .4, .4) } else if (k === 'scrape') this.hit(2400, .4, .4, 'bandpass', 900)
+    else if (k === 'cluck') for (let i = 0; i < 5; i++) this.tone(900 + 300 * Math.random(), 500, .07, .16, 'sawtooth', i * .1); else if (k === 'close') this.hit(900, .35, .3, 'bandpass', 300); else if (k === 'lose') this.tone(520, 300, .18, .12, 'triangle', .06); else if (k === 'finish') [392, 494, 587, 784, 587, 784].forEach((f, i) => this.tone(f, f * .995, .5, .16, 'triangle', i * .13))
+    else if (k === 'goat') { for (let i = 0; i < 7; i++) this.tone(430 + 40 * (i % 2), 400, .07, .1, 'sawtooth', i * .055) } else if (k === 'moo') this.tone(150, 95, 1.1, .22, 'sawtooth') 
+  }
+  update(dt, r, k, o) {
+    if (!this.ctx) return; const t = this.ctx.currentTime, set = (p, v, c = .06) => p.setTargetAtTime(v, t, c), v = r.v
+    // four gears
+    const g = v < 6 ? 0 : v < 12 ? 1 : v < 18.5 ? 2 : 3, ratio = [640, 390, 275, 215][g], want = o.quiet ? 0 : Math.max(k.gas ? 1700 : 1150, v * ratio * .94) + (r.air ? 1500 : 0); this.rev += (want - this.rev) * (1 - Math.exp(-dt * 9)); const f = this.rev / 120
+    set(this.eng.playbackRate, Math.max(.4, f / 8)); set(this.engF.frequency, 420 + this.rev * .16 + (k.gas ? 700 : 0)); set(this.engG.gain, o.quiet ? 0 : r.down ? .1 : k.gas ? .62 : .36); set(this.wind.gain, o.quiet ? 0 : .2 * Math.min(1, (v / 25) ** 2)); set(this.windF.frequency, 300 + v * 28); set(this.grit.gain, o.off && !r.air ? .22 * Math.min(1, v / 14) : .025 * Math.min(1, v / 14)); set(this.hornG.gain, k.horn && !o.quiet ? .2 : 0, .012); set(this.pass.gain, o.near * .5, .1); set(this.fry.gain, o.fry * .06, .2)
+    this.beat -= dt; if (this.beat < 0 && !o.quiet) { this.beat = .5 + Math.random() * 2.2; if (o.birds) { const q = 2600 + Math.random() * 1900; for (let i = 0; i < 1 + Math.random() * 4; i++) this.tone(q, q * (.75 + Math.random() * .5), .07, .022, 'sine', i * .11) } }
+  }
+  hold(on) { if (this.ctx) on ? this.ctx.suspend() : this.ctx.resume() }
+}

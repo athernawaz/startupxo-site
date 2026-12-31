@@ -495,7 +495,7 @@ def render(s, link, idx):
 <div class="xo-grid">{tiles}</div><div class="xo-foot"><p class="xo-say" role="status"></p><button type="button" class="key sun xo-again">Start over</button></div></div>'''
         js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "games", "board.js")).read()
         return f'''<section class="arcade"><div class="wrap"><div class="intro"><h1>{E(s["h"])}</h1><p>{E(s["p"])}</p><div class="actions">{"".join(f'<a class="key sun" href="#{g["key"]}">{E(g["name"])}</a>' for g in GAMES)}</div></div>{board}</div></section>
-<section class="shelf"><div class="wrap">{"".join(map(card, GAMES))}<p class="game-note">In Bandar Killa, the name you type and your best score are saved only in your own browser.</p></div></section><script>{js}</script>'''
+<section class="shelf"><div class="wrap">{"".join(map(card, GAMES))}<p class="game-note">In Bandar Killa, the name you type and your best score are saved only in your own browser. The same goes for your stars in Garam Jalebi.</p></div></section><script>{js}</script>'''
     if t == "privacy":
         if BOOKING_URL:
             return PRIVACY.replace("we use your details only to answer you.</p>", "we use your details only to answer you.</p><p>If you book a call, the booking is handled by Calendly (Calendly LLC, USA), which processes your name, email and any notes you add under its own privacy policy. We use these details only to prepare for and hold the call.</p>")
