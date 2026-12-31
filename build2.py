@@ -137,13 +137,14 @@ HERO_VIDEO = ('''<div class="hero-video"><video muted loop playsinline preload="
               '''function go(){var p=v.play();if(p)p.catch(function(){})}v.addEventListener("play",s);v.addEventListener("pause",s);'''
               '''b.addEventListener("click",function(){v.paused?go():v.pause()});'''
               '''if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(c&&c.saveData))go()})();</script>''')
-PRIVACY = '''<section class="head"><div class="wrap"><span class="eyebrow">Privacy</span><h1>Privacy &amp; cookies</h1><p class="lead">Last updated 18 December 2026</p></div></section>
+PRIVACY = '''<section class="head"><div class="wrap"><span class="eyebrow">Privacy</span><h1>Privacy &amp; cookies</h1><p class="lead">Last updated 31 December 2026</p></div></section>
 <section><div class="wrap"><article class="prose">
 <h2>Who we are</h2><p>Startupxo (CVR 39585227), Copenhagen, Denmark, is responsible for the personal data processed on startupxo.dk.</p>
 <h2>What we collect</h2><p>If you ask for the detailed report of our AI Readiness Scorecard, we store your name, work email, and, if you give them, your company and job title, together with your answers and score. We use them to follow up on your result, to offer you a call about it, and to tell you about our services if you agreed to that. The data is stored with Cloudflare in the EU, kept for up to two years after our last contact, and deleted sooner if you ask. The legal basis is your consent, which you can withdraw at any time.</p><p>If you email us at info@startupxo.dk or sales@startupxo.dk, we receive your name, email address and message, and we use them only to answer you. Our email is delivered through Cloudflare (Email Routing) and stored in Gmail (Google). If you contact us on LinkedIn or X, those platforms process your messages under their own privacy policies, and we use your details only to answer you.</p>
 <h2>Cookies and analytics</h2><p>We use Google Analytics 4 to understand how visitors use the site, for example which pages are read. Google Analytics only runs, and only sets cookies, if you click "Accept" in the cookie banner. If you decline, no analytics cookies are set. We store your choice in your browser's local storage.</p>
 <p>Google Analytics is provided by Google Ireland Ltd. Data may be transferred to Google LLC in the USA under the EU-US Data Privacy Framework. We have enabled IP anonymisation and do not use the data for advertising.</p>
 <p>You can change your choice at any time: <a href="#" onclick="sxoConsent.open();return false">open cookie settings</a>.</p>
+<h2>Friend rooms in Bandar Killa</h2><p>If you play our game Bandar Killa with friends, the players' devices connect straight to each other. For that, the other devices in the room receive your IP address, as in most online games, along with the player name you typed and your moves. We do not receive the name, the moves or the scores. To help the devices find each other, we store the room code and the technical connection details, which can include IP addresses, with Cloudflare. We remove these details when the devices have found each other or the room closes, and anything left over the next time someone uses a room. Your device also asks a Cloudflare server for its own public address. To stop people from guessing room codes, we count attempts per connection with a scrambled value, which is removed in the same way. There is no chat, and no account.</p>
 <h2>Photos and embedded content</h2><p>Some images are loaded from Unsplash and X (Twitter) servers. When your browser loads them, those services receive your IP address, as with any website.</p>
 <h2>Your rights</h2><p>You have the right to access, correct and delete your personal data, and to object to processing. Email <a href="mailto:info@startupxo.dk">info@startupxo.dk</a> to use your rights. You can also complain to the Danish Data Protection Agency (Datatilsynet), datatilsynet.dk.</p>
 </article></div></section>'''
@@ -489,9 +490,11 @@ def render(s, link, idx):
 <script type="application/json" id="sc-data">{data}</script>
 <script>{js}</script>'''
     if t == "games":
-        cards = "".join(f'''<article class="game"><a class="pic" href="/games/{g["key"]}/" tabindex="-1" aria-hidden="true"><img src="/games/{g["key"]}/cover.webp" width="1200" height="630" alt="{E(g["alt"])}"></a>
-<div class="say"><h2>{E(g["name"])}</h2><p>{E(g["p"])}</p>{ticks(g["facts"])}<div class="actions"><a class="btn plain" href="/games/{g["key"]}/">Play {E(g["name"])}</a></div></div></article>''' for g in GAMES)
-        return f'<section><div class="wrap">{cards}<p class="game-note">The name you type and your best score are saved only in your own browser.</p></div></section>'
+        def card(g):
+            to = f'href="{g["url"]}" target="_blank" rel="noopener"' if g.get("url") else f'href="/games/{g["key"]}/"'
+            return f'''<article class="game"><a class="pic" {to} tabindex="-1" aria-hidden="true"><img src="/games/{g["key"]}/cover.webp" width="1200" height="630" alt="{E(g["alt"])}"></a>
+<div class="say"><h2>{E(g["name"])}</h2><p>{E(g["p"])}</p>{ticks(g["facts"])}<div class="actions"><a class="btn plain" {to}>Play {E(g["name"])}</a></div></div></article>'''
+        return f'<section><div class="wrap">{"".join(map(card, GAMES))}<p class="game-note">In Bandar Killa, the name you type and your best score are saved only in your own browser.</p></div></section>'
     if t == "privacy":
         if BOOKING_URL:
             return PRIVACY.replace("we use your details only to answer you.</p>", "we use your details only to answer you.</p><p>If you book a call, the booking is handled by Calendly (Calendly LLC, USA), which processes your name, email and any notes you add under its own privacy policy. We use these details only to prepare for and hold the call.</p>")
@@ -654,7 +657,7 @@ nf = f'''<!doctype html>
 '''
 open(os.path.join(SITE, "404.html"), "w").write(nf)
 for k in ORDER: PAGES[k]["_path"] = path_of(k)
-blog.write_feeds(SITE, [path_of(k) for k in ORDER if not (PAGES[k].get("post") and PAGES[k]["post"]["status"] != "published")] + [f"/games/{g['key']}/" for g in GAMES], PAGES)
+blog.write_feeds(SITE, [path_of(k) for k in ORDER if not (PAGES[k].get("post") and PAGES[k]["post"]["status"] != "published")] + [f"/games/{g['key']}/" for g in GAMES if not g.get("url")], PAGES)
 
 # preview: one file, a view per page, routed by hash
 HK = lambda k: k.replace("/", "--")

@@ -410,12 +410,16 @@ PAGES["about-us"] = dict(title=f"About us: AI consultancy in Copenhagen · {NAME
 ])
 
 # Games: one folder per game in games/ (index.html, cover.webp, cover.jpg). Add a game here and it gets a card on /games/ and an address at /games/<folder>/.
+# A game with its own website has url= instead: its folder holds only cover.webp, and the card links to that website.
 GAMES = [
     dict(key="bandarkilla", name="Bandar Killa", alt="Children in a sunlit old-city alley run around a wooden pole. One is tied to it with a rope, and another carries off a pair of golden shoes.",
          p="A street game from South Asia. One child is tied to the pole and guards a pile of shoes. The others try to steal them. If you are tagged, it is your turn on the rope.",
-         facts=["One player against five computer players", "Each match takes under two minutes", "Phone and computer, nothing to install"]),
+         facts=["A journey with nine stages, from a farm house to the big mela", "Make a room and play with up to seven friends", "Phone and computer, nothing to install"]),
+    dict(key="squishymaker", name="Squishy Maker", url="https://squishymaker.dk/", alt="Three squishies on a shop counter: a blue bear with a heart, a winking pink cat with a star and a pink bun with a heart.",
+         p="Run a small squishy shop. Each customer has a wish card. Pick the shape, colour, face, topping and sound, then squish it before you hand it over.",
+         facts=["New shapes, colours and sounds to unlock", "Play without logging in", "Opens on its own website, squishymaker.dk"]),
 ]
-PAGES["games"] = dict(title=f"Games · {NAME}", desc="Small games from Startupxo that you can play in your browser, on a phone or a computer. Start with Bandar Killa, a street game from South Asia.", sections=[
+PAGES["games"] = dict(title=f"Games · {NAME}", desc="Small games from Startupxo that you can play in your browser, on a phone or a computer. Play Bandar Killa, a street game from South Asia, or run a shop in Squishy Maker.", sections=[
     dict(t="head", eyebrow="Games", h="Small games to play in your browser", p="We make these for fun. They are free, and you do not need an account."),
     dict(t="games"),
 ])
