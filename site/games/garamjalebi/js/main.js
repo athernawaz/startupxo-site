@@ -12,6 +12,7 @@ import { bodies, rideman, Movers, shade } from './movers.js'
 import { wheel, frame, front, tray, WR } from './bike.js'
 import { BIKES } from './bikes.js'
 import { Crowd } from './crowd.js'
+import { map } from './map.js'
 import { Fx } from './fx.js'
 import { Sound } from './sound.js'
 import { Picture } from './picture.js'
@@ -39,7 +40,7 @@ async function main() {
   // the scarf in the wind
   const SC = 11, sg = new THREE.PlaneGeometry(1, 1, SC, 2), sm = air(new THREE.MeshStandardMaterial({ color: 0xc0541a, roughness: .95, side: THREE.DoubleSide })); sm.name = 'scarf'; const scarf = new THREE.Mesh(sg, sm); scarf.castShadow = true; scarf.frustumCulled = false; scene.add(scarf); const joint = Array.from({ length: SC + 1 }, () => new THREE.Vector3())
 
-  let mode = 'menu', trip = 0, time = 0, shake = 0, note = 0, snap = true, camH = 0, camY = 0, fov = 60, lastSweets = SWEETS, seen = 0, tour = 0, met = 0
+  let mode = 'menu', trip = 0, time = 0, shake = 0, note = 0, snap = true, camH = 0, camY = 0, fov = 60, lastSweets = SWEETS, seen = 0, tour = 0, met = 0, plan = null
   const R = new Ride(event), r = R.r, eye = new THREE.Vector3(), aim = new THREE.Vector3(), tmp = new THREE.Vector3(), fwd = new THREE.Vector3(), tum = { p: new THREE.Vector3(), v: new THREE.Vector3(), a: 0, w: 0 }
   const say = (t) => { const n = $('#note'); n.textContent = t; n.classList.add('on'); note = 1.7 }
   const WHY = { hole: 'Pothole', bump: 'Slow down for the speed breaker', land: 'Hard landing', brush: 'Too close', wall: 'Scraped', traffic: 'Ouch', splash: 'Into the canal' }
@@ -60,7 +61,7 @@ async function main() {
   function begin(n) { if (resume) { resume = null; sound.hold(false) } trip = n; R.ride(my.rule); R.start(n); crowd.start(); met = 0; movers.prepare(R.traffic); fx.fill(tr, SWEETS); set(n); mode = 'play'; snap = true; lastSweets = SWEETS; document.body.className = 'play'; $('#hud').hidden = false; $('#touch').hidden = !TOUCH || BOT; $('#menu').hidden = true; $('#sweets').innerHTML = `<svg viewBox="-12 -12 24 24"><path d="M0 0c2-2 4 0 3 3s-6 3-7-1 3-8 7-7 7 5 6 9-6 7-10 5"/></svg><b>${SWEETS}</b>`; sound.start(); note = 0; tip = null }
   function set(n) { sk.set(n); ld.set(n, sk); town.set(n); const l = LOOK[n]; amb.value.set([0x34301f, 0x382a20, 0x3a3630][n]).multiplyScalar([.55, .6, .8][n]); picture.mat.uniforms.uLight.value = l.expo; lamp.power = 1; lamp.intensity = [0, 30, 60][n]; fx.light.value.copy(sk.sun.color).multiplyScalar([1.7, 1.15, .95][n]) }
   // ---- screens
-  const how = () => { $('#how').textContent = TOUCH ? 'The bike rides by itself. Slide a thumb to steer. The buttons are for the brake and the horn. Keep left.' : 'Arrow keys or WASD to ride, space for the horn, P for a break. Or touch the screen. Keep left.'; const b = $('#side'); b.hidden = !TOUCH; b.textContent = save.left ? 'Move the brake to the right' : 'Move the brake to the left'; document.documentElement.classList.toggle('lefty', !!save.left) }
+  const how = () => { $('#how').textContent = TOUCH ? 'The bike rides by itself. Slide a thumb to steer, and keep left.' : 'Arrow keys or WASD to ride, space for the horn, P for a break. Or touch the screen. Keep left.'; const b = $('#side'); b.hidden = !TOUCH; b.textContent = save.left ? 'Move the brake to the right' : 'Move the brake to the left'; document.documentElement.classList.toggle('lefty', !!save.left) }
   let resume = null, since = 0
   // what: start (all trips), pause, end. At the end the buttons wait a moment, so a thumb that is still on the brake does not press them
   function menu(what, text) {
@@ -69,8 +70,9 @@ async function main() {
     if (what === 'pause' || (what === 'start' && resume)) go('go', 'Ride on', resume)
     if (what === 'end' && trip < 2 && open(trip + 1)) go('go', `Next trip: ${TRIPS[trip + 1].name}`, () => begin(trip + 1))
     if (what !== 'start') { go(what === 'end' && trip === 2 ? 'go' : 'alt', what === 'end' ? 'Ride again' : 'Start again', () => begin(trip)); go('alt', 'All trips', () => menu('start', 'Bring twelve hot jalebi home from the bazaar before they go cold.')) }
-    else TRIPS.forEach((q, i) => { const b = go('', `<strong>${q.name}</strong><span>${open(i) ? q.sub + '. ' + q.about : `Finish ${TRIPS[i - 1].name} first.`}</span><em aria-label="${save.stars[i]} of 3 stars">${stars(save.stars[i])}</em>`, () => begin(i)); b.disabled = !open(i) })
+    else TRIPS.forEach((q, i) => { const b = go('', `<strong>${q.name}</strong><span>${q.sub}. ${open(i) ? q.about : `Finish ${TRIPS[i - 1].name} first.`}</span>${open(i) ? `<em aria-label="${save.stars[i]} of 3 stars">${stars(save.stars[i])}</em>` : ''}`, () => begin(i)); b.disabled = !open(i) })
     if (what === 'start' && !resume) { const f = document.createElement('div'); f.id = 'bikes'; f.setAttribute('role', 'group'); f.setAttribute('aria-label', 'Your motorbike'); const p = document.createElement('p'); p.setAttribute('aria-live', 'polite'); const pick = (i) => { save.bike = i; keep(); mount(i); [...f.children].forEach((b, j) => b.setAttribute?.('aria-pressed', j === i)); p.removeAttribute('aria-pressed'); p.textContent = BIKES[i].about }; BIKES.forEach((q, i) => { const b = document.createElement('button'); b.textContent = q.name; if (/\d/.test(q.name)) b.setAttribute('aria-label', q.name + ' motorbike'); b.onclick = () => pick(i); f.append(b) }); f.append(p); t.prepend(f); pick(save.bike) }
+    $('#route').hidden = what === 'end'; if (what !== 'end') { plan ||= map(true); if (!plan.el.isConnected) $('#route').append(plan.el); plan.at(what === 'pause' || resume ? r.s : K.START) }
     how(); $('#how').hidden = false; $('#more').hidden = !/(^|\.)startupxo(\.dk|-site\.pages\.dev)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname); $('#menu').scrollTop = 0; (t.querySelector('.go') || [...t.querySelectorAll(':scope > button:not(:disabled)')].pop())?.focus({ preventScroll: true })
   }
   const stars = (n) => [0, 1, 2].map((s) => STAR.replace('<svg', `<svg class="${s < n ? 'y' : ''}"`)).join('')
@@ -128,8 +130,9 @@ async function main() {
     let near = 0, moo = null; for (const o of R.traffic.items) if (o.on && !o.gone) { const d = Math.hypot(o.s - r.s, o.t - r.t); if (!KINDQUIET.has(o.kind)) near = Math.max(near, 1 - d / 28); if (d < 16 && !o.told) { o.told = true; if (o.kind === 'goat' && o.id % 2) moo = 'goat'; if (o.kind === 'buffalo') moo = 'moo' } } if (moo && mode === 'play') sound.event(moo); sound.update(dt, r, R.keys, { quiet: mode !== 'play', near: mode === 'play' ? Math.max(0, near) : 0, off: Math.abs(r.t) > K.half(r.s), fry: Math.max(0, 1 - r.s / 45), birds: r.s > 190 })
     if (mode === 'play') hud(dt); picture.draw()
   }
+  const road = map(false); $('#way').append(road.el)
   const KINDQUIET = new Set(['goat', 'hen', 'buffalo', 'camel', 'cycle', 'cart', 'man']); let hs = -1, hw = -1, hp = -1, hn = null
-  function hud(dt) { const v = Math.round(r.v * 3.6); if (v !== hs) $('#speed b').textContent = hs = v; if (R.sweets !== lastSweets) { lastSweets = R.sweets; $('#sweets b').textContent = lastSweets; $('#sweets').classList.remove('hit'); void $('#sweets').offsetWidth; $('#sweets').classList.add('hit') } const w = Math.round(R.warm * 100); if (w !== hw) { hw = w; $('#heat i').style.width = w + '%'; $('#heat').classList.toggle('cold', w < 25) } const p = Math.round(K.clamp((r.s - K.START) / (K.FINISH - K.START), 0, 1) * 200) / 2; if (p !== hp) { hp = p; $('#way i').style.width = p + '%' } let q = PINDS[0]; for (const o of PINDS) if (r.s >= o.s) q = o; if (q !== hn) { hn = q; const e = $('#pind'); e.innerHTML = `<b lang="ur" dir="rtl">${q.ur}</b>${q.en}`; e.classList.remove('new'); void e.offsetWidth; e.classList.add('new') } note -= dt; hints() }
+  function hud(dt) { const v = Math.round(r.v * 3.6); if (v !== hs) $('#speed b').textContent = hs = v; if (R.sweets !== lastSweets) { lastSweets = R.sweets; $('#sweets b').textContent = lastSweets; $('#sweets').classList.remove('hit'); void $('#sweets').offsetWidth; $('#sweets').classList.add('hit') } const w = Math.round(R.warm * 100); if (w !== hw) { hw = w; $('#heat i').style.width = w + '%'; $('#heat').classList.toggle('cold', w < 25) } const p = Math.round(K.clamp((r.s - K.START) / (K.FINISH - K.START), 0, 1) * 200) / 2; if (p !== hp) { hp = p; road.at(r.s) } let q = PINDS[0]; for (const o of PINDS) if (r.s >= o.s) q = o; if (q !== hn) { hn = q; const e = $('#pind'); e.innerHTML = `<b lang="ur" dir="rtl">${q.ur}</b>${q.en}`; e.classList.remove('new'); void e.offsetWidth; e.classList.add('new') } note -= dt; hints() }
   // ---- quality: fewer pixels first, then fewer leaves
   const SH = [1, .86, .74, .62, .52]; let lvl = TOUCH ? 1 : 0, slow = 0, fine = 0, avg = 16; const level = (n) => { lvl = K.clamp(n, 0, 4); picture.size(+(Q.get('share') || SH[lvl])); pl.near = [70, 56, 44, 34, 24][lvl]; pl.crop = [210, 175, 145, 115, 90][lvl]; sk.fine(lvl < 2 ? 2048 : 1024) }
   const tune = (ms) => { avg += (Math.min(ms, 80) - avg) * .04; if (avg > 21.5) { slow += ms; fine = 0 } else { slow = 0; if (avg < 14 || (avg < 17.4 && avg > 15.8)) fine += ms } if (slow > 1100 && lvl < 4) { level(lvl + 1); slow = 0; avg = 16 } if (fine > 14000 && lvl > 0 && avg < 14) { level(lvl - 1); fine = 0 } }
