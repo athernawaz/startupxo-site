@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Bandar Killa · Games · Startupxo</title><meta name="description" content="Play Bandar Killa, the South Asian street game, in your browser. Travel through nine stages or make a room and play with friends. For phone and computer.">
+<title>Bandar Killa · Games · Startupxo</title><meta name="description" content="Play Bandar Killa, the South Asian street game, in your browser. Travel through nine stages or make a room and play with friends. For phone, computer and controller.">
 <link rel="canonical" href="https://startupxo.dk/games/bandarkilla/"><meta property="og:site_name" content="Startupxo"><meta property="og:type" content="website"><meta property="og:title" content="Bandar Killa"><meta property="og:description" content="Play Bandar Killa, the South Asian street game, in your browser. Travel through nine stages or make a room and play with friends. For phone and computer."><meta property="og:url" content="https://startupxo.dk/games/bandarkilla/"><meta property="og:image" content="https://startupxo.dk/games/bandarkilla/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -48,6 +48,18 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:b
 @media not all and (hover:hover) and (pointer:fine){#keys{display:none}}
 @media(max-width:400px){#hud{gap:5px;font-size:15px}}
 @media(max-height:500px){#ban{top:calc(48px + env(safe-area-inset-top));padding:3px 14px}#ban b{font-size:19px}#role{top:calc(10px + env(safe-area-inset-top));font-size:15px}}
+/* a controller is in use: its buttons show, and the button that is chosen has a clear ring */
+kbd{font:800 13px/1 'Baloo 2',system-ui,sans-serif;min-width:26px;height:26px;padding:2px 8px 0;border-radius:13px;display:inline-grid;place-items:center;background:var(--ink);border:1.5px solid #fff6dc;color:#fff6dc}
+kbd:has(svg){padding:0}kbd svg{width:16px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.ck{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:700}.ck>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#ckeys{position:fixed;right:16px;bottom:14px;max-width:calc(100% - 32px);background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;font-size:17px}
+#mkeys{justify-content:center;margin:12px 0 0;font-size:16px}.bar>#mkeys{display:flex;margin:10px auto 0;color:#fff}
+.pad #pad,.pad #keys{display:none}
+.pad .scr button:focus{outline:5px solid var(--pink);outline-offset:3px;position:relative;z-index:1}
+.pad .scr :is(.top,.inv,.bar,.stg) button:focus{outline-color:#fff}
+.pad .scr :is(.looks,.pl,.stg) button[aria-checked=true]:focus{outline-offset:7px}
+#abc{display:grid;grid-template-columns:repeat(9,1fr);gap:7px;margin-bottom:10px}#abc button{min-height:40px;padding:0;border-radius:10px;background:#f3dfae;font-weight:800}
+#abc button:last-child{grid-column:span 9}
 </style>
 <div id="hud" hidden><div id="time">1:30</div><div id="pts">0 points</div><div class="gap"></div><div id="left">9 shoes</div>
 <button id="mute" aria-label="Sound on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="wav" d="M17 9q2 3 0 6M20 6q4 6 0 12"/></svg></button>
@@ -55,7 +67,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:b
 <div id="role" hidden></div><div id="slow" role="status" hidden>Waiting for the host</div>
 <div id="ban" role="status" aria-live="polite"><b></b><span></span></div>
 <div id="play" hidden><div id="pad"><button id="A">Dive</button><button id="B">Shout</button></div>
-<div id="keys"><b>Arrows / WASD</b> move &nbsp; <b>Space</b> <span id="kA">dive</span> &nbsp; <span id="kE"><b>E</b> <span id="kB">shout</span></span></div></div>
+<div id="keys"><b>Arrows / WASD</b> move &nbsp; <b>Space</b> <span id="kA">dive</span> &nbsp; <span id="kE"><b>E</b> <span id="kB">shout</span></span></div>
+<div id="ckeys" class="ck" hidden></div></div>
 
 <style>
 .scr{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:16px;padding:calc(28px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom))}
@@ -152,7 +165,7 @@ select{font:700 16px/1.2 'Baloo 2',system-ui,sans-serif;color:var(--ink);backgro
 <div class="card"><label class="nl" for="name">Your name</label><div class="nm"><input id="name" type="text" maxlength="12" dir="auto" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button id="roll" type="button" aria-label="Pick a random name"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="3" y="3" width="20" height="20" rx="5" fill="#d3165f"/><g fill="#fff"><circle cx="8.5" cy="8.5" r="2"/><circle cx="17.5" cy="8.5" r="2"/><circle cx="13" cy="13" r="2"/><circle cx="8.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></g></svg>Random</button></div>
 <span class="nl" id="lkl">Your player</span><div class="looks" id="looks" role="radiogroup" aria-labelledby="lkl"></div>
 <div id="fresh"><button class="go" id="trip">Start the journey</button><button class="alt" id="mk">Play with friends</button><div class="two2"><button class="alt" id="solo">Quick match</button><button class="alt" id="jn">Join with a code</button></div></div>
-<form id="door" hidden><label class="nl" for="code">Room code</label><div class="nm" style="margin-bottom:8px"><input id="code" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" style="text-transform:uppercase;letter-spacing:.2em"><button type="submit" id="knock" style="background:var(--pink);color:#fff;padding:0 24px">Join</button></div></form>
+<form id="door" hidden><label class="nl" for="code">Room code</label><div class="nm" style="margin-bottom:8px"><input id="code" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" style="text-transform:uppercase;letter-spacing:.2em"><button type="submit" id="knock" style="background:var(--pink);color:#fff;padding:0 24px">Join</button></div><div id="abc" role="group" aria-label="Letters for the code" hidden></div></form>
 <p class="msg" id="msg" role="status" hidden></p><button class="alt" id="undo" hidden>Cancel</button>
 <p id="oops" hidden style="margin:8px 0 0">This game needs 3D graphics. Check your connection, reload the page, or try another browser.</p>
 <div class="foot"><button class="lnk" id="hw">How to play</button><a class="lnk" href="/games/" style="color:inherit;display:grid;place-items:center">More games</a></div></div></main>
@@ -171,11 +184,12 @@ select{font:700 16px/1.2 'Baloo 2',system-ui,sans-serif;color:var(--ink);backgro
 <div id="howto" class="scr mid" hidden role="dialog" aria-modal="true" aria-label="How to play"><div class="card"><h2>How to play</h2><ul class="how">
 <li><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="17" fill="none" stroke="#0f9b95" stroke-width="3" stroke-dasharray="6 4"/><path d="M9 23q0-9 7-7 4 4 10 4 5 1 5 5H10z" fill="#d3165f"/></svg><span>Run into the circle, grab a shoe, and get back out with it.</span></li>
 <li><svg viewBox="0 0 38 38"><rect x="7" y="4" width="6" height="30" rx="2" fill="#7a4322"/><path d="M13 20q8 12 17 2" fill="none" stroke="#b08d58" stroke-width="3.5" stroke-linecap="round"/><path d="M6 18h8M6 22h8" stroke="#b08d58" stroke-width="3"/><circle cx="31" cy="13" r="5" fill="#b3202c"/><path d="M26 31v-7q5-5 10 0v7z" fill="#b3202c"/></svg><span>The Bandar is tied to the pole. Get tagged in Classic swap and you change places.</span></li>
-<li><svg viewBox="0 0 38 38"><g transform="rotate(-30 19 19)"><rect x="5" y="13" width="28" height="12" rx="6" fill="#0f9b95"/><path d="M12 14l9 5-9 5" fill="none" stroke="#ffd23f" stroke-width="3"/></g></svg><span>In Classic swap, when every shoe is gone, the Bandar runs for the wall through flying slippers.</span></li></ul><p class="note" style="margin:0 0 12px">In Score hunt everyone gets one turn as the Bandar. Shoes give 1 to 5 points and a tag gives the Bandar 2.</p><button class="go" id="hx">Got it</button></div></div>
-<div id="paused" class="scr mid" hidden><div class="card"><h2 id="pt">Paused</h2><p id="pp" class="note" style="margin:0 0 12px" hidden>The match goes on while this is open.</p><button class="go" id="resume">Keep playing</button><button class="alt" id="quit">Quit match</button></div></div>
+<li><svg viewBox="0 0 38 38"><g transform="rotate(-30 19 19)"><rect x="5" y="13" width="28" height="12" rx="6" fill="#0f9b95"/><path d="M12 14l9 5-9 5" fill="none" stroke="#ffd23f" stroke-width="3"/></g></svg><span>In Classic swap, when every shoe is gone, the Bandar runs for the wall through flying slippers.</span></li></ul><p class="note" style="margin:0 0 12px">In Score hunt everyone gets one turn as the Bandar. Shoes give 1 to 5 points and a tag gives the Bandar 2.</p><p class="note" style="margin:0 0 12px">You can play with a controller too. Connect it to your computer or phone and press any button.</p><button class="go" id="hx">Got it</button></div></div>
+<div id="paused" class="scr mid" hidden><div class="card"><h2 id="pt">Paused</h2><p id="pp" class="note" style="margin:0 0 12px" hidden>The match goes on while this is open.</p><p id="pg" class="note" style="margin:0 0 12px" role="status" hidden>The controller is gone. Connect it again, or keep playing without it.</p><button class="go" id="resume">Keep playing</button><button class="alt" id="quit">Quit match</button></div></div>
 <div id="over" class="scr mid" hidden><div class="card"><h2 id="win" tabindex="-1" style="outline:0"></h2><p id="why" style="margin:0 0 10px"></p><ul id="won" hidden></ul><ol id="rank"></ol><button class="go" id="again">Play again</button><p id="owait" class="msg" style="margin:0 0 4px;text-align:center" hidden></p><button class="alt" id="menu">Change settings</button></div></div>
 
 <script src="three.min.js"></script>
+<script src="pad.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i),TAU=Math.PI*2,H=Math.hypot,clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a);
@@ -235,6 +249,7 @@ const me=()=>G.actors[G.me];
 const used={clap:0,whip:0,slip:0};const inp={x:0,y:0,a:0,b:0};let shake=0;
 
 /* ---- Sound ---- */
+const ctl=new PAD.Pad(); // the game controller: see Controller below
 let ac=null,mute=false;try{mute=localStorage.bkMute==='1'}catch{}
 const beep=(f,f2,d,type='triangle',v=.16,at=0)=>{if(!ac||mute||G.mode==='attract')return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
 let nb=null;const hiss=(f,q,d,v,at=0)=>{if(!ac||mute||G.mode==='attract')return;if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+at;s.buffer=nb;b.type='bandpass';b.frequency.value=f;b.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(b).connect(g).connect(ac.destination);s.start(t);s.stop(t+d)};
@@ -251,6 +266,7 @@ let out=[];
 function ev(...e){if(G.net==='host')out.push(e);react(e)}
 const pop=(x,y,txt,col='#fff')=>G.fx.push({x,y,txt,col,t:0});
 function react(e){const[k,i,v]=e,a=G.actors[i],mine=i===G.me&&G.mode==='play';
+ if(ctl.on&&G.mode==='play'){const q=mine||v===G.me&&(k==='tag'||k==='hit')?{tag:[.9,.7,320],hit:[.6,.5,180],slip:[.7,.4,260],grab:[0,.45,90],bank:[.2,.6,150]}[k]:0;if(q)ctl.shake(...q)}
  if(k==='s'){if(mine)snd[v]&&snd[v]()}
  else if(k==='tag'){const o=G.actors[v];if(!a||!o)return;pop(a.x,a.y-40,'Tagged!','#ffd23f');if(G.kind==='hunt')pop(o.x,o.y-40,'+'+TAGPTS,'#ffd23f');else G.news=1.6;if(mine||v===G.me){shake=calm?0:4;snd.tag()}}
  else if(k==='say'){if(!a||!SAY[v])return;a.say={txt:SAY[v],t:1.6};if(mine)snd.clap()}
@@ -904,7 +920,7 @@ function draw(){const now=performance.now(),dt=Math.min(.05,(now-lt)/1000||.016)
  if(play)for(const a of G.actors)if(a.say){const[px,py]=view.at(a.x/M,2.0,a.y/M),t=a.say.txt;g.font='700 '+(a===my?17:15)+'px "Baloo 2",sans-serif';const w=g.measureText(t).width+20,x=clamp(px,w/2+6,W-w/2-6),y=Math.max(130,py-40);g.globalAlpha=Math.min(1,a.say.t*4);g.fillStyle='#fffbe8';g.beginPath();g.roundRect(x-w/2,y-17,w,28,12);g.moveTo(px-7,y+10);g.lineTo(px,y+20);g.lineTo(px+7,y+10);g.fill();g.fillStyle='#3b0a2e';g.fillText(t,x,y+3);g.globalAlpha=1}
  if(play)for(const f of G.fx){const[x,y]=view.at(f.x/M,1.5,(f.y+40)/M);g.globalAlpha=1-f.t*f.t;txt(f.txt,x,y-f.t*34-12,'27px Lalezar,sans-serif',f.col,6);g.globalAlpha=1}
  if(joy&&play){g.fillStyle='rgba(59,10,46,.35)';g.beginPath();g.arc(joy.x,joy.y,54,0,TAU);g.fill();g.fillStyle='#fff6dc';g.beginPath();g.arc(joy.x+inp.x*40,joy.y+inp.y*40,25,0,TAU);g.fill()}
- else if(play&&touch&&!moved){g.strokeStyle='#fff6dc';g.lineWidth=4;g.beginPath();g.arc(84,HH-110,46,0,TAU);g.stroke();txt('Drag',84,HH-105,'800 15px "Baloo 2",sans-serif','#fff6dc',3)}}
+ else if(play&&touch&&!moved&&!ctl.on){g.strokeStyle='#fff6dc';g.lineWidth=4;g.beginPath();g.arc(84,HH-110,46,0,TAU);g.stroke();txt('Drag',84,HH-105,'800 15px "Baloo 2",sans-serif','#fff6dc',3)}}
 
 /* ---- Input ---- */
 let joy=null,moved=false;const touch=matchMedia('(pointer:coarse)').matches,keys=new Set();
@@ -923,13 +939,13 @@ addEventListener('keyup',e=>{if(keys.delete(e.code))steer()});
 const hold=()=>{if(G.mode==='play'&&G.phase!=='done'){clearIn();show('paused')}};
 addEventListener('blur',()=>{if(!pausedNow)clearIn()});document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!G.net&&page==='')hold()}else if(N.role==='host')poll()});
 /* ---- Text on screen during a match ---- */
-let banT=0,last={};const set=(id,v)=>{if(last[id]!==v){last[id]=v;$(id).textContent=v}};
+let banT=0,last={},padHelp='';const set=(id,v)=>{if(last[id]!==v){last[id]=v;$(id).textContent=v}};
 function say(a,b,t){if(G.mode!=='play')return;const e=$('ban');e.children[0].textContent=a;e.children[1].textContent=b;e.classList.add('on');clearTimeout(banT);banT=setTimeout(()=>e.classList.remove('on'),t*1000)}
 function hud(){if(G.mode!=='play')return;const my=me(),b=my===G.bandar;if(my.clap>0)used.clap=1;if(my.whip>0)used.whip=1;const hunt=G.kind==='hunt',run=G.phase==='run'||G.phase==='ready',turn=G.phase==='turn',n=G.shoes.filter(s=>!s.done).length,t=Math.ceil(G.time),B0=G.bandar.name;
  set('time',Math.floor(t/60)+':'+String(t%60).padStart(2,'0'));const gl=G.way!==null&&WAY[G.way].goal;set('pts',gl&&gl[0]==='pts'&&my.score<gl[1]?my.score+'/'+gl[1]+' points':gl&&gl[0]==='shoes'&&my.took<gl[1]?my.took+'/'+gl[1]+' out':gl&&gl[0]==='tags'&&b&&my.tags<gl[1]?my.tags+'/'+gl[1]+' tags':my.score+(my.score===1?' point':' points'));$('role').hidden=G.phase==='intro'||page==='over';set('left',hunt?'Turn '+(G.turn+1)+'/'+G.actors.length:n+(n===1?' shoe':' shoes'));
  set('role',turn?(b?'You are the Bandar next. Get ready!':B0+' is the Bandar next. Get out!'):G.phase==='snatch'&&G.news>0?(b?'You are the Bandar now!':B0+' is the Bandar now'):my.fall>0&&!run?'You slipped!':my.out&&!run?'Tagged! Run out of the circle first':!run&&G.tip>0&&!b&&!my.shoe?'The Bandar is looking away. Go!':!run&&!used.slip&&G.haz.some(h=>h.t<=0&&H(h.x-my.x,h.y-my.y)<58)?'Slippery! '+(b?'Lunge':'Dive')+' over it':run?(b?'Run up to the safe wall!':'Throw slippers at '+B0+'!'):b?(!used.whip&&my.cdB<=0&&G.actors.some(a=>a!==my&&H(a.x-my.x,a.y-my.y)<95)?'Someone is close! Use Whip':Math.abs(G.winds)>1?'Rope is short! Circle back':hunt?'Tag them: 2 points each!':'Tag someone inside the circle!'):my.shoe?'Get past the dotted line!':!used.clap&&(hunt?G.turn>0||G.time<18:G.time<78)?'Use Shout to lure the Bandar, then run in':'Grab a shoe from the pile!');
  $('role').className=b?'b':my.out?'o':'';
- const A=run?(b?'Dash':'Throw'):b?'Lunge':'Dive',B=b?'Whip':'Shout';set('A',A);set('B',B);set('kA',A.toLowerCase());set('kB',B.toLowerCase());$('B').hidden=$('kE').hidden=run;$('left').hidden=$('time').hidden=run;
+ const A=run?(b?'Dash':'Throw'):b?'Lunge':'Dive',B=b?'Whip':'Shout';set('A',A);set('B',B);set('kA',A.toLowerCase());set('kB',B.toLowerCase());$('B').hidden=$('kE').hidden=run;if(ctl.on)padKeys(A,run?'':B);$('left').hidden=$('time').hidden=run;
  $('A').style.setProperty('--w',clamp(my.cdA/1.3,0,1));$('B').style.setProperty('--w',clamp(my.cdB/(b?7:4),0,1))}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* a small portrait of each player, in the colours of the 3D one */
@@ -944,7 +960,7 @@ function over(){if(G.mode!=='play'||G.phase!=='done')return;const o=[...G.actors
 
 /* ---- Screens: start, settings page, loading, match, paused, result ---- */
 let pausedNow=false,page='start';
-function show(s){page=s;for(const i of['start','setup','way','load','paused','over'])$(i).hidden=i!==s;const p=G.mode==='play';$('hud').hidden=$('play').hidden=$('role').hidden=!p||!['','paused'].includes(s);pausedNow=(s==='paused'&&!G.net)||s==='setup'||s==='load'||s==='way'}
+function show(s){page=s;$('pg').hidden=true;for(const i of['start','setup','way','load','paused','over'])$(i).hidden=i!==s;const p=G.mode==='play';$('hud').hidden=$('play').hidden=$('role').hidden=!p||!['','paused'].includes(s);pausedNow=(s==='paused'&&!G.net)||s==='setup'||s==='load'||s==='way'}
 const hostName=()=>{const h=N.players.find(p=>p.host);return h?h.name:'the host'};
 function wake(){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();decode()}catch{}}
 /* the place is built while a short text shows, then the match begins */
@@ -1029,16 +1045,57 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('howto').hidden)$('hx').c
 $('back').onclick=leave;$('wback').onclick=home;$('go').onclick=$('again').onclick=start;$('resume').onclick=()=>show('');$('menu').onclick=()=>G.way!==null?openWay():backToRoom();
 $('quit').onclick=()=>N.role==='guest'?leave():N.role==='host'?backToRoom():G.way!==null?openWay():setup();
 $('pause').onclick=e=>{e.currentTarget.blur();hold()};
-const mutes=()=>{$('wav').style.display=mute?'none':'';$('mute').setAttribute('aria-label',mute?'Sound off':'Sound on')};mutes();
+const mutes=()=>{padHelp='';$('wav').style.display=mute?'none':'';$('mute').setAttribute('aria-label',mute?'Sound off':'Sound on')};mutes();
 $('mute').onclick=e=>{mute=!mute;mutes();e.currentTarget.blur();try{localStorage.bkMute=mute?'1':'0'}catch{}};
+
+/* ---- Controller ----
+   It takes over at its first press. A finger, or a key, takes over again. In a match: stick or arrows run, cross is the first button (Dive, Lunge, Throw), circle the second (Shout, Whip),
+   Options is a break and triangle the sound. In menus: cross chooses and circle goes back, as in the other games */
+const root=document.documentElement,mk=document.createElement('p');mk.id='mkeys';mk.className='ck';let scope='',since=0,lastAt=null,lock=null,wantLock=false;
+const li=(k,t)=>`<span>${k}${t}</span>`;
+function padKeys(A,B){const n=ctl.names,h=li('<kbd>Left stick</kbd>','Run')+li(n.ok,A)+(B?li(n.back,B):'')+li(n.stop,'Break')+li(n.mute,mute?'Sound off':'Sound on')+(ac&&ac.state!=='running'&&!mute?'<span>Click the screen once for sound</span>':'');if(h!==padHelp)$('ckeys').innerHTML=padHelp=h}
+function padOff(){if(!ctl.on)return;ctl.on=false;scope='';root.classList.remove('pad');$('ckeys').hidden=$('abc').hidden=true;mk.remove();if(page==='')inp.x=inp.y=0;awake(false)}
+// the screen must not go to sleep while only the controller is used
+function awake(on){wantLock=on;if(!on){if(lock){lock.release().catch(()=>{});lock=null}return}if(lock||!navigator.wakeLock||document.hidden)return;
+ navigator.wakeLock.request('screen').then(l=>{if(!wantLock||lock)return l.release();lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null})}).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wantLock)awake(true)});
+addEventListener('pointerdown',e=>{if(ac&&ac.state!=='running')ac.resume();if(e.pointerType==='touch'||e.target===cv)padOff()},true);
+addEventListener('keydown',()=>{if(ac&&ac.state!=='running')ac.resume();padOff()},true);
+// which screen is open, its buttons, and where to begin on it
+const where=()=>!$('howto').hidden?'howto':page==='start'&&!$('door').hidden?'door':page;
+const first=()=>({howto:$('hx'),start:$('trip'),door:$('abc').firstChild,way:$('stg').children[pickW]?.firstChild,setup:$('go'),paused:$('resume'),over:$('again')}[scope]);
+function pads(dt){ctl.read(dt);
+ if(ctl.lost){padOff();if(G.mode==='play'&&page===''){hold();if(page==='paused')$('pg').hidden=false}return}
+ let fresh=false;if(ctl.used&&!ctl.on){ctl.on=fresh=true;joy=null;keys.clear();padHelp='';root.classList.add('pad');$('ckeys').hidden=false;$('abc').hidden=false}
+ if(!ctl.on)return;const hit=n=>ctl.hits.includes(n),now=where();since+=dt;
+ if(now!==scope){scope=now;since=0;lastAt=null;awake(now==='');const box=now&&now!=='load'&&$(now==='door'?'start':now);if(box){(box.querySelector('.bar')||box.querySelector('.card')).append(mk);const f=document.activeElement;if(!list().includes(f)||now==='over')begin2()}}
+ if(hit(3)){if(!fresh||now==='')$('mute').click()}
+ if(now===''){inp.x=ctl.x;inp.y=ctl.y;if(hit(0))inp.a=1;if(hit(1))inp.b=1;if(hit(9))hold();return}
+ if(now==='load')return;
+ const n=ctl.names,h=li(n.ok,'Choose')+(now==='start'?'':li(n.back,now==='paused'?'Keep playing':'Back'))+li(n.mute,mute?'Sound off':'Sound on');if(mk.dataset.h!==h)mk.innerHTML=mk.dataset.h=h;
+ if(fresh||now==='over'&&since<.9)return; // the first press only takes over, and a last dive must not start the next match
+ const L=list(),at=L.includes(document.activeElement)?document.activeElement:null;
+ if(hit(1))return back2(now);if(hit(9)&&now==='paused')return show('');
+ if(hit(0)||hit(9)){if(!at)begin2();else if(now==='way'&&at.getAttribute('aria-checked')==='true')playWay(pickW);else at.click();return}
+ if(ctl.go){if(!at)return begin2();const low=at.closest('.bar'),main=L.filter(b=>!b.closest('.bar'));let b;
+  if(low)b=ctl.go==='up'?main.includes(lastAt)?lastAt:main[main.length-1]:at;else{b=PAD.next(at,ctl.go,main);if(b===at&&ctl.go==='down')b=L.find(b=>b.closest('.bar'))||at}
+  if(b)land(b)}}
+const list=()=>{const box=$(scope==='door'?'start':scope);return box?[...box.querySelectorAll('button')].filter(b=>!b.disabled&&b.getClientRects().length):[]};
+const land=b=>{b.focus({preventScroll:true});if(!b.closest('.bar')){lastAt=b;b.scrollIntoView({block:'center'})}};
+const begin2=()=>{const L=list(),f=first(),b=L.includes(f)?f:L[0];if(b)land(b)};
+// circle: one step back. Leaving a room closes it for others, so there it only goes to the Leave button
+function back2(now){if(now==='howto')$('hx').click();else if(now==='door')$('undo').click();else if(now==='setup')N.role?land($('back')):$('back').click();else if(now==='way')$('wback').click();else if(now==='paused')show('');else if(now==='over')$('menu').click()}
+// letters for a room code, so that nobody has to get up for the keyboard. The same ones as LETTERS in functions/api/room.js
+$('abc').innerHTML=[...'BCDFGHJKMNPQRSTVWXZ23456789'].map(c=>`<button type="button">${c}</button>`).join('')+'<button type="button" data-del="1">Delete</button>';
+$('abc').onclick=e=>{const b=e.target.closest('button'),c=$('code');if(!b||c.disabled)return;c.value=b.dataset.del?c.value.slice(0,-1):(c.value+b.textContent).slice(0,4);if(c.value.length===4&&!b.dataset.del)land($('knock'))};
 
 /* ---- Go ---- */
 let prev=0,acc=0;
-function frame(t){const dt=Math.min(.1,(t-prev)/1000);prev=t;if(!pausedNow){acc+=dt;while(acc>=1/60){G.net==='guest'?follow(1/60):step(1/60);acc-=1/60}if(G.net==='host')hostSend(dt)}hud();if(page!=='setup'&&page!=='load')draw();requestAnimationFrame(frame)}
+function frame(t){const dt=Math.min(.1,(t-prev)/1000);prev=t;pads(dt);if(!pausedNow){acc+=dt;while(acc>=1/60){G.net==='guest'?follow(1/60):step(1/60);acc-=1/60}if(G.net==='host')hostSend(dt)}hud();if(page!=='setup'&&page!=='load')draw();requestAnimationFrame(frame)}
 addEventListener('resize',size);live();wear2(myLook);reset('attract');size();
 const boot=()=>{try{view=build3D();view.dress(G.place);size()}catch(e){console.error(e);$('oops').hidden=false}home();roomPage();requestAnimationFrame(frame);
  const q=new URLSearchParams(location.search).get('room');if(q&&LIVE){door(true);$('code').value=q.toUpperCase().slice(0,4);msg('');$('msg').hidden=false;$('msg').className='msg';$('msg').textContent='You are invited. Check your name, then press Join.'}};
 Promise.race([document.fonts?document.fonts.load('34px Lalezar'):0,new Promise(r=>setTimeout(r,900))]).then(boot,boot);
-window.BK={G,N,S,WAY,PLACES,playWay,goalMet,rush,step,reset,inp,LEVEL,roster,start,show,setup,change,get view(){return view}};
+window.BK={ctl,get page(){return page},G,N,S,WAY,PLACES,playWay,goalMet,rush,step,reset,inp,LEVEL,roster,start,show,setup,change,get view(){return view}};
 }
 </script></body></html>

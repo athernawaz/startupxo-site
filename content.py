@@ -398,7 +398,7 @@ PAGES["about-us"] = dict(title=f"About us: AI consultancy in Copenhagen · {NAME
 GAMES = [
     dict(key="bandarkilla", name="Bandar Killa", alt="Children in a sunlit old-city alley run around a wooden pole. One is tied to it with a rope, and another carries off a pair of golden shoes.",
          p="A street game from South Asia. One child is tied to the pole and guards a pile of shoes. The others try to steal them. If you are tagged, it is your turn on the rope.",
-         facts=["A journey with nine stages, from a farm house to the big mela", "Make a room and play with up to seven friends", "Phone and computer, nothing to install"]),
+         facts=["A journey with nine stages, from a farm house to the big mela", "Make a room and play with up to seven friends", "Phone, computer or PlayStation 5 controller, nothing to install"]),
     dict(key="squishymaker", name="Squishy Maker", url="https://squishymaker.dk/", alt="Three squishies on a shop counter: a blue bear with a heart, a winking pink cat with a star and a pink bun with a heart.",
          p="Run a small squishy shop. Each customer has a wish card. Pick the shape, colour, face, topping and sound, then squish it before you hand it over.",
          facts=["New shapes, colours and sounds to unlock", "Play without logging in", "Opens on its own website, squishymaker.dk"]),
