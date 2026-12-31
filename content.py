@@ -383,7 +383,8 @@ PAGES["about-us"] = dict(title=f"About us: AI consultancy in Copenhagen · {NAME
     dict(t="pillars", h="What we stand for", items=[
         ("People first", "Technology should make work better for the people who do it."),
         ("Responsible AI", "Transparent, secure and compliant by design."),
-        ("Product mindset", "We measure success in outcomes, not hours.")]),
+        ("Product mindset", "We measure success in outcomes, not hours.")],
+         aside=("We also make small games, just for fun.", "Play one of our games", "games")),
     dict(t="partners", eyebrow="Partners", h="Partners who extend what we offer",
          p="Our partners help us deliver more for our clients, from digital marketing to Nordic and international collaboration.",
          partners=[
