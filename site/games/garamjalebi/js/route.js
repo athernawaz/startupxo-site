@@ -5,18 +5,18 @@ export const smooth = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return 
 export const mix = (a, b, k) => a + (b - a) * k
 
 // [length m, turn in degrees (+ right), slope, half width, place, name]
-// The ride is a round one, in the order of the real places: Hujra Shah Muqeem, Ladhewal, Depalpur, Okara, Khangran Wala, Sher Garh, Raj Garh, Sehti.
+// The ride starts in Ladhewall and ends in Sehti (Ather, 31 Dec 2026), round by the real places in between: Depalpur, Okara, Khangran Wala, Sher Garh, Raj Garh.
 // Heading 0 here is 334 degrees on the compass (Ladhewal to Depalpur), so that the evening sun stands over the canal. NORTH turns it back for the small map
 export const NORTH = 334 * Math.PI / 180
-const H0 = -122 * Math.PI / 180, PLAN = [
+const H0 = -14 * Math.PI / 180, PLAN = [
   [40, 0, 0, 3.7, 'bazaar', 'start'], [70, 12, 0, 3.7, 'bazaar'], [70, -14, 0, 3.6, 'bazaar'],
-  [70, 30, .012, 3.0, 'edge'], [60, 46, .026, 2.9, 'edge'], [50, 38, 0, 2.9, 'edge'],
+  [70, 12, .012, 3.0, 'edge', 'edge'], [60, -14, .026, 2.9, 'edge'], [50, 8, 0, 2.9, 'edge'],
   [120, 10, 0, 2.9, 'canal', 'canal'], [130, -11, 0, 2.9, 'canal'], [130, 9, 0, 2.9, 'canal'], [40, 0, 0, 2.9, 'canal', 'canalend'],
   [45, 14, 0, 3.0, 'bridge'], [22, 0, 0, 2.9, 'bridge'], [5, 0, .15, 2.9, 'bridge', 'ramp'], [7, 0, -.05, 2.9, 'bridge', 'gap'], [36, 0, -.045, 2.9, 'bridge', 'after'],
   [100, -24, -.012, 2.9, 'fields'], [90, -34, 0, 2.9, 'fields'], [90, 28, 0, 2.9, 'fields'], [70, -20, 0, 2.9, 'fields'], [50, 0, 0, 2.9, 'fields'],
   [7, 0, .075, 3.0, 'rail', 'railup'], [5, 0, 0, 3.0, 'rail', 'rail'], [7, 0, -.075, 3.0, 'rail'], [60, 52, 0, 2.9, 'fields'],
   [60, 30, 0, 2.8, 'village', 'village'], [38, 56, 0, 2.9, 'village'], [55, 0, 0, 2.7, 'village'], [36, -44, 0, 2.9, 'village'], [60, 34, 0, 2.8, 'village'],
-  [90, 14, 0, 3.0, 'avenue', 'avenue'], [120, 26, 0, 3.0, 'avenue'], [110, -12, 0, 3.0, 'avenue'], [100, 40, 0, 3.0, 'avenue'], [90, 24, 0, 3.0, 'avenue'], [60, 0, 0, 3.2, 'home', 'finish'], [50, 0, 0, 3.6, 'home', 'yard'],
+  [90, 14, 0, 3.0, 'avenue', 'avenue'], [120, 26, 0, 3.0, 'avenue'], [110, -12, 0, 3.0, 'avenue'], [100, 40, 0, 3.0, 'avenue'], [90, 24, 0, 3.0, 'avenue'], [110, 0, 0, 3.2, 'home', 'finish'], [50, 0, 0, 3.6, 'home', 'yard'],
 ]
 export const STEP = .25, ZONES = []
 let len = 0
@@ -73,7 +73,7 @@ export function ground(x, z, l = locate(x, z)) {
   return out <= 0 ? y : mix(y - .06 * smooth(0, .4, out), land(x, z), smooth(1.8, 7.5, out))
 }
 // how far to each side one can ride before something stops the bike: walls in the streets, hedges and crops outside
-export function room(s) { const p = place(s), w = half(s); return p === 'bazaar' ? w + .55 : p === 'village' ? w + .5 : p === 'home' ? w + 1.2 : p === 'bridge' && s > ramp.a - 7 && s < GAP.b + 5 ? w : w + 3.4 }
+export function room(s) { const p = place(s), w = half(s); return p === 'bazaar' ? w + 1.5 : p === 'village' ? w + .5 : p === 'home' ? w + 1.2 : p === 'bridge' && s > ramp.a - 7 && s < GAP.b + 5 ? w : w + 3.4 }
 
 // ---- the fields: plots of 62 x 74 m. kind 0 wheat, 1 mustard, 2 sugar cane, 3 ploughed, 4 fodder, 5 yard
 export const PLOT = [62, 74], PLOTS = 64, plots = new Uint8Array(PLOTS * PLOTS)
@@ -81,4 +81,4 @@ export const PLOT = [62, 74], PLOTS = 64, plots = new Uint8Array(PLOTS * PLOTS)
 export const plotIndex = (x, z) => { const m = (v) => ((v % PLOTS) + PLOTS) % PLOTS; return m(Math.floor(z / PLOT[1])) * PLOTS + m(Math.floor(x / PLOT[0])) }
 export const plot = (x, z) => plots[plotIndex(x, z)]
 export const inset = (x, z) => { const u = ((x / PLOT[0]) % 1 + 1) % 1 * PLOT[0], v = ((z / PLOT[1]) % 1 + 1) % 1 * PLOT[1]; return Math.min(u, PLOT[0] - u, v, PLOT[1] - v) }      // metres to the mud wall between two plots
-for (const z of ZONES) for (let s = z.a; s < z.b; s += 8) for (const t of [-22, 22]) { const p = at(s, t); if (['bazaar', 'village', 'home'].includes(z.place)) plots[plotIndex(p.x, p.z)] = 5; else if (z.place === 'fields' && plots[plotIndex(p.x, p.z)] > 2 && noise(s, t) > .3) plots[plotIndex(p.x, p.z)] = t < 0 ? 1 : 2 }
+for (const z of ZONES) for (let s = z.a; s < z.b; s += 8) for (const t of [-22, 22]) { const p = at(s, t); if (['bazaar', 'village', 'home'].includes(z.place)) plots[plotIndex(p.x, p.z)] = z.place === 'home' && t > 0 ? 4 : 5; else if (z.place === 'edge') plots[plotIndex(p.x, p.z)] = t < 0 ? 2 : 0; else if (z.place === 'fields' && plots[plotIndex(p.x, p.z)] > 2 && noise(s, t) > .3) plots[plotIndex(p.x, p.z)] = t < 0 ? 1 : 2 }

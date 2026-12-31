@@ -1,6 +1,7 @@
 // WHAT GROWS: trees, crops and grass made of photographed leaves. Everything stands in pieces of 56 m along the road, so what is behind you is not drawn
 import * as THREE from 'three'
 import * as K from './route.js'
+import { GAPS } from './places.js'
 import { Kit, S, U, air, picture, solid } from './kit.js'
 export const PEEPAL = 0, GUM = 1, SHISHAM = 2, FROND = 3, MUSTARD = 4, GRASS = 5, CANE = 6, KIKAR = 7
 export const amb = { value: new THREE.Color() }
@@ -72,11 +73,16 @@ export async function plants(scene, tick) {
     if (p === 'village' && s % 24 < 1) addTree(rnd() < .5 ? FROND : SHISHAM, s, (rnd() < .5 ? -1 : 1) * rr(16, 26))
     if (p !== 'bazaar' && s % 7 < 1) for (let i = 0; i < 3; i++) { const t = (rnd() < .5 ? -1 : 1) * rr(22, 170), q = K.at(s, t); if (K.inset(q.x, q.z) < 7 || rnd() < .12) addTree([SHISHAM, KIKAR, SHISHAM, GUM, FROND][Math.floor(rnd() * 5)], s, t, rr(.8, 1.1)) }
   }
+  // Ladhewall: a big shisham in every open place; the road out of it runs between thorn bushes, as in the videos
+  for (const [s, sd] of GAPS) addTree(SHISHAM, s, sd * (K.half(s) + 5.6), 1.05)
+  for (let s = K.zone('edge').a + 2; s < K.zone('canal').a + 20; s += 4.5) for (const sd of [-1, 1]) if (rnd() < .6) addTree(KIKAR, s, sd * (K.half(s) + rr(4.6, 7)), rr(.5, .8))
+  // Sehti: thin tall trees at the fields and behind the wall
+  for (const [d, t] of [[-70, 13], [-52, -15], [-8, -9], [16, -14], [34, 12], [52, 11], [74, 12], [92, 12], [70, -17], [100, -16]]) addTree(d % 4 ? SHISHAM : GUM, K.zone('finish').a + d, t, rr(.75, 1))
   addTree(PEEPAL, K.zone('village').a - 14, -11.5, 1.1); addTree(PEEPAL, K.zone('avenue').a + 26, 11, 1); addTree(PEEPAL, K.zone('yard').a + 32, -13, 1.1)
   // clumps of crops, grass and reeds
   const clump = (cell, w, h, n, sw) => { const g = cards(); for (let i = 0; i < n; i++) { const a = i / n * Math.PI + .3; g.quad(V(0, -.06, 0), V(0, 1, 0), V(Math.cos(a), 0, Math.sin(a)), w, h, cell, null, 1, [0, sw]) } return g.build() }
   const crops = { mustard: clump(MUSTARD, 1.15, 1.35, 3, .9), wheat: clump(GRASS, .95, .62, 2, .4), cane: clump(CANE, 1.7, 3.0, 3, 1.3), fodder: clump(GRASS, .9, .42, 2, .3), grass: clump(GRASS, .62, .42, 2, .4), reed: clump(GRASS, 1.5, 2.0, 3, 1.6), bush: clump(KIKAR, 1.9, 1.5, 3, .5) }
-  const plant = (key, s, p, sc, tint) => bin(s, key).push([p.x, K.ground(p.x, p.z), p.z, rnd() * 6.28, sc, ...tint])
+  const plant = (key, s, p, sc, tint, low = 0) => bin(s, key).push([p.x, K.ground(p.x, p.z) - low, p.z, rnd() * 6.28, sc, ...tint])
   for (let s = 2; s < K.LEN; s += .5) {
     const pl = K.place(s), w = K.half(s), wild = ['canal', 'edge', 'fields', 'bridge', 'avenue', 'rail'].includes(pl)
     for (const sd of [-1, 1]) {
@@ -85,15 +91,21 @@ export async function plants(scene, tick) {
         if (rnd() < (pl === 'canal' || pl === 'bridge' ? .26 : .12)) { const p = K.at(s, sd * (w + rr(3.7, 5.6))); if (free(p.x, p.z, 3.2)) { const dry = rnd() < .5; plant(rnd() < .3 ? 'bush' : 'reed', s, p, rr(.6, 1.15), dry ? [1.5, 1.15, .72] : [.95, .95, .75]) } }
       }
       for (let i = 0; i < 11; i++) {
-        const far = rnd() ** 1.5, t = sd * (w + 4.4 + 44 * far), p = K.at(s, t), k = K.plot(p.x, p.z), e = K.inset(p.x, p.z); if (e < 1 || k === 5 || k === 3) continue; if (K.canal(p.x, p.z) < K.BANK + 6) continue; if (k === 0 && i % 2) continue
+        const far = rnd() ** 1.5, t = sd * (w + 4.4 + 44 * far), p = K.at(s, t), k = K.plot(p.x, p.z), e = K.inset(p.x, p.z); if (e < 1 || k === 5 || k === 3 || (pl === 'home' && far < .42)) continue; if (K.canal(p.x, p.z) < K.BANK + 6) continue; if (k === 0 && i % 2) continue
         const l = K.locate(p.x, p.z); if (l.d < K.half(l.s) + 4.2) continue; const g = rr(.8, 1.12), sc = 1 + .5 * far; if (k === 2) { if (i % 3 === 0 && far < .7) plant('cane', s, p, sc * rr(.85, 1.1), [g, g, g]) } else plant(['wheat', 'mustard', 'cane', '', 'fodder'][k], s, p, sc * rr(.8, 1.15), k === 0 ? [.75 * g, 1.05 * g, .6 * g] : k === 4 ? [.7 * g, 1.1 * g, .5 * g] : [g, g, g])
       }
     }
   }
+  // bushes against the road behind Ladhewall, and the hedge along the lane in Sehti
+  for (let s = K.zone('edge').a - 4; s < K.zone('canal').a + 30; s += .8) for (const sd of [-1, 1]) if (rnd() < .5) { const p = K.at(s, sd * (K.half(s) + rr(3.7, 5.4))); if (free(p.x, p.z, 3.3)) { const g = rr(.7, 1); plant('bush', s, p, rr(.8, 1.6), [g, g, .8 * g]) } }
+  for (let s = K.zone('finish').a + 52; s < K.FINISH - 1; s += .45) for (const t of [2.3, 3.1]) { const g = rr(.55, .85); plant('bush', s, K.at(s, K.half(s) + t + rr(-.2, .2)), rr(1.1, 1.5), [g, 1.05 * g, .7 * g], .45); if (rnd() < .3) plant('grass', s, K.at(s, K.half(s) + 1.9), rr(.6, 1.1), [g, g, .8 * g]) }
   tick()
   const inst = (geo, m, list, tinted, cast) => { const o = new THREE.InstancedMesh(geo, m, list.length); list.forEach((q, i) => { M.compose(P3.set(q[0], q[1], q[2]), Q.setFromEuler(E.set(0, q[3], 0)), S3.setScalar(q[4])); o.setMatrixAt(i, M); if (tinted) o.setColorAt(i, q.length > 6 ? col.setRGB(q[5], q[6], q[7]) : col.setScalar(q[5])) }); o.castShadow = cast; o.receiveShadow = true; o.computeBoundingSphere(); scene.add(o); return o }
   for (const [c, m] of bins) { const p = K.at(Math.min(c * CH + CH / 2, K.LEN)), ch = { p: V(p.x, p.y, p.z), near: [], far: [], crop: [], grass: [], all: [] }
     for (const [key, list] of m) { if (key[0] === 't' && key[1] <= '9') { const [kind, v] = key.slice(1).split('.').map(Number), t = species[kind][v], tr = inst(t.trunk, solid, list, false, true), a = inst(t.leaf, mat, list, true, true), b = inst(t.far, mat, list, true, false); ch.near.push(a); ch.far.push(b); ch.all.push(tr); tr.castShadow = true } else { const o = inst(crops[key], mat, list, true, key === 'cane' || key === 'reed'); ch[key === 'grass' ? 'grass' : 'crop'].push(o) } }
     chunks.push(ch) }
-  return { chunks, near: 75, crop: 230, far: 620, update(eye) { for (const c of chunks) { const d = c.p.distanceTo(eye), n = d < this.near, out = d > this.far; c.all.forEach((o) => o.visible = !out); if (out) continue; for (const o of c.near) o.visible = n; for (const o of c.far) o.visible = !n; for (const o of c.crop) o.visible = d < this.crop; for (const o of c.grass) o.visible = d < 90 } } }
+  // far away four pieces are drawn as one, with one shape for each kind of tree: on the straight road out of Ladhewall one sees many pieces at once
+  const groups = new Map(); for (const [c, m] of bins) { const g = Math.floor(c / 4); if (!groups.has(g)) groups.set(g, { kinds: new Map(), chunks: [], all: [] }); const o = groups.get(g); for (const [key, list] of m) if (key[0] === 't' && key[1] <= '9') { const kind = +key.slice(1).split('.')[0]; o.kinds.set(kind, [...(o.kinds.get(kind) || []), ...list]) } }
+  chunks.forEach((c, i) => { c.group = groups.get(Math.floor([...bins.keys()][i] / 4)); c.group.chunks.push(c) }); for (const g of groups.values()) for (const [kind, list] of g.kinds) g.all.push(inst(species[kind][0].trunk, solid, list, false, false), inst(species[kind][0].far, mat, list, true, false))
+  return { chunks, near: 75, crop: 230, far: 620, update(eye) { for (const g of groups.values()) { const d = Math.min(...g.chunks.map((c) => c.p.distanceTo(eye))); g.on = d > 170; for (const o of g.all) o.visible = g.on && d < this.far } for (const c of chunks) { const d = c.p.distanceTo(eye), n = d < this.near, out = d > this.far || c.group.on; c.all.forEach((o) => o.visible = !out); for (const o of c.crop) o.visible = d < this.crop; if (out) { for (const l of [c.near, c.far, c.grass]) for (const o of l) o.visible = false; continue } for (const o of c.near) o.visible = n; for (const o of c.far) o.visible = !n; for (const o of c.crop) o.visible = d < this.crop; for (const o of c.grass) o.visible = d < 90 } } }
 }

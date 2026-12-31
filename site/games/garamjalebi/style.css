@@ -1,4 +1,4 @@
-@font-face { font-family: Rakkas; src: url(fonts/rakkas.woff2?v=5) format('woff2'); font-display: block }
+@font-face { font-family: Rakkas; src: url(fonts/rakkas.woff2?v=6) format('woff2'); font-display: block }
 :root { --cream: #fff3dc; --gold: #f6b02c; --red: #b3261e; --ink: #1d140c }
 * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent }
 html, body { height: 100%; overflow: hidden; background: #2a2018; color: var(--cream); font: 500 16px/1.4 ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif; overscroll-behavior: none; user-select: none; -webkit-user-select: none; touch-action: none }
