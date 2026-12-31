@@ -407,6 +407,8 @@ ol.track li{padding-top:14px;border-top:8px solid var(--color-border);background
 .who.sheet{background:var(--color-surface);border:1px solid var(--color-border);padding:clamp(24px, 2.6vw, 36px);gap:18px 16px}
 @media (max-width:480px){.who{grid-template-columns:minmax(0,1fr);gap:4px}.who dd+dt{margin-top:10px}}
 .actions.after{margin-top:36px}
+.aside{margin-top:36px;font-size:1.1rem;color:var(--color-text-body)}
+.aside a{color:var(--color-primary);font-weight:500;text-underline-offset:4px}
 /* front page: routine work as one ruled table, the agent's part next to its owner's. The cyan dot marks the person. */
 .duty{width:100%;border-collapse:collapse;text-align:left}
 .duty th,.duty td{padding:22px 28px 22px 0;border-bottom:1px solid var(--color-border);vertical-align:baseline}
