@@ -652,4 +652,5 @@ T = {
     "OpenAI": "OpenAI",
     "SAP": "SAP",
     "Salesforce": "Salesforce",
+    "Games": "Spil",
 }

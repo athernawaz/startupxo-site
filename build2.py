@@ -93,7 +93,7 @@ def footer(link):
 <div class="cols">
 <div><a class="brand" href="{link("home")}" aria-label="{NAME} home">{LOGO}</a><p style="margin-top:14px;max-width:32ch">{LINE}.<br>Copenhagen, Denmark<br>CVR 39585227</p><p style="margin-top:10px"><a href="mailto:info@startupxo.dk">info@startupxo.dk</a><br><a href="mailto:sales@startupxo.dk">sales@startupxo.dk</a></p></div>
 <div><h2>Products</h2><ul>{"".join(f'<li><a href="{link(k)}">{E(n)}</a></li>' for k, n, *_ in XO_PRODUCTS)}<li><a href="{link("products")}">All products</a></li></ul></div>
-<div><h2>Explore</h2><ul><li><a href="{link("services")}">Services</a></li><li><a href="{managed(link)}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li><li><a href="{link("sample-report")}">Sample report</a></li>{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}</ul></div>
+<div><h2>Explore</h2><ul><li><a href="{link("services")}">Services</a></li><li><a href="{managed(link)}">Managed Services</a></li><li><a href="{link("scorecard")}">AI Readiness Scorecard</a></li><li><a href="{link("sample-report")}">Sample report</a></li>{f'<li><a href="{link("blog")}">Insights</a></li>' if blog.POSTS else ""}<li><a href="{link("games")}">Games</a></li></ul></div>
 <div><h2>Company</h2><ul><li><a href="{link("about-us")}">About us</a></li><li><a href="{link("software-and-systems")}">Platforms</a></li></ul></div>
 <div><h2>General</h2><ul><li><a href="{link("privacy")}">Privacy &amp; cookies</a></li><li><a href="#" onclick="sxoConsent.open();return false">Cookie settings</a></li><li><a href="{link("contact")}">Contact us</a></li></ul></div>
 </div>
@@ -347,7 +347,8 @@ def render(s, link, idx):
         return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="mv"><div><span class="eyebrow">Our mission</span><p>{E(s["mission"])}</p></div><div class="dark-section"><span class="eyebrow">Our vision</span><p>{E(s["vision"])}</p></div></div></div></section>'
     if t == "pillars":
         c = "".join(f'<div class="card"><span class="n">0{i+1}</span><h3>{E(h)}</h3><p>{E(d)}</p></div>' for i, (h, d) in enumerate(s["items"]))
-        return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="cards">{c}</div></div></section>'
+        more = f'<p class="aside">{E(s["aside"][0])} <a href="{link(s["aside"][2])}">{E(s["aside"][1])}</a></p>' if s.get("aside") else ""
+        return f'<section{alt}><div class="wrap"><div class="sec-intro"><h2>{E(s["h"])}</h2></div><div class="cards">{c}</div>{more}</div></section>'
     if t == "testimonials":
         q = ""
         for k in s["items"]:
