@@ -1,23 +1,23 @@
 // GARAM JALEBI. Picture, camera, controls and screens. The rules live in ride.js, the way in route.js
 import * as THREE from 'three'
 import * as K from './route.js'
-import { Ride, SWEETS } from './ride.js'
+import { Ride, SWEETS, GOAL } from './ride.js'
 import { pilot } from './pilot.js'
 import { TRIPS } from './traffic.js'
 import { Kit, S, U, photos, solid, air } from './kit.js'
 import { sky, land, LOOK } from './land.js'
 import { plants, amb } from './plants.js'
-import { places, board } from './places.js'
+import { places, board, PINDS } from './places.js'
 import { bodies, rideman, Movers, shade } from './movers.js'
 import { wheel, frame, front, tray, WR, BACK, FRONT } from './bike.js'
 import { Fx } from './fx.js'
 import { Sound } from './sound.js'
 import { Picture } from './picture.js'
 
-const $ = (q) => document.querySelector(q), Q = new URLSearchParams(location.search), BOT = Q.has('bot'), MAN = Q.has('man'), TOUCH = matchMedia('(pointer: coarse)').matches || Q.has('touch')
+const $ = (q) => document.querySelector(q), Q = new URLSearchParams(location.search), BOT = Q.has('bot'), MAN = Q.has('man'); let TOUCH = matchMedia('(pointer: coarse)').matches || Q.has('touch') // changes with what the player uses, see hand()
 let steps = 0; const tick = () => { steps++; $('#load i').style.width = Math.min(100, steps / 17 * 100) + '%' }
 const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.2l1.5-7L2 9.4l7-.8z"/></svg>'
-const save = (() => { try { return JSON.parse(localStorage.getItem('garam-jalebi')) || {} } catch { return {} } })(); save.stars ||= [0, 0, 0]
+const save = (() => { try { return JSON.parse(localStorage.getItem('garam-jalebi')) || {} } catch { return {} } })(); save.stars ||= [0, 0, 0]; save.did ||= {}
 const keep = () => { try { localStorage.setItem('garam-jalebi', JSON.stringify(save)) } catch { } }
 
 const renderer = new THREE.WebGLRenderer({ canvas: $('#c'), antialias: false, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap
@@ -54,26 +54,43 @@ async function main() {
     if (k === 'finish') { say('Home'); setTimeout(end, MAN ? 0 : 2600) }
   }
   function tumble() { man.getWorldPosition(tum.p); tum.v.set(r.vx * .75, 2.4, r.vz * .75); tum.a = 0; tum.w = 5.5 }
-  function begin(n) { trip = n; R.start(n); movers.prepare(R.traffic); fx.fill(tr, SWEETS); set(n); mode = 'play'; snap = true; lastSweets = SWEETS; document.body.className = 'play'; $('#hud').hidden = false; $('#touch').hidden = !TOUCH || BOT; $('#menu').hidden = true; $('#sweets').innerHTML = `<svg viewBox="-12 -12 24 24"><path d="M0 0c2-2 4 0 3 3s-6 3-7-1 3-8 7-7 7 5 6 9-6 7-10 5"/></svg><b>${SWEETS}</b>`; sound.start(); if (!save.told && !BOT) { say(TOUCH ? 'Slide your left thumb to steer' : 'Hold ↑ to ride, ← → to steer'); note = 5; save.told = 1; keep() } }
+  function begin(n) { if (resume) { resume = null; sound.hold(false) } trip = n; R.start(n); movers.prepare(R.traffic); fx.fill(tr, SWEETS); set(n); mode = 'play'; snap = true; lastSweets = SWEETS; document.body.className = 'play'; $('#hud').hidden = false; $('#touch').hidden = !TOUCH || BOT; $('#menu').hidden = true; $('#sweets').innerHTML = `<svg viewBox="-12 -12 24 24"><path d="M0 0c2-2 4 0 3 3s-6 3-7-1 3-8 7-7 7 5 6 9-6 7-10 5"/></svg><b>${SWEETS}</b>`; sound.start(); note = 0; tip = null }
   function set(n) { sk.set(n); ld.set(n, sk); town.set(n); const l = LOOK[n]; amb.value.set([0x34301f, 0x382a20, 0x3a3630][n]).multiplyScalar([.55, .6, .8][n]); picture.mat.uniforms.uLight.value = l.expo; lamp.power = 1; lamp.intensity = [0, 30, 60][n]; fx.light.value.copy(sk.sun.color).multiplyScalar([1.7, 1.15, .95][n]) }
   // ---- screens
-  function menu(text, resume) {
-    document.body.className = 'menu'; $('#menu').hidden = false; $('#touch').hidden = true; $('#hud').hidden = true; $('#load').hidden = true; if (text) $('#say').textContent = text; const t = $('#trips'); t.hidden = false; t.innerHTML = ''
-    if (resume) { const b = document.createElement('button'); b.className = 'go'; b.textContent = 'Ride on'; b.onclick = resume; t.append(b) }
-    TRIPS.forEach((q, i) => { const open = i === 0 || save.stars[i] > 0 || save.stars[i - 1] > 0 || Q.has('all'), b = document.createElement('button'); b.disabled = !open; b.innerHTML = `<strong>${q.name}</strong><span>${open ? q.sub + '. ' + q.about : 'Bring one trip home first.'}</span><em aria-label="${save.stars[i]} of 3 stars">${[0, 1, 2].map((s) => STAR.replace('<svg', `<svg class="${s < save.stars[i] ? 'y' : ''}"`)).join('')}</em>`; b.onclick = () => begin(i); t.append(b) })
-    $('#how').hidden = false; $('#more').hidden = !/(^|\.)startupxo(\.dk|-site\.pages\.dev)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname); $('#how').textContent = TOUCH ? 'The bike rides by itself. Left thumb steers, right thumb brakes and sounds the horn. Keep left.' : 'Arrow keys or WASD to ride, space for the horn, P for a break. Keep left.'; (t.querySelector('.go') || [...t.querySelectorAll('button:not(:disabled)')].pop())?.focus({ preventScroll: true })
+  const how = () => { $('#how').textContent = TOUCH ? 'The bike rides by itself. Slide a thumb to steer. The buttons are for the brake and the horn. Keep left.' : 'Arrow keys or WASD to ride, space for the horn, P for a break. Or touch the screen. Keep left.'; const b = $('#side'); b.hidden = !TOUCH; b.textContent = save.left ? 'Move the brake to the right' : 'Move the brake to the left'; document.documentElement.classList.toggle('lefty', !!save.left) }
+  let resume = null, since = 0
+  // what: start (all trips), pause, end. At the end the buttons wait a moment, so a thumb that is still on the brake does not press them
+  function menu(what, text) {
+    document.body.className = 'menu ' + what; $('#menu').hidden = false; $('#touch').hidden = true; $('#hud').hidden = true; $('#load').hidden = true; if (text) $('#say').textContent = text; const t = $('#trips'), go = (cls, html, f) => { const b = document.createElement('button'); b.className = cls; b.innerHTML = html; b.onclick = () => { if (what !== 'end' || performance.now() - since > 450) f() }; t.append(b); return b }; t.hidden = false; t.innerHTML = ''; since = performance.now(); $('#won').hidden = what !== 'end'
+    const open = (i) => i === 0 || save.stars[i] > 0 || save.stars[i - 1] > 0 || Q.has('all')
+    if (what === 'pause' || (what === 'start' && resume)) go('go', 'Ride on', resume)
+    if (what === 'end' && trip < 2 && open(trip + 1)) go('go', `Next trip: ${TRIPS[trip + 1].name}`, () => begin(trip + 1))
+    if (what !== 'start') { go(what === 'end' && trip === 2 ? 'go' : 'alt', what === 'end' ? 'Ride again' : 'Start again', () => begin(trip)); go('alt', 'All trips', () => menu('start', 'Bring twelve hot jalebi home from the bazaar before they go cold.')) }
+    else TRIPS.forEach((q, i) => { const b = go('', `<strong>${q.name}</strong><span>${open(i) ? q.sub + '. ' + q.about : `Finish ${TRIPS[i - 1].name} first.`}</span><em aria-label="${save.stars[i]} of 3 stars">${stars(save.stars[i])}</em>`, () => begin(i)); b.disabled = !open(i) })
+    how(); $('#how').hidden = false; $('#more').hidden = !/(^|\.)startupxo(\.dk|-site\.pages\.dev)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname); $('#menu').scrollTop = 0; (t.querySelector('.go') || [...t.querySelectorAll('button:not(:disabled)')].pop())?.focus({ preventScroll: true })
   }
-  function end() { const s = R.stars, sec = Math.round(R.time), w = R.warm; save.stars[trip] = Math.max(save.stars[trip], s); keep(); mode = 'menu'; menu(R.sweets ? `Home in ${sec} seconds with ${R.sweets} of ${SWEETS} jalebi, ${w > .38 ? 'still hot' : w > .15 ? 'still warm' : 'but cold'}.` : `Home in ${sec} seconds, and not one jalebi left.`) }
-  function pause() { if (mode !== 'play' || R.done) return; mode = 'pause'; sound.hold(true); menu('A short break. Your jalebi stay as warm as they are.', () => { mode = 'play'; sound.hold(false); document.body.className = 'play'; $('#menu').hidden = true; $('#hud').hidden = false; $('#touch').hidden = !TOUCH }) }
+  const stars = (n) => [0, 1, 2].map((s) => STAR.replace('<svg', `<svg class="${s < n ? 'y' : ''}"`)).join('')
+  function end() {
+    const s = R.stars, sec = Math.round(R.time), w = R.warm; save.stars[trip] = Math.max(save.stars[trip], s); keep(); mode = 'menu'; resume = null; $('#won').innerHTML = stars(s); $('#won').setAttribute('aria-label', `${s} of 3 stars`)
+    const got = R.sweets ? `Home in ${sec} seconds with ${R.sweets} of ${SWEETS} jalebi, ${w > .38 ? 'still hot' : w > .15 ? 'still warm' : 'but cold'}.` : `Home in ${sec} seconds, and not one jalebi left.`, [n, f] = GOAL[s] || []; menu('end', got + (n ? ` For ${s + 1} stars, bring ${n} home within ${Math.floor(R.rule.warm * f)} seconds.` : ''))
+  }
+  function pause() { if (mode !== 'play' || R.done) return; mode = 'pause'; sound.hold(true); resume = () => { resume = null; mode = 'play'; sound.hold(false); document.body.className = 'play'; $('#menu').hidden = true; $('#hud').hidden = false; $('#touch').hidden = !TOUCH }; menu('pause', 'A short break. Your jalebi stay as warm as they are.') }
+  // touch or keys: the last one used decides, so a laptop with a touchscreen has both
+  function hand(t) { if (TOUCH === t || BOT) return; TOUCH = t; tip = null; $('#touch').hidden = !t || mode !== 'play'; if (mode !== 'play') how() }
+  addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') hand(true) }, true)
+  $('#side').onclick = () => { save.left = !save.left; keep(); how() }
   $('#stop').onclick = pause; $('#mute').onclick = () => { sound.mute(!sound.off); $('#mute').classList.toggle('off', sound.off); $('#mute').blur() }
   addEventListener('visibilitychange', () => { if (document.hidden && !MAN) pause() })
   // ---- controls
   const down = new Set(), MAP = { ArrowUp: 'g', KeyW: 'g', ArrowDown: 'b', KeyS: 'b', ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', Space: 'h', KeyH: 'h' }; let thumb = 0, brake = 0, horn = 0, pad = null
-  addEventListener('keydown', (e) => { if (e.code === 'KeyP' || e.code === 'Escape') { if (mode === 'pause') $('.go')?.click(); else pause(); return } if (e.code === 'KeyM') return $('#mute').click(); const k = MAP[e.code]; if (k && mode === 'play') { down.add(k); e.preventDefault() } }); addEventListener('keyup', (e) => down.delete(MAP[e.code])); addEventListener('blur', () => down.clear())
-  const P = $('#pad'), knob = $('#pad i'), move = (e) => { if (pad?.id !== e.pointerId) return; thumb = K.clamp((e.clientX - pad.x) / 58, -1, 1); if (e.clientX - pad.x > 75) pad.x = e.clientX - 75; if (e.clientX - pad.x < -75) pad.x = e.clientX + 75; knob.style.transform = `translate(${thumb * 44}px,0)` }, up = (e) => { if (pad?.id === e.pointerId) { pad = null; thumb = 0; knob.style.transform = '' } }
-  P.addEventListener('pointerdown', (e) => { pad = { id: e.pointerId, x: e.clientX }; P.setPointerCapture(e.pointerId); const b = P.getBoundingClientRect(); P.style.setProperty('--x', e.clientX - b.left + 'px'); P.style.setProperty('--y', e.clientY - b.top + 'px'); e.preventDefault() }); P.addEventListener('pointermove', move); P.addEventListener('pointerup', up); P.addEventListener('pointercancel', up)
+  addEventListener('keydown', (e) => { if (e.code === 'KeyP' || e.code === 'Escape') { if (mode === 'pause') resume(); else pause(); return } if (e.code === 'KeyM') return $('#mute').click(); const k = MAP[e.code]; if (k && mode === 'play') { hand(false); down.add(k); e.preventDefault() } }); addEventListener('keyup', (e) => down.delete(MAP[e.code])); addEventListener('blur', () => down.clear())
+  const P = $('#pad'), knob = $('#pad i'), move = (e) => { if (pad?.id !== e.pointerId) return; thumb = K.clamp((e.clientX - pad.x) / 58, -1, 1); if (e.clientX - pad.x > 75) pad.x = e.clientX - 75; if (e.clientX - pad.x < -75) pad.x = e.clientX + 75; knob.style.transform = `translate(${thumb * 44}px,0)` }, up = (e) => { if (pad?.id === e.pointerId) { pad = null; thumb = 0; knob.style.transform = ''; P.style.removeProperty('--x'); P.style.removeProperty('--y') } }
+  P.addEventListener('pointerdown', (e) => { e.preventDefault(); if (pad) return; pad = { id: e.pointerId, x: e.clientX }; P.setPointerCapture(e.pointerId); const b = P.getBoundingClientRect(); P.style.setProperty('--x', e.clientX - b.left + 'px'); P.style.setProperty('--y', e.clientY - b.top + 'px') }); P.addEventListener('pointermove', move); P.addEventListener('pointerup', up); P.addEventListener('pointercancel', up)
   for (const [id, f] of [['#brake', (v) => brake = v], ['#horn', (v) => horn = v]]) { const b = $(id); b.addEventListener('pointerdown', (e) => { f(1); b.classList.add('on'); b.setPointerCapture(e.pointerId); e.preventDefault() }); for (const n of ['pointerup', 'pointercancel']) b.addEventListener(n, () => { f(0); b.classList.remove('on') }) } addEventListener('contextmenu', (e) => { if (TOUCH) e.preventDefault() }); document.addEventListener('gesturestart', (e) => e.preventDefault())
   const input = () => { const k = R.keys; if (BOT) return pilot(R, +(Q.get('bot') || 1) || 1); k.steer = pad ? Math.sign(thumb) * Math.abs(thumb) ** 1.3 : (down.has('r') ? 1 : 0) - (down.has('l') ? 1 : 0); k.brake = down.has('b') || brake ? 1 : 0; k.gas = down.has('g') || (TOUCH && !k.brake) ? 1 : 0; k.horn = down.has('h') || horn ? 1 : 0 }
+  // hints stay until the player has done it once
+  let tip = null; const done = (n) => { if (!save.did[n]) { save.did[n] = 1; keep() } }
+  function hints() { const h = TOUCH ? 't' : 'k', k = R.keys; if (BOT || R.done) return; if (k.gas && Math.abs(k.steer) > .3) done(h + 1); if (k.brake) done(h + 2); const n = !save.did[h + 1] ? h + 1 : !save.did[h + 2] && r.s > 45 ? h + 2 : ''; if (n !== tip) { tip = n; $('#touch').dataset.tip = n } if (note < 0) { const e = $('#note'); if (n) e.textContent = { t1: 'Slide a thumb left or right to steer', t2: 'Hold Brake before bumps and sharp turns', k1: 'Hold ↑ to ride, ← → to steer', k2: 'Hold ↓ to brake before bumps and sharp turns' }[n]; e.classList.toggle('on', !!n) } }
 
   // ---- one picture
   function pose(dt) {
@@ -106,14 +123,14 @@ async function main() {
     let near = 0, moo = null; for (const o of R.traffic.items) if (o.on && !o.gone) { const d = Math.hypot(o.s - r.s, o.t - r.t); if (!KINDQUIET.has(o.kind)) near = Math.max(near, 1 - d / 28); if (d < 16 && !o.told) { o.told = true; if (o.kind === 'goat' && o.id % 2) moo = 'goat'; if (o.kind === 'buffalo') moo = 'moo' } } if (moo && mode === 'play') sound.event(moo); sound.update(dt, r, R.keys, { quiet: mode !== 'play', near: mode === 'play' ? Math.max(0, near) : 0, off: Math.abs(r.t) > K.half(r.s), fry: Math.max(0, 1 - r.s / 45), birds: r.s > 190 })
     if (mode === 'play') hud(dt); picture.draw()
   }
-  const KINDQUIET = new Set(['goat', 'hen', 'buffalo', 'camel', 'cycle', 'cart', 'man']); let hs = -1, hw = -1, hp = -1
-  function hud(dt) { const v = Math.round(r.v * 3.6); if (v !== hs) $('#speed b').textContent = hs = v; if (R.sweets !== lastSweets) { lastSweets = R.sweets; $('#sweets b').textContent = lastSweets; $('#sweets').classList.remove('hit'); void $('#sweets').offsetWidth; $('#sweets').classList.add('hit') } const w = Math.round(R.warm * 100); if (w !== hw) { hw = w; $('#heat i').style.width = w + '%'; $('#heat').classList.toggle('cold', w < 25) } const p = Math.round(K.clamp((r.s - K.START) / (K.FINISH - K.START), 0, 1) * 200) / 2; if (p !== hp) { hp = p; $('#way i').style.width = p + '%' } note -= dt; if (note < 0) $('#note').classList.remove('on') }
+  const KINDQUIET = new Set(['goat', 'hen', 'buffalo', 'camel', 'cycle', 'cart', 'man']); let hs = -1, hw = -1, hp = -1, hn = null
+  function hud(dt) { const v = Math.round(r.v * 3.6); if (v !== hs) $('#speed b').textContent = hs = v; if (R.sweets !== lastSweets) { lastSweets = R.sweets; $('#sweets b').textContent = lastSweets; $('#sweets').classList.remove('hit'); void $('#sweets').offsetWidth; $('#sweets').classList.add('hit') } const w = Math.round(R.warm * 100); if (w !== hw) { hw = w; $('#heat i').style.width = w + '%'; $('#heat').classList.toggle('cold', w < 25) } const p = Math.round(K.clamp((r.s - K.START) / (K.FINISH - K.START), 0, 1) * 200) / 2; if (p !== hp) { hp = p; $('#way i').style.width = p + '%' } let q = PINDS[0]; for (const o of PINDS) if (r.s >= o.s) q = o; if (q !== hn) { hn = q; const e = $('#pind'); e.innerHTML = `<b lang="ur" dir="rtl">${q.ur}</b>${q.en}`; e.classList.remove('new'); void e.offsetWidth; e.classList.add('new') } note -= dt; hints() }
   // ---- quality: fewer pixels first, then fewer leaves
   const SH = [1, .86, .74, .62, .52]; let lvl = TOUCH ? 1 : 0, slow = 0, fine = 0, avg = 16; const level = (n) => { lvl = K.clamp(n, 0, 4); picture.size(+(Q.get('share') || SH[lvl])); pl.near = [70, 56, 44, 34, 24][lvl]; pl.crop = [210, 175, 145, 115, 90][lvl]; sk.fine(lvl < 2 ? 2048 : 1024) }
   const tune = (ms) => { avg += (Math.min(ms, 80) - avg) * .04; if (avg > 21.5) { slow += ms; fine = 0 } else { slow = 0; if (avg < 14 || (avg < 17.4 && avg > 15.8)) fine += ms } if (slow > 1100 && lvl < 4) { level(lvl + 1); slow = 0; avg = 16 } if (fine > 14000 && lvl > 0 && avg < 14) { level(lvl - 1); fine = 0 } }
   addEventListener('resize', () => { picture.size(); snap = true }); level(lvl)
   set(0); R.reset(K.zone('canal').a + 60, 0); fwd.set(Math.sin(r.h), 0, -Math.cos(r.h)); fx.fill(tr, SWEETS); movers.prepare(R.traffic); step(1 / 60); tick()
   if (!MAN) { const a = performance.now(); let n = 0; const px = new Uint8Array(4); renderer.setRenderTarget(null); while (n++ < 5) { step(1 / 60); const gl = renderer.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (n === 2) window.t0 = performance.now(); await new Promise((ok) => setTimeout(ok)) } const ms = (performance.now() - window.t0) / 3; void a; if (ms > 60) level(4); else if (ms > 38) level(3); else if (ms > 24) level(2) }
-  menu(); window.G = { step, begin, play: (n = +(Q.get('trip') || 0)) => begin(n), R, r, ride: R, get mode() { return mode }, get level() { return lvl }, scene, camera, renderer, picture, K, pl, sk, set, jump: (s) => { R.reset(s, 12); snap = true }, movers, town }; window.READY = true
+  menu('start'); window.G = { step, begin, play: (n = +(Q.get('trip') || 0)) => begin(n), R, r, ride: R, get mode() { return mode }, get level() { return lvl }, scene, camera, renderer, picture, K, pl, sk, set, jump: (s) => { R.reset(s, 12); snap = true }, movers, town }; window.READY = true
   let last = performance.now(); if (!MAN) renderer.setAnimationLoop(() => { const n = performance.now(), dt = n - last; last = n; if (document.hidden) return; step(Math.min(dt / 1000, .1)); if (mode === 'play') tune(dt) })
 }

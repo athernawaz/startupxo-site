@@ -3,6 +3,7 @@ import * as K from './route.js'
 import { Traffic, TRIPS, BUMPS, holes, mud } from './traffic.js'
 const { clamp, smooth, mix } = K, ease = (rate, dt) => 1 - Math.exp(-rate * dt), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a))
 export const T = { step: 1 / 240, g: 9.81, pull: 5.4, top: 29, brake: 8.6, drag: .0022, roll: .3, grip: 10.4, lean: .84, key: 21, flip: 28, hard: 13 }, SWEETS = 12
+export const GOAL = { 1: [6, .78], 2: [9, .62] } // jalebi and share of the warm time for one star more
 
 export class Ride {
   constructor(event = () => {}) { this.event = event; this.keys = { gas: 0, brake: 0, steer: 0, horn: 0 }; this.r = { x: 0, y: 0, z: 0, h: 0, pitch: 0, lean: 0, v: 0, vx: 0, vy: 0, vz: 0, s: 0, t: 0, air: 0, airT: 0, dive: 0, wheel: 0, down: 0, slip: 0, side: 1 }; this.start(0) }
@@ -11,7 +12,7 @@ export class Ride {
     this.time = 0; this.falls = 0; this.close = 0; this.sweets = SWEETS; this.done = false; this.safe = 0; this.sore = 0; this.reset(K.START, 0)
   }
   get warm() { return clamp(1 - this.time / this.rule.warm, 0, 1) }
-  get stars() { const time = this.time; return !this.done ? 0 : this.sweets >= 9 && time <= this.rule.warm * .62 ? 3 : this.sweets >= 6 && time <= this.rule.warm * .78 ? 2 : 1 }
+  get stars() { const time = this.time; return !this.done ? 0 : this.sweets >= GOAL[2][0] && time <= this.rule.warm * GOAL[2][1] ? 3 : this.sweets >= GOAL[1][0] && time <= this.rule.warm * GOAL[1][1] ? 2 : 1 }
   reset(s, v) {
     const p = K.at(s, -1.2); Object.assign(this.r, { x: p.x, y: K.axisY(s), z: p.z, h: p.h, pitch: Math.atan(K.slope(s)), lean: 0, v, s, t: -1.2, air: 0, airT: 0, dive: 0, down: 0, slip: 0, vx: Math.sin(p.h) * v, vz: -Math.cos(p.h) * v, vy: 0 })
     this.stick = this.stickV = this.yaw = this.leanV = 0
