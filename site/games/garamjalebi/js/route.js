@@ -5,15 +5,18 @@ export const smooth = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return 
 export const mix = (a, b, k) => a + (b - a) * k
 
 // [length m, turn in degrees (+ right), slope, half width, place, name]
-const PLAN = [
-  [40, 0, 0, 3.7, 'bazaar', 'start'], [70, 14, 0, 3.7, 'bazaar'], [70, -20, 0, 3.6, 'bazaar'],
-  [70, 34, .012, 3.0, 'edge'], [60, 14, .026, 2.9, 'edge'], [50, -42, 0, 2.9, 'edge'],
-  [120, 6, 0, 2.9, 'canal', 'canal'], [130, -11, 0, 2.9, 'canal'], [130, 11, 0, 2.9, 'canal'], [40, 0, 0, 2.9, 'canal', 'canalend'],
-  [45, 60, 0, 3.0, 'bridge'], [22, 0, 0, 2.9, 'bridge'], [5, 0, .15, 2.9, 'bridge', 'ramp'], [7, 0, -.05, 2.9, 'bridge', 'gap'], [36, 0, -.045, 2.9, 'bridge', 'after'],
-  [100, -52, -.012, 2.9, 'fields'], [90, -36, 0, 2.9, 'fields'], [90, 48, 0, 2.9, 'fields'], [70, -32, 0, 2.9, 'fields'], [50, 0, 0, 2.9, 'fields'],
-  [7, 0, .075, 3.0, 'rail', 'railup'], [5, 0, 0, 3.0, 'rail', 'rail'], [7, 0, -.075, 3.0, 'rail'], [60, 14, 0, 2.9, 'fields'],
-  [60, 0, 0, 2.8, 'village', 'village'], [38, 64, 0, 2.9, 'village'], [55, 0, 0, 2.7, 'village'], [36, -72, 0, 2.9, 'village'], [60, 10, 0, 2.8, 'village'],
-  [90, -20, 0, 3.0, 'avenue', 'avenue'], [120, 24, 0, 3.0, 'avenue'], [90, -14, 0, 3.0, 'avenue'], [60, 0, 0, 3.2, 'home', 'finish'], [50, 0, 0, 3.6, 'home', 'yard'],
+// The ride is a round one, in the order of the real places: Hujra Shah Muqeem, Ladhewal, Depalpur, Okara, Khangran Wala, Sher Garh, Raj Garh, Sehti.
+// Heading 0 here is 334 degrees on the compass (Ladhewal to Depalpur), so that the evening sun stands over the canal. NORTH turns it back for the small map
+export const NORTH = 334 * Math.PI / 180
+const H0 = -122 * Math.PI / 180, PLAN = [
+  [40, 0, 0, 3.7, 'bazaar', 'start'], [70, 12, 0, 3.7, 'bazaar'], [70, -14, 0, 3.6, 'bazaar'],
+  [70, 30, .012, 3.0, 'edge'], [60, 46, .026, 2.9, 'edge'], [50, 38, 0, 2.9, 'edge'],
+  [120, 10, 0, 2.9, 'canal', 'canal'], [130, -11, 0, 2.9, 'canal'], [130, 9, 0, 2.9, 'canal'], [40, 0, 0, 2.9, 'canal', 'canalend'],
+  [45, 14, 0, 3.0, 'bridge'], [22, 0, 0, 2.9, 'bridge'], [5, 0, .15, 2.9, 'bridge', 'ramp'], [7, 0, -.05, 2.9, 'bridge', 'gap'], [36, 0, -.045, 2.9, 'bridge', 'after'],
+  [100, -24, -.012, 2.9, 'fields'], [90, -34, 0, 2.9, 'fields'], [90, 28, 0, 2.9, 'fields'], [70, -20, 0, 2.9, 'fields'], [50, 0, 0, 2.9, 'fields'],
+  [7, 0, .075, 3.0, 'rail', 'railup'], [5, 0, 0, 3.0, 'rail', 'rail'], [7, 0, -.075, 3.0, 'rail'], [60, 52, 0, 2.9, 'fields'],
+  [60, 30, 0, 2.8, 'village', 'village'], [38, 56, 0, 2.9, 'village'], [55, 0, 0, 2.7, 'village'], [36, -44, 0, 2.9, 'village'], [60, 34, 0, 2.8, 'village'],
+  [90, 14, 0, 3.0, 'avenue', 'avenue'], [120, 26, 0, 3.0, 'avenue'], [110, -12, 0, 3.0, 'avenue'], [100, 40, 0, 3.0, 'avenue'], [90, 24, 0, 3.0, 'avenue'], [60, 0, 0, 3.2, 'home', 'finish'], [50, 0, 0, 3.6, 'home', 'yard'],
 ]
 export const STEP = .25, ZONES = []
 let len = 0
@@ -28,7 +31,7 @@ const blur = (a, m) => { const r = Math.ceil(m * 2.6 / STEP), w = Array.from({ l
 const BEND = blur(table((z) => z.turn * Math.PI / 180 / (z.b - z.a)), 5), RAW = table((z) => z.slope), HALFS = blur(table((z) => z.half), 4), SLOPE = blur(RAW, 1.6)
 const ramp = zone('ramp'); for (let i = 0; i < N; i++) { const s = i * STEP; if (s > ramp.a - 6 && s < GAP.b) SLOPE[i] = s < GAP.a ? .16 * smooth(ramp.a - 5, GAP.a - 2, s) : RAW[i] }
 const H = new Float64Array(N), X = new Float64Array(N), Y = new Float64Array(N), Z = new Float64Array(N)
-Y[0] = .35
+Y[0] = .35; H[0] = H0
 for (let i = 1; i < N; i++) {
   H[i] = H[i - 1] + (BEND[i - 1] + BEND[i]) / 2 * STEP; const h = (H[i - 1] + H[i]) / 2
   X[i] = X[i - 1] + Math.sin(h) * STEP; Z[i] = Z[i - 1] - Math.cos(h) * STEP; Y[i] = Y[i - 1] + (SLOPE[i - 1] + SLOPE[i]) / 2 * STEP
@@ -52,9 +55,10 @@ export const random = (seed) => () => { seed = Math.imul(seed ^ seed >>> 15, 224
 // ---- the canal: beside the road on the right, then it swings off and the road bends across it
 export const WATER = 1.35, BANK = 5.6
 const c0 = zone('canal').a, c1 = zone('canalend').b, CAN = []
-{ const h0 = heading(c0 + 6), p0 = at(c0 + 6, 13); for (let d = 500; d > 0; d -= 20) CAN.push([p0.x - Math.sin(h0) * d, p0.z + Math.cos(h0) * d]) }
-for (let s = c0 + 6; s <= c1; s += 6) { const p = at(s, 13 + 26 * smooth(c1 - 95, c1 + 5, s)); CAN.push([p.x, p.z]) }
-{ const [a, b] = [CAN[CAN.length - 2], CAN[CAN.length - 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), e = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; let a_ = Math.atan2(e[0], -e[1]), x = b[0] + e[0] * 12, z = b[1] + e[1] * 12; for (let i = 0; i < 40; i++) { CAN.push([x, z]); if (z < read(Z, (GAP.a + GAP.b) / 2) - 22) a_ = Math.max(a_ - .09, -.75); x += Math.sin(a_) * 20; z -= Math.cos(a_) * 20 } }
+{ const h0 = heading(c0 + 6), p0 = at(c0 + 6, 13), back = []; let x = p0.x, z = p0.z, a = h0; for (let i = 0; i < 34; i++) { a -= i < 11 ? .19 : 0; x -= Math.sin(a) * 8; z += Math.cos(a) * 8; back.push([x, z]) } CAN.push(...back.reverse()) } // it comes out of the fields inside the ring
+for (let s = c0 + 6; s <= c1 - 24; s += 6) { const p = at(s, 13); CAN.push([p.x, p.z]) }
+// then it swings to the left and goes under the bridge, and off into the land outside the ring
+{ const p = at(c1 - 18, 13), g = at((GAP.a + GAP.b) / 2), a = g.h - 1.12, q = [g.x - Math.sin(a) * 34, g.z + Math.cos(a) * 34]; for (let i = 0; i < 12; i++) { const u = i / 12; CAN.push([(1 - u) ** 2 * p.x + 2 * u * (1 - u) * q[0] + u * u * g.x, (1 - u) ** 2 * p.z + 2 * u * (1 - u) * q[1] + u * u * g.z]) } let a_ = a, x = g.x, z = g.z; for (let i = 0; i < 34; i++) { CAN.push([x, z]); if (i > 2) a_ = Math.max(a_ - .06, a - .45); x += Math.sin(a_) * 20; z -= Math.cos(a_) * 20 } }
 export const CANAL = CAN
 export function canal(x, z) { let m = 1e9; for (let i = 1; i < CAN.length; i++) { const [ax, az] = CAN[i - 1], [bx, bz] = CAN[i], ux = bx - ax, uz = bz - az, k = clamp(((x - ax) * ux + (z - az) * uz) / (ux * ux + uz * uz), 0, 1), d = (x - ax - ux * k) ** 2 + (z - az - uz * k) ** 2; if (d < m) m = d } return Math.sqrt(m) }
 

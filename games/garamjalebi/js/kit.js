@@ -43,8 +43,8 @@ uniform highp sampler2DArray tCol, tNor;
 vec4 lay(sampler2DArray t, float l, vec2 u, vec2 dx, vec2 dy){ return textureGrad(t, vec3(u, l), dx, dy); }`
 
 // ---- one material for everything solid. aK says which photo, colour multiplies it. The photo is laid on from the side the surface looks to
-export const solid = (() => {
-  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85, metalness: 0 }); m.name = 'solid'
+const stuff = (name, more) => {
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85, metalness: 0 }); m.name = name
   return air(m, (s) => {
     Object.assign(s.uniforms, { tCol: U.col, tNor: U.nor, uGlow: U.glow })
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aK; varying float vK; varying vec3 vO, vN; ').replace('#include <begin_vertex>', '#include <begin_vertex>\nvK = aK; vO = position; vN = normal;')
@@ -62,8 +62,34 @@ export const solid = (() => {
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = rough_;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = met_;')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (k_ < 16) normal = normalize(normal + (viewMatrix * vec4(bumpN * .9, 0.)).xyz);')
       .replace('#include <emissivemap_fragment>', 'if (k_ == 23) totalEmissiveRadiance += vColor.rgb * uGlow;')
+    more?.(s)
   })
-})()
+}
+export const solid = stuff('solid')
+
+// ---- people who live: the same material, but the graphics card moves legs, arms and heads, so a whole street of them is still one draw.
+// aF = where the feet stand and a number that makes everyone different. aG = which part (0 body, 1 2 legs, 3 4 arms), what they do (0 stand and talk, 1 sit, 2 walk up and down, 3 wave), where they look, how tall
+const LIVE = `
+attribute vec4 aF, aG; uniform float uTime;
+vec2 r2(vec2 v, float a){ float c = cos(a), s = sin(a); return vec2(v.x * c - v.y * s, v.x * s + v.y * c); }
+vec3 live(vec3 p, bool dir){
+  float ph = aF.w, h = aG.w, t = uTime + ph * 7., part = aG.x, y0 = 0., a = aG.z, go = 0., walk = step(1.5, aG.y) * step(aG.y, 2.5), sit = step(.5, aG.y) * step(aG.y, 1.5), wave = step(2.5, aG.y);
+  vec3 q = dir ? p : p - aF.xyz; q.xz = r2(q.xz, a); // now in the person's own directions: z is forward
+  float side = part < .5 ? 0. : (mod(part, 2.) > .5 ? -1. : 1.), arm = step(2.5, part), leg = step(.5, part) * (1. - arm);
+  float talk = smoothstep(.1, .8, sin(t * .43 + ph)) * (1. - walk), swing = sin(t * 5.6) * walk, ang = 0.;
+  ang += leg * side * swing * .5 * (1. - sit) - arm * side * swing * .55;
+  ang += arm * (1. - wave) * talk * (1. - .45 * sit) * (side > 0. ? -.75 - .35 * sin(t * 4.1) : -.18 - .15 * sin(t * 3.1));
+  vec3 piv = vec3(0., (arm > .5 ? 1.39 : .9) * h, 0.); if (sit > .5) piv.y -= .42 * h;
+  if (!dir) q -= piv; q.yz = r2(q.yz, ang); if (wave > .5 && arm > .5 && side > 0.) { vec2 c = vec2(.19 * h, 0.); if (!dir) q.xy -= c; q.xy = r2(q.xy, .28 * sin(t * 6.)); if (!dir) q.xy += c; } if (!dir) q += piv;
+  float up = (dir ? 1. : q.y / h) , top = part < .5 && !dir ? smoothstep(1.46, 1.54, up + .42 * sit) : 0.;
+  q.xz = r2(q.xz, top * .75 * sin(t * .6 + sin(t * .37) * 2.) * (1. - walk)); // the head looks around
+  q.xz = r2(q.xz, (1. - walk) * (1. - .7 * sit) * .3 * sin(t * .31 + ph * 3.));   // and the body turns a little
+  if (!dir) { q.x += .035 * h * up * sin(t * .9) * (1. - walk) * (1. - .5 * sit); q.y += walk * abs(sin(t * 5.6 + 1.57)) * .03; }
+  if (walk > .5) { float T = 15. + ph * .8, u = fract(uTime / T + ph), k = u < .5 ? smoothstep(.0, .045, u) : 1. - smoothstep(.5, .545, u), z = u < .5 ? clamp((u - .02) / .46, 0., 1.) : 1. - clamp((u - .52) / .46, 0., 1.); q.xz = r2(q.xz, (1. - k) * 3.14159); if (!dir) q.z += (z - .5) * 9.; }
+  q.xz = r2(q.xz, -a); return dir ? q : q + aF.xyz;
+}`
+const alive = (s) => { s.uniforms.uTime = U.time; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>' + LIVE).replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = live(objectNormal, true);').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed = live(transformed, false);') }
+export const folks = stuff('folk', alive), folkShadow = (() => { const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); m.onBeforeCompile = alive; m.customProgramCacheKey = () => 'folkShadow'; return m })()
 // objects that move turn their bumps wrongly by their own angle. It cannot be seen on painted things, and photos are only used on standing ones
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), C = new THREE.Color(), cache = new Map()
@@ -71,12 +97,12 @@ const rgb = (c) => { if (!cache.has(c)) { C.set(c); cache.set(c, [C.r, C.g, C.b]
 const less = (n, lo = 5) => Math.max(Math.min(n, lo), Math.round(n * Kit.q))
 export class Kit {
   static q = 1 // below 1: fewer corners, for things nobody looks at closely
-  constructor() { this.p = []; this.n = []; this.c = []; this.k = []; this.i = []; this.m = new THREE.Matrix4(); this.stack = [] }
+  constructor() { this.p = []; this.n = []; this.c = []; this.k = []; this.i = []; this.f = []; this.part = 0; this.m = new THREE.Matrix4(); this.stack = [] }
   at(x, y, z, ry = 0, rx = 0, rz = 0) { this.stack.push(this.m.clone()); this.m.multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ')).setPosition(x, y, z)); return this }
   end() { this.m = this.stack.pop(); return this }
   put(P, N, I, col, k) {
     const b = this.p.length / 3, v = V(), nm = new THREE.Matrix3().getNormalMatrix(this.m), c = Array.isArray(col) ? col : rgb(col)
-    for (let j = 0; j < P.length; j += 3) { v.set(P[j], P[j + 1], P[j + 2]).applyMatrix4(this.m); this.p.push(v.x, v.y, v.z); v.set(N[j], N[j + 1], N[j + 2]).applyMatrix3(nm).normalize(); this.n.push(v.x, v.y, v.z); this.c.push(c[0], c[1], c[2]); this.k.push(k) }
+    for (let j = 0; j < P.length; j += 3) { v.set(P[j], P[j + 1], P[j + 2]).applyMatrix4(this.m); this.p.push(v.x, v.y, v.z); v.set(N[j], N[j + 1], N[j + 2]).applyMatrix3(nm).normalize(); this.n.push(v.x, v.y, v.z); this.c.push(c[0], c[1], c[2]); this.k.push(k); this.f.push(this.part) }
     for (const j of I) this.i.push(b + j); return this
   }
   geo(g, col, k = S.plain, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) { this.at(x, y, z, ry, rx, rz); const idx = g.index ? g.index.array : Array.from({ length: g.attributes.position.count }, (_, i) => i); this.put(g.attributes.position.array, g.attributes.normal.array, idx, col, k); return this.end() }
