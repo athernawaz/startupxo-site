@@ -23,8 +23,9 @@ export async function onRequestPost({ request, env }) {
     b = JSON.parse(t);
   } catch { return json({ ok: false, error: "bad_json" }, 400); }
   try {
-    if (b.op === "open") return await open(db, request);
+    if (b.op === "open") return await open(db, request, env);
     if (!isCode(b.code)) return json({ ok: false, error: "none" });
+    if (b.op === "ice") return await ice(db, request, b, env);
     if (b.op === "join") return await join(db, request, b);
     if (b.op === "look") return await look(db, b);
     if (!isToken(b.key)) return json({ ok: false, error: "none" });
@@ -42,7 +43,7 @@ export function onRequest() {
   return json({ ok: false, error: "method" }, 405);
 }
 
-async function open(db, request) {
+async function open(db, request, env) {
   const t = now();
   if (!(await allowed(db, request, "open", 12))) return json({ ok: false, error: "many" });
   await sweep(db, t);
@@ -50,14 +51,35 @@ async function open(db, request) {
   for (let i = 0; i < 6; i++) {
     const code = pick(4, LETTERS);
     const r = await db.prepare("INSERT OR IGNORE INTO rooms (code, key, seen) VALUES (?, ?, ?)").bind(code, key, t).run();
-    if (r.meta.changes) return json({ ok: true, code, key });
+    if (r.meta.changes) return json({ ok: true, code, key, ice: await relays(env) });
   }
   return json({ ok: false, error: "busy" });
 }
 
+// A relay (Cloudflare Realtime TURN) for networks that do not let two devices connect directly. It is used only when
+// the secrets TURN_KEY_ID and TURN_KEY_API_TOKEN are set in the Pages project; without them the browsers try directly.
+async function relays(env) {
+  if (!env.TURN_KEY_ID || !env.TURN_KEY_API_TOKEN) return null;
+  try {
+    const r = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${env.TURN_KEY_ID}/credentials/generate-ice-servers`, {
+      method: "POST", signal: AbortSignal.timeout(4000),
+      headers: { Authorization: `Bearer ${env.TURN_KEY_API_TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ ttl: 7200 }),
+    });
+    return r.ok ? (await r.json()).iceServers || null : null;
+  } catch { return null; }
+}
+
+// The friend asks how to connect. Counted like a join, so this cannot be used to guess codes either.
+async function ice(db, request, b, env) {
+  if (!(await allowed(db, request, "join", 80))) return json({ ok: false, error: "many" });
+  const room = await db.prepare("SELECT 1 FROM rooms WHERE code = ? AND seen > ?").bind(b.code, now() - ROOM_LIFE).first();
+  return room ? json({ ok: true, ice: await relays(env) }) : json({ ok: false, error: "none" });
+}
+
 async function join(db, request, b) {
   if (!isSdp(b.sdp)) return json({ ok: false, error: "sdp" }, 400);
-  if (!(await allowed(db, request, "join", 40))) return json({ ok: false, error: "many" });
+  if (!(await allowed(db, request, "join", 80))) return json({ ok: false, error: "many" });
   const t = now();
   const room = await db.prepare("SELECT (SELECT COUNT(*) FROM hellos h WHERE h.code = r.code AND h.made > ?) AS n FROM rooms r WHERE r.code = ? AND r.seen > ?")
     .bind(t - MSG_LIFE, b.code, t - ROOM_LIFE).first();

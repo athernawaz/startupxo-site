@@ -442,14 +442,14 @@ const nap=t=>new Promise(r=>setTimeout(r,t)),neat=t=>String(t??'').replace(/[\u0
 async function ask(op,data={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,...data}),signal:c.signal});return await r.json()}catch{return{ok:false,error:'offline'}}finally{clearTimeout(t)}}
 const wrong={none:'There is no room with that code. Check the four characters and try again.',full:'That room is full. Eight can play at once.',many:'That was a lot of tries. Wait a few minutes, then try again.',offline:'No connection. Check your internet and try again.',path:'You found the room, but this network would not let the two devices connect. Try the same Wi-Fi, or switch between Wi-Fi and mobile data.',old:'You and the host have different versions of the game. Both reload the page, then try again.',removed:'The host removed you from this room.',closed:'The host closed the room.',lost:'The connection to the host was lost.',busy:'Friend rooms are not working right now. Try again in a little while, or play with bots.'};
 const say2=e=>wrong[e]||wrong.busy;
-const wire=()=>new RTCPeerConnection({iceServers:[{urls:'stun:stun.cloudflare.com:3478'}]});
-const gathered=pc=>pc.iceGatheringState==='complete'?0:Promise.race([new Promise(r=>pc.addEventListener('icegatheringstatechange',()=>pc.iceGatheringState==='complete'&&r())),nap(2500)]);
+const wire=()=>new RTCPeerConnection({iceServers:N.ice||[{urls:'stun:stun.cloudflare.com:3478'}]});
+const gathered=pc=>pc.iceGatheringState==='complete'?0:Promise.race([new Promise(r=>pc.addEventListener('icegatheringstatechange',()=>pc.iceGatheringState==='complete'&&r())),nap(N.ice?4000:2500)]);
 const put=(ch,o)=>{try{if(ch&&ch.readyState==='open'&&(ch.label==='r'||ch.bufferedAmount<20000))ch.send(JSON.stringify(o))}catch{}};
 const read=(ch,f)=>{ch.onmessage=e=>{if(typeof e.data!=='string'||e.data.length>20000)return;let m;try{m=JSON.parse(e.data)}catch{return}try{m&&f(m)}catch(x){console.warn('message skipped',x)}}};
 
 /* --- host --- */
 async function openRoom(){const a=await ask('open');if(!a.ok)return say2(a.error);
- Object.assign(N,{role:'host',code:a.code,key:a.key,playing:false,since:Date.now(),gone:new Set()});N.peers.clear();N.players=[{pid,name:myName,look:myLook,host:true}];poll();return''}
+ N.ice=a.ice||null;Object.assign(N,{role:'host',code:a.code,key:a.key,playing:false,since:Date.now(),gone:new Set()});N.peers.clear();N.players=[{pid,name:myName,look:myLook,host:true}];poll();return''}
 async function poll(){clearTimeout(N.timer);if(N.role!=='host')return;const mine=N.code;
  const a=await ask('take',{code:N.code,key:N.key});if(N.role!=='host'||N.code!==mine)return;
  if(a.error==='none'){N.dead=1;roomPage()}else if(a.ok){N.dead=0;for(const o of a.offers||[])welcome(o)}
@@ -492,7 +492,7 @@ function hostSend(dt){if(!N.playing)return;if(out.length){const e=out;out=[];for
  for(const p of N.peers.values()){const a=actorOf(p);if(!a)continue;if(now-p.heard>900)a.inp.x=a.inp.y=0;if(now-p.heard>6000)a.human=false;put(p.u,pack(p))}}
 
 /* --- guest --- */
-async function joinRoom(code,step){step('Looking for room '+code);const pc=wire(),r=pc.createDataChannel('r'),u=pc.createDataChannel('u',{ordered:false,maxRetransmits:0});N.pc=pc;
+async function joinRoom(code,step){step('Looking for room '+code);const way=await ask('ice',{code});if(!way.ok)return say2(way.error);N.ice=way.ice||null;const pc=wire(),r=pc.createDataChannel('r'),u=pc.createDataChannel('u',{ordered:false,maxRetransmits:0});N.pc=pc;
  const stop=e=>{try{pc.close()}catch{}return say2(e)};
  try{await pc.setLocalDescription(await pc.createOffer());await gathered(pc);const a=await ask('join',{code,sdp:pc.localDescription.sdp});if(!a.ok)return stop(a.error);
   step('Knocking on the door');let ans=null;for(let i=0;i<95&&!ans;i++){await nap(i<10?900:2000);if(i===14)step('Waiting for the host. The game must be open on their screen');if(N.pc!==pc)return stop('lost');const b=await ask('look',{id:a.id,code});if(b.ok&&b.sdp)ans=b.sdp;else if(b.error==='none')return stop('closed')}
