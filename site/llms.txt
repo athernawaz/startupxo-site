@@ -27,7 +27,7 @@ Contact: info@startupxo.dk (general), sales@startupxo.dk (sales). CVR 39585227.
 - [About us](https://startupxo.dk/about-us/): Startupxo is a Copenhagen-based technology and consulting firm helping companies become AI-native.
 - [Press](https://startupxo.dk/press/): For journalists: who Startupxo is, what we can comment on, logos to download and how to reach us.
 - [Contact us](https://startupxo.dk/contact/): Talk to Startupxo about AI agents, AI-ready data or sovereign cloud. Book a free 30-minute intro call, email info@startupxo.dk or message us on LinkedIn.
-- [Games](https://startupxo.dk/games/): Small games from Startupxo that you can play in your browser, on a phone or a computer. Play Bandar Killa, a street game from South Asia, or run a shop in Squishy Maker.
+- [Games](https://startupxo.dk/games/): Small games from Startupxo that you can play in your browser, on a phone or a computer. Play Bandar Killa, a street game from South Asia, run a shop in Squishy Maker, or ride through Punjab in Garam…
 - [Privacy & cookies](https://startupxo.dk/privacy/): How Startupxo handles personal data and cookies on startupxo.dk.
 - [Blog](https://startupxo.dk/blog/): Weekly insights from Startupxo on Danish and Nordic startups, AI agents, the EU AI Act and product management, plus our archive of Copenhagen tech since 2015.
 

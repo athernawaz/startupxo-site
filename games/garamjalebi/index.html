@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Garam Jalebi · Games · Startupxo</title>
+<meta name="description" content="Ride a red motorbike through Punjab and bring twelve hot jalebi home before they go cold. Three trips, in your browser, on a phone or a computer.">
+<link rel="canonical" href="https://startupxo.dk/games/garamjalebi/">
+<meta property="og:site_name" content="Startupxo"><meta property="og:type" content="website"><meta property="og:title" content="Garam Jalebi"><meta property="og:description" content="Ride a red motorbike through Punjab and bring twelve hot jalebi home before they go cold. Three trips, in your browser, on a phone or a computer."><meta property="og:url" content="https://startupxo.dk/games/garamjalebi/"><meta property="og:image" content="https://startupxo.dk/games/garamjalebi/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="left"><div id="sweets" aria-label="Jalebi left"></div><div id="heat"><i></i></div></div>
+  <div id="way"><i></i><b></b></div>
+  <div id="right"><button id="mute" aria-label="Sound"></button><button id="stop" aria-label="Pause"></button></div>
+  <div id="speed"><b>0</b><span>km/h</span></div>
+  <div id="note" role="status"></div>
+</div>
+<div id="touch" hidden><div id="pad"><i></i></div><button id="horn">Horn</button><button id="brake">Brake</button></div>
+<main id="menu"><div class="in">
+  <h1><span lang="ur" dir="rtl">گرم جلیبی</span>Garam Jalebi</h1>
+  <p id="say">Bring twelve hot jalebi home from the bazaar before they go cold.</p>
+  <div id="load"><i></i></div>
+  <div id="trips" hidden></div>
+  <p id="how" hidden></p>
+  <a id="more" href="/games/" hidden>More games</a>
+</div></main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
