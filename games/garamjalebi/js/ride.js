@@ -37,8 +37,8 @@ export class Ride {
       const th = Math.atan(this.grade()), off = Math.max(0, Math.abs(r.t) - K.half(r.s)); r.pitch += (th - r.pitch) * ease(20, dt)
       const slick = this.mud.some(([a, b, t, h]) => r.s > a && r.s < b && Math.abs(r.t - t) < h); r.slip += ((slick ? 1 : 0) - r.slip) * ease(slick ? 9 : 3, dt)
       let a = -T.g * Math.sin(th) - T.drag * r.v * r.v - Math.min(r.v * 4, T.roll + smooth(0, 1.4, off) * 4.6)
-      if (k.gas && !this.done) a += this.b.pull * clamp(1.06 - (r.v / this.b.top) ** 1.6, 0, 1)
-      if (k.brake || this.done) a -= Math.min(T.brake * (this.done ? .7 : 1 - .45 * r.slip), r.v / dt)
+      if (k.gas && !this.done) a += k.gas * this.b.pull * clamp(1.06 - (r.v / this.b.top) ** 1.6, 0, 1)
+      if (k.brake || this.done) a -= Math.min(T.brake * (this.done ? .7 : k.brake) * (this.done ? 1 : 1 - .45 * r.slip), r.v / dt)
       if (!k.gas && !k.brake) a -= Math.min(1.1, r.v * 2)
       r.dive += (clamp(-a / T.brake, -.5, 1) - r.dive) * ease(7, dt); r.v = Math.max(0, r.v + a * dt)
       // the lean makes the turn. Without a key the bike settles along the road, a little towards our own side
