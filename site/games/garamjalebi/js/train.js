@@ -17,6 +17,7 @@ export class Train {
     this.arms = [[-6.6, -1], [6.6, 1]].map(([d, sd]) => { const w = K.half(s), k = new Kit(); for (let i = 0; i < 12; i++) k.box(i * .6 + .3, 0, 0, .6, .13, .07, i % 2 ? '#efe9da' : '#c4231c', S.paint); k.box(-.45, -.12, 0, .7, .4, .3, '#3a3834', S.metal); const g = new THREE.Group(), a = mesh(k); g.add(a); g.position.set(sd * (w + .75), 1.05, -d); if (sd > 0) g.rotation.y = Math.PI; const post = new Kit(); post.box(0, -1.4, 0, .22, 1.5, .22, '#efe9da', S.white); g.add(mesh(post)); this.box.add(g); return a })
     this.start()
   }
+  get busy() { return this.v > 0 && this.x + this.tail > -8 }
   start() { this.x = -46; this.v = 0; this.up = 0; this.place() }
   place() { this.train.position.x = this.x; this.train.visible = this.x > -420; for (const a of this.arms) a.rotation.z = this.up * 1.28 }
   // near = how much of it should be drawn at all, r = the rider

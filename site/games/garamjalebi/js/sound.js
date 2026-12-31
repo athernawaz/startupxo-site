@@ -24,7 +24,7 @@ export class Sound {
   }
   event(k, a) {
     if (k === 'jolt') { this.hit(500, .16, .5 * Math.min(1, a + .3)); this.tone(120, 50, .14, .4) } else if (k === 'land') { this.hit(420, .25, .7); this.tone(95, 38, .22, .7) } else if (k === 'crash') { this.hit(2600, .5, .8); this.tone(140, 40, .3, .8); for (let i = 0; i < 6; i++) this.tone(900 + 1700 * Math.random(), 700, .22, .1, 'triangle', .05 + i * .09); this.hit(1800, 1, .3, 'bandpass', 700) } else if (k === 'splash') { this.hit(1800, .9, .9, 'lowpass', 300); this.tone(180, 60, .4, .4) } else if (k === 'scrape') this.hit(2400, .4, .4, 'bandpass', 900)
-    else if (k === 'cluck') for (let i = 0; i < 5; i++) this.tone(900 + 300 * Math.random(), 500, .07, .16, 'sawtooth', i * .1); else if (k === 'close') this.hit(900, .35, .3, 'bandpass', 300); else if (k === 'lose') this.tone(520, 300, .18, .12, 'triangle', .06);
+    else if (k === 'red') for (let i = 0; i < 2; i++) { this.tone(2350, 2300, .34, .2, 'square', i * .42); this.tone(2480, 2430, .34, .12, 'sine', i * .42) } else if (k === 'fine') { this.hit(3200, .12, .25, 'bandpass', 2400); this.tone(330, 247, .4, .16, 'triangle', .1) } else if (k === 'cluck') for (let i = 0; i < 5; i++) this.tone(900 + 300 * Math.random(), 500, .07, .16, 'sawtooth', i * .1); else if (k === 'close') this.hit(900, .35, .3, 'bandpass', 300); else if (k === 'lose') this.tone(520, 300, .18, .12, 'triangle', .06);
     else if (k === 'goat') { for (let i = 0; i < 7; i++) this.tone(430 + 40 * (i % 2), 400, .07, .1, 'sawtooth', i * .055) } else if (k === 'moo') this.tone(150, 95, 1.1, .22, 'sawtooth') 
   }
   update(dt, r, k, o) {
@@ -32,6 +32,8 @@ export class Sound {
     // four gears
     const g = v < 6 ? 0 : v < 12 ? 1 : v < 18.5 ? 2 : 3, ratio = [640, 390, 275, 215][g], want = o.quiet ? 0 : Math.max(k.gas ? 1700 : 1150, v * ratio * .94) + (r.air ? 1500 : 0); this.rev += (want - this.rev) * (1 - Math.exp(-dt * 9)); const f = this.rev / 120
     set(this.eng.playbackRate, Math.max(.4, f / 8 * this.bike[0])); set(this.engF.frequency, (420 + this.rev * .16 + (k.gas ? 700 : 0)) * this.bike[1]); set(this.engG.gain, o.quiet ? 0 : r.down ? .1 : k.gas ? .62 : .36); set(this.wind.gain, o.quiet ? 0 : .2 * Math.min(1, (v / 25) ** 2)); set(this.windF.frequency, 300 + v * 28); set(this.grit.gain, o.off && !r.air ? .22 * Math.min(1, v / 14) : .025 * Math.min(1, v / 14)); set(this.hornG.gain, k.horn && !o.quiet ? .2 : 0, .012); set(this.pass.gain, o.near * .5, .1); set(this.fry.gain, o.fry * .06, .2)
+    // Lahore: somebody is always on the horn
+    if (o.city && !o.quiet && (this.beep = (this.beep ?? 1) - dt) < 0) { this.beep = .5 + Math.random() * 2.4; const q = [420, 520, 640, 310][Math.random() * 4 | 0], w = .012 + .03 * Math.random(); for (let i = 0; i < 1 + Math.random() * 3; i++) { this.tone(q, q * .99, .13, w, 'square', i * .19); this.tone(q * 1.26, q * 1.25, .13, w * .7, 'square', i * .19) } }
     this.beat -= dt; if (this.beat < 0 && !o.quiet) { this.beat = .5 + Math.random() * 2.2; if (o.birds) { const q = 2600 + Math.random() * 1900; for (let i = 0; i < 1 + Math.random() * 4; i++) this.tone(q, q * (.75 + Math.random() * .5), .07, .022, 'sine', i * .11) } }
   }
   hold(on) { if (this.ctx) on ? this.ctx.suspend() : this.ctx.resume() }

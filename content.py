@@ -404,7 +404,7 @@ GAMES = [
          facts=["New shapes, colours and sounds to unlock", "Play without logging in", "Opens on its own website, squishymaker.dk"]),
     dict(key="garamjalebi", name="Garam Jalebi", alt="A rider in a red helmet on a red motorbike passes a donkey cart on a country road at sunset, with yellow mustard fields and palm trees behind.",
          p="A motorbike ride through Punjab. You have twelve hot jalebi on the back and they are getting cold. Steer past trucks, goats and potholes, and bring home as many as you can.",
-         facts=["Three trips: chai time, a wedding evening and a foggy morning", "Bumps and falls cost you jalebi, a slow ride costs you stars", "Phone and computer, nothing to install"]),
+         facts=["Two tracks: jalebi through the villages, or naan paye and harissa through Lahore", "Bumps and falls cost you jalebi, a slow ride costs you stars", "Phone and computer, nothing to install"]),
     dict(key="pithugaram", name="Pithu Garam", alt="Children in a sunlit alley watch flat stones fly out of a chalk circle after a green tape ball has hit the tower.",
          p="The street game with seven stones. Knock down the tower with a tape ball, then stack it again while the other team throws at your legs. Draw three rings around it and shout before time runs out.",
          facts=["Four against four, and you play both sides", "Four house rules you can switch on or off", "Phone and computer, nothing to install"]),

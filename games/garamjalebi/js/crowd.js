@@ -16,7 +16,7 @@ export class Crowd {
       const look = { head, kurta: c, pants: head === 'scarf' ? c : '#e6e0d0', cloth: head === 'scarf' ? c : ['#efe9da', '#b8402c', '#d9b24a'][i % 3], girl: head === 'scarf', size, pose: 'bare' }, g = new THREE.Group(), mk = (geo) => { const m = new THREE.Mesh(geo, solid); m.castShadow = m.receiveShadow = true; return m }
       const geos = [0, 1, 2].map((m) => { const k = new Kit(); person(k, look); face(k, m, size); return k.build() }), body = mk(geos[1]); g.add(body)
       const arms = [-1, 1].map((d) => { const k = new Kit(), s = size; k.tube([[0, 0, 0], [d * .05 * s, -.27 * s, .01 * s], [d * .035 * s, -.52 * s, .07 * s]], [.068 * s, .062 * s, .05 * s], c, S.cloth, 8); k.ball(d * .035 * s, -.57 * s, .08 * s, .046 * s, SKIN, S.skin, 1.2, 8); const a = mk(k.build()); a.position.set(d * .19 * s, 1.39 * s, 0); g.add(a); return a })
-      const side = i % 2 ? 1 : -1, s0 = K.FINISH - 26 + i * 4.6, p = K.at(s0, side * (3.55 + (i * .37) % .7)); Object.assign(g, { body, arms, geos, home: [p.x, p.z], s0, ph: i * 1.7, size }); g.visible = false; scene.add(g); return g
+      const side = i % 2 ? 1 : -1, s0 = K.FINISH - 26 + i * 4.6, p = K.at(s0, side * ((K.CITY ? 5 : 3.55) + (i * .37) % .7)); Object.assign(g, { body, arms, geos, home: [p.x, p.z], s0, ph: i * 1.7, size }); g.visible = false; scene.add(g); return g
     })
   }
   start() { this.mood = -1; this.ring = null; this.t = 0; for (const g of this.all) { g.visible = false; g.position.set(g.home[0], 0, g.home[1]) } }

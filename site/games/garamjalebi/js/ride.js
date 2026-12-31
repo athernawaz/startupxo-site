@@ -1,6 +1,7 @@
 // THE RIDE: all rules and all movement. No three.js, so node can play the whole game without a picture (tests/ride.mjs).
 import * as K from './route.js'
 import { Traffic, TRIPS, BUMPS, holes, mud } from './traffic.js'
+import { Police } from './lahore.js'
 const { clamp, smooth, mix } = K, ease = (rate, dt) => 1 - Math.exp(-rate * dt), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a))
 export const T = { step: 1 / 240, g: 9.81, pull: 5.4, top: 29, brake: 8.6, drag: .0022, roll: .3, grip: 10.4, lean: .84, key: 21, flip: 28, hard: 13 }, SWEETS = 12
 // how the village takes it: 2 dances, 1 waves, 0 is angry
@@ -12,10 +13,10 @@ export class Ride {
   ride(bike) { this.b = { ...T, soft: 0, ...bike } } // what is different on each motorbike
   start(trip) {
     this.trip = trip; this.rule = TRIPS[trip]; this.traffic = new Traffic(trip); this.holes = holes(trip).map(([s, t, r]) => ({ s, t, r })); this.bumps = BUMPS.map((s) => ({ s })); this.mud = mud(trip)
-    this.time = 0; this.falls = 0; this.close = 0; this.sweets = SWEETS; this.done = false; this.safe = 0; this.sore = 0; this.reset(K.START, 0)
+    this.police = K.CITY ? new Police((n, d) => this.event(n, d)) : null; this.time = 0; this.falls = 0; this.close = 0; this.sweets = SWEETS; this.done = false; this.safe = 0; this.sore = 0; this.reset(K.START, 0)
   }
   get warm() { return clamp(1 - this.time / this.rule.warm, 0, 1) }
-  get stars() { const time = this.time; return !this.done ? 0 : this.sweets >= GOAL[2][0] && time <= this.rule.warm * GOAL[2][1] ? 3 : this.sweets >= GOAL[1][0] && time <= this.rule.warm * GOAL[1][1] ? 2 : 1 }
+  get stars() { const time = this.time, most = 3 - Math.min(2, this.police?.fines ?? 0); return Math.min(most,  !this.done ? 0 : this.sweets >= GOAL[2][0] && time <= this.rule.warm * GOAL[2][1] ? 3 : this.sweets >= GOAL[1][0] && time <= this.rule.warm * GOAL[1][1] ? 2 : 1) }
   reset(s, v) {
     const p = K.at(s, -1.2); Object.assign(this.r, { x: p.x, y: K.axisY(s), z: p.z, h: p.h, pitch: Math.atan(K.slope(s)), lean: 0, v, s, t: -1.2, air: 0, airT: 0, dive: 0, down: 0, slip: 0, vx: Math.sin(p.h) * v, vz: -Math.cos(p.h) * v, vy: 0 })
     this.stick = this.stickV = this.yaw = this.leanV = 0
@@ -23,9 +24,9 @@ export class Ride {
   lose(n, why) { n = Math.min(n, this.sweets); if (this.done) return; this.sweets -= n; this.event('lose', { n, why }) }
   fall(why, side = 1) { const r = this.r; if (r.down || this.done) return; this.falls++; r.down = why === 'splash' ? .9 : 1.25; r.side = side; this.why = why; this.fallV = r.v; this.event(why === 'splash' ? 'splash' : 'crash', why); this.lose(why === 'splash' ? 3 : 2, why) }
   up() { let s = this.r.s; if (this.rule.open && s > K.GAP.a - 26 && s < K.GAP.b + 3) s = this.why === 'splash' ? K.GAP.b + 5 : K.GAP.a - 40; this.reset(clamp(s, K.START, K.LEN - 30), 7); this.safe = 2.2; this.event('up') }
-  update(dt) { dt = Math.min(dt, .1); const n = Math.max(1, Math.round(dt / T.step)); this.traffic.update(dt, this.r, this.keys.horn); for (let i = 0; i < n; i++) this.step(dt / n); if (!this.r.down) this.meet() }
+  update(dt) { dt = Math.min(dt, .1); const n = Math.max(1, Math.round(dt / T.step)); this.traffic.update(dt, this.r, this.keys.horn); for (let i = 0; i < n; i++) this.step(dt / n); this.police?.update(dt, this); if (!this.r.down) this.meet() }
   step(dt) {
-    const r = this.r, k = this.keys
+    const r = this.r, k = this.police?.hold ? { gas: 0, brake: 0, steer: 0 } : this.keys
     if (!this.done && (this.time > 0 || r.v > .3 || k.gas)) this.time += dt
     this.safe = Math.max(0, this.safe - dt); this.sore = Math.max(0, this.sore - dt)
     if (r.down) { r.down -= dt; const f = ease(this.why === 'splash' ? 3 : 2.1, dt); r.v -= r.v * f; r.x += Math.sin(r.h) * r.v * dt; r.z -= Math.cos(r.h) * r.v * dt; this.place(); const m = K.room(r.s) - .3; if (Math.abs(r.t) > m) { const p = K.at(r.s, clamp(r.t, -m, m)); r.x = p.x; r.z = p.z } const fl = this.why === 'splash' ? K.WATER - .5 : this.floor(); r.vy -= T.g * dt; r.y = Math.max(fl, r.y + r.vy * dt); if (r.y === fl) r.vy = 0; if (r.down <= 0) { r.down = 0; this.up() } return }
@@ -58,7 +59,7 @@ export class Ride {
       const vh = Math.hypot(r.vx, r.vz), floor = this.floor(); r.h += wrap(Math.atan2(r.vx, -r.vz) - r.h) * ease(3, dt); r.lean += (this.stick * .25 - r.lean) * ease(4, dt); r.pitch += (Math.atan2(r.vy, vh) * .6 - r.pitch) * ease(4, dt)
       if (r.y <= floor) {
         const th = Math.atan(this.grade()), hit = vh * Math.sin(th) - r.vy * Math.cos(th)
-        if (floor < K.WATER || floor - r.y > .7) { r.y = Math.min(r.y, floor); return this.fall('splash') }
+        if ((floor < K.WATER && !K.CITY) || floor - r.y > .7) { r.y = Math.min(r.y, floor); return this.fall('splash') }
         r.y = floor; r.air = 0; r.v = Math.max(0, vh * Math.cos(th) + r.vy * Math.sin(th)); this.yaw = 0; r.dive = clamp(hit / 6, 0, 1); if (r.airT > .16) this.event('land', hit); if (hit > 6.5) this.lose(1, 'land')
       }
     }
@@ -68,7 +69,7 @@ export class Ride {
   // walls and hedges: a light touch scrapes, a straight hit throws you off
   edge() {
     const r = this.r, m = K.room(r.s); if (Math.abs(r.t) <= m) return
-    const sg = Math.sign(r.t), into = r.v * Math.sin(wrap(r.h - K.heading(r.s))) * sg, soft = !['bazaar', 'village', 'home', 'bridge'].includes(K.place(r.s)), p = K.at(r.s, sg * m)
+    const sg = Math.sign(r.t), into = r.v * Math.sin(wrap(r.h - K.heading(r.s))) * sg, soft = !K.CITY && !['bazaar', 'village', 'home', 'bridge'].includes(K.place(r.s)), p = K.at(r.s, sg * m)
     if (into > (soft ? 8.5 : 6.5) && !this.safe) { r.x = p.x; r.z = p.z; r.t = sg * m; return this.fall('wall', sg) }
     r.x = p.x; r.z = p.z; r.t = sg * m; if (into > 0) r.h -= sg * Math.min(.5, into / Math.max(r.v, 3)) * .9; r.v *= .9985; if (into > 1.6 && !this.sore) { this.sore = 1.4; r.v *= .85; this.event('scrape', sg); if (!soft) this.lose(1, 'wall') }
   }
@@ -79,12 +80,13 @@ export class Ride {
       const hl = o.side ? o.hw : o.hl, hw = o.side ? o.hl : o.hw, ds = o.s - r.s, dt = o.t - r.t, gapS = Math.abs(ds) - hl - .85, gapT = Math.abs(dt) - hw - .3
       if (gapS < 0 && gapT < 0 && !(r.air && r.y > K.axisY(r.s) + 1.3)) {
         if (o.soft) { o.hit = true; this.event('cluck', o); continue }
-        if (this.safe) continue
+        if (this.safe || this.police?.hold) continue
         const speed = Math.abs(r.v - (o.side ? 0 : o.v))
-        if (gapT > -.24 && !o.side) { if (!this.sore) { this.sore = 1.2; r.v *= .9; this.lose(1, 'brush'); this.event('scrape', Math.sign(dt)) } r.h -= Math.sign(dt) * .02 }
+        if (gapT > -.24 && !o.side) { if (!this.sore) { this.sore = 1.2; r.v *= .9; if (!K.CITY || speed > 5) this.lose(1, 'brush'); this.event('scrape', Math.sign(dt)); if (K.CITY) o.home = o.t + Math.sign(dt) * 1.1 } r.h -= Math.sign(dt) * .02 }
+        else if (K.CITY && !o.side && (ds < 0 || speed < 7)) { const a = K.heading(r.s), q = -(Math.sign(dt) || 1) * .02; r.x += Math.cos(a) * q; r.z += Math.sin(a) * q; if (ds > .6) r.v = Math.max(0, Math.min(r.v, Math.max(0, o.v) - .4)); if (!this.sore) { this.sore = 1.2; this.event('jolt', .4) } }
         else if (speed < 4.5) { r.v = Math.max(0, Math.min(r.v, (o.side ? 0 : Math.max(0, o.v)) - .4)); if (!this.sore) { this.sore = 1.2; this.event('jolt', .4) } }
         else { if (!o.animal) o.hit = o.full < 0; this.fall('traffic', -Math.sign(dt) || 1) }
-      } else if (!o.passed && ds < -hl) { o.passed = true; if (gapT < .75 && r.v > 9 && !o.soft && !this.safe) { this.close++; this.event('close', o) } }
+      } else if (!o.passed && ds < -hl) { o.passed = true; if (gapT < (K.CITY ? .4 : .75) && r.v > 9 && (!K.CITY || r.v - (o.side ? 0 : o.v) > 6) && !o.far && !o.soft && !this.safe) { this.close++; this.event('close', o) } }
     }
   }
   lift() { const r = this.r; r.air = 1; r.airT = 0; this.event('lift') }
