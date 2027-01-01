@@ -14,6 +14,8 @@ export function pilot(R, skill = 1) {
     for (const l of lanes) if (l.t > lo && l.t < hi) { l.cost += 40 / (1 + a); l.room = Math.min(l.room, ds - hl - 1.6) } else if (l.t > lo - .3 && l.t < hi + .3) l.cost += .6
   }
   for (const h of R.holes) if (h.s > r.s + 1 && h.s < r.s + 30) for (const l of lanes) if (Math.abs(Math.abs(l.t - h.t) - wd) < h.r + .3) l.cost += 14
+  // a hungry test rider stops for fresh food
+  const shop = R.hungry && R.sweets < 10 ? R.stalls.next(r.s) : null, left = shop ? shop.s - r.s : 1e9; if (left < 45) for (const l of lanes) l.cost += Math.max(0, l.t + w - wd - 1.6) * 6
   const best = lanes.reduce((a, b) => (b.cost < a.cost ? b : a)), reach = Math.max(5, r.v * .62)
   const turn = wrap(K.heading(Math.min(K.LEN - 1, r.s + 1.5 + r.v * .14)) - r.h) + Math.atan((best.t - r.t) / reach)
   k.steer = K.clamp(turn * 4.2, -1, 1)
@@ -21,5 +23,6 @@ export function pilot(R, skill = 1) {
   if (best.room < 1e8) most = Math.min(most, Math.sqrt(Math.max(0, 12 * (best.room - 1))))
   for (const b of R.bumps) if (b.s > r.s && b.s - r.s < 40) most = Math.min(most, Math.sqrt(75 + 11 * (b.s - r.s)))
   if (K.CITY && !R.rude) for (const l of R.traffic.lights) { const d = l.s - 1 - r.s; if (d > -1 && d < 70 && (l.state === 'red' && l.on || l.state === 'yellow' && d > 9)) most = Math.min(most, Math.sqrt(Math.max(0, 11 * (d - .6)))) }
+  if (left < 70) most = Math.min(most, Math.sqrt(60 + 10 * Math.max(0, left - 5)))
   k.brake = r.v > most + .4 ? 1 : 0; k.gas = !k.brake && r.v < most ? 1 : 0
 }
