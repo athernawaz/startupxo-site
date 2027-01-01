@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Pithu Garam · Games · Startupxo</title><meta name="description" content="Play Pithu Garam, the Punjabi street game with seven stones, in your browser. Break the tower, rebuild it and shout. For phone and computer.">
+<title>Pithu Garam · Games · Startupxo</title><meta name="description" content="Play Pithu Garam, the Punjabi street game with seven stones, in your browser. Break the tower, rebuild it and shout. For phone, computer and controller.">
 <link rel="canonical" href="https://startupxo.dk/games/pithugaram/"><meta property="og:site_name" content="Startupxo"><meta property="og:type" content="website"><meta property="og:title" content="Pithu Garam"><meta property="og:description" content="Play Pithu Garam, the Punjabi street game with seven stones, in your browser. Break the tower, rebuild it and shout. For phone and computer."><meta property="og:url" content="https://startupxo.dk/games/pithugaram/"><meta property="og:image" content="https://startupxo.dk/games/pithugaram/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -49,6 +49,15 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:b
 @media(max-width:560px){#tip{left:82px;right:10px;transform:none;width:auto;max-width:none;margin:0 auto;width:fit-content}}
 @media(max-height:480px){#A{bottom:calc(84px + env(safe-area-inset-bottom));width:80px;height:80px}#B{bottom:calc(18px + env(safe-area-inset-bottom))}#shout{bottom:20px}#tower i{height:5px}}
 
+/* with a controller: its own buttons on the screen, and larger text for a TV */
+kbd{font:800 14px/1 'Baloo 2',system-ui,sans-serif;min-width:26px;height:26px;padding:2px 7px 0;border-radius:13px;display:inline-grid;place-items:center;vertical-align:middle;background:var(--ink);color:#fff;border:2px solid #fff}
+kbd:has(svg){padding:0}kbd svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pad #hud,.pad #tower,.pad #tip,.pad #keys,.pad #shout,.pad .scr>*{zoom:var(--z,1)}
+.pad #pad{display:none}.pad #shout{bottom:80px}.pad #shout kbd{margin-left:12px;font-size:20px;min-width:36px;height:36px;border-radius:18px;margin-top:-8px}.pad #shout kbd svg{width:24px;height:24px}
+.pad #keys,#mk{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:700}#keys>span,#mk>span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+#mk{justify-content:center;margin:12px 0 -4px}#setup #mk{justify-content:flex-start;margin:0 0 12px}#lost{margin:0 0 14px}
+.pad button:focus{outline:4px solid var(--blue);outline-offset:2px}
+
 .scr{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:16px;padding:calc(26px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom))}
 .scr.mid{justify-content:safe center;background:rgba(51,21,15,.55)}
 .sign{background:var(--leaf);color:#fff;border-radius:20px;padding:10px 28px 8px;text-align:center;border:5px solid var(--sun);box-shadow:0 0 0 6px var(--brick);flex:none}
@@ -86,7 +95,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:b
 <button id="pause" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><rect x="4" y="3" width="5" height="16" rx="1.5"/><rect x="13" y="3" width="5" height="16" rx="1.5"/></svg></button></div>
 <div id="tower" hidden role="img" aria-label="Stones in the tower"></div>
 <div id="tip" role="status" aria-live="polite" hidden></div>
-<div id="play" hidden><div id="pad"><button id="A">Dodge</button><button id="B">Stack</button></div><button id="shout" hidden>Shout: Pithu Garam!</button><div id="keys"></div></div>
+<div id="play" hidden><div id="pad"><button id="A">Dodge</button><button id="B">Stack</button></div><button id="shout" hidden>Shout: Pithu Garam!<span id="sk"></span></button><div id="keys"></div></div>
 
 <main id="start" class="scr"><div class="sign"><h1>Pithu Garam</h1><p lang="ur" dir="rtl">پٹھو گرم</p></div>
 <div class="card"><ul class="how">
@@ -107,9 +116,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:b
 <button class="rule" role="switch" data-r="numbered"><span><b>Numbered stones</b><span>Stack them in order from 1 to 7.</span></span><i></i></button></fieldset>
 <button class="go" id="go2">Play</button><button class="alt" id="back">Back</button></div></div>
 
-<div id="paused" class="scr mid" hidden><div class="card"><h2>Paused</h2><button class="go" id="resume">Keep playing</button><button class="alt" id="quit">Quit match</button></div></div>
+<div id="paused" class="scr mid" hidden><div class="card"><h2>Paused</h2><p id="lost" hidden>The controller is gone. Connect it again, or play on without it.</p><button class="go" id="resume">Keep playing</button><button class="alt" id="quit">Quit match</button></div></div>
 <div id="over" class="scr mid" hidden><div class="card"><h2 id="win" style="text-align:center;font-size:40px"></h2><div id="res"><span>Your team<br><b id="r0"></b></span><span>to</span><span>Rivals<br><b id="r1"></b></span></div><p id="stat"></p><button class="go" id="again">Play again</button><button class="alt" id="menu">Match settings</button></div></div>
+<div id="mk" hidden></div>
 <div id="oops" class="scr mid" hidden><div class="card"><h2>The game could not start</h2><p>This game needs 3D graphics (WebGL). Try another browser, or turn on hardware acceleration in the browser settings.</p></div></div>
 
-<script src="three.min.js"></script><script src="rules.js"></script><script src="scene.js"></script><script src="game.js"></script>
+<script src="three.min.js"></script><script src="rules.js?v=2"></script><script src="scene.js?v=2"></script><script src="pad.js?v=2"></script><script src="game.js?v=2"></script>
 </body></html>
