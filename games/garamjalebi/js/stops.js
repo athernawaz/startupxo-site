@@ -12,3 +12,8 @@ const LAHORE = () => [
   { s: z('gpo').a + 10, ur: 'جی پی او', en: 'GPO', at: [31.5656, 74.3142] }, { s: z('zoo').a + 4, ur: 'چڑیا گھر', en: 'Lahore Zoo', at: [31.5563, 74.3259] }, { s: z('canal').a, ur: 'کینال روڈ', en: 'Canal Road', at: [31.5443, 74.3498] }, { s: z('mughal').a, ur: 'مغلپورہ', en: 'Mughalpura', at: [31.5604, 74.3794] }, { s: z('finish').a - 60, ur: 'شالامار باغ', en: 'Shalimar Gardens', at: [31.5871, 74.3825] },
 ]
 export const PINDS = K.CITY ? LAHORE() : VILLAGE()
+
+// THE JOURNEY IN SCENES: a few words as each part of the road begins. Urdu or Punjabi first, then English
+export const SCENES = (K.CITY
+  ? [['food', 'Androon Lahore, the old city'], ['mosque', 'Badshahi Masjid ahead'], ['mall', 'Mall Road, tree by tree'], ['canal', 'Nehar, the canal road'], ['railup', 'Phatak, the railway crossing'], ['finish', 'Pohanch gaye! Almost there']]
+  : [['edge', 'Khet, the fields begin'], ['canal', 'Nehar, along the canal'], ['after', 'Sarson, mustard in flower'], ['railup', 'Phatak, the railway crossing'], ['village', 'Gali, the narrow lane'], ['avenue', 'Makai, the tall maize'], [1, 'Dhaan, rice standing in water'], [2, 'Simbal, the trees in red flower'], ['finish', 'Ghar! You are almost home']]).map(([n, text]) => ({ s: n === 1 ? K.SEHTI.rice[0] - 6 : n === 2 ? K.SEHTI.simbal[0] : z(n).a + 4, text }))

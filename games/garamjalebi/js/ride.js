@@ -4,7 +4,7 @@ import { Traffic, TRIPS, BUMPS, holes, mud } from './traffic.js'
 import { Police } from './lahore.js'
 import { Stalls } from './stall.js'
 const { clamp, smooth, mix } = K, ease = (rate, dt) => 1 - Math.exp(-rate * dt), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a))
-export const T = { step: 1 / 240, g: 9.81, pull: 5.4, top: 29, brake: 8.6, drag: .0022, roll: .3, grip: 10.4, lean: .84, key: 21, flip: 28, hard: 13, hw: .3, hl: .85, time: 1, low: 0 }, SWEETS = 12
+export const T = { step: 1 / 240, g: 9.81, pull: 5.4, top: 29, brake: 8.6, drag: .0022, roll: .3, grip: 10.4, lean: .84, key: 21, flip: 28, hard: 13, hw: .3, hl: .85, time: 1, low: 0, rev: 2.4, circle: 2.9 }, SWEETS = 12
 // how the village takes it: 2 dances, 1 waves, 0 is angry
 export const mood = (n) => n >= 9 ? 2 : n >= 4 ? 1 : 0
 export const GOAL = { 1: [6, .78], 2: [9, .62] } // jalebi and share of the warm time for one star more
@@ -20,7 +20,7 @@ export class Ride {
   get stars() { const time = this.time, most = 3 - Math.min(2, this.police?.fines ?? 0); return Math.min(most,  !this.done ? 0 : this.sweets >= GOAL[2][0] && time <= this.rule.warm * GOAL[2][1] ? 3 : this.sweets >= GOAL[1][0] && time <= this.rule.warm * GOAL[1][1] ? 2 : 1) }
   reset(s, v) {
     const p = K.at(s, -1.2); Object.assign(this.r, { x: p.x, y: K.axisY(s), z: p.z, h: p.h, pitch: Math.atan(K.slope(s)), lean: 0, v, s, t: -1.2, air: 0, airT: 0, dive: 0, down: 0, slip: 0, vx: Math.sin(p.h) * v, vz: -Math.cos(p.h) * v, vy: 0 })
-    this.stick = this.stickV = this.yaw = this.leanV = 0
+    this.stick = this.stickV = this.yaw = this.leanV = this.wait = 0
   }
   lose(n, why) { n = Math.min(n, this.sweets); if (this.done) return; this.sweets -= n; this.event('lose', { n, why }) }
   fall(why, side = 1) { const r = this.r; if (r.down || this.done) return; this.falls++; r.down = why === 'splash' ? .9 : 1.25; r.side = side; this.why = why; this.fallV = r.v; this.event(why === 'splash' ? 'splash' : 'crash', why); this.lose(why === 'splash' ? 3 : 2, why) }
@@ -28,7 +28,7 @@ export class Ride {
   update(dt) { dt = Math.min(dt, .1); const n = Math.max(1, Math.round(dt / T.step)); this.traffic.update(dt, this.r, this.keys.horn); for (let i = 0; i < n; i++) this.step(dt / n); this.police?.update(dt, this); this.stalls.update(dt, this, SWEETS); if (!this.r.down) this.meet() }
   step(dt) {
     const r = this.r, k = this.police?.hold ? { gas: 0, brake: 0, steer: 0 } : this.keys
-    if (!this.done && (this.time > 0 || r.v > .3 || k.gas)) this.time += dt
+    if (!this.done && (this.time > 0 || Math.abs(r.v) > .3 || k.gas)) this.time += dt
     this.safe = Math.max(0, this.safe - dt); this.sore = Math.max(0, this.sore - dt)
     if (r.down) { r.down -= dt; const f = ease(this.why === 'splash' ? 3 : 2.1, dt); r.v -= r.v * f; r.x += Math.sin(r.h) * r.v * dt; r.z -= Math.cos(r.h) * r.v * dt; this.place(); const m = K.room(r.s) - .3; if (Math.abs(r.t) > m) { const p = K.at(r.s, clamp(r.t, -m, m)); r.x = p.x; r.z = p.z } const fl = this.why === 'splash' ? K.WATER - .5 : this.floor(); r.vy -= T.g * dt; r.y = Math.max(fl, r.y + r.vy * dt); if (r.y === fl) r.vy = 0; if (r.down <= 0) { r.down = 0; this.up() } return }
     // a key is 0 or 1, a hand is not: a damped spring in between
@@ -41,16 +41,23 @@ export class Ride {
       if (k.gas && !this.done) a += k.gas * this.b.pull * clamp(1.06 - (r.v / this.b.top) ** 1.6, 0, 1)
       if (k.brake || this.done) a -= Math.min(this.b.brake * (this.done ? .7 : k.brake) * (this.done ? 1 : 1 - .45 * r.slip), r.v / dt)
       if (!k.gas && !k.brake) a -= Math.min(1.1, r.v * 2)
-      r.dive += (clamp(-a / T.brake, -.5, 1) - r.dive) * ease(7, dt); r.v = Math.max(0, r.v + a * dt)
+      // backwards: keep braking when it stands still. Letting go stops it, riding on takes it forward again
+      const back = k.brake && !k.gas && !this.done; this.wait = back && r.v < .05 ? this.wait + dt : 0
+      if (r.v < 0 || this.wait > .22) {
+        const v0 = r.v, to = back ? -this.b.rev * k.brake : 0; r.v = r.v > to ? Math.max(to, r.v - this.b.rev * 1.1 * dt) : Math.min(to, r.v + (k.gas ? 11 : 7) * dt); a = (r.v - v0) / dt
+        const g = K.GAP; if (r.v < 0 && (r.s < 4 + r.hl || (this.rule.open && r.s > g.a && r.s - r.hl < g.b + .6))) r.v = 0
+        r.dive += (clamp(-a / T.brake, -.5, 1) - r.dive) * ease(7, dt)
+      } else { r.dive += (clamp(-a / T.brake, -.5, 1) - r.dive) * ease(7, dt); r.v = Math.max(0, r.v + a * dt) }
       // the lean makes the turn. Without a key the bike settles along the road, a little towards our own side
-      const limit = Math.min(T.g * Math.tan(T.lean * smooth(0, 5, r.v) + .12), T.grip * (1 - .5 * r.slip)), turn = wrap(K.heading(r.s) - r.h), free = 1 - Math.min(1, Math.abs(this.stick) * 1.6)
-      const yaw = this.stick * Math.min(limit / Math.max(r.v, 1), 2.1 * smooth(0, 2.5, r.v)) + K.curve(r.s) * r.v * .42 + clamp(turn * 1.7, -1.1, 1.1) * free * smooth(.5, 4, r.v) + Math.sin(this.time * 7) * .22 * r.slip
+      const limit = Math.min(T.g * Math.tan(T.lean * smooth(0, 5, r.v) + .12), T.grip * (1 - .5 * r.slip)), turn = wrap(K.heading(r.s) - r.h), free = 1 - Math.min(1, Math.abs(this.stick) * 4)
+      const most = limit / Math.max(r.v, 1), hold = Math.min(2, most * .95) // let go, and it straightens up at once
+      const yaw = (r.v < 0 ? this.stick * r.v / (this.b.circle * 1.25) + K.curve(r.s) * r.v + clamp(turn * 1.3, -.5, .5) * free * smooth(.3, 1.5, -r.v) : this.stick * Math.min(most, r.v / this.b.circle) + K.curve(r.s) * r.v * mix(.42, .9, free) + clamp(turn * 3.6, -hold, hold) * free * smooth(.5, 4, r.v)) + Math.sin(this.time * 7) * .22 * r.slip
       this.yaw += (yaw - this.yaw) * ease(13 - 8 * r.slip, dt); r.h += this.yaw * dt
       this.leanV += (169 * (clamp(Math.atan(this.yaw * r.v / T.g), -.95, .95) - r.lean) - 26 * this.leanV) * dt; r.lean += this.leanV * dt
       const flat = r.v * Math.cos(th), vy = r.v * Math.sin(th); r.vx = Math.sin(r.h) * flat; r.vz = -Math.cos(r.h) * flat
       const s0 = r.s; r.x += r.vx * dt; r.z += r.vz * dt; this.place(); this.edge()
       const floor = this.floor(), free_ = r.y + (vy - T.g * dt) * dt
-      if (free_ > floor + .04 && r.v > 4) { r.vy = vy; this.lift() } else { r.y = r.v < 4 ? Math.max(floor, r.y - 6 * dt) : floor; r.vy = vy }
+      if (free_ > floor + .04 && r.v > 4) { r.vy = vy; this.lift() } else { r.y = r.v < 4 ? Math.max(floor, r.y - 6 * dt) : floor; r.vy = vy; if (!K.CITY && floor < 0 && r.y < K.WATER - .2 && r.s > K.GAP.a && r.s < K.GAP.b) return this.fall('splash') }
       for (const h of this.holes) if (!h.hit && s0 < h.s && r.s >= h.s && Math.abs(Math.abs(r.t - h.t) - this.wide) < h.r + (this.wide ? .02 : .12)) { h.hit = true; r.dive = .9; if (r.v > 8 + this.b.soft) this.lose(1, 'hole'); this.event('jolt', 1) }
       for (const b of this.bumps) if (!b.hit && s0 < b.s && r.s >= b.s) { b.hit = true; if (r.v > 9.5 + this.b.soft * .4) { r.vy = Math.max(r.vy, 1.1 + r.v * .07); this.lift(); this.lose(1, 'bump') } this.event('jolt', r.v / 15) }
     } else {
@@ -83,9 +90,11 @@ export class Ride {
         if (o.soft) { o.hit = true; this.event('cluck', o); continue }
         if (this.safe || this.police?.hold) continue
         const speed = Math.abs(r.v - (o.side ? 0 : o.v))
+        if (r.v < 0 && ds < 0) { r.v = 0; if (!this.sore) { this.sore = 1.2; this.event('jolt', .3) } continue } // backing up to somebody only stops you
         if (gapT > -.24 && !o.side) { if (!this.sore) { this.sore = 1.2; r.v *= .9; if (!K.CITY || speed > 5) this.lose(1, 'brush'); this.event('scrape', Math.sign(dt)); if (K.CITY) o.home = o.t + Math.sign(dt) * 1.1 } r.h -= Math.sign(dt) * .02 }
         else if (K.CITY && !o.side && (ds < 0 || speed < 7)) { const a = K.heading(r.s), q = -(Math.sign(dt) || 1) * .02; r.x += Math.cos(a) * q; r.z += Math.sin(a) * q; if (ds > .6) r.v = Math.max(0, Math.min(r.v, Math.max(0, o.v) - .4)); if (!this.sore) { this.sore = 1.2; this.event('jolt', .4) } }
-        else if (speed < 4.5) { r.v = Math.max(0, Math.min(r.v, (o.side ? 0 : Math.max(0, o.v)) - .4)); if (!this.sore) { this.sore = 1.2; this.event('jolt', .4) } }
+        else if (speed < 4.5 || r.v < .8) { // slow, or standing or backing up yourself: a bump and no fall
+          r.v = Math.max(0, Math.min(r.v, (o.side ? 0 : Math.max(0, o.v)) - .4)); if (!this.sore) { this.sore = 1.2; this.event('jolt', .4) } }
         else { if (!o.animal) o.hit = o.full < 0; this.fall('traffic', -Math.sign(dt) || 1) }
       } else if (!o.passed && ds < -hl) { o.passed = true; if (gapT < (K.CITY ? .4 : .75) && r.v > 9 && (!K.CITY || r.v - (o.side ? 0 : o.v) > 6) && !o.far && !o.soft && !this.safe) { this.close++; this.event('close', o) } }
     }
