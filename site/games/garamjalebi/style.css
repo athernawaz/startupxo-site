@@ -1,5 +1,5 @@
-@font-face { font-family: Rakkas; src: url(fonts/rakkas.woff2?v=11) format('woff2'); font-display: block }
-@font-face { font-family: Nastaliq; src: url(fonts/nastaliq.woff2?v=11) format('woff2'); font-weight: 700; font-display: block }
+@font-face { font-family: Rakkas; src: url(fonts/rakkas.woff2?v=12) format('woff2'); font-display: block }
+@font-face { font-family: Nastaliq; src: url(fonts/nastaliq.woff2?v=12) format('woff2'); font-weight: 700; font-display: block }
 :root { --cream: #fff3dc; --gold: #f6b02c; --red: #b3261e; --ink: #1d140c; --board: #7d1220; --blue: #123c8c; --green: #0f7a4e; --strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='20'%3E%3Cpath fill='%23123c8c' d='M0 0h150v20H0z'/%3E%3Cpath fill='%23f6b21b' d='M0 10 15 1l15 9-15 9z'/%3E%3Cpath fill='%230f9a5e' d='M30 10 45 1l15 9-15 9z'/%3E%3Cpath fill='%23fff3dc' d='M60 10 75 1l15 9-15 9z'/%3E%3Cpath fill='%23e8551e' d='M90 10l15-9 15 9-15 9z'/%3E%3Cpath fill='%23e0457b' d='M120 10l15-9 15 9-15 9z'/%3E%3Cpath fill='%237d1220' d='M12 8h6v4h-6zM42 8h6v4h-6zM72 8h6v4h-6zM102 8h6v4h-6zM132 8h6v4h-6z'/%3E%3C/svg%3E") }
 * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent }
 html, body { height: 100%; overflow: hidden; background: #2a2018; color: var(--cream); font: 500 16px/1.4 ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif; overscroll-behavior: none; user-select: none; -webkit-user-select: none; touch-action: none }

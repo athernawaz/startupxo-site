@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import * as K from './route.js'
 import { GAPS } from './places.js'
 import { Kit, S, U, air, picture, solid } from './kit.js'
-export const PEEPAL = 0, GUM = 1, SHISHAM = 2, FROND = 3, MUSTARD = 4, GRASS = 5, CANE = 6, KIKAR = 7
+export const PEEPAL = 0, GUM = 1, SHISHAM = 2, FROND = 3, MUSTARD = 4, GRASS = 5, CANE = 6, KIKAR = 7, SIMBAL = 8
 export const amb = { value: new THREE.Color() }
 
 export async function plants(scene, tick) {
@@ -27,6 +27,12 @@ export async function plants(scene, tick) {
         outgoingLight += diffuseColor.rgb * uAmb * (.65 + .35 * dot(normal, normalize(viewMatrix[1].xyz)));
         #include <opaque_fragment>`)
   })
+  // petals and maize leaves: no photo, only colour, with the same wind and light
+  const bloom = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); bloom.name = 'bloom'
+  air(bloom, (s) => { Object.assign(s.uniforms, { uTime: U.time, uAmb: amb })
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aW; uniform float uTime;').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\n{ vec2 o = instanceMatrix[3].xz; transformed.x += aW * (.07 * sin(uTime * .7 - (o.x + o.y) * .06) + .04 * sin(uTime * 2.3 + o.x + position.y)); }\n#endif')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uAmb;').replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * uAmb;\n#include <opaque_fragment>') })
+  const shapes = () => { const P = [], N = [], C = [], A = [], c = new THREE.Color(); return { tri(a, b, d, n, col, sh = 1, sw = 0) { c.set(col); for (const p of [a, b, d]) { P.push(...p); N.push(...n); C.push(c.r * sh, c.g * sh, c.b * sh); A.push(sw * p[1]) } }, build() { const g = new THREE.BufferGeometry(); for (const [k, v, s] of [['position', P, 3], ['normal', N, 3], ['color', C, 3], ['aW', A, 1]]) g.setAttribute(k, new THREE.Float32BufferAttribute(v, s)); return g } } }
   // a builder for cards
   const cards = () => { const P = [], N = [], T = [], C = [], A = [], I = []; const V = (...q) => new THREE.Vector3(...q)
     return { quad(base, up, right, w, h, cell, nrm, sh = 1, sw = [0, 1], hang = false) {
@@ -59,11 +65,30 @@ export async function plants(scene, tick) {
     return { trunk: k.build(), leaf: g.build(), far: f.build() }
   }
 
+  // the simbal (red silk cotton tree) in spring: pale trunk, branches in tiers that reach out and turn up, no leaves, big red flowers
+  function simbal(seed) {
+    const r = K.random(seed), rr = (a, b) => a + (b - a) * r(), k = new Kit(), f = shapes(), far = shapes(), h = rr(10.5, 12.5), BARK = '#e6dccd', REDS = ['#d3122c', '#e02440', '#b80d26', '#e8435a']
+    const at = (y) => [.35 * Math.sin(y * .35 + seed), y, .3 * Math.cos(y * .3 + seed)]; k.tube([-.3, 1, 3, 5.5, 8, h].map(at), [.42, .29, .24, .19, .12, .03], BARK, S.bark, 9)
+    const flower = ([x, y, z], R, to) => { const a0 = r() * 6, tip = rr(-.2, .8), c = REDS[r() * 4 | 0], n = [rr(-.5, .5), .8, rr(-.5, .5)], sh = rr(.75, 1.15); for (let i = 0; i < 5; i++) { const a = a0 + i * 1.2566, e = a + .75; to.tri([x, y, z], [x + Math.cos(a) * R, y + tip * R, z + Math.sin(a) * R], [x + Math.cos(e) * R * .8, y + tip * R * .7, z + Math.sin(e) * R * .8], n, c, sh) } }
+    for (let tier = 0; tier < 7; tier++) { const u = tier / 6, y = h * (.36 + .56 * u), R = 4.6 * (1 - .72 * u ** 1.3), m = tier < 5 ? 5 : 4; for (let i = 0; i < m; i++) { const a = i / m * 6.283 + tier * .7 + rr(-.25, .25), L = R * rr(.8, 1.15), p = at(y), q = (d, up, da = 0) => [p[0] + Math.cos(a + da) * L * d, y + up * L, p[2] + Math.sin(a + da) * L * d], t = .1 * (1 - .6 * u)
+      k.tube([p, q(.5, .16), q(1, .5)], [t, t * .6, .018], BARK, S.bark, 5); for (let j = 0; j < 4; j++) { const d = .4 + .17 * j, b = q(d, .1 + .34 * d ** 1.6), e = q(d + .24, .32 + .34 * d, (j % 2 ? 1 : -1) * rr(.25, .5)); k.tube([b, e], [t * .35, .012], BARK, S.bark, 4); for (let n = 0; n < 9; n++) { const v = .25 + .8 * r(), o = [b[0] + (e[0] - b[0]) * v + rr(-.2, .2), b[1] + (e[1] - b[1]) * v + rr(-.05, .25), b[2] + (e[2] - b[2]) * v + rr(-.2, .2)]; flower(o, rr(.16, .27), f); if (n < 3) flower(o, rr(.34, .5), far) } } } }
+    return { trunk: k.build(), leaf: f.build(), far: far.build() }
+  }
+  // one maize plant: a stalk, long leaves that bend over, a cob and the pale tassel on top
+  const maize = (() => { const f = shapes(), r = K.random(9), rr = (a, b) => a + (b - a) * r(), G_ = ['#4f8a24', '#5f9c2e', '#447a20', '#6ea838']; for (const a of [0, 1.57]) { const c = Math.cos(a) * .022, s = Math.sin(a) * .022; f.tri([-c, -.1, -s], [c, -.1, s], [0, 2.15, 0], [s * 20, .5, c * 20], '#6f9a3c', .9, .1) }
+    for (let i = 0; i < 11; i++) { const a = i * 2.6 + rr(-.4, .4), y = .25 + i * .16, L = rr(.65, .95) * (1 - .25 * i / 11), W = .055, c = [Math.cos(a), Math.sin(a)], col = G_[i % 4], sh = .55 + .5 * i / 11, at = (u) => [c[0] * L * u, y + L * (1.05 * u - 1.15 * u * u), c[1] * L * u], w = (u) => W * Math.sin(Math.min(1, .25 + u) * 2.9) + .004; for (let j = 0; j < 4; j++) { const p = at(j / 4), q = at((j + 1) / 4), e = w(j / 4), g = w((j + 1) / 4), o = (p, e, s) => [p[0] - c[1] * e * s, p[1], p[2] + c[0] * e * s], n = [c[0] * (j / 3 - .4), .9, c[1] * (j / 3 - .4)]; f.tri(o(p, e, -1), o(p, e, 1), o(q, g, 1), n, col, sh, .25); f.tri(o(p, e, -1), o(q, g, 1), o(q, g, -1), n, col, sh, .25) } }
+    for (let i = 0; i < 6; i++) { const a = i * 1.05, s = i ? .16 : 0; f.tri([-.012, 2.05, 0], [.012, 2.05, .01], [Math.cos(a) * s, 2.42 - s * .5, Math.sin(a) * s], [0, 1, 0], '#cdb878', 1.1, .25) } for (const a of [0, 1.57]) f.tri([.03, 1.0, .03], [.1, 1.3, .1], [.04 + .05 * Math.cos(a), 1.16, .04 + .05 * Math.sin(a)], [.6, .5, .6], '#a9b552', 1, .2); return f.build() })()
+  // a tuft of young rice
+  const rice = (() => { const f = shapes(), r = K.random(6); for (let i = 0; i < 8; i++) { const a = i * 2.4, b = r() * 3, x = (r() - .5) * .34, z = (r() - .5) * .34, c = Math.cos(b) * .016, s = Math.sin(b) * .016, h = .36 + .24 * r(), l = .08 + .1 * r(); f.tri([x - c, -.05, z - s], [x + c, -.05, z + s], [x + Math.cos(a) * l, h, z + Math.sin(a) * l], [Math.cos(a) * .3, .9, Math.sin(a) * .3], ['#6fb52e', '#86c93c', '#5ea024'][i % 3], .95, .25) } return f.build() })()
+  // petals that have fallen
+  const petal = (() => { const f = shapes(), r = K.random(4); for (let i = 0; i < 22; i++) { const q = r() * 6.28, e = 1.1 * r(), x = Math.cos(q) * e, z = Math.sin(q) * e, a = r() * 6, R = .014 + .022 * r(), c = ['#b3122a', '#d22a40', '#96101f', '#c9485a'][i % 4], o = (b, l) => [x + Math.cos(a + b) * R * l, .025 + .012 * (i % 2), z + Math.sin(a + b) * R * l], m = [o(0, 1.7), o(1.1, .9), o(2.4, 1), o(3.9, 1), o(5.2, .9)]; for (let j = 1; j < 4; j++) f.tri(m[0], m[j], m[j + 1], [0, 1, 0], c) } return f.build() })()
+
   // ---- planting
   const CH = 56, rnd = K.random(77), rr = (a, b) => a + (b - a) * rnd(), species = {}, M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P3 = V(), S3 = V(), col = new THREE.Color(), chunks = []
   for (const [kind, n] of [[PEEPAL, 1], [GUM, 3], [SHISHAM, 3], [KIKAR, 2], [FROND, 2]]) { species[kind] = Array.from({ length: n }, (_, i) => tree(kind, 31 * kind + 7 * i + 3)); await new Promise((ok) => setTimeout(ok)) }
+  if (!K.CITY) species[SIMBAL] = [simbal(5), simbal(12), simbal(23)]
   const bins = new Map(), bin = (s, key) => { const c = Math.floor(s / CH); if (!bins.has(c)) bins.set(c, new Map()); const m = bins.get(c); if (!m.has(key)) m.set(key, []); return m.get(key) }
-  const free = (x, z, d) => { const l = K.locate(x, z); return l.d > K.half(l.s) + d && K.canal(x, z) > K.BANK + .9 }
+  const free = (x, z, d) => { const l = K.locate(x, z); return l.d > K.half(l.s) + d && K.canal(x, z) > K.BANK + .9 && K.paddy(x, z) < 0 && !corn(x, z) }, corn = (x, z) => { if (!K.SEHTI) return false; const l = K.locate(x, z); return K.stretch(l.s) === 'maize' && l.t > 0 && l.t < 36 }
   const addTree = (kind, s, t, sc = 1) => { const p = K.at(s, t); if (!free(p.x, p.z, 3.3)) return; const v = Math.floor(s / CH) % species[kind].length; bin(s, `t${kind}.${v}`).push([p.x, K.ground(p.x, p.z) - .05, p.z, rr(0, 6.28), sc * rr(.82, 1.18), rr(.82, 1.15)]) }
   for (const z of K.ZONES) for (let s = z.a; s < z.b; s += 1) {
     const p = z.place, w = K.half(s)
@@ -77,7 +102,11 @@ export async function plants(scene, tick) {
       if (p === 'circular' && s % 23 < 1) addTree(SHISHAM, s, far + 5, .8); if (p === 'mughal' && s % 9 < 1) addTree(GUM, s, 14.6 + rr(7, 10)); if (p === 'gt' && s > K.zone('gt').a + 130 && s % 9 < 1) addTree([FROND, PEEPAL, SHISHAM][rnd() * 3 | 0], s, -w - rr(9, 26)); if (p === 'home' && s % 7 < 1) for (const sd of [-1, 1]) addTree([FROND, SHISHAM, FROND][rnd() * 3 | 0], s, sd * (w + rr(9, 26)), rr(.8, 1.1)); if (p === 'station' && s % 31 < 1) addTree(FROND, s, -w - 6, .8); continue
     }
     if (p === 'canal' || p === 'edge') { if (s % 8 < 1 && rnd() < .85) addTree(rnd() < .55 ? GUM : SHISHAM, s, w + rr(4.1, 4.5)); if (s % 11 < 1 && rnd() < .8) addTree(rnd() < .7 ? SHISHAM : KIKAR, s, -w - rr(4.2, 5.5)) }
-    if (p === 'avenue') { if (s % 9 < 1) { addTree(rnd() < .6 ? SHISHAM : GUM, s, w + rr(3.8, 4.4)); addTree(rnd() < .6 ? SHISHAM : GUM, s + 4, -w - rr(3.8, 4.4)) } }
+    const near = K.stretch(s)
+    if (near === 'maize') { if (s % 10 < 1) addTree(rnd() < .7 ? SHISHAM : GUM, s, -w - rr(3.7, 4.6), rr(.9, 1.15)) }
+    else if (near === 'rice') { const d = s - K.SEHTI.rice[0]; if (d < 14 && s % 4 < 1) addTree(KIKAR, s, -w - rr(3.5, 4.6), rr(.95, 1.25)); else if (s % 31 < 1) addTree(KIKAR, s, (rnd() < .5 ? -1 : 1) * (w + rr(3.5, 4.2)), rr(.55, .8)) }
+    else if (near === 'simbal') { if (s % 12 < 1) for (const sd of [-1, 1]) { const q = s + (sd > 0 ? 5 : 0); if (rnd() < .93) addTree(SIMBAL, q, sd * (w + rr(3.7, 4.5)), rr(.85, 1.1)); else addTree(KIKAR, q, sd * (w + 4), .7) } }
+    else if (p === 'avenue') { if (s % 9 < 1 && !(near === 'herd' && s < K.SEHTI.herd[0] + 14)) { addTree(rnd() < .6 ? SHISHAM : GUM, s, w + rr(3.8, 4.4)); addTree(rnd() < .6 ? SHISHAM : GUM, s + 4, -w - rr(3.8, 4.4)) } }
     if (p === 'fields' || p === 'bridge') { if (s % 26 < 1) addTree([KIKAR, SHISHAM, KIKAR, FROND][Math.floor(rnd() * 4)], s, (rnd() < .5 ? -1 : 1) * (w + rr(4, 6))) }
     if (p === 'village' && s % 24 < 1) addTree(rnd() < .5 ? FROND : SHISHAM, s, (rnd() < .5 ? -1 : 1) * rr(16, 26))
     if (p !== 'bazaar' && s % 7 < 1) for (let i = 0; i < 3; i++) { const t = (rnd() < .5 ? -1 : 1) * rr(22, 170), q = K.at(s, t); if (K.inset(q.x, q.z) < 7 || rnd() < .12) addTree([SHISHAM, KIKAR, SHISHAM, GUM, FROND][Math.floor(rnd() * 5)], s, t, rr(.8, 1.1)) }
@@ -92,18 +121,18 @@ export async function plants(scene, tick) {
   }
   // clumps of crops, grass and reeds
   const clump = (cell, w, h, n, sw) => { const g = cards(); for (let i = 0; i < n; i++) { const a = i / n * Math.PI + .3; g.quad(V(0, -.06, 0), V(0, 1, 0), V(Math.cos(a), 0, Math.sin(a)), w, h, cell, null, 1, [0, sw]) } return g.build() }
-  const crops = { mustard: clump(MUSTARD, 1.15, 1.35, 3, .9), wheat: clump(GRASS, .95, .62, 2, .4), cane: clump(CANE, 1.7, 3.0, 3, 1.3), fodder: clump(GRASS, .9, .42, 2, .3), grass: clump(GRASS, .62, .42, 2, .4), reed: clump(GRASS, 1.5, 2.0, 3, 1.6), bush: clump(KIKAR, 1.9, 1.5, 3, .5) }
+  const crops = { mustard: clump(MUSTARD, 1.15, 1.35, 3, .9), wheat: clump(GRASS, .95, .62, 2, .4), cane: clump(CANE, 1.7, 3.0, 3, 1.3), fodder: clump(GRASS, .9, .42, 2, .3), grass: clump(GRASS, .62, .42, 2, .4), reed: clump(GRASS, 1.5, 2.0, 3, 1.6), bush: clump(KIKAR, 1.9, 1.5, 3, .5), rice, corn: clump(CANE, 1.5, 2.55, 2, .9), maize, petal }, plain = new Set(['maize', 'petal', 'rice'])
   const plant = (key, s, p, sc, tint, low = 0) => bin(s, key).push([p.x, K.ground(p.x, p.z) - low, p.z, rnd() * 6.28, sc, ...tint])
   if (K.CITY) for (let s = 2; s < K.LEN; s += .5) { const p = K.place(s), w = K.half(s), green = p === 'canal' ? [w + .5, 8] : p === 'park' ? [w + 5, 24] : p === 'home' ? [w + 1.6, w + 4.8] : null; if (!green || K.crossing(s, 1)) continue; for (let i = 0; i < 2; i++) { const t = rr(...green), q = K.at(s, t), g = rr(.7, 1); plant('grass', s, q, rr(.5, 1), [g, 1.05 * g, .7 * g]); if (p === 'home') plant('grass', s, K.at(s, -t), rr(.5, 1), [g, 1.05 * g, .7 * g]); if (p === 'canal') plant('grass', s, K.at(s, 14.6 + rr(6, 14)), rr(.6, 1.4), [g, g, .7 * g]) } }
   else for (let s = 2; s < K.LEN; s += .5) {
     const pl = K.place(s), w = K.half(s), wild = ['canal', 'edge', 'fields', 'bridge', 'avenue', 'rail'].includes(pl)
     for (const sd of [-1, 1]) {
-      if (wild) {
+      if (wild && !(sd > 0 && K.stretch(s) === 'maize')) {
         if (rnd() < .5) { const p = K.at(s, sd * (w + .9 + 5 * rnd() ** .7)); if (free(p.x, p.z, .7) && K.noise(p.x * .3, p.z * .3) > .36) { const g = rr(.7, 1.1), dry = rnd() < .45; plant('grass', s, p, rr(.6, 1.5), dry ? [1.35 * g, 1.0 * g, .6 * g] : [g, g, .8 * g]) } }
-        if (rnd() < (pl === 'canal' || pl === 'bridge' ? .26 : .12)) { const p = K.at(s, sd * (w + rr(3.7, 5.6))); if (free(p.x, p.z, 3.2)) { const dry = rnd() < .5; plant(rnd() < .3 ? 'bush' : 'reed', s, p, rr(.6, 1.15), dry ? [1.5, 1.15, .72] : [.95, .95, .75]) } }
+        if (rnd() < (pl === 'canal' || pl === 'bridge' ? .26 : .12)) { const p = K.at(s, sd * (w + rr(3.7, 5.6))); if (free(p.x, p.z, 3.2) && !(K.stretch(s) === 'simbal' || K.stretch(s) === 'rice' || (K.stretch(s) === 'herd' && sd < 0 && s < K.SEHTI.herd[0] + 18))) { const dry = rnd() < .5; plant(rnd() < .3 ? 'bush' : 'reed', s, p, rr(.6, 1.15), dry ? [1.5, 1.15, .72] : [.95, .95, .75]) } }
       }
       for (let i = 0; i < 11; i++) {
-        const far = rnd() ** 1.5, t = sd * (w + 4.4 + 44 * far), p = K.at(s, t), k = K.plot(p.x, p.z), e = K.inset(p.x, p.z); if (e < 1 || k === 5 || k === 3 || (pl === 'home' && far < .42)) continue; if (K.canal(p.x, p.z) < K.BANK + 6) continue; if (k === 0 && i % 2) continue
+        const far = rnd() ** 1.5, t = sd * (w + 4.4 + 44 * far), p = K.at(s, t), k = K.plot(p.x, p.z), e = K.inset(p.x, p.z); if (e < 1 || K.paddy(p.x, p.z) > -3 || corn(p.x, p.z) || k === 5 || k === 3 || (pl === 'home' && far < .42)) continue; if (K.canal(p.x, p.z) < K.BANK + 6) continue; if (k === 0 && i % 2) continue
         const l = K.locate(p.x, p.z); if (l.d < K.half(l.s) + 4.2) continue; const g = rr(.8, 1.12), sc = 1 + .5 * far; if (k === 2) { if (i % 3 === 0 && far < .7) plant('cane', s, p, sc * rr(.85, 1.1), [g, g, g]) } else plant(['wheat', 'mustard', 'cane', '', 'fodder'][k], s, p, sc * rr(.8, 1.15), k === 0 ? [.75 * g, 1.05 * g, .6 * g] : k === 4 ? [.7 * g, 1.1 * g, .5 * g] : [g, g, g])
       }
     }
@@ -111,13 +140,21 @@ export async function plants(scene, tick) {
   // bushes against the road behind Ladhewall, and the hedge along the lane in Sehti
   if (!K.CITY) for (let s = K.zone('edge').a - 4; s < K.zone('canal').a + 30; s += .8) for (const sd of [-1, 1]) if (rnd() < .5) { const p = K.at(s, sd * (K.half(s) + rr(3.7, 5.4))); if (free(p.x, p.z, 3.3)) { const g = rr(.7, 1); plant('bush', s, p, rr(.8, 1.6), [g, g, .8 * g]) } }
   if (!K.CITY) for (let s = K.zone('finish').a + 52; s < K.FINISH - 1; s += .45) for (const t of [2.3, 3.1]) { const g = rr(.55, .85); plant('bush', s, K.at(s, K.half(s) + t + rr(-.2, .2)), rr(1.1, 1.5), [g, 1.05 * g, .7 * g], .45); if (rnd() < .3) plant('grass', s, K.at(s, K.half(s) + 1.9), rr(.6, 1.1), [g, g, .8 * g]) }
+  // the country before Sehti
+  if (K.SEHTI) { const { maize: M_, rice: W_, simbal: R_, herd: H_ } = K.SEHTI, put = (key, s, t, y, sc, tint) => { const p = K.at(s, t); bin(s, key).push([p.x, y ?? K.ground(p.x, p.z), p.z, rnd() * 6.28, sc, ...tint]) }
+    for (let s = M_[0] + 2; s < M_[1] - 1; s += .4) for (let j = 0; j < 4; j++) { const g = rr(.85, 1.1); put('maize', s + rr(-.12, .12), K.half(s) + 3.7 + j * .7 + rr(-.1, .1), null, rr(1.12, 1.38), [g, .93 * g, g]) }
+    for (let s = M_[0] + 2; s < M_[1] - 1; s += .5) for (let j = 0; j < 7; j++) { const g = rr(1, 1.35); put('corn', s, K.half(s) + 6.4 + 27 * rnd() ** 1.3, null, rr(1.02, 1.25), [.9 * g, 1.25 * g, .5 * g]) }
+    for (let s = W_[0] + 1.5; s < W_[1] - 1.5; s += .25) for (const sd of [-1, 1]) for (let j = 0; j < 12; j++) { const t = K.half(s) + 5.6 + 39 * rnd() ** 1.35, green = sd < 0 || t > 27; if (Math.abs(t - 26.5) < 1 || (!green && rnd() < .66)) continue; const g = rr(.85, 1.15), sc = (1 + .5 * t / 45) * rr(.8, 1.1); put('rice', s, sd * t, K.RICE - .07, green ? sc : sc * .72, green ? [g, g, g] : [1.1 * g, .8 * g, .8 * g]) }
+    for (let s = W_[0] - 4; s < W_[1] + 4; s += .3) for (const sd of [-1, 1]) { const g = rr(.9, 1.2); put('grass', s, sd * (K.half(s) + rr(2.4, 4.9)), null, rr(.6, 1.1), [.9 * g, 1.5 * g, .55 * g]) } // the green bank
+    for (let s = R_[0] - 4; s < R_[1] + 4; s += .09) { const sd = rnd() < .5 ? -1 : 1, t = K.half(s) * (rnd() < .5 ? rr(.72, 1.1) : rr(0, 1)) + (rnd() < .4 ? rr(0, 4) : 0); put('petal', s, sd * t, null, rr(.7, 1.3), [1, 1, 1]) }
+    for (let s = H_[0]; s < H_[1]; s += .9) for (const sd of [-1, 1]) if (rnd() < .6 && !(sd < 0 && s < H_[0] + 24)) { const g = rr(.8, 1.15); put('bush', s, sd * (K.half(s) + rr(4, 6.5)), null, rr(.8, 1.5), [g, 1.15 * g, .75 * g]) } }
   tick()
   const inst = (geo, m, list, tinted, cast) => { const o = new THREE.InstancedMesh(geo, m, list.length); list.forEach((q, i) => { M.compose(P3.set(q[0], q[1], q[2]), Q.setFromEuler(E.set(0, q[3], 0)), S3.setScalar(q[4])); o.setMatrixAt(i, M); if (tinted) o.setColorAt(i, q.length > 6 ? col.setRGB(q[5], q[6], q[7]) : col.setScalar(q[5])) }); o.castShadow = cast; o.receiveShadow = true; o.computeBoundingSphere(); scene.add(o); return o }
   for (const [c, m] of bins) { const p = K.at(Math.min(c * CH + CH / 2, K.LEN)), ch = { p: V(p.x, p.y, p.z), near: [], far: [], crop: [], grass: [], all: [] }
-    for (const [key, list] of m) { if (key[0] === 't' && key[1] <= '9') { const [kind, v] = key.slice(1).split('.').map(Number), t = species[kind][v], tr = inst(t.trunk, solid, list, false, true), a = inst(t.leaf, mat, list, true, true), b = inst(t.far, mat, list, true, false); ch.near.push(a); ch.far.push(b); ch.all.push(tr); tr.castShadow = true } else { const o = inst(crops[key], mat, list, true, key === 'cane' || key === 'reed'); ch[key === 'grass' ? 'grass' : 'crop'].push(o) } }
+    for (const [key, list] of m) { if (key[0] === 't' && key[1] <= '9') { const [kind, v] = key.slice(1).split('.').map(Number), t = species[kind][v], tr = inst(t.trunk, solid, list, false, true), m_ = kind === SIMBAL ? bloom : mat, a = inst(t.leaf, m_, list, true, true), b = inst(t.far, m_, list, true, false); ch.near.push(a); ch.far.push(b); ch.all.push(tr); tr.castShadow = true } else { const o = inst(crops[key], plain.has(key) ? bloom : mat, list, true, key === 'cane' || key === 'reed'); ch[key === 'grass' || key === 'petal' ? 'grass' : 'crop'].push(o) } }
     chunks.push(ch) }
   // far away four pieces are drawn as one, with one shape for each kind of tree: on the straight road out of Ladhewall one sees many pieces at once
   const groups = new Map(); for (const [c, m] of bins) { const g = Math.floor(c / 4); if (!groups.has(g)) groups.set(g, { kinds: new Map(), chunks: [], all: [] }); const o = groups.get(g); for (const [key, list] of m) if (key[0] === 't' && key[1] <= '9') { const kind = +key.slice(1).split('.')[0]; o.kinds.set(kind, [...(o.kinds.get(kind) || []), ...list]) } }
-  chunks.forEach((c, i) => { c.group = groups.get(Math.floor([...bins.keys()][i] / 4)); c.group.chunks.push(c) }); for (const g of groups.values()) for (const [kind, list] of g.kinds) g.all.push(inst(species[kind][0].trunk, solid, list, false, false), inst(species[kind][0].far, mat, list, true, false))
+  chunks.forEach((c, i) => { c.group = groups.get(Math.floor([...bins.keys()][i] / 4)); c.group.chunks.push(c) }); for (const g of groups.values()) for (const [kind, list] of g.kinds) g.all.push(inst(species[kind][0].trunk, solid, list, false, false), inst(species[kind][0].far, kind === SIMBAL ? bloom : mat, list, true, false))
   return { chunks, near: 75, crop: 230, far: 620, update(eye) { for (const g of groups.values()) { const d = Math.min(...g.chunks.map((c) => c.p.distanceTo(eye))); g.on = d > 170; for (const o of g.all) o.visible = g.on && d < this.far } for (const c of chunks) { const d = c.p.distanceTo(eye), n = d < this.near, out = d > this.far || c.group.on; c.all.forEach((o) => o.visible = !out); for (const o of c.crop) o.visible = d < this.crop; if (out) { for (const l of [c.near, c.far, c.grass]) for (const o of l) o.visible = false; continue } for (const o of c.near) o.visible = n; for (const o of c.far) o.visible = !n; for (const o of c.crop) o.visible = d < this.crop; for (const o of c.grass) o.visible = d < 90 } } }
 }
