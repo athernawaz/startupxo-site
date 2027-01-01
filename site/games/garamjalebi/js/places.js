@@ -119,7 +119,7 @@ export function places(scene, tex, parked) {
   // tubewell: water into a basin
   beside(K.zone('after').b + 150, -(K.half(1000) + 8), (k) => { k.box(0, -.2, 0, 3.4, .95, .22, '#d6c49c', S.white); k.box(0, -.2, -2.2, 3.4, .95, .22, '#d6c49c', S.white); for (const x of [-1.6, 1.6]) k.box(x, -.2, -1.1, .22, .95, 2.2, '#d6c49c', S.white); k.box(0, .5, -1.1, 3.1, .04, 2, '#3c5a5c', S.metal); k.tube([[-3, .9, -1.1], [-1.5, .95, -1.1]], .15, '#3d6fa8', S.plain, 12); k.tube([[-1.5, .95, -1.1], [-1.15, .85, -1.1], [-.95, .5, -1.1]], [.13, .13, .17], '#dfe9e8', S.metal, 10); k.box(-4.4, -.2, -1.2, 2.4, 2.5, 2.4, '#ffffff', S.brick) })
   // brick kilns far out, with tall chimneys
-  for (const [s, t] of [[c0 + 210, -210], [K.zone('rail').a, 230], [K.zone('avenue').a + 60, -260]]) { const p = K.at(s, t), k = at(s); k.tube([[p.x, 0, p.z], [p.x, 34, p.z]], [2.1, 1.1], '#e8c9b0', S.brick, 14); k.box(p.x, 0, p.z, 46, 3.4, 22, '#d9a583', S.brick) }
+  for (const [s, t] of [[c0 + 210, -210], [K.zone('rail').a, 230], [K.zone('avenue').a + 60, 230]]) { const p = K.at(s, t), k = at(s); if (K.locate(p.x, p.z).d < 45) continue /* the road is a ring: far from here can be on the road there */; k.tube([[p.x, 0, p.z], [p.x, 34, p.z]], [2.1, 1.1], '#e8c9b0', S.brick, 14); k.box(p.x, 0, p.z, 46, 3.4, 22, '#d9a583', S.brick) }
 
   // the signs with the names of the villages, turned to who comes along
   const sign = (s, w, h, y, uv, t = -(K.half(s) + 1.5)) => { const p = K.at(s, t), k = at(s); k.at(p.x, G(p.x, p.z), p.z, -p.h); for (const q of [-1, 1]) k.cyl(q * w * .36, -.2, -.05, .045, y + h * .5 + .2, '#cfcabd', S.metal); k.box(0, y - h / 2 - .03, 0, w + .06, h + .06, .04, '#8b8f8c', S.metal); pic(k, 0, y, .026, w, h, uv); k.end() }

@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://startupxo.dk/games/garamjalebi/">
 <meta property="og:site_name" content="Startupxo"><meta property="og:type" content="website"><meta property="og:title" content="Garam Jalebi"><meta property="og:description" content="Ride a red motorbike through Punjab and bring twelve hot jalebi home before they go cold. Three trips, in your browser, on a phone or a computer."><meta property="og:url" content="https://startupxo.dk/games/garamjalebi/"><meta property="og:image" content="https://startupxo.dk/games/garamjalebi/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=10">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.js", "./js/air.js": "./js/air.js?v=10", "./js/bike.js": "./js/bike.js?v=10", "./js/bikes.js": "./js/bikes.js?v=10", "./js/crowd.js": "./js/crowd.js?v=10", "./js/fx.js": "./js/fx.js?v=10", "./js/kit.js": "./js/kit.js?v=10", "./js/land.js": "./js/land.js?v=10", "./js/map.js": "./js/map.js?v=10", "./js/movers.js": "./js/movers.js?v=10", "./js/picture.js": "./js/picture.js?v=10", "./js/pilot.js": "./js/pilot.js?v=10", "./js/places.js": "./js/places.js?v=10", "./js/plants.js": "./js/plants.js?v=10", "./js/ride.js": "./js/ride.js?v=10", "./js/route.js": "./js/route.js?v=10", "./js/sound.js": "./js/sound.js?v=10", "./js/traffic.js": "./js/traffic.js?v=10", "./js/train.js": "./js/train.js?v=10", "./js/city.js": "./js/city.js?v=10", "./js/citymovers.js": "./js/citymovers.js?v=10", "./js/lahore.js": "./js/lahore.js?v=10", "./js/stops.js": "./js/stops.js?v=10", "./js/track.js": "./js/track.js?v=10", "./js/pad.js": "./js/pad.js?v=10", "./js/garage.js": "./js/garage.js?v=10", "./js/rides.js": "./js/rides.js?v=10", "./js/again.js": "./js/again.js?v=10", "./js/stall.js": "./js/stall.js?v=10", "./js/ghost.js": "./js/ghost.js?v=10"}}</script>
+<link rel="stylesheet" href="style.css?v=11">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.js", "./js/air.js": "./js/air.js?v=11", "./js/bike.js": "./js/bike.js?v=11", "./js/bikes.js": "./js/bikes.js?v=11", "./js/crowd.js": "./js/crowd.js?v=11", "./js/fx.js": "./js/fx.js?v=11", "./js/kit.js": "./js/kit.js?v=11", "./js/land.js": "./js/land.js?v=11", "./js/map.js": "./js/map.js?v=11", "./js/movers.js": "./js/movers.js?v=11", "./js/picture.js": "./js/picture.js?v=11", "./js/pilot.js": "./js/pilot.js?v=11", "./js/places.js": "./js/places.js?v=11", "./js/plants.js": "./js/plants.js?v=11", "./js/ride.js": "./js/ride.js?v=11", "./js/route.js": "./js/route.js?v=11", "./js/sound.js": "./js/sound.js?v=11", "./js/traffic.js": "./js/traffic.js?v=11", "./js/train.js": "./js/train.js?v=11", "./js/city.js": "./js/city.js?v=11", "./js/citymovers.js": "./js/citymovers.js?v=11", "./js/lahore.js": "./js/lahore.js?v=11", "./js/stops.js": "./js/stops.js?v=11", "./js/track.js": "./js/track.js?v=11", "./js/pad.js": "./js/pad.js?v=11", "./js/garage.js": "./js/garage.js?v=11", "./js/rides.js": "./js/rides.js?v=11", "./js/again.js": "./js/again.js?v=11", "./js/stall.js": "./js/stall.js?v=11", "./js/ghost.js": "./js/ghost.js?v=11", "./js/art.js": "./js/art.js?v=11"}}</script>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -22,18 +22,29 @@
   <div id="keys" hidden></div>
 </div>
 <div id="touch" hidden><div id="pad"><i></i></div><button id="horn">Horn</button><button id="brake">Brake</button></div>
-<main id="menu"><div class="in">
+<main id="home" class="loading">
+  <header>
+    <h1><span lang="ur" dir="rtl">گرم جلیبی</span>Garam Jalebi</h1>
+    <div id="tracks" role="group" aria-label="Where to ride"></div>
+    <button id="quiet" aria-label="Sound"></button>
+  </header>
+  <div id="wait"><p id="poem" lang="ur" dir="rtl">ہارن دو، راستہ لو</p><p id="poem2">Horn do, rasta lo. Give a horn, get the road.</p><div id="load"><i></i></div></div>
+  <div id="stage"></div>
+  <div id="plate" role="group" aria-label="What you ride"><button id="prev" aria-label="The vehicle before"></button><div aria-live="polite"><strong></strong><span></span><i id="dots" aria-hidden="true"></i></div><button id="next" aria-label="The next vehicle"></button></div>
+  <div id="board">
+    <div id="journeys" role="group" aria-label="The journey"></div>
+    <div id="route"></div>
+    <div id="tell"><p id="story" aria-live="polite"></p><div id="slot" hidden></div><div id="start"></div></div>
+    <footer><p id="how"></p><button id="side" hidden></button><a id="more" href="/games/" hidden>More games</a></footer>
+  </div>
+</main>
+<main id="menu" hidden><div class="in">
   <h1><span lang="ur" dir="rtl">گرم جلیبی</span>Garam Jalebi</h1>
   <div id="won" role="img" hidden></div>
+  <p id="say" role="status"></p>
   <div id="score" hidden></div>
-  <div id="top"><p id="say">Bring twelve hot jalebi home before they go cold.</p><div id="route" hidden></div></div>
-  <div id="slot" hidden></div>
-  <div id="load"><i></i></div>
-  <div id="trips" hidden></div>
-  <p id="how" hidden></p>
-  <button id="side" hidden></button>
-  <a id="more" href="/games/" hidden>More games</a>
+  <div id="trips"></div>
 </div></main>
-<script type="module" src="js/main.js?v=10"></script>
+<script type="module" src="js/main.js?v=11"></script>
 </body>
 </html>
