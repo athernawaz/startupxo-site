@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://startupxo.dk/games/garamjalebi/">
 <meta property="og:site_name" content="Startupxo"><meta property="og:type" content="website"><meta property="og:title" content="Garam Jalebi"><meta property="og:description" content="Ride a red motorbike through Punjab and bring twelve hot jalebi home before they go cold. Three trips, in your browser, on a phone or a computer."><meta property="og:url" content="https://startupxo.dk/games/garamjalebi/"><meta property="og:image" content="https://startupxo.dk/games/garamjalebi/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=12">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.js", "./js/air.js": "./js/air.js?v=12", "./js/bike.js": "./js/bike.js?v=12", "./js/bikes.js": "./js/bikes.js?v=12", "./js/crowd.js": "./js/crowd.js?v=12", "./js/fx.js": "./js/fx.js?v=12", "./js/kit.js": "./js/kit.js?v=12", "./js/land.js": "./js/land.js?v=12", "./js/map.js": "./js/map.js?v=12", "./js/movers.js": "./js/movers.js?v=12", "./js/picture.js": "./js/picture.js?v=12", "./js/pilot.js": "./js/pilot.js?v=12", "./js/places.js": "./js/places.js?v=12", "./js/plants.js": "./js/plants.js?v=12", "./js/ride.js": "./js/ride.js?v=12", "./js/route.js": "./js/route.js?v=12", "./js/sound.js": "./js/sound.js?v=12", "./js/traffic.js": "./js/traffic.js?v=12", "./js/train.js": "./js/train.js?v=12", "./js/city.js": "./js/city.js?v=12", "./js/citymovers.js": "./js/citymovers.js?v=12", "./js/lahore.js": "./js/lahore.js?v=12", "./js/stops.js": "./js/stops.js?v=12", "./js/track.js": "./js/track.js?v=12", "./js/pad.js": "./js/pad.js?v=12", "./js/garage.js": "./js/garage.js?v=12", "./js/rides.js": "./js/rides.js?v=12", "./js/again.js": "./js/again.js?v=12", "./js/stall.js": "./js/stall.js?v=12", "./js/ghost.js": "./js/ghost.js?v=12", "./js/art.js": "./js/art.js?v=12"}}</script>
+<link rel="stylesheet" href="style.css?v=13">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.js", "./js/air.js": "./js/air.js?v=13", "./js/bike.js": "./js/bike.js?v=13", "./js/bikes.js": "./js/bikes.js?v=13", "./js/crowd.js": "./js/crowd.js?v=13", "./js/fx.js": "./js/fx.js?v=13", "./js/kit.js": "./js/kit.js?v=13", "./js/land.js": "./js/land.js?v=13", "./js/map.js": "./js/map.js?v=13", "./js/movers.js": "./js/movers.js?v=13", "./js/picture.js": "./js/picture.js?v=13", "./js/pilot.js": "./js/pilot.js?v=13", "./js/places.js": "./js/places.js?v=13", "./js/plants.js": "./js/plants.js?v=13", "./js/ride.js": "./js/ride.js?v=13", "./js/route.js": "./js/route.js?v=13", "./js/sound.js": "./js/sound.js?v=13", "./js/traffic.js": "./js/traffic.js?v=13", "./js/train.js": "./js/train.js?v=13", "./js/city.js": "./js/city.js?v=13", "./js/citymovers.js": "./js/citymovers.js?v=13", "./js/lahore.js": "./js/lahore.js?v=13", "./js/sheet.js": "./js/sheet.js?v=13",  "./js/stops.js": "./js/stops.js?v=13", "./js/track.js": "./js/track.js?v=13", "./js/pad.js": "./js/pad.js?v=13", "./js/garage.js": "./js/garage.js?v=13", "./js/rides.js": "./js/rides.js?v=13", "./js/again.js": "./js/again.js?v=13", "./js/stall.js": "./js/stall.js?v=13", "./js/ghost.js": "./js/ghost.js?v=13", "./js/art.js": "./js/art.js?v=13"}}</script>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -35,7 +35,7 @@
     <div id="journeys" role="group" aria-label="The journey"></div>
     <div id="route"></div>
     <div id="tell"><p id="story" aria-live="polite"></p><div id="slot" hidden></div><div id="start"></div></div>
-    <footer><p id="how"></p><button id="side" hidden></button><a id="more" href="/games/" hidden>More games</a></footer>
+    <footer><p id="how"></p><button id="set">Settings</button><button id="keysb">Controls</button><a id="more" href="/games/" hidden>More games</a></footer>
   </div>
 </main>
 <main id="menu" hidden><div class="in">
@@ -45,6 +45,12 @@
   <div id="score" hidden></div>
   <div id="trips"></div>
 </div></main>
-<script type="module" src="js/main.js?v=12"></script>
+<section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden><div class="in">
+  <h2 id="sheet-title"></h2>
+  <div id="opts"></div>
+  <div id="learn"></div>
+  <footer><button id="leave">Back</button><button id="reset">Reset to defaults</button></footer>
+</div></section>
+<script type="module" src="js/main.js?v=13"></script>
 </body>
 </html>

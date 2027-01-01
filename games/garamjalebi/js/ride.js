@@ -3,6 +3,7 @@ import * as K from './route.js'
 import { Traffic, TRIPS, BUMPS, holes, mud } from './traffic.js'
 import { Police } from './lahore.js'
 import { Stalls } from './stall.js'
+import { PINDS } from './stops.js'
 const { clamp, smooth, mix } = K, ease = (rate, dt) => 1 - Math.exp(-rate * dt), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a))
 export const T = { step: 1 / 240, g: 9.81, pull: 5.4, top: 29, brake: 8.6, drag: .0022, roll: .3, grip: 10.4, lean: .84, key: 21, flip: 28, hard: 13, hw: .3, hl: .85, time: 1, low: 0, rev: 2.4, circle: 2.9 }, SWEETS = 12
 // how the village takes it: 2 dances, 1 waves, 0 is angry
@@ -25,6 +26,9 @@ export class Ride {
   lose(n, why) { n = Math.min(n, this.sweets); if (this.done) return; this.sweets -= n; this.event('lose', { n, why }) }
   fall(why, side = 1) { const r = this.r; if (r.down || this.done) return; this.falls++; r.down = why === 'splash' ? .9 : 1.25; r.side = side; this.why = why; this.fallV = r.v; this.event(why === 'splash' ? 'splash' : 'crash', why); this.lose(why === 'splash' ? 3 : 2, why) }
   up() { let s = this.r.s; if (this.rule.open && s > K.GAP.a - 26 && s < K.GAP.b + 3) s = this.why === 'splash' ? K.GAP.b + 5 : K.GAP.a - 40; this.reset(clamp(s, K.START, K.LEN - 30), 7); this.safe = 2.2; this.event('up') }
+  // the last village or place on the way, and going back to it. The clock goes on and the tray stays as it is
+  get last() { let q = PINDS[0]; for (const o of PINDS) if (o.s < this.r.s - 15) q = o; return q }
+  home() { if (this.done || this.r.down || this.police?.hold) return false; this.reset(clamp(this.last.s, K.START, K.LEN - 30), 0); this.safe = 2.2; this.event('up'); return true }
   update(dt) { dt = Math.min(dt, .1); const n = Math.max(1, Math.round(dt / T.step)); this.traffic.update(dt, this.r, this.keys.horn); for (let i = 0; i < n; i++) this.step(dt / n); this.police?.update(dt, this); this.stalls.update(dt, this, SWEETS); if (!this.r.down) this.meet() }
   step(dt) {
     const r = this.r, k = this.police?.hold ? { gas: 0, brake: 0, steer: 0 } : this.keys

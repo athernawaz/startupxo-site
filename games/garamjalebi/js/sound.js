@@ -1,9 +1,9 @@
 // THE SOUND: all of it is made here, no files. The engine is a small four-stroke: one thump for two turns of the crank
 export class Sound {
-  constructor() { this.off = localStorage.getItem('jalebi-mute') === '1'; this.ctx = null; this.bike = [1, 1]; this.voice = '' }
+  constructor() { this.vol = 1; this.off = localStorage.getItem('jalebi-mute') === '1'; this.ctx = null; this.bike = [1, 1]; this.voice = '' }
   start() {
     if (this.ctx) { this.ctx.resume(); return } const C = this.ctx = new (window.AudioContext || window.webkitAudioContext)(), sr = C.sampleRate
-    this.out = C.createGain(); this.out.gain.value = this.off ? 0 : .8; const lim = C.createDynamicsCompressor(); lim.threshold.value = -14; lim.ratio.value = 6; this.out.connect(lim).connect(C.destination)
+    this.out = C.createGain(); this.out.gain.value = this.off ? 0 : .8 * this.vol; const lim = C.createDynamicsCompressor(); lim.threshold.value = -14; lim.ratio.value = 6; this.out.connect(lim).connect(C.destination)
     const n = this.noise = C.createBuffer(1, sr * 2, sr), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
     // 8 thumps in one second, each a bit different; played faster it is the engine
     const e = C.createBuffer(1, sr, sr), q = e.getChannelData(0); for (let k = 0; k < 8; k++) { const o = k * sr / 8 | 0, A = .85 + .3 * Math.random(); for (let i = 0; i < sr / 2; i++) { const t = i / sr, j = (o + i) % sr; q[j] += A * (Math.sin(6.283 * 31 * t) * Math.exp(-t * 26) + .55 * Math.sin(6.283 * 74 * t + .5) * Math.exp(-t * 38) + .28 * Math.sin(6.283 * 163 * t) * Math.exp(-t * 60) + (Math.random() - .5) * .5 * Math.exp(-t * 70)) * Math.min(1, t * 900) } }
@@ -12,7 +12,8 @@ export class Sound {
     ;[this.windF, this.wind] = loop('bandpass', 500, .5);[this.gritF, this.grit] = loop('bandpass', 1400, .7);[, this.pass] = loop('lowpass', 260, 1);[, this.fry] = loop('highpass', 4200, .4)
     this.hornG = C.createGain(); this.hornG.gain.value = 0; const hf = C.createBiquadFilter(); hf.type = 'bandpass'; hf.frequency.value = 1500; hf.Q.value = .8; for (const f of [392, 494]) { const o = C.createOscillator(); o.type = 'square'; o.frequency.value = f; o.connect(hf); o.start() } hf.connect(this.hornG).connect(this.out); this.rev = 900; this.beat = 0
   }
-  mute(v) { this.off = v; try { localStorage.setItem('jalebi-mute', v ? '1' : '0') } catch { } if (this.out) this.out.gain.setTargetAtTime(v ? 0 : .8, this.ctx.currentTime, .03) }
+  mute(v) { this.off = v; try { localStorage.setItem('jalebi-mute', v ? '1' : '0') } catch { } if (this.out) this.out.gain.setTargetAtTime(v ? 0 : .8 * this.vol, this.ctx.currentTime, .03) }
+  volume(v) { this.vol = v; if (this.out) this.out.gain.setTargetAtTime(this.off ? 0 : .8 * v, this.ctx.currentTime, .03) }
   hit(f, len, vol, type = 'lowpass', to = f * .3) { if (!this.ctx) return; const C = this.ctx, s = C.createBufferSource(), b = C.createBiquadFilter(), g = C.createGain(), t = C.currentTime; s.buffer = this.noise; b.type = type; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(Math.max(30, to), t + len); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0005, t + len); s.connect(b).connect(g).connect(this.out); s.start(t, Math.random()); s.stop(t + len) }
   tone(f, to, len, vol, type = 'sine', wait = 0) { if (!this.ctx) return; const C = this.ctx, o = C.createOscillator(), g = C.createGain(), t = C.currentTime + wait; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0004, t + len); o.connect(g).connect(this.out); o.start(t); o.stop(t + len + .02) }
   // the village: a dhol and whistles, a small tune, or a sinking horn and grumbling
