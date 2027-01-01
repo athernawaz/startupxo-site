@@ -78,9 +78,17 @@ if (!CITY) { const p = at(c1 - 18, 13), g = at((GAP.a + GAP.b) / 2), a = g.h - 1
 export const CANAL = CAN
 export function canal(x, z) { let m = 1e9; for (let i = 1; i < CAN.length; i++) { const [ax, az] = CAN[i - 1], [bx, bz] = CAN[i], ux = bx - ax, uz = bz - az, k = clamp(((x - ax) * ux + (z - az) * uz) / (ux * ux + uz * uz), 0, 1), d = (x - ax - ux * k) ** 2 + (z - az - uz * k) ** 2; if (d < m) m = d } return Math.sqrt(m) }
 
+// ---- the country before Sehti, after six photos by Ather (1 Jan 2027): a sandy track beside tall maize, rice standing in water, simbal trees in red flower, buffaloes on the way home
+const av = CITY ? 0 : zone('avenue').a
+export const SEHTI = CITY ? null : { maize: [av + 17, av + 147], rice: [av + 165, av + 292], simbal: [av + 302, av + 420], herd: [av + 424, av + 506] }, RICE = -.04 // the water stands at this height
+export const stretch = (s) => SEHTI ? Object.keys(SEHTI).find((k) => s >= SEHTI[k][0] && s < SEHTI[k][1]) : undefined
+const wet = (() => { if (CITY) return null; let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (let s = SEHTI.rice[0]; s <= SEHTI.rice[1]; s += 4) for (const t of [-52, 52]) { const p = at(s, t); a = Math.min(a, p.x); b = Math.max(b, p.x); c = Math.min(c, p.z); d = Math.max(d, p.z) } return [a, b, c, d] })()
+// metres inside a rice field, below 0 outside
+export function paddy(x, z) { if (!wet || x < wet[0] || x > wet[1] || z < wet[2] || z > wet[3]) return -99; const l = locate(x, z), t = Math.abs(l.t); return Math.min(l.s - SEHTI.rice[0], SEHTI.rice[1] - l.s, t - half(l.s) - 5, 46 - t) }
+
 // ---- the land: flat fields, banks beside the canal, the road on its low dam. The mesh and the wheels ask the same function
 export function land(x, z) {
-  const c = canal(x, z); if (CITY) return mix(-.6, 2.44 + .05 * (noise(x / 9, z / 9) - .5), smooth(BANK - 2.6, BANK + .8, c)); let y = .3 * (noise(x / 23, z / 23) - .5) + .12 * (noise(x / 5, z / 5) - .5)
+  const c = canal(x, z); if (CITY) return mix(-.6, 2.44 + .05 * (noise(x / 9, z / 9) - .5), smooth(BANK - 2.6, BANK + .8, c)); let y = .3 * (noise(x / 23, z / 23) - .5) + .12 * (noise(x / 5, z / 5) - .5); { const e = paddy(x, z); if (e > -2) y = mix(y, -.34, smooth(-2, 1.2, e)) }
   y = mix(y, 2.0, 1 - smooth(BANK + 3.5, BANK + 10, c)); return mix(-.6, y, smooth(BANK - 2.6, BANK + .8, c))
 }
 export function ground(x, z, l = locate(x, z)) {
@@ -99,7 +107,7 @@ export const PLOT = [62, 74], PLOTS = 64, plots = new Uint8Array(PLOTS * PLOTS)
 export const plotIndex = (x, z) => { const m = (v) => ((v % PLOTS) + PLOTS) % PLOTS; return m(Math.floor(z / PLOT[1])) * PLOTS + m(Math.floor(x / PLOT[0])) }
 export const plot = (x, z) => plots[plotIndex(x, z)]
 export const inset = (x, z) => { const u = ((x / PLOT[0]) % 1 + 1) % 1 * PLOT[0], v = ((z / PLOT[1]) % 1 + 1) % 1 * PLOT[1]; return Math.min(u, PLOT[0] - u, v, PLOT[1] - v) }      // metres to the mud wall between two plots
-if (CITY) plots.fill(5); else for (const z of ZONES) for (let s = z.a; s < z.b; s += 8) for (const t of [-22, 22]) { const p = at(s, t); if (['bazaar', 'village', 'home'].includes(z.place)) plots[plotIndex(p.x, p.z)] = z.place === 'home' && t > 0 ? 4 : 5; else if (z.place === 'edge') plots[plotIndex(p.x, p.z)] = t < 0 ? 2 : 0; else if (z.place === 'fields' && plots[plotIndex(p.x, p.z)] > 2 && noise(s, t) > .3) plots[plotIndex(p.x, p.z)] = t < 0 ? 1 : 2 }
+if (CITY) plots.fill(5); else for (const z of ZONES) for (let s = z.a; s < z.b; s += 8) for (const t of [-22, 22]) { const p = at(s, t); if (['bazaar', 'village', 'home'].includes(z.place)) plots[plotIndex(p.x, p.z)] = z.place === 'home' && t > 0 ? 4 : 5; else if (z.place === 'avenue') { const k = stretch(s); if (k === 'simbal' || k === 'rice') plots[plotIndex(p.x, p.z)] = 4; if (k === 'maize' && t < 0) plots[plotIndex(p.x, p.z)] = 0 } else if (z.place === 'edge') plots[plotIndex(p.x, p.z)] = t < 0 ? 2 : 0; else if (z.place === 'fields' && plots[plotIndex(p.x, p.z)] > 2 && noise(s, t) > .3) plots[plotIndex(p.x, p.z)] = t < 0 ? 1 : 2 }
 // Lahore: the crossings with traffic lights. s = the white stop line, the middle of the crossing street is CROSS_MID metres farther on
 export const CROSS_MID = 12, CROSS = !CITY ? [] : [['azadi', -22], ['mall', -20], ['court', -22], ['zoo', -22], ['corner', 52], ['gt', -29]].map(([n, d]) => zone(n).a + d)
 export const crossing = (s, room = 0) => CROSS.some((c) => s > c - 2 - room && s < c + CROSS_MID + 9 + room)

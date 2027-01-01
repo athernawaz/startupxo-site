@@ -12,9 +12,9 @@ const OLD = ['moto', 'moto', 'family', 'rickshaw', 'moto', 'cycle', 'loader', 'c
 const SIDE = ['moto', 'car', 'rickshaw', 'moto', 'van', 'family', 'car', 'moto', 'suv']
 // n = vehicles in the 300 m around the rider. lights, one for each crossing: 0 turns green as you come, else it turns red and you wait that many seconds. wrong = riders who come the wrong way
 export const TRIPS = [
-  { name: 'Friday breakfast', sub: 'Easy', about: 'Naan paye, while Lahore sleeps.', dish: 'paye', open: false, mud: false, warm: 275, n: 17, lights: [0, 2.5, 0, 2.5, 0, 0], wrong: 0, holes: 0 },
-  { name: 'Guests for dinner', sub: 'Medium', about: 'Harissa in the evening rush.', dish: 'harissa', open: false, mud: false, warm: 275, n: 28, lights: [2.5, 0, 3, 0, 3, 0], wrong: 3, holes: 1 },
-  { name: 'Smog and school run', sub: 'Hard', about: 'Naan paye through smog, and everybody is late.', dish: 'paye', open: false, mud: false, warm: 285, n: 38, lights: [3, 2.5, 0, 3, 3.5, 2.5], wrong: 6, holes: 1 },
+  { name: 'Lahori nashta', ur: 'لاہوری ناشتہ', art: 'nashta', sub: 'Easy', about: 'Nashta is breakfast, and in Lahore nobody cooks it at home. Bring the family naan paye.', road: 'Early, while Lahore sleeps.', go: 'The family is hungry. Chalo!', dish: 'paye', open: false, mud: false, warm: 275, n: 17, lights: [0, 2.5, 0, 2.5, 0, 0], wrong: 0, holes: 0 },
+  { name: 'Dawat', ur: 'دعوت', art: 'dawat', sub: 'Medium', about: 'A dawat is a dinner for guests. The harissa has cooked for hours and must arrive hot.', road: 'The evening rush.', go: 'The guests sit down soon. Chalo!', dish: 'harissa', open: false, mud: false, warm: 275, n: 28, lights: [2.5, 0, 3, 0, 3, 0], wrong: 3, holes: 1 },
+  { name: 'Smog and school', ur: 'سموگ کی صبح', art: 'smog', sub: 'Hard', about: 'Grey winter smog, and every rickshaw is full of schoolbags. The naan paye must get through.', road: 'Thick traffic, everybody is late.', go: 'Everybody is late today. Chalo!', dish: 'paye', open: false, mud: false, warm: 285, n: 38, lights: [3, 2.5, 0, 3, 3.5, 2.5], wrong: 6, holes: 1 },
 ]
 const z = (n) => K.zone(n)?.a ?? 0
 export const HOLES = [[z('food') + 34, -1.4, .5], [z('gate') + 20, 1.1, .55], [z('darbar') + 60, -2.6, .55], [z('mall') + 110, .4, .5], [z('zoo') + 100, -3, .55], [z('canal') + 70, 1.6, .55], [z('out') + 90, -2.4, .6], [z('mughal') + 30, -.5, .55], [z('gt') + 110, 2, .55]]

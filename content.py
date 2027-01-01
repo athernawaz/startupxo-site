@@ -408,8 +408,11 @@ GAMES = [
     dict(key="pithugaram", name="Pithu Garam", alt="Children in a sunlit alley watch flat stones fly out of a chalk circle after a green tape ball has hit the tower.",
          p="The street game with seven stones. Knock down the tower with a tape ball, then stack it again while the other team throws at your legs. Draw three rings around it and shout before time runs out.",
          facts=["Four against four, and you play both sides", "Four house rules you can switch on or off", "Phone, computer or PlayStation 5 controller, nothing to install"]),
+    dict(key="chorsipahi", name="Chor Sipahi", alt="A cartoon thief runs over a red railway bridge with a crate of mangoes on the shoulder. A policeman with a stick runs behind, next to a green train.",
+         p="You have taken a crate of mangoes, and the sipahi has seen you. Run along the railway through Lahore. Change tracks, jump, duck and run over the train roofs, and don't look back.",
+         facts=["From Lahore Junction through the old city and over the Ravi to Shahdara Bagh", "Collect rupees for a kite, a goat, a pot of biryani or the cricket cup", "Send a friend a link to the same tracks", "Phone, computer or PlayStation 5 controller, nothing to install"]),
 ]
-PAGES["games"] = dict(title=f"Games · {NAME}", desc="Small games from Startupxo that you can play in your browser, on a phone or a computer. Play Bandar Killa, a street game from South Asia, run a shop in Squishy Maker, ride through Punjab in Garam Jalebi, or rebuild the tower in Pithu Garam.", sections=[
+PAGES["games"] = dict(title=f"Games · {NAME}", desc="Small games from Startupxo that you can play in your browser, on a phone or a computer. Play Bandar Killa, a street game from South Asia, run a shop in Squishy Maker, ride through Punjab in Garam Jalebi, rebuild the tower in Pithu Garam, or run from the sipahi in Chor Sipahi.", sections=[
     dict(t="games", h="Pick a game. Press play.", p="We make these for fun. They are free, they run in your browser, and you do not need an account."),
 ])
 

@@ -18,7 +18,7 @@ export function pilot(R, skill = 1) {
   const shop = R.hungry && R.sweets < 10 ? R.stalls.next(r.s) : null, left = shop ? shop.s - r.s : 1e9; if (left < 45) for (const l of lanes) l.cost += Math.max(0, l.t + w - wd - 1.6) * 6
   const best = lanes.reduce((a, b) => (b.cost < a.cost ? b : a)), reach = Math.max(5, r.v * .62)
   const turn = wrap(K.heading(Math.min(K.LEN - 1, r.s + 1.5 + r.v * .14)) - r.h) + Math.atan((best.t - r.t) / reach)
-  k.steer = K.clamp(turn * 4.2, -1, 1)
+  k.steer = K.clamp(turn * 6, -1, 1)
   let most = 26 * skill; for (let q = 0; q < r.v * 2.6 + 6; q += 2) most = Math.min(most, Math.sqrt(7.2 / Math.max(Math.abs(K.curve(Math.min(r.s + q, K.LEN - 1))), 1e-4) + 11 * q))
   if (best.room < 1e8) most = Math.min(most, Math.sqrt(Math.max(0, 12 * (best.room - 1))))
   for (const b of R.bumps) if (b.s > r.s && b.s - r.s < 40) most = Math.min(most, Math.sqrt(75 + 11 * (b.s - r.s)))
