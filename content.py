@@ -398,16 +398,16 @@ PAGES["about-us"] = dict(title=f"About us: AI consultancy in Copenhagen · {NAME
 GAMES = [
     dict(key="bandarkilla", name="Bandar Killa", alt="Children in a sunlit old-city alley run around a wooden pole. One is tied to it with a rope, and another carries off a pair of golden shoes.",
          p="A street game from South Asia. One child is tied to the pole and guards a pile of shoes. The others try to steal them. If you are tagged, it is your turn on the rope.",
-         facts=["A journey with nine stages, from a farm house to the big mela", "Make a room and play with up to seven friends", "Phone and computer, nothing to install"]),
+         facts=["A journey with nine stages, from a farm house to the big mela", "Make a room and play with up to seven friends", "Phone, computer or PlayStation 5 controller, nothing to install"]),
     dict(key="squishymaker", name="Squishy Maker", url="https://squishymaker.dk/", alt="Three squishies on a shop counter: a blue bear with a heart, a winking pink cat with a star and a pink bun with a heart.",
          p="Run a small squishy shop. Each customer has a wish card. Pick the shape, colour, face, topping and sound, then squish it before you hand it over.",
          facts=["New shapes, colours and sounds to unlock", "Play without logging in", "Opens on its own website, squishymaker.dk"]),
     dict(key="garamjalebi", name="Garam Jalebi", alt="A rider in a red helmet on a red motorbike passes a donkey cart on a country road at sunset, with yellow mustard fields and palm trees behind.",
          p="A motorbike ride through Punjab. You have twelve hot jalebi on the back and they are getting cold. Steer past trucks, goats and potholes, and bring home as many as you can.",
-         facts=["Three trips: late afternoon, red sunset and foggy dawn", "Bumps and falls cost you jalebi, a slow ride costs you stars", "Phone and computer, nothing to install"]),
+         facts=["Two tracks: jalebi through the villages, or naan paye and harissa through Lahore", "Nine ways to ride, from a motorbike to a tanga, a rickshaw or a donkey cart", "A new order every day, a race against your own best ride, and a link to challenge a friend", "Phone, computer or PlayStation 5 controller, nothing to install"]),
     dict(key="pithugaram", name="Pithu Garam", alt="Children in a sunlit alley watch flat stones fly out of a chalk circle after a green tape ball has hit the tower.",
          p="The street game with seven stones. Knock down the tower with a tape ball, then stack it again while the other team throws at your legs. Draw three rings around it and shout before time runs out.",
-         facts=["Four against four, and you play both sides", "Four house rules you can switch on or off", "Phone and computer, nothing to install"]),
+         facts=["Four against four, and you play both sides", "Four house rules you can switch on or off", "Phone, computer or PlayStation 5 controller, nothing to install"]),
 ]
 PAGES["games"] = dict(title=f"Games · {NAME}", desc="Small games from Startupxo that you can play in your browser, on a phone or a computer. Play Bandar Killa, a street game from South Asia, run a shop in Squishy Maker, ride through Punjab in Garam Jalebi, or rebuild the tower in Pithu Garam.", sections=[
     dict(t="games", h="Pick a game. Press play.", p="We make these for fun. They are free, they run in your browser, and you do not need an account."),

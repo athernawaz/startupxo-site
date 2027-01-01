@@ -8,27 +8,32 @@
 <link rel="canonical" href="https://startupxo.dk/games/garamjalebi/">
 <meta property="og:site_name" content="Startupxo"><meta property="og:type" content="website"><meta property="og:title" content="Garam Jalebi"><meta property="og:description" content="Ride a red motorbike through Punjab and bring twelve hot jalebi home before they go cold. Three trips, in your browser, on a phone or a computer."><meta property="og:url" content="https://startupxo.dk/games/garamjalebi/"><meta property="og:image" content="https://startupxo.dk/games/garamjalebi/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<link rel="stylesheet" href="style.css?v=10">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.js", "./js/air.js": "./js/air.js?v=10", "./js/bike.js": "./js/bike.js?v=10", "./js/bikes.js": "./js/bikes.js?v=10", "./js/crowd.js": "./js/crowd.js?v=10", "./js/fx.js": "./js/fx.js?v=10", "./js/kit.js": "./js/kit.js?v=10", "./js/land.js": "./js/land.js?v=10", "./js/map.js": "./js/map.js?v=10", "./js/movers.js": "./js/movers.js?v=10", "./js/picture.js": "./js/picture.js?v=10", "./js/pilot.js": "./js/pilot.js?v=10", "./js/places.js": "./js/places.js?v=10", "./js/plants.js": "./js/plants.js?v=10", "./js/ride.js": "./js/ride.js?v=10", "./js/route.js": "./js/route.js?v=10", "./js/sound.js": "./js/sound.js?v=10", "./js/traffic.js": "./js/traffic.js?v=10", "./js/train.js": "./js/train.js?v=10", "./js/city.js": "./js/city.js?v=10", "./js/citymovers.js": "./js/citymovers.js?v=10", "./js/lahore.js": "./js/lahore.js?v=10", "./js/stops.js": "./js/stops.js?v=10", "./js/track.js": "./js/track.js?v=10", "./js/pad.js": "./js/pad.js?v=10", "./js/garage.js": "./js/garage.js?v=10", "./js/rides.js": "./js/rides.js?v=10", "./js/again.js": "./js/again.js?v=10", "./js/stall.js": "./js/stall.js?v=10", "./js/ghost.js": "./js/ghost.js?v=10"}}</script>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="hud" hidden>
-  <div id="left"><div id="sweets" aria-label="Jalebi left"></div><div id="heat"><i></i></div></div>
-  <div id="way"><i></i><b></b></div>
+  <div id="left"><div id="sweets" aria-label="Jalebi left"></div><div id="heat"><i></i></div><div id="way"></div></div>
+  <div id="mid"><div id="pind"></div><div id="gap"></div></div>
   <div id="right"><button id="mute" aria-label="Sound"></button><button id="stop" aria-label="Pause"></button></div>
   <div id="speed"><b>0</b><span>km/h</span></div>
   <div id="note" role="status"></div>
+  <div id="keys" hidden></div>
 </div>
 <div id="touch" hidden><div id="pad"><i></i></div><button id="horn">Horn</button><button id="brake">Brake</button></div>
 <main id="menu"><div class="in">
   <h1><span lang="ur" dir="rtl">گرم جلیبی</span>Garam Jalebi</h1>
-  <p id="say">Bring twelve hot jalebi home from the bazaar before they go cold.</p>
+  <div id="won" role="img" hidden></div>
+  <div id="score" hidden></div>
+  <div id="top"><p id="say">Bring twelve hot jalebi home before they go cold.</p><div id="route" hidden></div></div>
+  <div id="slot" hidden></div>
   <div id="load"><i></i></div>
   <div id="trips" hidden></div>
   <p id="how" hidden></p>
+  <button id="side" hidden></button>
   <a id="more" href="/games/" hidden>More games</a>
 </div></main>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=10"></script>
 </body>
 </html>
