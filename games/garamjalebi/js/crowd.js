@@ -22,7 +22,7 @@ export class Crowd {
   start() { this.mood = -1; this.ring = null; this.t = 0; for (const g of this.all) { g.visible = false; g.position.set(g.home[0], 0, g.home[1]) } }
   set(mood) { if (mood === this.mood) return; this.mood = mood; for (const g of this.all) g.body.geometry = g.geos[mood] }
   // the bike will stop here: everybody comes. Where the camera stands stays free
-  gather() { this.ring = [...this.all].sort((a, b) => a.s0 - b.s0).map((g, i) => { const n = this.all.length; return { g, a: Math.PI + (i / (n - 1) - .5) * 3.7, q: 1.85 + (i % 3) * .55, x: g.position.x, z: g.position.z } }) }
+  gather(r) { const wide = Math.max(0, (r?.hl || .85) - .85); this.ring = [...this.all].sort((a, b) => a.s0 - b.s0).map((g, i) => { const n = this.all.length; return { g, a: Math.PI + (i / (n - 1) - .5) * 3.7, q: 1.85 + wide * .8 + (i % 3) * .55, x: g.position.x, z: g.position.z } }) }
   update(dt, r, fx) {
     const on = r.s > K.FINISH - 170; if (!on || this.mood < 0) { if (this.all[0].visible) for (const g of this.all) g.visible = false; return } this.t += dt; const t = this.t, m = this.mood
     if (this.ring) for (const o of this.ring) { const st = r.v * r.v / 12, a = r.h + o.a; o.x = r.x + Math.sin(r.h) * st + Math.sin(a) * o.q; o.z = r.z - Math.cos(r.h) * st - Math.cos(a) * o.q; const dx = o.x - o.g.position.x, dz = o.z - o.g.position.z, d = Math.hypot(dx, dz), v = Math.min(d, [3.2, 3.6, 6][m] * dt); if (d > .02) { o.g.position.x += dx / d * v; o.g.position.z += dz / d * v } o.g.walk = d > .1 }

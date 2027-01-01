@@ -3,16 +3,16 @@ import * as K from './route.js'
 import { Traffic, TRIPS, BUMPS, holes, mud } from './traffic.js'
 import { Police } from './lahore.js'
 const { clamp, smooth, mix } = K, ease = (rate, dt) => 1 - Math.exp(-rate * dt), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a))
-export const T = { step: 1 / 240, g: 9.81, pull: 5.4, top: 29, brake: 8.6, drag: .0022, roll: .3, grip: 10.4, lean: .84, key: 21, flip: 28, hard: 13 }, SWEETS = 12
+export const T = { step: 1 / 240, g: 9.81, pull: 5.4, top: 29, brake: 8.6, drag: .0022, roll: .3, grip: 10.4, lean: .84, key: 21, flip: 28, hard: 13, hw: .3, hl: .85, time: 1, low: 0 }, SWEETS = 12
 // how the village takes it: 2 dances, 1 waves, 0 is angry
 export const mood = (n) => n >= 9 ? 2 : n >= 4 ? 1 : 0
 export const GOAL = { 1: [6, .78], 2: [9, .62] } // jalebi and share of the warm time for one star more
 
 export class Ride {
   constructor(event = () => {}) { this.event = event; this.keys = { gas: 0, brake: 0, steer: 0, horn: 0 }; this.r = { x: 0, y: 0, z: 0, h: 0, pitch: 0, lean: 0, v: 0, vx: 0, vy: 0, vz: 0, s: 0, t: 0, air: 0, airT: 0, dive: 0, wheel: 0, down: 0, slip: 0, side: 1 }; this.ride({}) ; this.start(0) }
-  ride(bike) { this.b = { ...T, soft: 0, ...bike } } // what is different on each motorbike
+  ride(bike) { this.b = { ...T, soft: 0, ...bike }; this.r.hw = this.b.hw; this.r.hl = this.b.hl; this.wide = this.b.hw - T.hw } // what is different on each motorbike
   start(trip) {
-    this.trip = trip; this.rule = TRIPS[trip]; this.traffic = new Traffic(trip); this.holes = holes(trip).map(([s, t, r]) => ({ s, t, r })); this.bumps = BUMPS.map((s) => ({ s })); this.mud = mud(trip)
+    this.trip = trip; this.rule = { ...TRIPS[trip], warm: TRIPS[trip].warm * this.b.time, open: TRIPS[trip].open && !this.b.low }; this.traffic = new Traffic(trip); this.holes = holes(trip).map(([s, t, r]) => ({ s, t, r })); this.bumps = BUMPS.map((s) => ({ s })); this.mud = mud(trip)
     this.police = K.CITY ? new Police((n, d) => this.event(n, d)) : null; this.time = 0; this.falls = 0; this.close = 0; this.sweets = SWEETS; this.done = false; this.safe = 0; this.sore = 0; this.reset(K.START, 0)
   }
   get warm() { return clamp(1 - this.time / this.rule.warm, 0, 1) }
@@ -38,7 +38,7 @@ export class Ride {
       const slick = this.mud.some(([a, b, t, h]) => r.s > a && r.s < b && Math.abs(r.t - t) < h); r.slip += ((slick ? 1 : 0) - r.slip) * ease(slick ? 9 : 3, dt)
       let a = -T.g * Math.sin(th) - T.drag * r.v * r.v - Math.min(r.v * 4, T.roll + smooth(0, 1.4, off) * 4.6)
       if (k.gas && !this.done) a += k.gas * this.b.pull * clamp(1.06 - (r.v / this.b.top) ** 1.6, 0, 1)
-      if (k.brake || this.done) a -= Math.min(T.brake * (this.done ? .7 : k.brake) * (this.done ? 1 : 1 - .45 * r.slip), r.v / dt)
+      if (k.brake || this.done) a -= Math.min(this.b.brake * (this.done ? .7 : k.brake) * (this.done ? 1 : 1 - .45 * r.slip), r.v / dt)
       if (!k.gas && !k.brake) a -= Math.min(1.1, r.v * 2)
       r.dive += (clamp(-a / T.brake, -.5, 1) - r.dive) * ease(7, dt); r.v = Math.max(0, r.v + a * dt)
       // the lean makes the turn. Without a key the bike settles along the road, a little towards our own side
@@ -50,7 +50,7 @@ export class Ride {
       const s0 = r.s; r.x += r.vx * dt; r.z += r.vz * dt; this.place(); this.edge()
       const floor = this.floor(), free_ = r.y + (vy - T.g * dt) * dt
       if (free_ > floor + .04 && r.v > 4) { r.vy = vy; this.lift() } else { r.y = r.v < 4 ? Math.max(floor, r.y - 6 * dt) : floor; r.vy = vy }
-      for (const h of this.holes) if (!h.hit && s0 < h.s && r.s >= h.s && Math.abs(r.t - h.t) < h.r + .12) { h.hit = true; r.dive = .9; if (r.v > 8 + this.b.soft) this.lose(1, 'hole'); this.event('jolt', 1) }
+      for (const h of this.holes) if (!h.hit && s0 < h.s && r.s >= h.s && Math.abs(Math.abs(r.t - h.t) - this.wide) < h.r + (this.wide ? .02 : .12)) { h.hit = true; r.dive = .9; if (r.v > 8 + this.b.soft) this.lose(1, 'hole'); this.event('jolt', 1) }
       for (const b of this.bumps) if (!b.hit && s0 < b.s && r.s >= b.s) { b.hit = true; if (r.v > 9.5 + this.b.soft * .4) { r.vy = Math.max(r.vy, 1.1 + r.v * .07); this.lift(); this.lose(1, 'bump') } this.event('jolt', r.v / 15) }
     } else {
       r.airT += dt; r.vy -= T.g * dt
@@ -68,7 +68,7 @@ export class Ride {
   }
   // walls and hedges: a light touch scrapes, a straight hit throws you off
   edge() {
-    const r = this.r, m = K.room(r.s); if (Math.abs(r.t) <= m) return
+    const r = this.r, m = K.room(r.s) - this.wide; if (Math.abs(r.t) <= m) return
     const sg = Math.sign(r.t), into = r.v * Math.sin(wrap(r.h - K.heading(r.s))) * sg, soft = !K.CITY && !['bazaar', 'village', 'home', 'bridge'].includes(K.place(r.s)), p = K.at(r.s, sg * m)
     if (into > (soft ? 8.5 : 6.5) && !this.safe) { r.x = p.x; r.z = p.z; r.t = sg * m; return this.fall('wall', sg) }
     r.x = p.x; r.z = p.z; r.t = sg * m; if (into > 0) r.h -= sg * Math.min(.5, into / Math.max(r.v, 3)) * .9; r.v *= .9985; if (into > 1.6 && !this.sore) { this.sore = 1.4; r.v *= .85; this.event('scrape', sg); if (!soft) this.lose(1, 'wall') }
@@ -77,7 +77,7 @@ export class Ride {
     const r = this.r; if (this.done) return
     for (const o of this.traffic.items) {
       if (!o.on || o.gone || o.hit) continue
-      const hl = o.side ? o.hw : o.hl, hw = o.side ? o.hl : o.hw, ds = o.s - r.s, dt = o.t - r.t, gapS = Math.abs(ds) - hl - .85, gapT = Math.abs(dt) - hw - .3
+      const hl = o.side ? o.hw : o.hl, hw = o.side ? o.hl : o.hw, ds = o.s - r.s, dt = o.t - r.t, gapS = Math.abs(ds) - hl - r.hl, gapT = Math.abs(dt) - hw - r.hw
       if (gapS < 0 && gapT < 0 && !(r.air && r.y > K.axisY(r.s) + 1.3)) {
         if (o.soft) { o.hit = true; this.event('cluck', o); continue }
         if (this.safe || this.police?.hold) continue

@@ -9,7 +9,7 @@ Leaves: ambientCG, CC0 (LeafSet001, 004, 007, 013, 020, 024, Foliage001, 002, 00
 Vehicles, animals, people, houses, sounds: made for this game. The shops and vehicle makes are invented.
 Ladhewall and Sehti: rebuilt by hand after videos and photos by the owner of this game (the road at Ladhewall, and sehti.pk). No picture or sound from the videos is in the game.
 Places: real towns and villages of Okara district. Their positions are from OpenStreetMap (c) OpenStreetMap contributors, ODbL, openstreetmap.org/copyright, read through Overture Maps. The ride goes past them in their real order, but it is much shorter than in real life and some distances are stretched. What stands along the road is invented.
-Motorbikes to choose: our own drawings of well-known shapes. No maker's name or badge is used, and no maker is connected with this game.
+Motorbikes, tanga, rickshaw, chand gari, gadha gari and electric car to choose: our own drawings of well-known shapes. No maker's name or badge is used, and no maker is connected with this game.
 Lahore: the places are real and their positions are from OpenStreetMap (c) OpenStreetMap contributors, ODbL, read through Overture Maps. The road joins them in one ride and is much shorter than in real life. The buildings are our own simplified drawings. No photo of them is in the game.
 Food shops and other shops in Lahore: invented, with invented names. None of them is a real restaurant.
 Traffic and police in Lahore: a game, based on news reports and a published study of motorcycle rickshaws at traffic lights. Not a guide to the traffic rules or the fines.

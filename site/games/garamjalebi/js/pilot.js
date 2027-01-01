@@ -4,16 +4,16 @@ const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a))
 export function pilot(R, skill = 1) {
   const r = R.r, k = R.keys, w = K.half(r.s); k.horn = 0
   if (R.done) { k.steer = k.gas = 0; return }
-  const lanes = []; for (let t = -w + .45; t <= w - .4; t += .2) lanes.push({ t, cost: Math.abs(t + (K.CITY ? 0 : 1.3)) * (K.CITY ? .1 : .35) + Math.abs(t - r.t) * .5, room: 1e9 })
+  const lanes = [], wd = R.wide || 0, ln = r.hl - .85; for (let t = -w + .45 + wd; t <= w - .4 - wd; t += .2) lanes.push({ t, cost: Math.abs(t + (K.CITY ? 0 : 1.3)) * (K.CITY ? .1 : .35) + Math.abs(t - r.t) * .5, room: 1e9 })
   for (const o of R.traffic.items) {
     if (!o.on || o.gone || o.soft || o.far) continue
-    const hl = o.side ? o.hw : o.hl, hw = (o.side ? o.hl : o.hw) + .3 + .4, ds = o.s - r.s; if (ds < -hl - 1.2 || ds > 90) continue
+    const hl = (o.side ? o.hw : o.hl) + ln, hw = (o.side ? o.hl : o.hw) + .3 + .4 + wd, ds = o.s - r.s; if (ds < -hl - 1.2 || ds > 90) continue
     if (ds < 38 && o.horn) k.horn = 1
     const vs = o.side ? 0 : o.v; if (K.CITY && o.side && o.v < .9) continue; const close = Math.max(.5, r.v - vs), a = Math.max(0, (ds - hl - 1.4) / close), b = Math.max(0, (ds + hl + 1.2) / close); if (a > 3.6) continue
     const f = o.side ? (o.horn && (o.aside || ds < 42) ? 2.7 : .75) : 1, t0 = o.t + o.side * f * a * (o.horn ? .75 : 1), t1 = o.t + o.side * f * Math.min(b, a + 1.5), hm = K.CITY && !o.side && ds < 25 ? K.clamp(o.home, o.t - 1.2, o.t + 1.2) : t0, lo = Math.min(t0, t1, hm) - hw, hi = Math.max(t0, t1, hm) + hw
     for (const l of lanes) if (l.t > lo && l.t < hi) { l.cost += 40 / (1 + a); l.room = Math.min(l.room, ds - hl - 1.6) } else if (l.t > lo - .3 && l.t < hi + .3) l.cost += .6
   }
-  for (const h of R.holes) if (h.s > r.s + 1 && h.s < r.s + 30) for (const l of lanes) if (Math.abs(l.t - h.t) < h.r + .3) l.cost += 14
+  for (const h of R.holes) if (h.s > r.s + 1 && h.s < r.s + 30) for (const l of lanes) if (Math.abs(Math.abs(l.t - h.t) - wd) < h.r + .3) l.cost += 14
   const best = lanes.reduce((a, b) => (b.cost < a.cost ? b : a)), reach = Math.max(5, r.v * .62)
   const turn = wrap(K.heading(Math.min(K.LEN - 1, r.s + 1.5 + r.v * .14)) - r.h) + Math.atan((best.t - r.t) / reach)
   k.steer = K.clamp(turn * 4.2, -1, 1)

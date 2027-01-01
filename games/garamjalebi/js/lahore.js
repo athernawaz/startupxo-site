@@ -78,12 +78,12 @@ export class Traffic {
       // whoever has stood too long squeezes through; a rider on the wrong side gives up and gets off the road
       o.still = Math.abs(o.v) < .25 && o.held && !this.lights.some((l) => l.state !== 'green' && l.s > o.s - 2 && l.s < o.s + 60) ? (o.still || 0) + dt : Math.max(0, (o.still || 0) - dt * .7); if (o.dir < 0 && !far && o.still > 1) { o.gone = true; continue } const firm = o.still < 3
       if (firm) for (const p of items) if (p !== o && !p.side && !!p.far === !!far && !p.gone) see(p, p.v * o.dir)
-      if (!far) { see({ s: r.s, t: r.t, hl: .95, hw: .35 }, r.v * o.dir); for (const p of items) if (p.side && p.v > .9 && Math.abs(p.t - o.t) < p.hl + o.hw + .8 && !(o.jump)) { const d = (p.s - o.s) * o.dir - o.hl - p.hw; if (d > 0 && d < 12) want = Math.min(want, d * .7) } }
-      if (block && gap < 9 && Math.abs(want) < o.full * o.dir * .8 && !far) { const reach = block.hw + o.hw + .35, L = block.t - reach, R = block.t + reach, ok = (t) => t > -w + o.hw + .25 && t < w - o.hw - .25 && !items.some((p) => p !== o && !p.side && !p.far && Math.abs(p.s - o.s - 2 * o.dir) < p.hl + o.hl + 3 && Math.abs(p.t - t) < p.hw + o.hw + .15) && !(Math.abs(r.s - o.s) < 6 && Math.abs(r.t - t) < o.hw + .8); const a = ok(L), b = ok(R); if (a || b) o.home = a && (!b || Math.abs(L - o.t) < Math.abs(R - o.t)) ? L : R }
+      if (!far) { see({ s: r.s, t: r.t, hl: r.hl + .1, hw: r.hw + .05 }, r.v * o.dir); for (const p of items) if (p.side && p.v > .9 && Math.abs(p.t - o.t) < p.hl + o.hw + .8 && !(o.jump)) { const d = (p.s - o.s) * o.dir - o.hl - p.hw; if (d > 0 && d < 12) want = Math.min(want, d * .7) } }
+      if (block && gap < 9 && Math.abs(want) < o.full * o.dir * .8 && !far) { const reach = block.hw + o.hw + .35, L = block.t - reach, R = block.t + reach, ok = (t) => t > -w + o.hw + .25 && t < w - o.hw - .25 && !items.some((p) => p !== o && !p.side && !p.far && Math.abs(p.s - o.s - 2 * o.dir) < p.hl + o.hl + 3 && Math.abs(p.t - t) < p.hw + o.hw + .15) && !(Math.abs(r.s - o.s) < 5.15 + r.hl && Math.abs(r.t - t) < o.hw + .8); const a = ok(L), b = ok(R); if (a || b) o.home = a && (!b || Math.abs(L - o.t) < Math.abs(R - o.t)) ? L : R }
       o.held = want < .5
       if (horn && ahead > 0 && ahead < 26 && o.horn && Math.abs(o.t - r.t) < 1.7 && o.dir > 0 && !far) { o.look = 1; if (!o.told_) { o.told_ = 1; const t = o.t + (o.t < r.t ? -1.6 : 1.6); o.home = clamp(t, -w + o.hw + .3, w - o.hw - .3) } }
       const v = Math.abs(o.v), up = o.hw > .8 ? 1.9 : 3.2; let v1 = v < want ? Math.min(want, v + up * dt) : Math.max(want, v - 8.5 * dt); if (v1 < 0) v1 = 0; o.brake = want < v - .6 || (v1 < .3 && want < .5); o.v = v1 * o.dir; o.s += o.v * dt
-      const th = far ? o.t : clamp(o.home, -w + o.hw + .2, w - o.hw - .2), st = clamp((th - o.t) * 1.6, -1, 1) * Math.min(1.7, v1 * .32) * (Math.abs(r.s - o.s) < o.hl + 1.4 && Math.abs(r.t - o.t) < o.hw + 1.1 && Math.sign(r.t - o.t) === Math.sign(th - o.t) && !far ? 0 : 1); o.yaw = (o.yaw || 0) + (st / Math.max(v1, 2) * o.dir - (o.yaw || 0)) * Math.min(1, dt * 6); o.t += st * dt
+      const th = far ? o.t : clamp(o.home, -w + o.hw + .2, w - o.hw - .2), st = clamp((th - o.t) * 1.6, -1, 1) * Math.min(1.7, v1 * .32) * (Math.abs(r.s - o.s) < o.hl + .55 + r.hl && Math.abs(r.t - o.t) < o.hw + .8 + r.hw && Math.sign(r.t - o.t) === Math.sign(th - o.t) && !far ? 0 : 1); o.yaw = (o.yaw || 0) + (st / Math.max(v1, 2) * o.dir - (o.yaw || 0)) * Math.min(1, dt * 6); o.t += st * dt
     }
     if (items.some((o) => o.gone)) this.items = items.filter((o) => !o.gone)
     // one or two on foot over the road, never close in front of you
@@ -97,15 +97,15 @@ export class Police {
   update(dt, R) {
     const r = R.r, T = R.traffic, s = r.s + .7
     T.lights.forEach((l, i) => { if (this.seen.has(i) || s < l.s + 1.6) return; this.seen.add(i); if (l.state === 'red' && l.on && !R.done) { this.event('red'); if (!this.man && !this.post) this.man = { s: l.s + K.CROSS_MID + 19 + Math.min(16, r.v), t: -K.half(l.s) - .4, l } } })
-    if (this.hold > 0) { r.v = Math.max(0, r.v - 16 * dt); const m = this.man; if (m && !m.out) { const k = Math.min(1, dt * 3); m.s += (r.s + 2.6 - m.s) * k; m.t += (r.t - 1.45 - m.t) * k } // he stands where the rider can see him
+    if (this.hold > 0) { r.v = Math.max(0, r.v - 16 * dt); const m = this.man; if (m && !m.out) { const k = Math.min(1, dt * 3); m.s += (r.s + r.hl + 1.75 - m.s) * k; m.t += (r.t - 1.15 - r.hw - m.t) * k } // he stands where the rider can see him
       if (r.v < .05) { this.hold -= dt; if (this.hold <= 0) { this.hold = 0; R.safe = 1.6; this.event('go'); this.man && (this.man.out = 1); this.post && (this.post.open = 1) } } return }
     const m = this.man; if (m) {
       const ds = m.s - r.s
       if (m.out) { m.t += (-K.half(m.s) - 1.4 - m.t) * Math.min(1, dt * 1.5); if (ds < -60) this.man = null }
       else { if (ds < 46) m.t += clamp(r.t - m.t, -1, 1) * 3 * dt; m.t = clamp(m.t, -K.half(m.s) - .4, K.half(m.s) - .5)
-        if (ds > -.5 && (ds < 2 + r.v * r.v / 30) && Math.abs(r.t - m.t) < 1.25 || (ds > -2 && ds < 9 && r.v < 3)) { this.fines++; this.hold = 2.6; this.event('fine', 1) }
+        if (ds > -.5 && (ds < 1.15 + r.hl + r.v * r.v / 30) && Math.abs(r.t - m.t) < .95 + r.hw || (ds > -2 && ds < 8.15 + r.hl && r.v < 3)) { this.fines++; this.hold = 2.6; this.event('fine', 1) }
         else if (ds < -1.5) { m.out = 1; this.event('fled'); let at = m.s + 105; while (K.crossing(at, 14) || ['under', 'rail'].includes(K.place(at)) || ['under', 'rail'].includes(K.place(at + 14))) at += 10; if (at < K.zone('finish').a - 30) this.post = { s: at, open: 0, t: 0 }; else { this.fines += 2 } } }
     }
-    const p = this.post; if (p) { const ds = p.s - r.s; T.police = { s: p.s, post: !p.open && ds < 90 }; p.t = clamp(p.t + dt * (p.open || ds > 75 ? -1.4 : 1.4), 0, 1); if (!p.open && ds < 3 + r.v * r.v / 30) { this.fines += 2; this.hold = 4.2; this.event('fine', 2) } if (p.open && ds < -60) { this.post = null; T.police = null } }
+    const p = this.post; if (p) { const ds = p.s - r.s; T.police = { s: p.s, post: !p.open && ds < 90 }; p.t = clamp(p.t + dt * (p.open || ds > 75 ? -1.4 : 1.4), 0, 1); if (!p.open && ds < 2.15 + r.hl + r.v * r.v / 30) { this.fines += 2; this.hold = 4.2; this.event('fine', 2) } if (p.open && ds < -60) { this.post = null; T.police = null } }
   }
 }
