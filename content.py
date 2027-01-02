@@ -384,36 +384,13 @@ PAGES["about-us"] = dict(title=f"About us: AI consultancy in Copenhagen · {NAME
         ("People first", "Technology should make work better for the people who do it."),
         ("Responsible AI", "Transparent, secure and compliant by design."),
         ("Product mindset", "We measure success in outcomes, not hours.")],
-         aside=("We also make small games, just for fun.", "Play one of our games", "games")),
+         aside=("We also make small games, just for fun.", "Play one at playgalli.com", "https://playgalli.com/")),
     dict(t="partners", eyebrow="Partners", h="Partners who extend what we offer",
          p="Our partners help us deliver more for our clients, from digital marketing to Nordic and international collaboration.",
          partners=[
              ("DigitalNordic", "web and digital marketing", "DigitalNordic designs and builds modern websites and runs results-driven digital marketing.", "https://www.digitalnordic.dk/"),
              ("NordPak Foundation", "Nordic and Pakistani collaboration", "NordPak connects people and institutions in the Nordics and Pakistan across tech, business and culture.", "https://nordpak.org/"),
          ]),
-])
-
-# Games: one folder per game in games/ (index.html, cover.webp, cover.jpg). Add a game here and it gets a card on /games/ and an address at /games/<folder>/.
-# A game with its own website has url= instead: its folder holds only cover.webp, and the card links to that website.
-GAMES = [
-    dict(key="bandarkilla", name="Bandar Killa", alt="Children in a sunlit old-city alley run around a wooden pole. One is tied to it with a rope, and another carries off a pair of golden shoes.",
-         p="A street game from South Asia. One child is tied to the pole and guards a pile of shoes. The others try to steal them. If you are tagged, it is your turn on the rope.",
-         facts=["A journey with nine stages, from a farm house to the big mela", "Make a room and play with up to seven friends", "Phone, computer or PlayStation 5 controller, nothing to install"]),
-    dict(key="squishymaker", name="Squishy Maker", url="https://squishymaker.dk/", alt="Three squishies on a shop counter: a blue bear with a heart, a winking pink cat with a star and a pink bun with a heart.",
-         p="Run a small squishy shop. Each customer has a wish card. Pick the shape, colour, face, topping and sound, then squish it before you hand it over.",
-         facts=["New shapes, colours and sounds to unlock", "Play without logging in", "Opens on its own website, squishymaker.dk"]),
-    dict(key="garamjalebi", name="Garam Jalebi", alt="A rider in a red helmet on a red motorbike passes a donkey cart on a country road at sunset, with yellow mustard fields and palm trees behind.",
-         p="A motorbike ride through Punjab. You have twelve hot jalebi on the back and they are getting cold. Steer past trucks, goats and potholes, and bring home as many as you can.",
-         facts=["Two tracks: jalebi through the villages, or naan paye and harissa through Lahore", "Nine ways to ride, from a motorbike to a tanga, a rickshaw or a donkey cart", "A new order every day, a race against your own best ride, and a link to challenge a friend", "Phone, computer or PlayStation 5 controller, nothing to install"]),
-    dict(key="pithugaram", name="Pithu Garam", alt="Children in a sunlit alley watch flat stones fly out of a chalk circle after a green tape ball has hit the tower.",
-         p="The street game with seven stones. Knock down the tower with a tape ball, then stack it again while the other team throws at your legs. Draw three rings around it and shout before time runs out.",
-         facts=["Four against four, and you play both sides", "Four house rules you can switch on or off", "Phone, computer or PlayStation 5 controller, nothing to install"]),
-    dict(key="chorsipahi", name="Chor Sipahi", alt="A cartoon thief runs over a red railway bridge with a crate of mangoes on the shoulder. A policeman with a stick runs behind, next to a green train.",
-         p="You have taken a crate of mangoes, and the sipahi has seen you. Run along the railway through Lahore. Change tracks, jump, duck and run over the train roofs, and don't look back.",
-         facts=["From Lahore Junction through the old city and over the Ravi to Shahdara Bagh", "Collect rupees for a kite, a goat, a pot of biryani or the cricket cup", "Send a friend a link to the same tracks", "Phone, computer or PlayStation 5 controller, nothing to install"]),
-]
-PAGES["games"] = dict(title=f"Games · {NAME}", desc="Small games from Startupxo that you can play in your browser, on a phone or a computer. Play Bandar Killa, a street game from South Asia, run a shop in Squishy Maker, ride through Punjab in Garam Jalebi, rebuild the tower in Pithu Garam, or run from the sipahi in Chor Sipahi.", sections=[
-    dict(t="games", h="Pick a game. Press play.", p="We make these for fun. They are free, they run in your browser, and you do not need an account."),
 ])
 
 PAGES["privacy"] = dict(title=f"Privacy & cookies · {NAME}", desc="How Startupxo handles personal data and cookies on startupxo.dk.", sections=[
