@@ -25,6 +25,7 @@ Contact: info@startupxo.dk (general), sales@startupxo.dk (sales). CVR 39585227.
 - [XO Proof](https://startupxo.dk/xo-proof/): XO Proof drafts answers to a customer's security questionnaire from your own documents and shows the exact words behind each one. Try an example.
 - [Platforms we work with](https://startupxo.dk/software-and-systems/): The platforms Startupxo works with: Microsoft, Salesforce, SAP, ServiceNow, Databricks, AWS and Google Cloud.
 - [About us](https://startupxo.dk/about-us/): Startupxo is a Copenhagen-based technology and consulting firm helping companies become AI-native.
+- [Press](https://startupxo.dk/press/): For journalists: who Startupxo is, what we can comment on, logos to download and how to reach us.
 - [Contact us](https://startupxo.dk/contact/): Talk to Startupxo about AI agents, AI-ready data or sovereign cloud. Book a free 30-minute intro call, email info@startupxo.dk or message us on LinkedIn.
 - [Privacy & cookies](https://startupxo.dk/privacy/): How Startupxo handles personal data and cookies on startupxo.dk.
 - [Blog](https://startupxo.dk/blog/): Weekly insights from Startupxo on Danish and Nordic startups, AI agents, the EU AI Act and product management, plus our archive of Copenhagen tech since 2015.

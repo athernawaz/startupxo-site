@@ -52,7 +52,7 @@ All of these voices end up in the same place: clear decisions need clear owners.
 
 This is also the core of how we work: no owner, no agent. Every AI feature and every agent should have a named person who decides what it may do on its own, what needs a human, and when to stop it.
 
-The timing is right. On 17 December, the Folketing adopted Denmark's national law to enforce the EU AI Act, [as CASRAI reports](https://casrai.org/news/denmark-parliament-ai-law-enforcement-december-2026). Danish authorities can now request information, inspect premises, order corrective action and set fines for certain breaches. The EU rules for stand-alone high-risk AI systems [apply from 2 December 2027](https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/).
+The timing is right. On 17 December, the Folketing adopted Denmark's national law to enforce the EU AI Act, [as CASRAI reports](https://casrai.org/news/denmark-parliament-ai-law-enforcement-december-2026). The law takes effect the day after it is published in the official gazette, Lovtidende. Authorities can then request information, inspect premises and order corrective action, and certain breaches can lead to fines. The EU rules for stand-alone high-risk AI systems [apply from 2 December 2027](https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/).
 
 **Checklist:**
 - List the AI features and agents your team will run or ship in 2027.
