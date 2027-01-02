@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Bandar Killa · PlayGalli</title><meta name="description" content="Play Bandar Killa, the South Asian street game, in your browser. Travel through nine stages or make a room and play with friends. For phone, computer and controller.">
 <link rel="canonical" href="https://playgalli.com/bandarkilla/"><meta property="og:site_name" content="PlayGalli"><meta property="og:type" content="website"><meta property="og:title" content="Bandar Killa"><meta property="og:description" content="Play Bandar Killa, the South Asian street game, in your browser. Travel through nine stages or make a room and play with friends. For phone and computer."><meta property="og:url" content="https://playgalli.com/bandarkilla/"><meta property="og:image" content="https://playgalli.com/bandarkilla/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><script src="/carry.js"></script>
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><script src="/carry.js"></script><script src="/music.js?v=1" data-songs="boliyan,mela,baraat" data-buttons="#mute"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:'Baloo 2';src:url(baloo2.woff2) format('woff2');font-weight:400 800;font-display:swap}
@@ -332,6 +332,7 @@ function nextTurn(){if(++G.turn>=G.order.length){G.turn--;return finish('turns')
 function finish(why){ev('end',G.bandar.i,why,G.actors.map(a=>a.score))}
 
 /* ---- Movement ---- */
+const pausedFor=s=>s==='paused'&&!G.net||['start','setup','load','way'].includes(s);
 const rush=()=>{const f=PLACES[G.place].fast;return f&&G.phase==='snatch'&&G.time<(G.kind==='hunt'?10:30)?f:1};
 function go(a,ix,iy,sp,dt){if(a.fall>0){const q=Math.exp(-dt*3.4);a.vx*=q;a.vy*=q;a.x=clamp(a.x+a.vx*dt,-X,X);a.y=clamp(a.y+a.vy*dt,TOP+70,BOT);a.step=0;return} // slipped: no control, only the slide
  const m=H(ix,iy),P=PLACES[G.place];sp*=rush();let vx=0,vy=0;
@@ -407,7 +408,7 @@ function bump(){const A=G.actors;for(let i=0;i<A.length;i++)for(let j=i+1;j<A.le
 /* ---- One tick of the game ---- */
 const wear=(a,dt)=>{for(const k of['cdA','cdB','clap','whip','slow','thr','fall','grip','safe'])a[k]-=dt;if(a.say&&(a.say.t-=dt)<=0)a.say=null};
 const drive=(a,b)=>{const I=a.inp;let sp=a===b?BRUN*(1+Math.min(.3,.1*Math.abs(G.winds))):RUN*(a.shoe?SHOES[a.shoe.k].slow:1);if(H(I.x,I.y)>.1)a.face=Math.atan2(I.y,I.x);return[I.x,I.y,sp]};
-let beat=0;function dhol(dt){if(G.mode==='play'&&PLACES[G.place].fast&&G.phase==='snatch'&&(beat-=dt)<=0){G.bt=(G.bt||0)+1;snd.drum(G.bt%3===0);beat=rush()>1?.24:.42}}
+let beat=0;function dhol(dt){if(Tunes.playing()){Tunes.rate(rush()>1?1.1:1);return}if(G.mode==='play'&&PLACES[G.place].fast&&G.phase==='snatch'&&(beat-=dt)<=0){G.bt=(G.bt||0)+1;snd.drum(G.bt%3===0);beat=rush()>1?.24:.42}}
 function step(dt){G.t+=dt;shake*=.88;dhol(dt);
  G.fx=G.fx.filter(f=>(f.t+=dt)<1);
  for(const a of G.actors){wear(a,dt);const I=a.inp;a.A=a.human&&I.a;a.B=a.human&&I.b;I.a=I.b=0}
@@ -960,9 +961,9 @@ function over(){if(G.mode!=='play'||G.phase!=='done')return;const o=[...G.actors
 
 /* ---- Screens: start, settings page, loading, match, paused, result ---- */
 let pausedNow=false,page='start';
-function show(s){page=s;$('pg').hidden=true;for(const i of['start','setup','way','load','paused','over'])$(i).hidden=i!==s;const p=G.mode==='play';$('hud').hidden=$('play').hidden=$('role').hidden=!p||!['','paused'].includes(s);pausedNow=(s==='paused'&&!G.net)||s==='setup'||s==='load'||s==='way'}
+function show(s){page=s;Tunes.hold(G.mode!=='play'||pausedFor(s));Tunes.level(2);$('pg').hidden=true;for(const i of['start','setup','way','load','paused','over'])$(i).hidden=i!==s;const p=G.mode==='play';$('hud').hidden=$('play').hidden=$('role').hidden=!p||!['','paused'].includes(s);pausedNow=(s==='paused'&&!G.net)||s==='setup'||s==='load'||s==='way'}
 const hostName=()=>{const h=N.players.find(p=>p.host);return h?h.name:'the host'};
-function wake(){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();decode()}catch{}}
+function wake(){Tunes.start();try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();decode()}catch{}}
 /* the place is built while a short text shows, then the match begins */
 function begin(f){moved=false;clearIn();$('ban').classList.remove('on');const place=G.net==='guest'||N.role==='guest'?null:S.place;$('lt').textContent='Getting '+(place?'the '+PLACES[place].name:'the match')+' ready';show('load');
  requestAnimationFrame(()=>setTimeout(()=>{f();view&&view.dress(G.place);show('');const P=PLACES[G.place],w=G.way;last={};w===null?say(P.name,P.trick,2.3):say('Stage '+(w+1)+': '+P.name,'Goal: '+goalText(WAY[w].goal)+'. '+P.trick,2.3)},30))}
@@ -1045,15 +1046,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('howto').hidden)$('hx').c
 $('back').onclick=leave;$('wback').onclick=home;$('go').onclick=$('again').onclick=start;$('resume').onclick=()=>show('');$('menu').onclick=()=>G.way!==null?openWay():backToRoom();
 $('quit').onclick=()=>N.role==='guest'?leave():N.role==='host'?backToRoom():G.way!==null?openWay():setup();
 $('pause').onclick=e=>{e.currentTarget.blur();hold()};
-const mutes=()=>{padHelp='';$('wav').style.display=mute?'none':'';$('mute').setAttribute('aria-label',mute?'Sound off':'Sound on')};mutes();
-$('mute').onclick=e=>{mute=!mute;mutes();e.currentTarget.blur();try{localStorage.bkMute=mute?'1':'0'}catch{}};
+const mutes=()=>{padHelp='';$('wav').style.display=mute?'none':'';Tunes.paint(mute)};mutes();
+$('mute').onclick=e=>{mute=Tunes.turn(mute);mutes();e.currentTarget.blur();try{localStorage.bkMute=mute?'1':'0'}catch{}};
 
 /* ---- Controller ----
    It takes over at its first press. A finger, or a key, takes over again. In a match: stick or arrows run, cross is the first button (Dive, Lunge, Throw), circle the second (Shout, Whip),
    Options is a break and triangle the sound. In menus: cross chooses and circle goes back, as in the other games */
 const root=document.documentElement,mk=document.createElement('p');mk.id='mkeys';mk.className='ck';let scope='',since=0,lastAt=null,lock=null,wantLock=false;
 const li=(k,t)=>`<span>${k}${t}</span>`;
-function padKeys(A,B){const n=ctl.names,h=li('<kbd>Left stick</kbd>','Run')+li(n.ok,A)+(B?li(n.back,B):'')+li(n.stop,'Break')+li(n.mute,mute?'Sound off':'Sound on')+(ac&&ac.state!=='running'&&!mute?'<span>Click the screen once for sound</span>':'');if(h!==padHelp)$('ckeys').innerHTML=padHelp=h}
+function padKeys(A,B){const n=ctl.names,h=li('<kbd>Left stick</kbd>','Run')+li(n.ok,A)+(B?li(n.back,B):'')+li(n.stop,'Break')+li(n.mute,'Music and sound')+(ac&&ac.state!=='running'&&!mute?'<span>Click the screen once for sound</span>':'');if(h!==padHelp)$('ckeys').innerHTML=padHelp=h}
 function padOff(){if(!ctl.on)return;ctl.on=false;scope='';root.classList.remove('pad');$('ckeys').hidden=$('abc').hidden=true;mk.remove();if(page==='')inp.x=inp.y=0;awake(false)}
 // the screen must not go to sleep while only the controller is used
 function awake(on){wantLock=on;if(!on){if(lock){lock.release().catch(()=>{});lock=null}return}if(lock||!navigator.wakeLock||document.hidden)return;
@@ -1072,7 +1073,7 @@ function pads(dt){ctl.read(dt);
  if(hit(3)){if(!fresh||now==='')$('mute').click()}
  if(now===''){inp.x=ctl.x;inp.y=ctl.y;if(hit(0))inp.a=1;if(hit(1))inp.b=1;if(hit(9))hold();return}
  if(now==='load')return;
- const n=ctl.names,h=li(n.ok,'Choose')+(now==='start'?'':li(n.back,now==='paused'?'Keep playing':'Back'))+li(n.mute,mute?'Sound off':'Sound on');if(mk.dataset.h!==h)mk.innerHTML=mk.dataset.h=h;
+ const n=ctl.names,h=li(n.ok,'Choose')+(now==='start'?'':li(n.back,now==='paused'?'Keep playing':'Back'))+li(n.mute,'Music and sound');if(mk.dataset.h!==h)mk.innerHTML=mk.dataset.h=h;
  if(fresh||now==='over'&&since<.9)return; // the first press only takes over, and a last dive must not start the next match
  const L=list(),at=L.includes(document.activeElement)?document.activeElement:null;
  if(hit(1))return back2(now);if(hit(9)&&now==='paused')return show('');

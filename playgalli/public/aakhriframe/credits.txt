@@ -6,6 +6,7 @@ three.js 0.188.0: MIT. Licence in licences/. Served from this folder.
 Fonts: Rakkas and Baloo 2 (cut down), SIL Open Font License. Licences in licences/.
 People, club, street, signs and furniture: made for this game, in the same style as Jaane Do! They are nobody in particular. No maker's, company's or club's name is used.
 Surfaces: Poly Haven, CC0 (the set that Jaane Do! uses).
-Music and sounds: written for this game and made by the browser. No recordings and no voices.
+Sounds: written for this game and made by the browser. No recordings and no voices.
+Music: songs of our own, made for PlayGalli. See playgalli.com/music/credits.txt
 How people play: Dawn on the snooker clubs of Karachi, Arab News on the clubs of Quetta and Islamabad, and the rules of Century as written down by players. Nothing was copied from them.
 The loser brings the chai. There is no betting in this game.

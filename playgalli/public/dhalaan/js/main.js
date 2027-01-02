@@ -57,7 +57,7 @@ function page(say, sub, sum, acts) {
   $('#acts').innerHTML = acts.map(([k, t, m]) => `<button data-do="${k}"${m ? ' class="main"' : ''}>${t}</button>`).join(''); focus($('#acts .main'))
 }
 const DO = { on, again: () => ride(), home: toHome, async next() { const i = ROADS.findIndex((d) => d.id === road.id); await choose(ROADS[i + 1].id); ride() } }
-const silent = () => all('.sound').forEach((b) => { b.classList.toggle('off', sound.off); b.setAttribute('aria-label', sound.off ? 'Sound is off' : 'Sound is on') }), flip = () => { sound.start(); sound.mute(!sound.off); silent() }
+const silent = () => { all('.sound').forEach((b) => { b.classList.toggle('off', sound.off); }); Tunes.paint(sound.off) }, flip = () => { sound.start(); sound.mute(Tunes.turn(sound.off)); silent() }
 document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (!b.matches('.sound')) { sound.start(); sound.event('tap') } if (b.matches('.sound')) flip(); else if (b.id === 'go') ride(); else if (b.id === 'stop') rest(); else if (b.dataset.road) choose(b.dataset.road); else if (b.dataset.who) { store.who = +b.dataset.who; save(); casting(); all('#who button').forEach((x, i) => x.setAttribute('aria-pressed', i === store.who)) } else if (b.dataset.do) DO[b.dataset.do]() })
 // ---- hands. What was used last decides what the page shows
 const keys = new Set(), fingers = new Map(), K = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 't', KeyW: 't', Space: 's', ArrowDown: 's', KeyS: 's' }, use = (k) => { if (k !== input) { input = k; B.classList.remove('touch', 'keys', 'pad'); B.classList.add(k); if (mode === 'home') { const f = document.activeElement?.dataset?.road; cards(); if (f) focus($(`[data-road=${f}]`)) } } }

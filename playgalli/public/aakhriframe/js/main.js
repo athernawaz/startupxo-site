@@ -93,7 +93,7 @@ function finish() {
 }
 function page(head, sub, acts) { $('#say').textContent = head; $('#sub').textContent = sub; $('#sum').innerHTML = m.players.map((p) => `<li><span>${p.name}</span>${m.game === 'pool' ? `<em>${p.set ? p.set === 'solid' ? 'Full' : 'Striped' : ''}</em><b>${p.score}</b>` : `<em>best break ${p.best}</em><b>${p.score}</b>`}</li>`).join(''); $('#acts').innerHTML = acts.map(([k, t, x]) => `<button data-do="${k}"${x ? ' class="main"' : ''}>${t}</button>`).join(''); focus($('#acts .main')) }
 const DO = { on, again: start, home: toHome, give: () => { const me = m.players.findIndex((p) => p.level < 0); m.over = true; m.loser = me; m.winner = 1 - me; clock = []; turnNo++; phase = 'wait'; sound.hold(false); finish() } }
-const silent = () => all('.sound').forEach((b) => { b.classList.toggle('off', sound.off); b.setAttribute('aria-label', sound.off ? 'Sound is off' : 'Sound is on') }), flip = () => { sound.start(); sound.mute(!sound.off); silent() }
+const silent = () => { all('.sound').forEach((b) => { b.classList.toggle('off', sound.off); }); Tunes.paint(sound.off) }, flip = () => { sound.start(); sound.mute(Tunes.turn(sound.off)); silent() }
 document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.matches('.sound')) return flip(); sound.start(); sound.event('tap'); if (b.id === 'go') start(); else if (b.id === 'stop') rest(); else if (b.id === 'view') turn(); else if (b.id === 'here') here(); else if (b.dataset.row) choose(b.dataset.row, b.dataset.k); else if (b.dataset.do) DO[b.dataset.do]() })
 // ---- what the page shows while they play
 const esc = (s) => s, swatch = (v) => `<i class="b b${v}"></i>`

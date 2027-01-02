@@ -5,7 +5,8 @@ three.js 0.188.0: MIT. Licence in licences/. Served from this folder.
 Fonts: Rakkas and Baloo 2 (cut down), SIL Open Font License. Licences in licences/.
 The riders, people, animals, trucks, houses, boats and trees: made for this game. They are nobody in particular, and no maker's name or logo is used. Names of riders are invented.
 Truck paintings and signs: drawn by the game itself.
-Music and sounds: written for this game and made by the browser. No recordings and no voices.
+Sounds: written for this game and made by the browser. No recordings and no voices.
+Music: songs of our own, made for PlayGalli. See playgalli.com/music/credits.txt
 Surfaces: Poly Haven, CC0 (asphalt_02, rock_boulder_dry, gray_rocks, rock_wall_04, stone_wall_03, brown_mud_dry, bark_brown_02, wood_planks_dirt), some of them taken from the MatSynth collection.
 Leaves: ambientCG, CC0 (LeafSet001, 004, 007, 013, 020, 024, Foliage001, 002, 005, 008).
 Places: Passu, Attabad Lake and Hunza on the Karakoram Highway, in their real order from north to south. The roads and mountains are our own simplified drawings and not maps of the real ones.

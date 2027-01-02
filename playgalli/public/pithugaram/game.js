@@ -10,7 +10,7 @@ let view=null,W=1,HH=1,D=1,Z=1,page='start',paused=false,stop=0;
 /* ---- Sound: everything is made in the browser, there are no recordings ---- */
 let ac=null,mute=!!store('pgMute'),bus=null,nb=null;
 const on=()=>ac&&ac.state==='running'&&!mute&&G.mode==='play';
-function wake(){if(!ac){try{ac=new(window.AudioContext||webkitAudioContext)();bus=ac.createDynamicsCompressor();bus.connect(ac.destination)}catch{return}nb=ac.createBuffer(1,ac.sampleRate*.6,ac.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}if(ac.state!=='running')ac.resume()}
+function wake(){Tunes.start();if(!ac){try{ac=new(window.AudioContext||webkitAudioContext)();bus=ac.createDynamicsCompressor();bus.connect(ac.destination)}catch{return}nb=ac.createBuffer(1,ac.sampleRate*.6,ac.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}if(ac.state!=='running')ac.resume()}
 const beep=(f,f2,d,type='triangle',v=.16,at=0)=>{if(!on())return;const o=ac.createOscillator(),q=ac.createGain(),t=Math.max(ac.currentTime,at||0);o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);q.gain.setValueAtTime(v,t);q.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(q).connect(bus);o.start(t);o.stop(t+d)};
 const hiss=(f,Q,d,v,at=0)=>{if(!on())return;const s=ac.createBufferSource(),b=ac.createBiquadFilter(),q=ac.createGain(),t=Math.max(ac.currentTime,at||0);s.buffer=nb;b.type='bandpass';b.frequency.value=f;b.Q.value=Q;q.gain.setValueAtTime(v,t);q.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(b).connect(q).connect(bus);s.start(t,Math.random()*.1);s.stop(t+d)};
 const now=d=>ac?ac.currentTime+d:0;
@@ -18,7 +18,7 @@ const now=d=>ac?ac.currentTime+d:0;
 const dagga=(t,v=1)=>{beep(128,56,.26,'sine',.34*v,t);beep(210,80,.06,'triangle',.12*v,t)},tilli=(t,v=1)=>{hiss(2300,2.2,.05,.5*v,t);beep(540,430,.05,'triangle',.09*v,t)};
 const CHAAL=[[0,'D',1],[1.33,'T',.6],[2,'T',.9],[3.33,'D',.7],[4,'T',.9],[5.33,'D',.7],[6,'T',1],[7.33,'T',.6]]; // the swung bhangra beat, eight half beats
 let beatAt=0,bar=0;
-function dhol(){if(!on()||paused||G.phase!=='scramble'){beatAt=0;return}const hot=G.clock<12||G.ready||G.pile.length===7,half=hot?.17:.215;if(!beatAt)beatAt=ac.currentTime+.08;while(beatAt<ac.currentTime+.2){for(const[p,k,v]of CHAAL){const t=beatAt+p*half,V=v*(hot?.8:.5);k==='D'?dagga(t,V):tilli(t,V*.8)}if(bar++%4===3)for(let i=0;i<4;i++)tilli(beatAt+(7+i*.25)*half,.35);beatAt+=8*half}}
+function dhol(){if(Tunes.playing()){Tunes.rate(G.mode==='play'&&G.phase==='scramble'&&(G.clock<12||G.ready||G.pile.length===7)?1.1:1);beatAt=0;return}if(!on()||paused||G.phase!=='scramble'){beatAt=0;return}const hot=G.clock<12||G.ready||G.pile.length===7,half=hot?.17:.215;if(!beatAt)beatAt=ac.currentTime+.08;while(beatAt<ac.currentTime+.2){for(const[p,k,v]of CHAAL){const t=beatAt+p*half,V=v*(hot?.8:.5);k==='D'?dagga(t,V):tilli(t,V*.8)}if(bar++%4===3)for(let i=0;i<4;i++)tilli(beatAt+(7+i*.25)*half,.35);beatAt+=8*half}}
 const clatter=n=>{for(let i=0;i<n;i++){const t=now(.02+Math.random()*.3);hiss(rnd(1500,3400),6,.06,.7,t);beep(rnd(700,1500),rnd(400,700),.05,'square',.04,t)}};
 const flap=()=>{for(let i=0;i<16;i++)hiss(rnd(600,1100),1.2,.05,.22,now(.1+i*.055+Math.random()*.02))};
 const claps=(n=22,len=1.3)=>{for(let i=0;i<n;i++)hiss(rnd(1100,2000),1.4,.05,.28,now(Math.random()*len))};
@@ -67,17 +67,17 @@ const learn=k=>{seen[k]=(seen[k]||0)+1;if(seen[k]<9)store('pgSeen',seen)};
 
 /* ---- Screens ---- */
 let shownAt=0,askSound=8;
-function show(p){page=p;for(const i of['start','setup','paused','over'])$(i).hidden=i!==p;const play=G.mode==='play';$('hud').hidden=$('play').hidden=!play||p==='over'||p==='setup';$('tower').hidden=$('hud').hidden;if(p||!play)$('tip').hidden=true;paused=p==='paused'||p==='setup'&&play;shownAt=performance.now();if(p!=='paused')$('lost').hidden=true;ctl.fresh();padMenu()}
+function show(p){page=p;Tunes.hold(G.mode!=='play'||p==='paused');Tunes.level(2);for(const i of['start','setup','paused','over'])$(i).hidden=i!==p;const play=G.mode==='play';$('hud').hidden=$('play').hidden=!play||p==='over'||p==='setup';$('tower').hidden=$('hud').hidden;if(p||!play)$('tip').hidden=true;paused=p==='paused'||p==='setup'&&play;shownAt=performance.now();if(p!=='paused')$('lost').hidden=true;ctl.fresh();padMenu()}
 function names(){const b=[...BOYS].filter(n=>n.toLowerCase()!==S.name.toLowerCase()).sort(()=>Math.random()-.5),q=[...GIRLS].filter(n=>n.toLowerCase()!==S.name.toLowerCase()).sort(()=>Math.random()-.5);return[...Array(8)].map((_,i)=>i===0?S.name:GIRL(i)?q.pop():b.pop())}
 function begin(){wake();S.name=($('nm').value.trim()||S.name).slice(0,12);save();clear();PG.match('play',{level:S.level,target:S.target,rules:S.rules,first:S.first,names:names()});tipT=0;show('');if(document.activeElement)document.activeElement.blur()}
 function demo(p='start'){clear();PG.match('attract',{level:1,target:99,rules:{sudden:false,catch:false,punch:true,numbered:false},first:0,names:names()});show(p)}
 const save=()=>store('pgSet',S);
-function paint(){$('nm').value=S.name;document.querySelectorAll('.seg').forEach(q=>q.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S[q.dataset.k])));document.querySelectorAll('.rule').forEach(b=>b.setAttribute('aria-checked',S.rules[b.dataset.r]));$('wav').style.display=mute?'none':'';$('mute').setAttribute('aria-label',mute?'Sound is off':'Sound is on')}
+function paint(){$('nm').value=S.name;document.querySelectorAll('.seg').forEach(q=>q.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S[q.dataset.k])));document.querySelectorAll('.rule').forEach(b=>b.setAttribute('aria-checked',S.rules[b.dataset.r]));$('wav').style.display=mute?'none':'';Tunes.paint(mute)}
 document.querySelectorAll('.seg').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button');if(b){S[q.dataset.k]=+b.dataset.v;save();paint()}}));
 document.querySelectorAll('.rule').forEach(b=>b.addEventListener('click',()=>{S.rules[b.dataset.r]=!S.rules[b.dataset.r];save();paint()}));
 $('nm').addEventListener('input',()=>{const v=$('nm').value.trim();if(v){S.name=v.slice(0,12);save()}});$('dice').onclick=()=>{S.name=any(BOYS.concat(GIRLS).filter(n=>n!==S.name));save();paint()};
 $('go').onclick=$('go2').onclick=$('again').onclick=begin;$('toset').onclick=()=>show('setup');$('back').onclick=()=>show('start');$('menu').onclick=()=>demo('setup');
-$('pause').onclick=()=>hold();$('resume').onclick=()=>{wake();show('')};$('quit').onclick=()=>demo();$('mute').onclick=()=>{mute=!mute;store('pgMute',mute);wake();paint()};
+$('pause').onclick=()=>hold();$('resume').onclick=()=>{wake();show('')};$('quit').onclick=()=>demo();$('mute').onclick=()=>{mute=Tunes.turn(mute);store('pgMute',mute);wake();paint()};
 const hold=()=>{if(G.mode==='play'&&!page&&G.phase!=='over'){clear();show('paused');$('resume').focus({preventScroll:true})}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hold()});addEventListener('blur',()=>clear());
 
@@ -109,7 +109,7 @@ let lock=null;
 function awake(){if(!ctl.on||lock||!navigator.wakeLock)return;lock=navigator.wakeLock.request('screen').then(l=>{l.addEventListener('release',()=>{lock=null})}).catch(()=>{lock=null})}
 function usePad(v){if(ctl.on===v)return;ctl.on=v;root.classList.toggle('pad',v);clear();$('sk').innerHTML=v?ctl.names.back:'';tipT=Math.min(tipT,.01);size();ctl.fresh();padMenu()}
 const list=()=>page?[...$(page).querySelectorAll('button')]:[];
-function padMenu(){const m=$('mk');m.hidden=!ctl.on||!page;if(m.hidden)return;const N=ctl.names,q=$(page).querySelector('.card');page==='setup'?q.children[0].after(m):q.append(m);m.innerHTML=[...(page==='setup'?[[N.stop,'play']]:[]),[N.ok,'choose'],...(page==='start'?[]:[[N.back,page==='paused'?'keep playing':page==='over'?'settings':'back']]),[N.mute,mute?'sound on':'sound off']].map(q=>`<span>${q[0]}${q[1]}</span>`).join('');
+function padMenu(){const m=$('mk');m.hidden=!ctl.on||!page;if(m.hidden)return;const N=ctl.names,q=$(page).querySelector('.card');page==='setup'?q.children[0].after(m):q.append(m);m.innerHTML=[...(page==='setup'?[[N.stop,'play']]:[]),[N.ok,'choose'],...(page==='start'?[]:[[N.back,page==='paused'?'keep playing':page==='over'?'settings':'back']]),[N.mute,'music and sound']].map(q=>`<span>${q[0]}${q[1]}</span>`).join('');
  if(!list().includes(document.activeElement))(page==='setup'?$('setup').querySelector('[aria-pressed=true]'):$(page).querySelector('.go')).focus({preventScroll:true})}
 function gamepad(dt){ctl.read(dt);if(ctl.lost){usePad(false);if(G.mode==='play'&&!page){hold();$('lost').hidden=page!=='paused'}return}
  if(ctl.used&&!ctl.on){usePad(true);if(page)return}

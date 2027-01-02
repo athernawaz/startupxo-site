@@ -2,6 +2,7 @@
 export class Sound {
   constructor() { this.vol = 1; this.off = localStorage.getItem('jalebi-mute') === '1'; this.ctx = null; this.bike = [1, 1]; this.voice = '' }
   start() {
+    Tunes.start()
     if (this.ctx) { this.ctx.resume(); return } const C = this.ctx = new (window.AudioContext || window.webkitAudioContext)(), sr = C.sampleRate
     this.out = C.createGain(); this.out.gain.value = this.off ? 0 : .8 * this.vol; const lim = C.createDynamicsCompressor(); lim.threshold.value = -14; lim.ratio.value = 6; this.out.connect(lim).connect(C.destination)
     const n = this.noise = C.createBuffer(1, sr * 2, sr), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
@@ -13,7 +14,7 @@ export class Sound {
     this.hornG = C.createGain(); this.hornG.gain.value = 0; const hf = C.createBiquadFilter(); hf.type = 'bandpass'; hf.frequency.value = 1500; hf.Q.value = .8; for (const f of [392, 494]) { const o = C.createOscillator(); o.type = 'square'; o.frequency.value = f; o.connect(hf); o.start() } hf.connect(this.hornG).connect(this.out); this.rev = 900; this.beat = 0
   }
   mute(v) { this.off = v; try { localStorage.setItem('jalebi-mute', v ? '1' : '0') } catch { } if (this.out) this.out.gain.setTargetAtTime(v ? 0 : .8 * this.vol, this.ctx.currentTime, .03) }
-  volume(v) { this.vol = v; if (this.out) this.out.gain.setTargetAtTime(this.off ? 0 : .8 * v, this.ctx.currentTime, .03) }
+  volume(v) { this.vol = v; Tunes.volume(v); if (this.out) this.out.gain.setTargetAtTime(this.off ? 0 : .8 * v, this.ctx.currentTime, .03) }
   hit(f, len, vol, type = 'lowpass', to = f * .3) { if (!this.ctx) return; const C = this.ctx, s = C.createBufferSource(), b = C.createBiquadFilter(), g = C.createGain(), t = C.currentTime; s.buffer = this.noise; b.type = type; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(Math.max(30, to), t + len); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0005, t + len); s.connect(b).connect(g).connect(this.out); s.start(t, Math.random()); s.stop(t + len) }
   tone(f, to, len, vol, type = 'sine', wait = 0) { if (!this.ctx) return; const C = this.ctx, o = C.createOscillator(), g = C.createGain(), t = C.currentTime + wait; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0004, t + len); o.connect(g).connect(this.out); o.start(t); o.stop(t + len + .02) }
   // the village: a dhol and whistles, a small tune, or a sinking horn and grumbling
@@ -48,5 +49,5 @@ export class Sound {
     if (o.city && !o.quiet && (this.beep = (this.beep ?? 1) - dt) < 0) { this.beep = .5 + Math.random() * 2.4; const q = [420, 520, 640, 310][Math.random() * 4 | 0], w = .012 + .03 * Math.random(); for (let i = 0; i < 1 + Math.random() * 3; i++) { this.tone(q, q * .99, .13, w, 'square', i * .19); this.tone(q * 1.26, q * 1.25, .13, w * .7, 'square', i * .19) } }
     this.beat -= dt; if (this.beat < 0 && !o.quiet) { this.beat = .5 + Math.random() * 2.2; if (o.birds) { const q = 2600 + Math.random() * 1900; for (let i = 0; i < 1 + Math.random() * 4; i++) this.tone(q, q * (.75 + Math.random() * .5), .07, .022, 'sine', i * .11) } }
   }
-  hold(on) { if (this.ctx) on ? this.ctx.suspend() : this.ctx.resume() }
+  hold(on) { Tunes.hold(on); if (this.ctx) on ? this.ctx.suspend() : this.ctx.resume() }
 }

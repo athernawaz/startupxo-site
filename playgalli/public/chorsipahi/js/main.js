@@ -19,7 +19,7 @@ const $ = (q) => document.querySelector(q), Q = new URLSearchParams(location.sea
 let TOUCH = matchMedia('(pointer: coarse)').matches || Q.has('touch'), steps = 0; const tick = () => { steps++; $('#load i').style.width = Math.min(100, steps / 21 * 100) + '%' }, rest = () => new Promise((ok) => setTimeout(ok))
 const renderer = new THREE.WebGLRenderer({ canvas: $('#c'), antialias: false, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, .15, 1600), picture = new Picture(renderer, scene, camera, TOUCH ? 2 : 1.5), sound = new Sound()
-const muted = () => { for (const q of document.querySelectorAll('.sound')) { q.classList.toggle('off', sound.off); q.setAttribute('aria-pressed', !sound.off) } }; muted()
+const muted = () => { for (const q of document.querySelectorAll('.sound')) { q.classList.toggle('off', sound.off); q.setAttribute('aria-pressed', !sound.off) } Tunes.paint(sound.off) }; muted()
 try { await main() } catch (e) { console.error(e); $('#wait p').textContent = 'The game could not start here. Reload the page, or try a newer browser.'; $('#load').hidden = true }
 
 async function main() {
@@ -95,7 +95,7 @@ async function main() {
     if (e.target.tagName === 'INPUT') return; if (mode === 'home') { if (k === 'left' || k === 'right') { e.preventDefault(); choose(pick + (k === 'left' ? -1 : 1)) } else if ((e.code === 'Enter' || e.code === 'Space') && !e.target.closest?.('button, a')) { e.preventDefault(); go() } } else if (k === 'up' && e.code !== 'Space' || k === 'down') { e.preventDefault(); walk(k) }
   })
   const list = () => [...document.querySelectorAll(mode === 'home' ? '#home button:not(:disabled), #home a' : '#menu button')].filter((b) => b.offsetParent), walk = (d) => { const l = list(), f = l.includes(document.activeElement) ? document.activeElement : null; next(f, d, l)?.focus() }, focus = () => { if (!TOUCH || ctl.on) (mode === 'home' ? $('#go') : $('#acts .main'))?.focus({ preventScroll: true }) }
-  const offPad = () => { ctl.on = false; document.body.classList.remove('pad'); show.w = 0 }, mute = () => { sound.start(); sound.mute(!sound.off); muted() }; for (const q of document.querySelectorAll('.sound')) q.onclick = mute
+  const offPad = () => { ctl.on = false; document.body.classList.remove('pad'); show.w = 0 }, mute = () => { sound.start(); sound.mute(Tunes.turn(sound.off)); muted() }; for (const q of document.querySelectorAll('.sound')) q.onclick = mute
   function pad(dt) {
     const was = ctl.dir; ctl.read(dt); if (ctl.lost) { offPad(); pause() } if (!ctl.used) return; if (!ctl.on) { ctl.on = true; document.body.classList.add('pad'); show.w = 0; if (mode !== 'play') { focus(); keys() } } const h = (n) => ctl.hits.includes(n); if (h(3)) mute()
     if (mode === 'play') { if (ctl.dir && ctl.dir !== was) act(ctl.dir); if (h(0) || h(7)) act('up'); if (h(1) || h(6)) act('down'); if (h(4)) act('left'); if (h(5)) act('right'); if (h(9)) pause(); return }
