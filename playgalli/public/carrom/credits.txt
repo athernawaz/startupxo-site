@@ -1,0 +1,11 @@
+GHAR KA CARROM: what is in it and where it comes from
+
+Board, pieces, friction and the way pieces knock into each other: built on Carrimboard by Bibhuti Poudyal (github.com/bibhuticoder/carrimboard), MIT. Licence in licences/carrimboard.txt. Rewritten for this game: smaller time steps, round pockets, full rules, family who play against you, 3D.
+All other code: written for this game and for our other games. The picture pass comes from the browser-game starter (MIT, licence in licences/).
+three.js 0.188.0: MIT. Licence in licences/. Served from this folder.
+Fonts: Rakkas and Baloo 2 (cut down), SIL Open Font License. Licences in licences/.
+Munni, Chachu, Nano and the rest of the family, the house and everything in it: made for this game. They are nobody in particular. The blocky people and their moving faces are our own design. No maker's name is used.
+Skies: made from photos by sehti.pk (Instagram), used with the owner's permission. No people are shown.
+Surfaces: Poly Haven, CC0 (asphalt_02, brown_mud_dry, dirt_floor, leafy_grass, gravel_stones, red_brick, damaged_plaster, blue_plaster_weathered, painted_plaster_wall, clay_block_wall, worn_brick_floor, wood_planks_dirt, rusty_metal_shutter, bark_brown_02, wall_bricks_plaster, worn_corrugated_iron).
+Music and sounds: written for this game and made by the browser. No recordings and no voices.
+Carrom is played with many house rules. These are the common ones at home, made a little simpler. No money and no betting, here or at home.
