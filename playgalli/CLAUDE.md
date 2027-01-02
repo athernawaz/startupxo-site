@@ -1,7 +1,8 @@
 # PlayGalli: rules for Claude
 
 - playgalli.com is the Cloudflare Pages project `playgalli`. It takes the folder `playgalli/` of this repo as its root and serves `public/` on every push to `main`. No build command. Nothing in here belongs to the Startupxo site, and its look rules do not apply here.
-- One folder per game in `public/`, at `playgalli.com/<folder>/`, with everything it loads. The front page is `public/index.html` with `public/style.css` (brand colours and fonts at the top). A new game needs a card there, a line in `sitemap.xml` and `cover.webp` and `cover.jpg` (1200 x 630).
+- One folder per game in `public/`, at `playgalli.com/<folder>/`, with everything it loads. The front page is `public/index.html` with `public/style.css` (brand colours and fonts at the top). A new game needs a card there, a line in `sitemap.xml` and `cover.webp` and `cover.jpg` (1200 x 630), plus `cover-480.webp` and `cover-800.webp` for the card.
+- Front page (Ather, 2027-01-02, after a UX audit): on a phone every house sign and door is on the first screen, the whole card opens the game, and each card says how many can play. Never write how many games there are, because more are coming. Raise `?v=` on `style.css` in `index.html`, `404.html` and `privacy/index.html` with each change.
 - Squishy Maker has its own repo and website (squishymaker.dk); here is only its card and cover.
 - `public/carry.js` takes over progress saved on the old startupxo.dk addresses. It must stay before every other script in each game page. A game with new storage keys does not need it: only the old keys are carried.
 - No cookies and no accounts, because children play. Cloudflare adds its cookie-free Web Analytics by itself (a zone setting in the dashboard, not in the code). If what is stored changes, update `public/privacy/index.html`.

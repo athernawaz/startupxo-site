@@ -12,25 +12,36 @@ header{background:var(--crimson);color:var(--chalk)}header a{color:inherit}heade
 header .in{padding-top:24px;padding-bottom:40px}
 .name{display:inline-block}.name img{width:184px}
 h1{font:400 clamp(52px,9vw,112px)/1 var(--display);margin:40px 0 16px;text-wrap:balance}
-header p{margin:0;font-size:21px;line-height:1.45;font-weight:500;max-width:44ch}
-/* a house is never narrower than 150px, so its sign can be read; on a phone the street scrolls sideways */
-.street{display:flex;align-items:flex-end;overflow-x:auto;overflow-y:hidden;padding-top:20px;border-bottom:clamp(20px,4vw,40px) solid var(--brick);scrollbar-width:none}.street::-webkit-scrollbar{display:none}
-.street a{flex:0 1 200px;min-width:150px}.street a:first-child{margin-left:auto}.street a:last-child{margin-right:auto}
+header p{margin:0;font-size:21px;line-height:1.45;font-weight:500;max-width:44ch;text-wrap:balance}
+/* six houses side by side; on a phone three in a row, cut to the lower floors so every sign and door is on the first screen. More games make more rows */
+.street{display:grid;grid-template-columns:repeat(6,minmax(0,200px));justify-content:center;padding-top:20px;border-bottom:clamp(16px,4vw,40px) solid var(--brick)}
+.street a{display:block;position:relative;overflow:hidden}
 .street img{width:100%;transition:transform .25s cubic-bezier(.3,1.6,.6,1);transform-origin:bottom}
-.street a:hover img{transform:scaleY(1.03)}.street a:focus-visible{outline-offset:-4px}
+.street a:hover img{transform:scaleY(1.03)}
+/* the play mark on each door */
+.street a::after{content:"";position:absolute;right:6%;bottom:3%;width:clamp(30px,22%,44px);aspect-ratio:1;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232b1036' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/100%;box-shadow:0 0 0 3px var(--ink)}
+/* dark ring with a white edge, seen on every house colour */
+.street a:focus-visible{outline:4px solid var(--ink);outline-offset:-4px}.street a:focus-visible::before{content:"";position:absolute;inset:4px;z-index:1;border:3px solid var(--chalk)}
 .flowers{height:88px;background:url(/brand/flower-tile.svg?v=2) center/auto 100% repeat-x}
-.games{list-style:none;margin:0;padding:72px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 24px}
-.games li{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start}.games li:nth-child(-n+2){grid-column:span 3}
+.how{margin:40px 0 24px;font-weight:600}
+.games{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+/* the whole card opens the game: the link in it covers the card */
+.games li{position:relative;display:flex;flex-direction:column;align-items:flex-start}.games .play::after{content:"";position:absolute;inset:0;border-radius:14px}.games li:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .games img{width:100%;border-radius:14px}
 h2{font:400 28px/1.1 var(--display);margin:20px 0 4px}
-.games p{margin:0 0 16px}
+.games p{margin:0 0 4px}.games .who{margin-bottom:16px;font-size:15px;font-weight:600}
 .play{margin-top:auto;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 24px;border-radius:6px;background:var(--sun);color:var(--ink);font-size:19px;line-height:1.2;font-weight:700;text-decoration:none;box-shadow:inset 0 -4px 0 rgba(43,16,54,.18)}
 .play::before{content:"";width:14px;height:17px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
-.play:hover{filter:brightness(1.06)}.play:active{transform:translateY(2px);box-shadow:none}
+.play:hover{filter:brightness(1.06)}.play:active{box-shadow:none}
 .about{margin:72px 0;max-width:32ch;font:400 28px/1.25 var(--display)}
 footer{background:var(--ink);color:var(--chalk);font-size:15px;font-weight:500}footer a{color:inherit;display:inline-flex;align-items:center;min-height:48px}footer :focus-visible{outline-color:var(--chalk)}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 32px;padding-block:24px}footer p{margin:0}footer nav{display:flex;gap:24px}
 .text main{padding-block:24px 72px}.text main p{max-width:68ch;margin:0}.text main h2{margin-top:32px}
-@media (max-width:860px){.games{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:40px}.games li,.games li:nth-child(-n+2){grid-column:span 1}.about{margin:40px 0}}
-@media (max-width:560px){.games{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.about{margin:40px 0}}
+@media (max-width:560px){.games{grid-template-columns:minmax(0,1fr)}.how{margin:24px 0 16px}
+header .in{padding-top:16px;padding-bottom:16px}.name img{width:140px}h1{font-size:clamp(32px,10.6vw,52px);margin:16px 0 8px}header p{font-size:17px}
+.street{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:0}.street a{border-top:4px solid var(--ink)}.street img{aspect-ratio:200/264;object-fit:cover;object-position:bottom}}
+/* a phone on its side */
+@media (max-height:480px) and (min-width:561px){header .in{padding-top:12px;padding-bottom:8px}.name img{width:120px}h1{font-size:32px;margin:8px 0 4px}header p{font-size:16px;max-width:none}
+.street{padding-top:0;grid-template-columns:repeat(6,minmax(0,140px))}.street img{aspect-ratio:200/264;object-fit:cover;object-position:bottom}}
 @media (prefers-reduced-motion:reduce){.street img{transition:none}.street a:hover img{transform:none}}
