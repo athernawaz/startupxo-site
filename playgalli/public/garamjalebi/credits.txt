@@ -1,0 +1,18 @@
+GARAM JALEBI: what is in it and where it comes from
+
+Code: written for this game. Its picture pass and small server come from the browser-game starter (MIT, licence in licences/).
+three.js 0.188.0, MIT (vendor/three-LICENSE.txt).
+Fonts: Rakkas and Noto Nastaliq Urdu (bold), SIL Open Font License, cut down to the letters used here.
+Pictures on the first page: drawn for this game, in the style of Pakistani truck art. The sayings on the board are common lines from the backs of trucks.
+Tune when a car or rickshaw goes back: the start of Fuer Elise, L. van Beethoven, 1810, played by the browser.
+Skies: made from photos by sehti.pk (Instagram posts DIKKHJNMU0c, DCpSsA0sKGk, Cy_fIhCsQYi), used with the owner's permission. No people are shown.
+Surfaces: Poly Haven, CC0 (asphalt_02, brown_mud_dry, dirt_floor, leafy_grass, farm_soil, red_brick, damaged_plaster, blue_plaster_weathered, painted_plaster_wall, clay_block_wall, worn_brick_floor, wood_planks_dirt, rusty_metal_shutter, bark_brown_02, wall_bricks_plaster, worn_corrugated_iron).
+Leaves: ambientCG, CC0 (LeafSet001, 004, 007, 013, 020, 024, Foliage001, 002, 005, 008).
+Vehicles, animals, people, houses, sounds: made for this game. The shops and vehicle makes are invented.
+Ladhewall and Sehti: rebuilt by hand after videos and photos by the owner of this game (the road at Ladhewall, and sehti.pk). No picture or sound from the videos is in the game.
+The country before Sehti (maize, rice fields, simbal trees, buffaloes, decorated tractor): rebuilt by hand after six photos sent by the owner. None of the photos is in the game and nobody in them is shown.
+Places: real towns and villages of Okara district. Their positions are from OpenStreetMap (c) OpenStreetMap contributors, ODbL, openstreetmap.org/copyright, read through Overture Maps. The ride goes past them in their real order, but it is much shorter than in real life and some distances are stretched. What stands along the road is invented.
+Motorbikes, tanga, rickshaw, chand gari, gadha gari and electric car to choose: our own drawings of well-known shapes. No maker's name or badge is used, and no maker is connected with this game.
+Lahore: the places are real and their positions are from OpenStreetMap (c) OpenStreetMap contributors, ODbL, read through Overture Maps. The road joins them in one ride and is much shorter than in real life. The buildings are our own simplified drawings. No photo of them is in the game.
+Food shops and other shops in Lahore: invented, with invented names. None of them is a real restaurant.
+Traffic and police in Lahore: a game, based on news reports and a published study of motorcycle rickshaws at traffic lights. Not a guide to the traffic rules or the fines.

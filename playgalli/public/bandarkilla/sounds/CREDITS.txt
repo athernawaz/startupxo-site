@@ -1,0 +1,6 @@
+Sounds in Bandar Killa
+
+cow, dog1, dog2, cat1, cat2: recordings from OpenGameArt authors, CC0 1.0 (public domain), from the npm package game-sound-effects 0.2.6.
+All other sounds are made by the game itself.
+
+To use your own recording, replace any of the mp3 files with one of the same name.

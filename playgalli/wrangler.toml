@@ -1,0 +1,10 @@
+# Cloudflare Pages config for playgalli.com (Git-connected, root directory: playgalli, no build command)
+name = "playgalli"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+# Bandar Killa: introduces friends' browsers to each other (functions/api/room.js)
+[[d1_databases]]
+binding = "ROOMS"
+database_name = "bandarkilla-rooms"
+database_id = "2f718573-e76a-4d66-ada3-ad5c313d8e6e"
