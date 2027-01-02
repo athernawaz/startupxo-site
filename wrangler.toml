@@ -7,9 +7,3 @@ compatibility_date = "2026-12-01"
 binding = "LEADS"
 database_name = "startupxo-leads"
 database_id = "e4ea818c-cbd6-4c6f-a74a-95963171badf"
-
-# Bandar Killa: introduces friends' browsers to each other (functions/api/room.js)
-[[d1_databases]]
-binding = "ROOMS"
-database_name = "bandarkilla-rooms"
-database_id = "2f718573-e76a-4d66-ada3-ad5c313d8e6e"
