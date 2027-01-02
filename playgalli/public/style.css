@@ -1,0 +1,33 @@
+/* playgalli.com pages outside the games. Brand values from /mnt/project-files/playgalli-brand/tokens.css */
+@font-face{font-family:Lalezar;src:url(/fonts/lalezar.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Baloo Bhaijaan 2';src:url(/fonts/baloo-bhaijaan-2.woff2) format('woff2');font-weight:400 800;font-display:swap}
+:root{--ground:#fffdf8;--panel:#fff;--text:#2b1036;--link:#c2143f;--focus:#0b6f69;--crimson:#c2143f;--sun:#ffc42e;--ink:#2b1036;--chalk:#fffdf8;--brick:#d4714e;--display:Lalezar,'Arial Black',sans-serif;--body:'Baloo Bhaijaan 2','Trebuchet MS',sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--text);font:400 17px/1.55 var(--body)}
+.in{max-width:1180px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left))}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+header{background:var(--crimson);color:var(--chalk)}header a{color:inherit}header :focus-visible{outline-color:var(--chalk)}
+header .in{padding-top:24px;padding-bottom:40px}
+.name{display:inline-block}.name img{width:184px}
+h1{font:400 clamp(52px,9vw,112px)/1 var(--display);margin:40px 0 16px;text-wrap:balance}
+header p{margin:0;font-size:21px;line-height:1.45;font-weight:500;max-width:44ch}
+.street{display:flex;justify-content:center;align-items:flex-end;border-bottom:clamp(20px,4vw,40px) solid var(--brick)}
+.street a{flex:0 1 226px}.street img{width:100%;transition:transform .25s cubic-bezier(.3,1.6,.6,1);transform-origin:bottom}
+.street a:hover img{transform:scaleY(1.04)}.street a:focus-visible{outline-offset:-4px}
+.games{list-style:none;margin:0;padding:72px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 24px}
+.games li{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start}.games li:nth-child(-n+2){grid-column:span 3}
+.games img{width:100%;border-radius:14px}
+h2{font:400 28px/1.1 var(--display);margin:20px 0 4px}
+.games p{margin:0 0 16px}
+.play{margin-top:auto;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 24px;border-radius:6px;background:var(--sun);color:var(--ink);font-size:19px;line-height:1.2;font-weight:700;text-decoration:none;box-shadow:inset 0 -4px 0 rgba(43,16,54,.18)}
+.play::before{content:"";width:14px;height:17px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.play:hover{filter:brightness(1.06)}.play:active{transform:translateY(2px);box-shadow:none}
+.about{margin:72px 0;max-width:32ch;font:400 28px/1.25 var(--display)}
+footer{background:var(--ink);color:var(--chalk);font-size:15px;font-weight:500}footer a{color:inherit;display:inline-flex;align-items:center;min-height:48px}footer :focus-visible{outline-color:var(--chalk)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 32px;padding-block:24px}footer p{margin:0}footer nav{display:flex;gap:24px}
+.text main{padding-block:24px 72px}.text main p{max-width:68ch;margin:0}.text main h2{margin-top:32px}
+@media (max-width:860px){.games{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:40px}.games li,.games li:nth-child(-n+2){grid-column:span 1}.about{margin:40px 0}}
+@media (max-width:560px){.games{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.street img{transition:none}.street a:hover img{transform:none}}

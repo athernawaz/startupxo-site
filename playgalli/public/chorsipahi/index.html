@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Chor Sipahi · PlayGalli</title>
+<meta name="description" content="Run along the Lahore railway line with a stolen crate of mangoes and the sipahi behind you. Jump, duck and run over the train roofs, in your browser.">
+<link rel="canonical" href="https://playgalli.com/chorsipahi/">
+<meta property="og:site_name" content="PlayGalli"><meta property="og:type" content="website"><meta property="og:title" content="Chor Sipahi"><meta property="og:description" content="Run along the Lahore railway line with a stolen crate of mangoes and the sipahi behind you. Jump, duck and run over the train roofs, in your browser."><meta property="og:url" content="https://playgalli.com/chorsipahi/"><meta property="og:image" content="https://playgalli.com/chorsipahi/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1"><script src="/carry.js"></script>
+<link rel="stylesheet" href="style.css?v=1">
+<script type="importmap">{"imports": {"three": "./vendor/three.js", "./js/actors.js": "./js/actors.js?v=1", "./js/air.js": "./js/air.js?v=1", "./js/book.js": "./js/book.js?v=1", "./js/folk.js": "./js/folk.js?v=1", "./js/fx.js": "./js/fx.js?v=1", "./js/icons.js": "./js/icons.js?v=1", "./js/kit.js": "./js/kit.js?v=1", "./js/line.js": "./js/line.js?v=1", "./js/models.js": "./js/models.js?v=1", "./js/pad.js": "./js/pad.js?v=1", "./js/picture.js": "./js/picture.js?v=1", "./js/plants.js": "./js/plants.js?v=1", "./js/rules.js": "./js/rules.js?v=1", "./js/sky.js": "./js/sky.js?v=1", "./js/sound.js": "./js/sound.js?v=1", "./js/world.js": "./js/world.js?v=1"}}</script>
+</head>
+<body class="home">
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="score"><div><b id="pts">0</b><em id="mul" class="times">×1</em></div><p id="target"></p></div>
+  <div id="place"></div>
+  <div id="right"><div id="rs"><i></i><b>0</b></div><button class="sound" aria-label="Sound"></button><button id="stop" aria-label="Short break"></button></div>
+  <div id="pow"></div>
+  <div id="note" role="status"></div>
+  <div id="how" hidden></div>
+</div>
+<main id="home" class="loading">
+  <div id="wait"><h1><span lang="ur" dir="rtl">چور سپاہی</span>Chor Sipahi</h1><p>The train is coming in</p><div id="load"><i></i></div></div>
+  <header><h1><span lang="ur" dir="rtl">چور سپاہی</span>Chor Sipahi</h1><div><button class="sound" aria-label="Sound"></button></div></header>
+  <div id="stage"></div>
+  <div id="board">
+    <div id="plate" role="group" aria-label="What you steal"><button id="prev" data-nav="side" aria-label="The thing before"></button><div aria-live="polite"><strong></strong><p></p><i id="dots" aria-hidden="true"></i></div><button id="next" data-nav="side" aria-label="The next thing"></button></div>
+    <button id="go"></button>
+    <p id="beat" hidden></p>
+    <section id="ticket"><h2>Jobs <em class="times">×1</em></h2><ul id="jobs"></ul></section>
+    <footer><span class="money"><i></i><b id="purse">0</b></span><span id="best"></span><span id="with"></span><a href="/">More games</a><small>Only in the game. Real tracks are for trains.</small></footer>
+  </div>
+</main>
+<main id="menu" hidden><div class="in">
+  <h2 id="say"></h2><p id="sub"></p>
+  <div id="sum"></div>
+  <ul id="jobs2"></ul>
+  <div id="acts"></div>
+</div></main>
+<script type="module" src="js/main.js?v=1"></script>
+</body>
+</html>
