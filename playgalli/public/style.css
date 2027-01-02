@@ -14,7 +14,7 @@ header .in{padding-top:24px;padding-bottom:40px}
 h1{font:400 clamp(52px,9vw,112px)/1 var(--display);margin:40px 0 16px;text-wrap:balance}
 header p{margin:0;font-size:21px;line-height:1.45;font-weight:500;max-width:44ch;text-wrap:balance}
 /* all houses side by side; on a phone four and then three, cut to the lower floors so every sign and door is on the first screen. A new house changes the numbers here */
-.street{display:grid;grid-template-columns:repeat(8,minmax(0,200px));justify-content:center;padding-top:20px;border-bottom:clamp(16px,4vw,40px) solid var(--brick)}
+.street{display:grid;grid-template-columns:repeat(9,minmax(0,200px));justify-content:center;padding-top:20px;border-bottom:clamp(16px,4vw,40px) solid var(--brick)}
 .street a{display:block;position:relative;overflow:hidden}
 .street img{width:100%;transition:transform .25s cubic-bezier(.3,1.6,.6,1);transform-origin:bottom}
 .street a:hover img{transform:scaleY(1.03)}
@@ -40,8 +40,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 @media (max-width:860px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.about{margin:40px 0}}
 @media (max-width:560px){.games{grid-template-columns:minmax(0,1fr)}.how{margin:24px 0 16px}
 header .in{padding-top:16px;padding-bottom:16px}.name img{width:140px}h1{font-size:clamp(32px,10.6vw,52px);margin:16px 0 8px}header p{font-size:17px}
-.street{grid-template-columns:repeat(12,minmax(0,1fr));padding-top:0}.street a{grid-column:span 3}.street a{border-top:4px solid var(--ink)}.street img{aspect-ratio:200/264;object-fit:cover;object-position:bottom}}
+.street{grid-template-columns:repeat(12,minmax(0,1fr));padding-top:0}.street a{grid-column:span 4}.street a{border-top:4px solid var(--ink)}.street img{aspect-ratio:200/205;object-fit:cover;object-position:bottom}}
 /* a phone on its side */
 @media (max-height:480px) and (min-width:561px){header .in{padding-top:12px;padding-bottom:8px}.name img{width:120px}h1{font-size:32px;margin:8px 0 4px}header p{font-size:16px;max-width:none}
-.street{padding-top:0;grid-template-columns:repeat(8,minmax(0,140px))}.street img{aspect-ratio:200/264;object-fit:cover;object-position:bottom}}
+.street{padding-top:0;grid-template-columns:repeat(9,minmax(0,140px))}.street img{aspect-ratio:200/264;object-fit:cover;object-position:bottom}}
 @media (prefers-reduced-motion:reduce){.street img{transition:none}.street a:hover img{transform:none}}
