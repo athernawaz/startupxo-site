@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Dhalaan · PlayGalli</title>
+<meta name="description" content="Ride a longboard down the Karakoram Highway, past Passu, Attabad Lake and Hunza. Slide, tuck and slip past painted trucks, in your browser.">
+<link rel="canonical" href="https://playgalli.com/dhalaan/">
+<meta property="og:site_name" content="PlayGalli"><meta property="og:type" content="website"><meta property="og:title" content="Dhalaan"><meta property="og:description" content="Ride a longboard down the Karakoram Highway, past Passu, Attabad Lake and Hunza. Slide, tuck and slip past painted trucks, in your browser."><meta property="og:url" content="https://playgalli.com/dhalaan/"><meta property="og:image" content="https://playgalli.com/dhalaan/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="importmap">{"imports": {"three": "./vendor/three.js", "./js/art.js": "./js/art.js?v=1", "./js/cars.js": "./js/cars.js?v=1", "./js/fx.js": "./js/fx.js?v=1", "./js/kit.js": "./js/kit.js?v=1", "./js/land.js": "./js/land.js?v=1", "./js/light.js": "./js/light.js?v=1", "./js/pad.js": "./js/pad.js?v=1", "./js/plants.js": "./js/plants.js?v=1", "./js/rider.js": "./js/rider.js?v=1", "./js/road.js": "./js/road.js?v=1", "./js/rules.js": "./js/rules.js?v=1", "./js/sound.js": "./js/sound.js?v=1", "./js/things.js": "./js/things.js?v=1"}}</script>
+</head>
+<body class="home loading">
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="score"><div><b id="pts">0</b><em id="mul">×1</em></div><i id="left"></i><p id="speed"><b>0</b> km/h</p></div>
+  <div id="right"><button class="sound" aria-label="Sound"></button><button id="stop" aria-label="Short break"></button></div>
+  <div id="map" aria-hidden="true"></div>
+  <div id="pop" role="status"></div>
+  <p id="tip"></p>
+  <div id="touch" aria-hidden="true"><i data-k="l"></i><i data-k="r"></i><i data-k="t">Tuck</i><i data-k="s">Slide</i></div>
+</div>
+<main id="home">
+  <header><h1><span lang="ur" dir="rtl">ڈھلان</span>Dhalaan</h1><button class="sound" aria-label="Sound"></button></header>
+  <div id="board">
+    <div id="who" role="group" aria-label="Who rides"></div>
+    <div id="roads" role="group" aria-label="Road"></div>
+    <button id="go">Chalo!<small>Ride</small></button>
+    <footer><small>Only in the game. Real roads are for cars, and real boards need a helmet.</small><span id="with"></span><a href="/">More games</a></footer>
+  </div>
+</main>
+<main id="menu" hidden><div class="in"><h2 id="say"></h2><div class="body"><p id="sub"></p><dl id="sum"></dl><ul id="goals"></ul><div id="acts"></div></div></div></main>
+<div id="wait"><h1><span lang="ur" dir="rtl">ڈھلان</span>Dhalaan</h1><div id="load"><i></i></div><p id="no"></p></div>
+<script type="module" src="js/main.js?v=1"></script>
+</body>
+</html>
