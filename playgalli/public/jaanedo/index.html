@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Jaane Do! · PlayGalli</title>
+<meta name="description" content="Drive a painted Karachi bus over broken roads with people on the roof and hanging from the door. Bring every one of them to the last stop, in your browser.">
+<link rel="canonical" href="https://playgalli.com/jaanedo/">
+<meta property="og:site_name" content="PlayGalli"><meta property="og:type" content="website"><meta property="og:title" content="Jaane Do!"><meta property="og:description" content="Drive a painted Karachi bus over broken roads with people on the roof and hanging from the door. Bring every one of them to the last stop, in your browser."><meta property="og:url" content="https://playgalli.com/jaanedo/"><meta property="og:image" content="https://playgalli.com/jaanedo/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="importmap">{"imports": {"three": "./vendor/three.js", "./js/air.js": "./js/air.js?v=1", "./js/art.js": "./js/art.js?v=1", "./js/bike.js": "./js/bike.js?v=1", "./js/bus.js": "./js/bus.js?v=1", "./js/city.js": "./js/city.js?v=1", "./js/folk.js": "./js/folk.js?v=1", "./js/fx.js": "./js/fx.js?v=1", "./js/kit.js": "./js/kit.js?v=1", "./js/land.js": "./js/land.js?v=1", "./js/pad.js": "./js/pad.js?v=1", "./js/people.js": "./js/people.js?v=1", "./js/picture.js": "./js/picture.js?v=1", "./js/road.js": "./js/road.js?v=1", "./js/rules.js": "./js/rules.js?v=1", "./js/sky.js": "./js/sky.js?v=1", "./js/sound.js": "./js/sound.js?v=1", "./js/story.js": "./js/story.js?v=1", "./js/vehicles.js": "./js/vehicles.js?v=1"}}</script>
+</head>
+<body class="home loading">
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="left"><div id="n"><b>0</b><i>/0</i></div><p><span id="rs">Rs 0</span><span id="clock">0:00</span></p><div id="pot"><u></u><b>100%</b> biryani</div></div>
+  <div id="top"><div id="line"></div><p id="next"><b></b><span></span></p></div>
+  <div id="right"><button class="sound" aria-label="Sound"></button><button id="stop" aria-label="Short break"></button></div>
+  <div id="pop" role="status"></div>
+  <div id="hold"><span>Hold on!</span><i></i></div>
+  <p id="call" role="status"></p>
+  <p id="tip"></p>
+  <div id="touch" aria-hidden="true"><i data-k="l"></i><i data-k="r"></i><i data-k="h">Horn</i><i data-k="b">Brake</i><i data-k="g">Go</i></div>
+</div>
+<main id="home">
+  <header><h1><span lang="ur" dir="rtl">جانے دو</span>Jaane Do!</h1><button class="sound" aria-label="Sound"></button></header>
+  <div id="board">
+    <p id="lead">Route 11½, Karachi. Take everyone. Lose no one.</p>
+    <div id="rides" role="group" aria-label="Ride"></div>
+    <button id="go">Jaane do!<small>Drive</small></button>
+    <footer><small>Only a game. On real roads, sit inside and hold on.</small><span id="with"></span><a href="/">More games</a></footer>
+  </div>
+</main>
+<section id="talk" hidden aria-live="polite"><h3></h3><p></p><div><button id="skip">Skip</button><button id="more">Next</button></div></section>
+<main id="menu" hidden><div class="in"><h2 id="say"></h2><div class="body"><p id="sub"></p><dl id="sum"></dl><ul id="goals"></ul><div id="marks"></div><div id="acts"></div></div></div></main>
+<div id="wait"><h1><span lang="ur" dir="rtl">جانے دو</span>Jaane Do!</h1><div id="load"><i></i></div><p id="no"></p></div>
+<script type="module" src="js/main.js?v=1"></script>
+</body>
+</html>

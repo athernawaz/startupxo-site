@@ -1,0 +1,11 @@
+// dust, smoke and splashing water
+import * as THREE from 'three'
+const N = 160
+export class Fx {
+  constructor(scene) { const g = this.g = new THREE.BufferGeometry(); this.p = new Float32Array(N * 3); this.d = new Float32Array(N * 3); this.v = Array.from({ length: N }, () => ({ t: 9, l: 1, x: 0, y: 0, z: 0, s: 1, k: 0, g: 0 })); this.i = 0
+    g.setAttribute('position', new THREE.BufferAttribute(this.p, 3)); g.setAttribute('d', new THREE.BufferAttribute(this.d, 3)); this.m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { h: { value: 600 } }, vertexShader: 'attribute vec3 d; uniform float h; varying vec2 k; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * p; gl_PointSize = min(260., d.x * h / max(.5, -p.z)); k = d.yz; }', fragmentShader: 'varying vec2 k; void main(){ float r = length(gl_PointCoord - .5) * 2.; float a = smoothstep(1., .05, r) * k.x; if (a < .004) discard; vec3 c = k.y < .5 ? vec3(.74,.56,.38) : k.y < 1.5 ? vec3(.16,.15,.15) : k.y < 2.5 ? vec3(.5,.43,.33) : vec3(1.,.9,.5); gl_FragColor = vec4(c, a); }' }); this.dots = new THREE.Points(g, this.m); this.dots.frustumCulled = false; this.dots.renderOrder = 8; scene.add(this.dots) }
+  clear() { this.v.forEach((a) => { a.t = 9 }) }
+  // kind: 0 dust, 1 smoke, 2 water, 3 sparks
+  puff(x, y, z, s, kind = 0, k = .3, up = .6, wide = 1.4) { const a = this.v[this.i = (this.i + 1) % N]; Object.assign(a, { t: 0, l: kind === 2 ? .55 + Math.random() * .25 : .6 + Math.random() * .8, x: (Math.random() - .5) * wide, y: up * (.6 + Math.random() * .8), z: (Math.random() - .5) * wide, s, k, kind, g: kind > 1 ? 7 : 0 }); this.p.set([x + (Math.random() - .5) * .4, y, z + (Math.random() - .5) * .4], this.i * 3) }
+  update(dt, h) { this.m.uniforms.h.value = h; this.v.forEach((a, i) => { a.t += dt; const k = a.t / a.l; if (k >= 1) { this.d[i * 3 + 1] = 0; return } a.y -= a.g * dt; this.p[i * 3] += a.x * dt; this.p[i * 3 + 1] += a.y * dt; this.p[i * 3 + 2] += a.z * dt; this.d[i * 3] = a.s * (.4 + k * (a.kind > 1 ? .5 : 1.5)); this.d[i * 3 + 1] = a.k * (1 - k) * Math.min(1, k * 9); this.d[i * 3 + 2] = a.kind }); this.g.attributes.position.needsUpdate = this.g.attributes.d.needsUpdate = true }
+}

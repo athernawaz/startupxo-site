@@ -1,0 +1,12 @@
+JAANE DO!: what is in it and where it comes from
+
+Code: written for this game. The picture pass comes from the browser-game starter (MIT, licence in licences/).
+three.js 0.188.0: MIT. Licence in licences/. Served from this folder.
+Fonts: Rakkas and Baloo 2 (cut down), SIL Open Font License. Licences in licences/.
+The idea of a crowded bus on bad roads comes from a video of a bus game that the owner of this site was shown. Nothing was taken from that game: code, pictures, people, places, words and sounds are our own.
+Buses, other vehicles, people, animals, houses, stalls and painted panels: made for this game. They are nobody in particular. No maker's, company's or bus line's name is used. Route 11 1/2, Shehzadi, Toofan Coach and all shop names are invented.
+Skies: made from photos by sehti.pk (Instagram posts DIKKHJNMU0c, DCpSsA0sKGk, Cy_fIhCsQYi), used with the owner's permission. No people are shown.
+Surfaces: Poly Haven, CC0 (asphalt_02, brown_mud_dry, dirt_floor, leafy_grass, gravel_stones, red_brick, damaged_plaster, blue_plaster_weathered, painted_plaster_wall, clay_block_wall, worn_brick_floor, wood_planks_dirt, rusty_metal_shutter, bark_brown_02, wall_bricks_plaster, worn_corrugated_iron).
+Music and sounds: written for this game and made by the browser. No recordings and no voices.
+Places: real places in Karachi, from New Karachi to Liaquatabad, in their real order but much closer together. The houses and roads are our own simplified drawings and not plans of the real ones.
+This is only a game. On real roads, sit inside the bus and hold on.
