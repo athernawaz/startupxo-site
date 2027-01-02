@@ -1,0 +1,32 @@
+// WHAT THEY FEEL. Turns the ride (holes ahead, blows, jumps, leaning) into sixteen numbers for each face and a few for the neck. No drawing here
+// jaw smile wide round | browsUp innerUp down press | lids squeeze x y | cheeks colour shake sweat
+const f = (o) => ['jaw', 'smile', 'wide', 'round', 'up', 'inner', 'down', 'press', 'lid', 'squeeze', 'x', 'y', 'puff', 'tint', 'shake', 'sweat'].map((n) => o[n] ?? (n === 'lid' ? 1 : 0))
+export const MOOD = {
+  calm: f({ lid: .92 }), bored: f({ lid: .55, smile: -.15, up: .1 }), smile: f({ smile: .7, squeeze: .35, lid: .9 }), laugh: f({ jaw: .55, smile: 1, wide: .55, squeeze: .85, lid: .5, up: .35, tint: -.3 }), worry: f({ inner: .8, smile: -.35, lid: 1.15, press: .5, sweat: .4 }),
+  brace: f({ inner: .6, up: .5, wide: .9, lid: 1.35, smile: -.2, sweat: .6 }), scream: f({ jaw: 1, wide: .35, up: 1, inner: .5, lid: 1.5, smile: -.1, sweat: .7 }), gasp: f({ jaw: .6, round: 1, up: 1, lid: 1.45, sweat: .4 }), whee: f({ jaw: .9, smile: 1, wide: .5, up: .9, lid: 1.25, squeeze: .3 }),
+  wince: f({ jaw: .1, wide: 1, smile: -.1, down: .9, lid: 0, squeeze: 1, tint: -.3 }), blow: f({ jaw: .5, wide: .5, smile: -.3, down: .5, lid: .1, squeeze: .8, puff: .5 }),
+  angry: f({ down: 1, smile: -.9, lid: .8, squeeze: .35, wide: .35, jaw: .12, tint: -.8 }), shout: f({ down: 1, smile: -.4, jaw: .7, wide: .7, lid: 1, squeeze: .3, tint: -.9 }), sick: f({ puff: .9, press: 1, inner: .9, lid: .6, tint: 1, sweat: 1, smile: -.3 }), sad: f({ inner: 1, smile: -1, lid: .75, jaw: .08 }), cry: f({ inner: 1, smile: -1, jaw: .45, wide: .5, lid: .35, squeeze: .7, tint: -.4 }), cool: f({ lid: .62, up: .25, smile: .25, press: .4 }), phew: f({ round: 1, jaw: .12, puff: .35, inner: .5, up: .5, lid: .7, sweat: .8 }),
+}
+// every kind of person: how they sit when nothing happens, what they do in the air, and how they take it afterwards
+export const KINDS = [{ rest: 'smile', air: 'whee', after: 'laugh' }, { rest: 'worry', air: 'scream', after: 'phew' }, { rest: 'calm', air: 'gasp', after: 'angry' }, { rest: 'bored', air: 'gasp', after: 'sick' }, { rest: 'calm', air: 'scream', after: 'shout' }, { rest: 'cool', air: 'whee', after: 'smile' }, { rest: 'calm', air: 'gasp', after: 'sad' }, { rest: 'worry', air: 'scream', after: 'cry' }]
+const WHOSE = { amma: 5, khala: 4, groom: 1, bilal: 7, sana: 0, karim: 6, master: 2, guddu: 0, shabbo: 5, ustad: 2, pappu: 5, naseem: 3, munshi: 2 }
+const STIFF = [260, 190, 300, 220, 300, 200, 260, 220, 520, 360, 420, 420, 130, 4, 260, 3], DAMP = [17, 20, 24, 20, 24, 20, 26, 22, 42, 30, 38, 38, 9, 4, 7, 4], { max, min, sin, abs, exp } = Math
+export class Mind {
+  constructor(id, who) { const h = (n) => { const v = sin(id * 127.1 + n * 311.7) * 43758.5453; return v - Math.floor(v) }; this.h = h; this.kind = KINDS[WHOSE[who] ?? Math.floor(h(1) * KINDS.length)]; this.e = Float32Array.from(MOOD[this.kind.rest]); this.v = new Float32Array(16); this.to = new Float32Array(16); this.hit = -9; this.hard = 0; this.air = 0; this.blink = h(2) * 4; this.look = { x: 0, y: 0, t: 0 }; this.nod = this.nv = this.tilt = this.turn = 0; this.queue = [] }
+  blow(t, hard) { if (this.queue.length < 3) this.queue.push([t, hard]) }
+  // c: t clock, F felt weight, air in the air, rough holes ahead 0 .. 1, rol lean, stress 0 .. 1, talk, mood something they must show now
+  step(c, dt) {
+    const { h, to, kind } = this, t = c.t; if (this.queue.length && t >= this.queue[0][0]) { const [q, hard] = this.queue.shift(); this.hit = q; this.hard = hard; this.nv -= 5 + 9 * hard; this.v[14] += (h(t) > .5 ? 1 : -1) * 14 * hard; this.v[12] += 7 * hard }
+    this.air += ((c.air ? 1 : 0) - this.air) * min(1, dt * 14); const since = t - this.hit, last = 1.5 + 1.6 * h(5) + this.hard; to.set(MOOD[kind.rest]); const mix = (m, k) => { if (k <= 0) return; k = min(1, k); const M = MOOD[m]; for (let i = 0; i < 16; i++) to[i] += (M[i] - to[i]) * k }
+    mix('worry', c.stress * 1.1 * (kind.rest === 'smile' || kind.rest === 'cool' ? .35 : 1)); mix(kind.after, (since > .2 && since < last ? 1 : since >= last ? 1 - (since - last) * 1.6 : 0) * (.45 + .75 * this.hard)); if (this.hard > .3 && since > .2) mix(kind.air, Math.min(1, (1.15 + .5 * h(6) - since) * 3)); mix(kind.rest === 'smile' ? 'gasp' : 'brace', c.rough * (1 - .5 * (since < .6)) * (.55 + .6 * h(3))); mix(kind.air, this.air); if (abs(c.rol) > .2) mix('brace', (abs(c.rol) - .2) * 4); if (c.mood) mix(c.mood, 1)
+    if (since >= 0 && since < .34) mix(this.hard > .55 ? 'blow' : 'wince', (1 - since / .34) * (.7 + this.hard))
+    // laughing and shouting shake the jaw, talking moves the lips
+    if ((kind.after === 'laugh' || kind.after === 'shout' || kind.after === 'cry') && since > .25 && since < last && !c.mood) { to[0] *= .62 + .38 * sin(t * (kind.after === 'laugh' ? 27 : 15) + h(1) * 9); to[14] += .25 * sin(t * 27) } const talk = c.talk || (sin(t * .5 + h(7) * 40) > .72 && since > last && c.rough < .2 ? .5 : 0); if (talk) { to[0] += talk * max(0, .25 + .3 * sin(t * 17 + h(3) * 9) * sin(t * 7.3)); to[3] += talk * .5 * max(0, sin(t * 11)); to[7] *= 1 - talk; to[2] += .25 * talk }
+    // eyes: to the hole, to the driver, out of the window, and now and then into the mirror
+    const L = this.look; if (t > L.t) { const r = h(t); L.t = t + .5 + 2.4 * h(t + 3); L.x = r < .45 ? 0 : (h(t + 1) - .5) * 1.7; L.y = r < .45 ? .25 : (h(t + 2) - .6) * .8 } const fear = max(c.rough, this.air); to[10] += L.x * (1 - fear); to[11] += L.y * (1 - fear) - .3 * c.rough; if (c.gaze) { to[10] = c.gaze[0]; to[11] = c.gaze[1] }
+    if (t > this.blink + .13) this.blink = t + (fear > .5 ? 3 : 1.2) + 3.5 * h(t + 5); if (t > this.blink) to[8] = 0
+    const n = max(1, Math.ceil(dt * 120)), q = dt / n; for (let j = 0; j < n; j++) { for (let i = 0; i < 16; i++) { this.v[i] += ((to[i] - this.e[i]) * STIFF[i] - this.v[i] * DAMP[i]) * q; this.e[i] += this.v[i] * q } this.nv += (-this.nod * 150 - this.nv * 11 + (this.air - .0) * 22) * q; this.nod += this.nv * q }
+    this.nod = max(-.55, min(.5, this.nod)); const e = this.e; for (const i of [0, 2, 3, 7, 9, 12]) e[i] = max(0, min(1.15, e[i])); e[8] = max(0, min(1.6, e[8])); e[1] = max(-1.2, min(1.2, e[1])); e[14] = max(-1, min(1, e[14])); e[4] = max(-.3, e[4]); e[6] = max(0, e[6]); e[5] = max(0, e[5]); for (const i of [10, 11]) e[i] = max(-1, min(1, e[i]))
+    this.tilt += (-c.rol * .75 - this.tilt) * min(1, dt * 5); this.turn += (e[10] * .45 - this.turn) * min(1, dt * 4); void exp; return e
+  }
+}

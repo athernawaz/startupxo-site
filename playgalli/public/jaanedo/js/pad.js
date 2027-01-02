@@ -1,5 +1,5 @@
 // A GAME CONTROLLER, read through the browser. Made for the PlayStation 5 one; others with the usual layout work too.
-// Riding: R2 or cross rides, L2 or square brakes, left stick or arrows steer, circle or R1 is the horn, Options is a break. Menus: arrows or stick to move, cross to choose, circle to go back
+// Riding: R2 or cross rides, L2 or square brakes, left stick or arrows steer, circle or R1 is the horn, L1 looks inside the bus, Options is a break. Menus: arrows or stick to move, cross to choose, circle to go back
 const DEAD = .14, curve = (v) => { const a = Math.abs(v); return a < DEAD ? 0 : Math.sign(v) * Math.min(1, (a - DEAD) / (.94 - DEAD)) ** 1.35 }
 const G = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, key = (html, name) => `<kbd${name ? ` aria-label="${name}"` : ''}>${html}</kbd>`
 const SONY = { ok: key(G('M6 6l12 12M18 6L6 18'), 'Cross'), back: key(G('M12 5a7 7 0 1 0 .01 0'), 'Circle'), mute: key(G('M12 5l8 14H4z'), 'Triangle'), gas: key('R2'), brake: key('L2'), stop: key('Options') }

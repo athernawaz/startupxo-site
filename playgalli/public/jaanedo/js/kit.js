@@ -83,9 +83,9 @@ vec3 live(vec3 p, bool dir){
   float talk = smoothstep(.1, .8, sin(t * .43 + ph)) * (1. - walk), swing = sin(t * 5.6) * walk, ang = 0.;
   ang += leg * side * swing * .5 * (1. - sit) - arm * side * swing * .55;
   ang += arm * (1. - wave) * talk * (1. - .45 * sit) * (side > 0. ? -.75 - .35 * sin(t * 4.1) : -.18 - .15 * sin(t * 3.1));
-  vec3 piv = vec3(0., (arm > .5 ? 1.39 : .9) * h, 0.); if (sit > .5) piv.y -= .42 * h;
-  if (!dir) q -= piv; q.yz = r2(q.yz, ang); if (wave > .5 && arm > .5 && side > 0.) { vec2 c = vec2(.19 * h, 0.); if (!dir) q.xy -= c; q.xy = r2(q.xy, .28 * sin(t * 6.)); if (!dir) q.xy += c; } if (!dir) q += piv;
-  float up = (dir ? 1. : q.y / h) , top = part < .5 && !dir ? smoothstep(1.46, 1.54, up + .42 * sit) : 0.;
+  vec3 piv = vec3(0., (arm > .5 ? 1.29 : .75) * h, 0.); if (sit > .5) piv.y -= .34 * h;
+  if (!dir) q -= piv; q.yz = r2(q.yz, ang); if (wave > .5 && arm > .5 && side > 0.) { vec2 c = vec2(.265 * h, 0.); if (!dir) q.xy -= c; q.xy = r2(q.xy, .28 * sin(t * 6.)); if (!dir) q.xy += c; } if (!dir) q += piv;
+  float up = (dir ? 1. : q.y / h) , top = part < .5 && !dir ? smoothstep(1.335, 1.37, up + .34 * sit) : 0.;
   q.xz = r2(q.xz, top * .75 * sin(t * .6 + sin(t * .37) * 2.) * (1. - walk)); // the head looks around
   q.xz = r2(q.xz, (1. - walk) * (1. - .7 * sit) * .3 * sin(t * .31 + ph * 3.));   // and the body turns a little
   if (!dir) { q.x += .035 * h * up * sin(t * .9) * (1. - walk) * (1. - .5 * sit); q.y += walk * abs(sin(t * 5.6 + 1.57)) * .03; }

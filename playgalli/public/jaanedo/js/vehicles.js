@@ -1,7 +1,7 @@
 // EVERYBODY ELSE ON THE ROAD, as one piece each, so ten rickshaws are one draw. Taken over from Garam Jalebi (shapes of people and animals made in Blender). Models look along +z. No maker's names, no real companies
 import * as THREE from 'three'
 import { Kit, S } from './kit.js'
-import { Pics, person } from './folk.js'
+import { Pics, person, block, limb, hat, HEAD } from './folk.js'
 import { random } from './road.js'
 import { ART } from './art.js'
 import { wheel, frame, front, WR, BACK, FRONT } from './bike.js'
@@ -12,18 +12,12 @@ export async function bodies() {
   return out
 }
 export function add(k, b, col, kind) { const n = k.p.length / 3; C.set(col ?? '#fff'); k.put(b.P, b.N, b.I, [1, 1, 1], 0); for (let i = 0; i < b.k.length; i++) { k.c[(n + i) * 3] = col ? C.r : b.D[i * 3]; k.c[(n + i) * 3 + 1] = col ? C.g : b.D[i * 3 + 1]; k.c[(n + i) * 3 + 2] = col ? C.b : b.D[i * 3 + 2]; k.k[n + i] = kind ?? b.k[i] } return k }
-const grow = (b, d) => ({ ...b, P: b.P.map((v, i) => v + b.N[i] * d) })
+// a blocky rider with both hands on the handlebar
 export function rideman(k, B, { kurta = '#cdbfa2', pants = '#ddd3bf', vest, helmet, cloth = '#efe9da', shawl } = {}) {
-  add(k, B.rider.shirt, kurta, S.cloth); add(k, B.rider.arms, kurta, S.cloth); add(k, B.rider.legs, pants, S.cloth); if (vest) add(k, grow(B.rider.vest, .011), vest, S.cloth)
-  if (shawl) { k.at(0, .02, 0); add(k, { ...B.rider.vest, P: B.rider.vest.P.map((v, i) => i % 3 === 0 ? v * 1.28 : i % 3 === 2 ? (v + .17) * 1.22 - .17 : (v - 1.2) * 1.12 + 1.2) }, shawl, S.cloth); k.end() }
-  for (const s of L) { k.loft([[s * .19, .4, -.03, .036, .036], [s * .19, .325, -.04, .044, .036], [s * .195, .315, .06, .048, .03], [s * .195, .315, .14, .034, .018]], '#4a2f1b', S.paint, 14, 4); k.loft([[s * .315, 1.045, .2, .026, .028], [s * .315, 1.02, .29, .04, .032], [s * .313, 1.0, .335, .034, .03]], '#8a5a3c', S.skin, 12, 4) }
-  k.at(0, -.01, -.045); add(k, B.man.head); k.end(); head(k, 0, 0, -.045, helmet, cloth, shawl)
-}
-function head(k, x, y, z, helmet, cloth, wrap) {
-  k.at(x, y, z)
-  if (helmet) { const g = new THREE.SphereGeometry(.142, 34, 24, 0, 6.2832, 0, 1.75); g.scale(.92, 1.02, 1.08); k.geo(g, helmet, S.paint, 0, 1.65, .01, -.18); k.ring(0, 1.635, .015, .131, .008, '#1a1817', S.rubber, Math.PI / 2 - .18, 0, 30, 6); for (const a of [-Math.PI / 2, Math.PI / 2]) { const st = new THREE.SphereGeometry(.1436, 6, 22, a - .13, .26, 0, 1.7); st.scale(.92, 1.02, 1.08); k.geo(st, '#efe6d2', S.paint, 0, 1.651, .01, -.18) } k.loft([[-.11, 1.68, .1, .012, .006], [0, 1.7, .17, .05, .008], [.11, 1.68, .1, .012, .006]], '#1a1817', S.paint, 12, 5, [0, 0, 1]); for (const s of L) k.tube([[s * .118, 1.62, .03], [s * .085, 1.54, .06], [0, 1.52, .085]], .007, '#1a1817', S.cloth, 5) }
-  else { k.ball(0, 1.725, -.01, .092, cloth, S.cloth, .85, 16); for (let i = 0; i < 5; i++) k.ring(0, 1.7 + i * .022, -.008, .094 - i * .007, .03 - i * .002, cloth, S.cloth, Math.PI / 2 + (i % 2 ? .16 : -.12), 0, 24, 8); if (wrap) { k.loft([[0, 1.46, .0, .11, .1], [0, 1.52, .015, .1, .095], [0, 1.6, .02, .088, .09]], cloth, S.cloth, 16, 4) } }
-  k.end()
+  const skin = '#8a5a3c'; block(k, 0, 1.03, -.13, .4, .56, .225, vest || kurta, S.cloth, .045, .1); block(k, 0, .78, -.08, .41, .18, .36, kurta, S.cloth, .05); if (shawl) block(k, 0, 1.2, -.12, .47, .22, .29, shawl, S.cloth, .05, .1)
+  for (const s of L) { limb(k, [s * .1, .8, -.08], [s * .17, .74, .25], .165, .165, pants); limb(k, [s * .17, .76, .2], [s * .18, .38, .02], .15, .155, pants); block(k, s * .18, .345, .06, .14, .085, .25, '#4a2f1b', S.plain, .03); limb(k, [s * .255, 1.24, -.1], [s * .3, 1.07, .24], .12, .13, kurta); limb(k, [s * .298, 1.075, .22], [s * .31, 1.03, .33], .11, .115, skin, S.skin) }
+  block(k, 0, 1.33, -.1, .13, .1, .13, skin, S.skin, .03); k.at(0, 1.53, -.06); block(k, 0, 0, 0, ...HEAD, skin, S.skin, .065); for (const s of L) { block(k, s * .066, .02, .15, .062, .046, .012, '#efe9e0', S.skin, .005); block(k, s * .064, .018, .156, .03, .036, .01, '#1c110b', S.skin, .004) } block(k, 0, -.09, .15, .08, .018, .01, '#5a2a20', S.skin, .004)
+  if (helmet) { block(k, 0, .1, -.015, .4, .24, .38, helmet, S.paint, .09); block(k, 0, -.04, -.1, .4, .2, .21, helmet, S.paint, .07); block(k, 0, .095, 0, .06, .245, .386, '#efe6d2', S.paint, .03); for (const s of L) block(k, s * .168, -.11, .03, .012, .16, .03, '#1a1817', S.cloth, .005) } else hat(k, 'turban', cloth); k.end()
 }
 export const driver = (k, B, x, y, z, o) => { k.at(x, y - .78, z); rideman(k, B, o); k.end() }
 export const tyre = (r, w = .09, rim = '#b9b5ab') => { const k = new Kit(), y = Math.PI / 2; k.ring(0, 0, 0, r - w, w, '#201e1b', S.rubber, 0, y, 30, 10); for (const s of L) { k.geo(new THREE.CylinderGeometry(r - w * 1.3, r - w * 1.1, .05, 22), rim, S.paint, s * w * .7, 0, 0, 0, 0, y); k.geo(new THREE.CylinderGeometry(r * .2, r * .24, .05, 14), '#6a6760', S.metal, s * (w * .7 + .03), 0, 0, 0, 0, y); for (let i = 0; i < 6; i++) { const a = i * 1.047; k.ball(s * (w * .7 + .03), Math.cos(a) * r * .36, Math.sin(a) * r * .36, .016, '#3a3834', S.metal, 1, 6) } } return k.build() }
